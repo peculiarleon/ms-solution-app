@@ -1,0 +1,13 @@
+.env
+node_modules
+tools/generated.json
+storage
+.env.*
+!.env.example
+*.log
+*.sqlite
+*.db
+_original-backup/
+_previous-version/
+.DS_Store
+Thumbs.db

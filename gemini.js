@@ -1,0 +1,59 @@
+/* Google Gemini REST client with automatic model fallback, shared by server.js and tools/*.js.
+   Settings (terminal or .env): GEMINI_API_KEY (required)
+     GEMINI_MODEL              first choice (default gemini-3.8-flash)
+     GEMINI_FALLBACK_MODELS    comma list tried when the first choice is out of quota or fails
+                               (default gemini-4-hydrogen,gemini-3.5-flash-lite,gemini-3.1-flash-lite)
+     GEMINI_THINKING           high (default) | medium | low | off
+     GEMINI_TIMEOUT_MS         wait per attempt before giving up on a model (default 60000)
+     GEMINI_BASE_URL           for testing only */
+try{require("fs").readFileSync(require("path").join(__dirname,".env"),"utf8").split(/\r?\n/).forEach(l=>{
+ const m=l.match(/^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*?)\s*$/i);if(!m||l.trim().startsWith("#"))return;
+ const v=m[2].replace(/^(["'])(.*)\1$/,"$2");if(process.env[m[1]]===undefined)process.env[m[1]]=v})}catch{}
+const BASE=process.env.GEMINI_BASE_URL||"https://generativelanguage.googleapis.com/v1beta";
+const clean=m=>m.trim().replace(/^models\//,"");
+const PRIMARY=clean(process.env.GEMINI_MODEL||"gemini-3.8-flash");
+const FALLBACKS=(process.env.GEMINI_FALLBACK_MODELS||"gemini-4-hydrogen,gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",").map(clean).filter(Boolean);
+let chain=[PRIMARY,...FALLBACKS.filter(m=>m!==PRIMARY)],lastModel="",ready=null,active=0;
+const cool=new Map(),noThink=new Set(),waiters=[],sleep=ms=>new Promise(r=>setTimeout(r,ms)),KEY=()=>process.env.GEMINI_API_KEY;
+async function acquire(){if(active<3){active++;return}await new Promise(r=>waiters.push(r))}
+function release(){const w=waiters.shift();if(w)w();else active--}
+function retrySecs(d){try{const x=((d.error||{}).details||[]).find(t=>t.retryDelay);if(x)return parseFloat(x.retryDelay);const m=String((d.error||{}).message||"").match(/retry in ([\d.]+)s/i);return m?parseFloat(m[1]):null}catch{return null}}
+async function listModels(){const r=await fetch(BASE+"/models?pageSize=200",{headers:{"x-goog-api-key":KEY()}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error((d.error&&d.error.message)||("status "+r.status));return(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>m.name.replace(/^models\//,""))}
+function discover(){if(!ready)ready=listModels().then(list=>{const ok=chain.filter(m=>list.includes(m));if(ok.length&&ok.length<chain.length)console.log("Gemini models available to your key:",ok.join(", "));if(ok.length)chain=ok}).catch(()=>{});return ready}
+async function callModel(model,o){
+ const th=(process.env.GEMINI_THINKING||"high").toLowerCase();
+ for(let a=0;a<3;a++){
+  const gc={maxOutputTokens:o.maxOutputTokens,temperature:o.temperature};
+  if(o.json)gc.responseMimeType="application/json";
+  if(th!=="off"&&!noThink.has(model))gc.thinkingConfig={thinkingLevel:th};
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),+process.env.GEMINI_TIMEOUT_MS||60000);let r,d;
+  try{r=await fetch(BASE+"/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",signal:ac.signal,headers:{"x-goog-api-key":KEY(),"content-type":"application/json"},
+   body:JSON.stringify({systemInstruction:{parts:[{text:o.system}]},contents:[{role:"user",parts:[{text:o.user}]}],generationConfig:gc})});d=await r.json().catch(()=>({}))}
+  catch(e){clearTimeout(tm);const err=new Error(e.name==="AbortError"?"Gemini took too long to answer":"Cannot reach Google. Check the internet connection, VPN or firewall ("+((e.cause&&(e.cause.code||e.cause.message))||e.message)+")");err.status=0;if(a<1&&e.name!=="AbortError"){await sleep(800);continue}throw err}
+  clearTimeout(tm);
+  if(r.ok){
+   if(d.promptFeedback&&d.promptFeedback.blockReason){const e=new Error("The question was blocked by Gemini's safety filter");e.status=422;throw e}
+   const c=(d.candidates||[])[0],parts=(c&&c.content&&c.content.parts)||[],text=parts.filter(p=>p.text&&!p.thought).map(p=>p.text).join("").trim();
+   if(!text){const e=new Error("Gemini returned an empty answer"+(c&&c.finishReason?" ("+c.finishReason+")":""));e.status=502;throw e}
+   return text}
+  const err=new Error((d.error&&d.error.message)||("Gemini returned status "+r.status));err.status=r.status;
+  if(r.status===400&&gc.thinkingConfig&&/think/i.test(err.message)){noThink.add(model);a--;continue}
+  if(r.status===429){err.wait=retrySecs(d);if(err.wait!==null&&err.wait<=8&&a<2){await sleep(err.wait*1000+500);continue}throw err}
+  if([500,502,503,504].includes(r.status)&&a<1){await sleep(800);continue}
+  throw err}}
+async function generate(o){
+ o=Object.assign({maxOutputTokens:8192,temperature:0.6},o);
+ await discover();await acquire();
+ try{
+  const now=Date.now();let order=chain.filter(m=>(cool.get(m)||0)<=now);if(!order.length)order=chain.slice();
+  let last,quota;
+  for(const m of order){
+   try{const text=await callModel(m,o);lastModel=m;return text}
+   catch(e){last=e;if(e.status===422)throw e;
+    if(e.status===429){quota=e;cool.set(m,now+(e.wait!=null&&e.wait<=60?60000:30*60000))}
+    else if([400,403,404].includes(e.status))cool.set(m,now+60*60000);
+    else if(e.status===0||e.status>=500)cool.set(m,now+120000);
+    console.error(("Gemini "+m+" failed ("+(e.status===undefined?"":e.status)+"): "+e.message).slice(0,220))}}
+  throw quota||last}
+ finally{release()}}
+module.exports={generate,listModels,MODEL:PRIMARY,info:()=>({chain,lastModel,cooling:[...cool].filter(([,t])=>t>Date.now()).map(([m])=>m)})};
