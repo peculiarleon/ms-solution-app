@@ -3,7 +3,7 @@
      GEMINI_MODEL              first choice (default gemini-3.8-flash)
      GEMINI_FALLBACK_MODELS    comma list tried when the first choice is out of quota or fails
                                (default gemini-4-hydrogen,gemini-3.5-flash-lite,gemini-3.1-flash-lite)
-     GEMINI_THINKING           high (default) | medium | low | off
+     GEMINI_THINKING           high | medium | low | minimal | off (unset = API default/dynamic)
      GEMINI_TIMEOUT_MS         wait per attempt before giving up on a model (default 60000)
      GEMINI_BASE_URL           for testing only */
 try{require("fs").readFileSync(require("path").join(__dirname,".env"),"utf8").split(/\r?\n/).forEach(l=>{
@@ -21,11 +21,12 @@ function retrySecs(d){try{const x=((d.error||{}).details||[]).find(t=>t.retryDel
 async function listModels(){const r=await fetch(BASE+"/models?pageSize=200",{headers:{"x-goog-api-key":KEY()}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error((d.error&&d.error.message)||("status "+r.status));return(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>m.name.replace(/^models\//,""))}
 function discover(){if(!ready)ready=listModels().then(list=>{const ok=chain.filter(m=>list.includes(m));if(ok.length&&ok.length<chain.length)console.log("Gemini models available to your key:",ok.join(", "));if(ok.length)chain=ok}).catch(()=>{});return ready}
 async function callModel(model,o){
- const th=(process.env.GEMINI_THINKING||"high").toLowerCase();
+ const rawTh=(process.env.GEMINI_THINKING||"").trim().toLowerCase();
+ const th=(rawTh==="off"||rawTh==="none"||rawTh==="0")?"off":(["high","medium","low","minimal"].includes(rawTh)?rawTh:"");
  for(let a=0;a<3;a++){
   const gc={maxOutputTokens:o.maxOutputTokens,temperature:o.temperature};
   if(o.json)gc.responseMimeType="application/json";
-  if(th!=="off"&&!noThink.has(model))gc.thinkingConfig={thinkingLevel:th};
+  if(th&&th!=="off"&&!noThink.has(model))gc.thinkingConfig={thinkingLevel:th};
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),+process.env.GEMINI_TIMEOUT_MS||60000);let r,d;
   try{r=await fetch(BASE+"/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",signal:ac.signal,headers:{"x-goog-api-key":KEY(),"content-type":"application/json"},
    body:JSON.stringify({systemInstruction:{parts:[{text:o.system}]},contents:[{role:"user",parts:[{text:o.user}]}],generationConfig:gc})});d=await r.json().catch(()=>({}))}
