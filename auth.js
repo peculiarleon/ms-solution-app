@@ -1,10 +1,52 @@
-/* Accounts, password reset by email, and saved work (kept 7 days). Data lives in the storage/ folder. */
+/* Accounts, password reset by email, and saved work (kept 7 days).
+   Persists to Supabase REST API when SUPABASE_URL + SUPABASE_SERVICE_KEY are set (survives Render restarts),
+   otherwise falls back to the local storage/ folder. */
 const fs=require("fs"),path=require("path"),crypto=require("crypto"),{promisify}=require("util"),mail=require("./mail.js");
 const scrypt=promisify(crypto.scrypt),DIR=path.join(__dirname,"storage");fs.mkdirSync(DIR,{recursive:true});
 const load=(n,d)=>{try{return JSON.parse(fs.readFileSync(path.join(DIR,n),"utf8"))}catch{return d}};
-const store=(n,o)=>{const f=path.join(DIR,n);fs.writeFileSync(f+".tmp",JSON.stringify(o));fs.renameSync(f+".tmp",f)};
+const storeLocal=(n,o)=>{const f=path.join(DIR,n);fs.writeFileSync(f+".tmp",JSON.stringify(o));fs.renameSync(f+".tmp",f)};
+
 let users=load("users.json",{}),sessions=load("sessions.json",{}),resets=load("resets.json",{}),saved=load("saved.json",{});
-const DAY=864e5,SAVE_DAYS=7,SESSION_DAYS=14,sha=s=>crypto.createHash("sha256").update(s).digest("hex"),rid=n=>crypto.randomBytes(n).toString("hex");
+const DAY=864e5,SAVE_DAYS=7,SESSION_DAYS=30,sha=s=>crypto.createHash("sha256").update(s).digest("hex"),rid=n=>crypto.randomBytes(n).toString("hex");
+
+/* Cloud persistence via Supabase REST API (no npm packages required) */
+const sbUrl=()=>String(process.env.SUPABASE_URL||"").trim().replace(/\/$/,"");
+const sbKey=()=>String(process.env.SUPABASE_SERVICE_KEY||"").trim();
+const useCloud=()=>Boolean(sbUrl()&&sbKey());
+const sbHeaders=()=>({"apikey":sbKey(),"Authorization":"Bearer "+sbKey(),"Content-Type":"application/json","Prefer":"resolution=merge-duplicates"});
+
+let syncQueue=Promise.resolve(),cloudLoaded=false,cloudLoading=null;
+function store(name,obj){
+ storeLocal(name,obj);
+ if(!useCloud())return;
+ const key=name.replace(/\.json$/,""),payload=JSON.stringify({key,value:obj,updated_at:new Date().toISOString()});
+ syncQueue=syncQueue.then(()=>fetch(sbUrl()+"/rest/v1/kv_store?on_conflict=key",{method:"POST",headers:sbHeaders(),body:payload})
+  .then(async r=>{if(!r.ok)console.error("Supabase save failed ("+key+"):",r.status,await r.text())})
+  .catch(e=>console.error("Supabase network error ("+key+"):",e.message)));
+}
+async function ensureLoaded(){
+ if(!useCloud()||cloudLoaded)return;
+ if(!cloudLoading){
+  cloudLoading=(async()=>{
+   try{
+    const r=await fetch(sbUrl()+"/rest/v1/kv_store?select=key,value",{headers:sbHeaders()});
+    if(!r.ok)throw new Error("HTTP "+r.status+" "+(await r.text()));
+    const rows=await r.json(),map={};
+    for(const row of rows)if(row&&row.key)map[row.key]=row.value||{};
+    if(map.users)users=map.users;else if(Object.keys(users).length)store("users.json",users);
+    if(map.sessions)sessions=map.sessions;
+    if(map.resets)resets=map.resets;
+    if(map.saved)saved=map.saved;
+    cloudLoaded=true;
+    console.log("Loaded persistent auth store from Supabase ("+Object.keys(users).length+" users)");
+   }catch(e){console.error("Could not load Supabase store:",e.message)}
+   finally{cloudLoading=null}
+  })();
+ }
+ await cloudLoading;
+}
+ensureLoaded();
+
 const hits=new Map();function limit(k,max,ms){const n=Date.now(),a=(hits.get(k)||[]).filter(t=>n-t<ms);a.push(n);hits.set(k,a);return a.length>max}
 function purge(){const n=Date.now();let c=false;
  for(const k in sessions)if(sessions[k].exp<n){delete sessions[k];c=true}
@@ -24,6 +66,7 @@ async function hash(pw,salt){return(await scrypt(pw,salt,64)).toString("hex")}
 async function handle(req,res,url){
  const u=new URL(url,"http://x"),p=u.pathname,ip=req.socket.remoteAddress,m=req.method;
  if(!/^\/api\/(register|login|logout|me|forgot|reset|saved)$/.test(p))return false;
+ await ensureLoaded();
  if(m==="POST"||m==="DELETE"){if(m==="POST"&&!/application\/json/.test(req.headers["content-type"]||"")){json(res,415,{error:"Bad request"});return true}}
  let b={};if(m==="POST"){try{b=await body(req)}catch{json(res,400,{error:"Bad request"});return true}}
  const me=who(req);
