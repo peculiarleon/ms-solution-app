@@ -21,10 +21,11 @@ async function ask(req,res){
  const ck=ctx+q,hit=cache.get(ck);if(hit&&!j.fresh&&Date.now()-hit.t<864e5)return send(200,{answer:hit.a,cached:true});
  try{const answer=await generate({system:SYSTEM,user:ctx+q,maxOutputTokens:8192,temperature:0.6});cache.set(ck,{a:answer,t:Date.now()});if(cache.size>300)cache.delete(cache.keys().next().value);send(200,{answer})}
  catch(e){const m=e.status===429?"Gemini is busy or the free-tier limit was reached. Please try again in a minute":e.status===404?"Gemini model not found. Check the GEMINI_MODEL setting (run: node tools/test-gemini.js)":(e.status===400||e.status===401||e.status===403)?"Gemini rejected the request ("+String(e.message).slice(0,140)+"). Check GEMINI_API_KEY and GEMINI_MODEL":e.status===422||e.status===0?e.message:"Could not get an answer from Gemini ("+String(e.message).slice(0,160)+")";console.error("Gemini error:",e.status===undefined?"":e.status,e.message);send(e.status===429?429:502,{error:m})}}
+function sendJSON(res,s,o){res.writeHead(s,{"Content-Type":"application/json"});res.end(JSON.stringify(o))}
 function handler(req,res){
- if(req.method==="POST"&&req.url==="/api/ask")return ask(req,res);
- if(req.url.startsWith("/api/")&&req.url!=="/api/ask")return auth.handle(req,res,req.url).then(h=>{if(!h){res.writeHead(404);res.end("Not found")}}).catch(e=>{console.error("auth error:",e.message);res.writeHead(500);res.end("Server error")});
- let p=decodeURIComponent(req.url.split("?")[0]);if(p.endsWith("/"))p+="index.html";
+ if(req.method==="POST"&&(req.url||"").split("?")[0]==="/api/ask")return ask(req,res);
+ if((req.url||"").startsWith("/api/"))return Promise.resolve(auth.handle(req,res,req.url)).then(h=>{if(!h)return sendJSON(res,404,{error:"Not found"})}).catch(e=>{console.error("api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})});
+ let p=decodeURIComponent((req.url||"/").split("?")[0]);if(p.endsWith("/"))p+="index.html";
  const f=path.join(PUBLIC,path.normalize(p));
  const top=path.relative(PUBLIC,f).split(path.sep)[0];
  if(!f.startsWith(PUBLIC)||!(["css","js","data","vendor"].includes(top)||top==="index.html")||top.startsWith(".")){res.writeHead(404);return res.end("Not found")}

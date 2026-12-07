@@ -23,7 +23,7 @@ Older versions: _previous-version and _original-backup.
 gemini.js               the only file that talks to Google Gemini (used by server.js and the generator)
 tools/test-gemini.js      checks your key and model and prints the exact problem:  node tools/test-gemini.js
 Maths in AI answers and lessons is typeset with KaTeX, bundled in public/vendor/katex so it works offline.
-The server (server.js) answers the website and /api routes locally; api/index.js runs the same logic on Vercel.
+The server (server.js) answers the website and /api routes locally; the api/ folder runs the same logic on Vercel.
 GEMINI_THINKING defaults to high (set low, medium or off in .env if needed). If a model rejects it, the server retries without it automatically.
 
 RELIABILITY
@@ -64,12 +64,12 @@ The site sends reset emails through the Brevo HTTPS API (Gmail SMTP is often blo
 Reset emails from a new sender can land in Spam at first; marking one "Not spam" fixes that.
 
 DEPLOY ON VERCEL (serverless)
-- The site is ready for Vercel: public/ holds the website, api/index.js runs the same server code, and vercel.json sends every /api/* request to it.
+- The site is ready for Vercel: public/ holds the website, the api/ folder runs the same server code (one function per /api endpoint).
 - Vercel has no permanent disk, so Supabase (see KEEPING LOGINS AFTER A RESTART) is required or logins will vanish. Set these in Vercel: Project > Settings > Environment Variables:
     GEMINI_API_KEY, PUBLIC_URL=https://your-app.vercel.app,
     SUPABASE_URL, SUPABASE_SERVICE_KEY,
     BREVO_API_KEY, MAIL_FROM  (for reset emails)
-- Deploy: push this repo to GitHub, then on https://vercel.com import the repo. Framework preset: Other. Leave Build Command empty. Vercel serves public/ and the api/ function automatically.
+- Deploy: push this repo to GitHub, then on https://vercel.com import the repo. Framework preset: Other. Leave Build Command empty. Vercel serves public/ and the functions in api/ automatically.
 - Do NOT put secrets in the repo or .env on Vercel; use the Environment Variables screen. .env is ignored by Vercel.
 - For a clean production start, keep the Supabase kv_store table empty and do not run the app locally against it with an old storage/users.json, so no test accounts are seeded.
 - The AI request may take a while; vercel.json sets maxDuration 60s for the function (Hobby plan maximum). If your plan caps lower, lower it to match.
