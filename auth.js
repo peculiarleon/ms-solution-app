@@ -18,7 +18,7 @@ const sbHeaders=()=>({"apikey":sbKey(),"Authorization":"Bearer "+sbKey(),"Conten
 let syncQueue=Promise.resolve(),cloudLoaded=false,cloudLoading=null;
 function store(name,obj){
  storeLocal(name,obj);
- if(!useCloud())return;
+ if(!useCloud()||!cloudLoaded)return;
  const key=name.replace(/\.json$/,""),payload=JSON.stringify({key,value:obj,updated_at:new Date().toISOString()});
  syncQueue=syncQueue.then(()=>fetch(sbUrl()+"/rest/v1/kv_store?on_conflict=key",{method:"POST",headers:sbHeaders(),body:payload})
   .then(async r=>{if(!r.ok)console.error("Supabase save failed ("+key+"):",r.status,await r.text())})
@@ -33,11 +33,11 @@ async function ensureLoaded(){
     if(!r.ok)throw new Error("HTTP "+r.status+" "+(await r.text()));
     const rows=await r.json(),map={};
     for(const row of rows)if(row&&row.key)map[row.key]=row.value||{};
+    cloudLoaded=true;
     if(map.users)users=map.users;else if(Object.keys(users).length)store("users.json",users);
     if(map.sessions)sessions=map.sessions;
     if(map.resets)resets=map.resets;
     if(map.saved)saved=map.saved;
-    cloudLoaded=true;
     console.log("Loaded persistent auth store from Supabase ("+Object.keys(users).length+" users)");
    }catch(e){console.error("Could not load Supabase store:",e.message)}
    finally{cloudLoading=null}
