@@ -1,0 +1,7 @@
+.env
+.env.*
+storage/
+_previous-version/
+_original-backup/
+node_modules/
+*.log

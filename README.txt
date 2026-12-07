@@ -10,9 +10,10 @@ Optional settings: GEMINI_MODEL (default gemini-3.8-flash; e.g. gemini-4-argon o
 Get a free key at https://aistudio.google.com/apikey
 Without a key the site still works (search, browse, written lessons). Only the AI explanations need the key.
 
-data/topics.js             611 topics from the 13 ECZ O-Level syllabi (Biology, Chemistry, Physics use sub-topics)
-data/lessons.js            hand-written lessons (Maths Form 1 plus samples in Biology, Chemistry, Physics). Key = subjectId:topicCode
-data/lessons.generated.js  draft lessons made by the generator (empty until you run it)
+public/                     the website files served to visitors (index.html, css, js, data, vendor)
+public/data/topics.js      611 topics from the 13 ECZ O-Level syllabi (Biology, Chemistry, Physics use sub-topics)
+public/data/lessons.js     hand-written lessons (Maths Form 1 plus samples in Biology, Chemistry, Physics). Key = subjectId:topicCode
+public/data/lessons.generated.js  draft lessons made by the generator (empty until you run it)
 tools/generate-lessons.js  writes a draft lesson for every topic that has none:
     GEMINI_API_KEY=your_key node tools/generate-lessons.js bio          (one subject)
     GEMINI_API_KEY=your_key node tools/generate-lessons.js math --form 2
@@ -21,7 +22,8 @@ Drafts show a "Draft lesson" label until a teacher approves them (remove "draft"
 Older versions: _previous-version and _original-backup.
 gemini.js               the only file that talks to Google Gemini (used by server.js and the generator)
 tools/test-gemini.js      checks your key and model and prints the exact problem:  node tools/test-gemini.js
-Maths in AI answers and lessons is typeset with KaTeX, bundled in vendor/katex so it works offline.
+Maths in AI answers and lessons is typeset with KaTeX, bundled in public/vendor/katex so it works offline.
+The server (server.js) answers the website and /api routes locally; api/index.js runs the same logic on Vercel.
 GEMINI_THINKING defaults to high (set low, medium or off in .env if needed). If a model rejects it, the server retries without it automatically.
 
 RELIABILITY
@@ -60,3 +62,15 @@ The site sends reset emails through the Brevo HTTPS API (Gmail SMTP is often blo
  5. Restart the site (node server.js). The start-up lines say whether email is ready.
  6. Test:  node tools/test-email.js   (it sends a test email and explains any problem)
 Reset emails from a new sender can land in Spam at first; marking one "Not spam" fixes that.
+
+DEPLOY ON VERCEL (serverless)
+- The site is ready for Vercel: public/ holds the website, api/index.js runs the same server code, and vercel.json sends every /api/* request to it.
+- Vercel has no permanent disk, so Supabase (see KEEPING LOGINS AFTER A RESTART) is required or logins will vanish. Set these in Vercel: Project > Settings > Environment Variables:
+    GEMINI_API_KEY, PUBLIC_URL=https://your-app.vercel.app,
+    SUPABASE_URL, SUPABASE_SERVICE_KEY,
+    BREVO_API_KEY, MAIL_FROM  (for reset emails)
+- Deploy: push this repo to GitHub, then on https://vercel.com import the repo. Framework preset: Other. Leave Build Command empty. Vercel serves public/ and the api/ function automatically.
+- Do NOT put secrets in the repo or .env on Vercel; use the Environment Variables screen. .env is ignored by Vercel.
+- For a clean production start, keep the Supabase kv_store table empty and do not run the app locally against it with an old storage/users.json, so no test accounts are seeded.
+- The AI request may take a while; vercel.json sets maxDuration 60s for the function (Hobby plan maximum). If your plan caps lower, lower it to match.
+- After deploying, open the site, register an account, redeploy (or wait), then log in again to confirm the account persists.

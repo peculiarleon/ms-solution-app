@@ -4,6 +4,7 @@
    Optional: GEMINI_MODEL (first choice), GEMINI_FALLBACK_MODELS (tried automatically when it runs out), GEMINI_THINKING, PORT. See gemini.js. Node 18+, no packages needed. */
 const http=require("http"),fs=require("fs"),path=require("path");
 const {generate,MODEL}=require("./gemini.js"),auth=require("./auth.js");
+const PUBLIC=path.join(__dirname,"public");
 const PORT=process.env.PORT||3000,KEY=process.env.GEMINI_API_KEY;
 const TYPES={".html":"text/html",".css":"text/css",".js":"text/javascript",".json":"application/json",".svg":"image/svg+xml",".woff2":"font/woff2",".woff":"font/woff"};
 const SYSTEM="You are Favour Solutions (ATGSS2026), a patient, kind and thorough tutor for Zambian secondary school students (ECZ O-Level syllabus, Forms 1-4). Write for a teenager in clear, simple English that suits the stated Form. Give a comprehensive, step-by-step explanation using these headings (## style) in this order: Definition (what it is, in plain words); Key Concepts (the main ideas, rules or formulas, each explained and why it matters); Step-by-Step Explanation (build understanding gradually, one idea at a time); Worked Examples (at least two, fully solved, showing every step, with familiar Zambian contexts such as kwacha, Lusaka, local markets or farming where natural); Common Mistakes to Avoid (and how to avoid each); Practice Questions (three questions of increasing difficulty, each followed by a complete worked answer); Quick Summary (3-5 bullet points). Stay within the school syllabus for the subject and form given. Be accurate: if you are unsure of a fact, say so instead of guessing. If the question is off-topic or unsafe, politely steer back to school topics. Write ALL mathematics in LaTeX: use $...$ for inline maths and $$...$$ on its own lines for displayed formulas, with \\frac{a}{b} for fractions, \\times, \\div, \\sqrt{}, x^{2} and so on, so it can be typeset properly. Never write a fraction like 1/2 as plain text inside a formula. Do not use LaTeX for ordinary words or for subjects without maths. Use short paragraphs, **bold** for key terms, and simple lists. Do not use horizontal rules.";
@@ -20,13 +21,16 @@ async function ask(req,res){
  const ck=ctx+q,hit=cache.get(ck);if(hit&&!j.fresh&&Date.now()-hit.t<864e5)return send(200,{answer:hit.a,cached:true});
  try{const answer=await generate({system:SYSTEM,user:ctx+q,maxOutputTokens:8192,temperature:0.6});cache.set(ck,{a:answer,t:Date.now()});if(cache.size>300)cache.delete(cache.keys().next().value);send(200,{answer})}
  catch(e){const m=e.status===429?"Gemini is busy or the free-tier limit was reached. Please try again in a minute":e.status===404?"Gemini model not found. Check the GEMINI_MODEL setting (run: node tools/test-gemini.js)":(e.status===400||e.status===401||e.status===403)?"Gemini rejected the request ("+String(e.message).slice(0,140)+"). Check GEMINI_API_KEY and GEMINI_MODEL":e.status===422||e.status===0?e.message:"Could not get an answer from Gemini ("+String(e.message).slice(0,160)+")";console.error("Gemini error:",e.status===undefined?"":e.status,e.message);send(e.status===429?429:502,{error:m})}}
-http.createServer((req,res)=>{
+function handler(req,res){
  if(req.method==="POST"&&req.url==="/api/ask")return ask(req,res);
  if(req.url.startsWith("/api/")&&req.url!=="/api/ask")return auth.handle(req,res,req.url).then(h=>{if(!h){res.writeHead(404);res.end("Not found")}}).catch(e=>{console.error("auth error:",e.message);res.writeHead(500);res.end("Server error")});
  let p=decodeURIComponent(req.url.split("?")[0]);if(p.endsWith("/"))p+="index.html";
- const f=path.join(__dirname,path.normalize(p));
- const top=path.relative(__dirname,f).split(path.sep)[0];
- if(!f.startsWith(__dirname)||!(["css","js","data","vendor"].includes(top)||top==="index.html")||top.startsWith(".")){res.writeHead(404);return res.end("Not found")}
+ const f=path.join(PUBLIC,path.normalize(p));
+ const top=path.relative(PUBLIC,f).split(path.sep)[0];
+ if(!f.startsWith(PUBLIC)||!(["css","js","data","vendor"].includes(top)||top==="index.html")||top.startsWith(".")){res.writeHead(404);return res.end("Not found")}
  fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);return res.end("Not found")}res.writeHead(200,{"Content-Type":TYPES[path.extname(f)]||"application/octet-stream"});res.end(d)})
-}).listen(PORT,()=>{console.log("Favour Solutions running at http://localhost:"+PORT+(KEY?"  (model: "+MODEL+")":"  (AI off: add GEMINI_API_KEY to the .env file)"));
+}
+module.exports=handler;
+
+if(require.main===module)http.createServer(handler).listen(PORT,()=>{console.log("Favour Solutions running at http://localhost:"+PORT+(KEY?"  (model: "+MODEL+")":"  (AI off: add GEMINI_API_KEY to the .env file)"));
  const em=require("./mail.js").status();console.log("Email for password resets: "+(em.ok?em.reason:"NOT set up. "+em.reason+". Reset links will be printed here instead"))});

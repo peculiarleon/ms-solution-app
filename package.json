@@ -1,0 +1,9 @@
+{
+  "name": "ms-solution-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Favour Solutions - ATGSS2026 tutoring site",
+  "engines": {
+    "node": ">=20"
+  }
+}

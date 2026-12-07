@@ -1,10 +1,11 @@
 /* Accounts, password reset by email, and saved work (kept 7 days).
    Persists to Supabase REST API when SUPABASE_URL + SUPABASE_SERVICE_KEY are set (survives Render restarts),
    otherwise falls back to the local storage/ folder. */
-const fs=require("fs"),path=require("path"),crypto=require("crypto"),{promisify}=require("util"),mail=require("./mail.js");
-const scrypt=promisify(crypto.scrypt),DIR=path.join(__dirname,"storage");fs.mkdirSync(DIR,{recursive:true});
+const fs=require("fs"),os=require("os"),path=require("path"),crypto=require("crypto"),{promisify}=require("util"),mail=require("./mail.js");
+const scrypt=promisify(crypto.scrypt);
+const DIR=process.env.VERCEL?path.join(os.tmpdir(),"ms-storage"):path.join(__dirname,"storage");try{fs.mkdirSync(DIR,{recursive:true})}catch{}
 const load=(n,d)=>{try{return JSON.parse(fs.readFileSync(path.join(DIR,n),"utf8"))}catch{return d}};
-const storeLocal=(n,o)=>{const f=path.join(DIR,n);fs.writeFileSync(f+".tmp",JSON.stringify(o));fs.renameSync(f+".tmp",f)};
+const storeLocal=(n,o)=>{try{const f=path.join(DIR,n);fs.writeFileSync(f+".tmp",JSON.stringify(o));fs.renameSync(f+".tmp",f)}catch{}};
 
 let users=load("users.json",{}),sessions=load("sessions.json",{}),resets=load("resets.json",{}),saved=load("saved.json",{});
 const DAY=864e5,SAVE_DAYS=7,SESSION_DAYS=30,sha=s=>crypto.createHash("sha256").update(s).digest("hex"),rid=n=>crypto.randomBytes(n).toString("hex");
