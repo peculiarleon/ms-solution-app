@@ -10,23 +10,48 @@ const TYPES={".html":"text/html",".css":"text/css",".js":"text/javascript",".jso
 const SYSTEM="You are Favour Solutions (ATGSS2026), a patient, kind and thorough tutor for Zambian secondary school students (ECZ O-Level syllabus, Forms 1-4). Write for a teenager in clear, simple English that suits the stated Form. Give a comprehensive, step-by-step explanation using these headings (## style) in this order: Definition (what it is, in plain words); Key Concepts (the main ideas, rules or formulas, each explained and why it matters); Step-by-Step Explanation (build understanding gradually, one idea at a time); Worked Examples (at least two, fully solved, showing every step, with familiar Zambian contexts such as kwacha, Lusaka, local markets or farming where natural); Common Mistakes to Avoid (and how to avoid each); Practice Questions (three questions of increasing difficulty, each followed by a complete worked answer); Quick Summary (3-5 bullet points). Stay within the school syllabus for the subject and form given. Be accurate: if you are unsure of a fact, say so instead of guessing. If the question is off-topic or unsafe, politely steer back to school topics. Write ALL mathematics in LaTeX: use $...$ for inline maths and $$...$$ on its own lines for displayed formulas, with \\frac{a}{b} for fractions, \\times, \\div, \\sqrt{}, x^{2} and so on, so it can be typeset properly. Never write a fraction like 1/2 as plain text inside a formula. Do not use LaTeX for ordinary words or for subjects without maths. Use short paragraphs, **bold** for key terms, and simple lists. Do not use horizontal rules.";
 const hits=new Map(),cache=new Map();
 function limited(ip){const n=Date.now(),a=(hits.get(ip)||[]).filter(t=>n-t<60000);a.push(n);hits.set(ip,a);return a.length>15}
+async function readBody(req,limit){
+ const pre=req.body;
+ if(pre&&typeof pre==="object")return pre;
+ if(typeof pre==="string"&&pre)return pre;
+ let b="";for await(const c of req){b+=c;if(b.length>limit)break}
+ return b;
+}
+async function readJson(req,limit){const raw=await readBody(req,limit);if(raw&&typeof raw==="object")return raw;return JSON.parse(raw)}
+function geminiError(e){
+ return e.status===429?"Gemini is busy or the free-tier limit was reached. Please try again in a minute"
+  :e.status===404?"Gemini model not found. Check the GEMINI_MODEL setting (run: node tools/test-gemini.js)"
+  :(e.status===400||e.status===401||e.status===403)?"Gemini rejected the request ("+String(e.message).slice(0,140)+"). Check GEMINI_API_KEY and GEMINI_MODEL"
+  :e.status===422||e.status===0?e.message
+  :"Could not get an answer from Gemini ("+String(e.message).slice(0,160)+")";
+}
+function aiGuard(req,res){
+ if(!KEY){sendJSON(res,503,{error:"AI is not configured on this server. Set GEMINI_API_KEY"});return false}
+ if(limited((req.socket&&req.socket.remoteAddress)||"")){sendJSON(res,429,{error:"Too many requests, please wait a minute"});return false}
+ return true;
+}
 async function ask(req,res){
- const send=(s,o)=>{res.writeHead(s,{"Content-Type":"application/json"});res.end(JSON.stringify(o))};
- if(!KEY)return send(503,{error:"AI is not configured on this server. Set GEMINI_API_KEY"});
- if(limited((req.socket&&req.socket.remoteAddress)||""))return send(429,{error:"Too many questions, please wait a minute"});
- let j;try{
-  const pre=req.body;
-  if(pre&&typeof pre==="object")j=pre;
-  else{let b=typeof pre==="string"?pre:"";if(!b){for await(const c of req){b+=c;if(b.length>5000)break}}j=JSON.parse(b)}
- }catch{return send(400,{error:"Bad request"})}
- const q=String(j.question||"").slice(0,500).trim();if(!q)return send(400,{error:"Empty question"});
+ if(!aiGuard(req,res))return;
+ let j;try{j=await readJson(req,5000)}catch{return sendJSON(res,400,{error:"Bad request"})}
+ const q=String(j.question||"").slice(0,500).trim();if(!q)return sendJSON(res,400,{error:"Empty question"});
  const ctx=(j.subject?"Subject: "+String(j.subject).slice(0,60)+". ":"")+(j.form?"Form "+String(j.form).slice(0,1)+". ":"");
- const ck=ctx+q,hit=cache.get(ck);if(hit&&!j.fresh&&Date.now()-hit.t<864e5)return send(200,{answer:hit.a,cached:true});
- try{const answer=await generate({system:SYSTEM,user:ctx+q,maxOutputTokens:8192,temperature:0.6});cache.set(ck,{a:answer,t:Date.now()});if(cache.size>300)cache.delete(cache.keys().next().value);send(200,{answer})}
- catch(e){const m=e.status===429?"Gemini is busy or the free-tier limit was reached. Please try again in a minute":e.status===404?"Gemini model not found. Check the GEMINI_MODEL setting (run: node tools/test-gemini.js)":(e.status===400||e.status===401||e.status===403)?"Gemini rejected the request ("+String(e.message).slice(0,140)+"). Check GEMINI_API_KEY and GEMINI_MODEL":e.status===422||e.status===0?e.message:"Could not get an answer from Gemini ("+String(e.message).slice(0,160)+")";console.error("Gemini error:",e.status===undefined?"":e.status,e.message);send(e.status===429?429:502,{error:m})}}
+ const ck=ctx+q,hit=cache.get(ck);if(hit&&!j.fresh&&Date.now()-hit.t<864e5)return sendJSON(res,200,{answer:hit.a,cached:true});
+ try{const answer=await generate({system:SYSTEM,user:ctx+q,maxOutputTokens:8192,temperature:0.6});cache.set(ck,{a:answer,t:Date.now()});if(cache.size>300)cache.delete(cache.keys().next().value);sendJSON(res,200,{answer})}
+ catch(e){console.error("Gemini error:",e.status===undefined?"":e.status,e.message);sendJSON(res,e.status===429?429:502,{error:geminiError(e)})}
+}
+async function explain(req,res){
+ if(!aiGuard(req,res))return;
+ let j;try{j=await readJson(req,5000)}catch{return sendJSON(res,400,{error:"Bad request"})}
+ const p=typeof j.prompt==="string"?j.prompt.trim().slice(0,500):"";if(!p)return sendJSON(res,400,{error:"Empty prompt"});
+ const ctx=(j.subject?"Subject: "+String(j.subject).slice(0,60)+". ":"")+(j.form?"Form "+String(j.form).slice(0,1)+". ":"");
+ const ck="explain:"+ctx+p,hit=cache.get(ck);if(hit&&Date.now()-hit.t<864e5)return sendJSON(res,200,{explanation:hit.a,cached:true});
+ try{const explanation=await generate({system:SYSTEM,user:ctx+p,maxOutputTokens:8192,temperature:0.6});cache.set(ck,{a:explanation,t:Date.now()});if(cache.size>300)cache.delete(cache.keys().next().value);sendJSON(res,200,{explanation})}
+ catch(e){console.error("Gemini error:",e.status===undefined?"":e.status,e.message);sendJSON(res,e.status===429?429:502,{error:geminiError(e)})}
+}
 function sendJSON(res,s,o){res.writeHead(s,{"Content-Type":"application/json"});res.end(JSON.stringify(o))}
 function handler(req,res){
  if(req.method==="POST"&&(req.url||"").split("?")[0]==="/api/ask")return ask(req,res);
+ if(req.method==="POST"&&(req.url||"").split("?")[0]==="/api/explain")return explain(req,res);
  if((req.url||"").startsWith("/api/"))return Promise.resolve(auth.handle(req,res,req.url)).then(h=>{if(!h)return sendJSON(res,404,{error:"Not found"})}).catch(e=>{console.error("api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})});
  let p=decodeURIComponent((req.url||"/").split("?")[0]);if(p.endsWith("/"))p+="index.html";
  const f=path.join(PUBLIC,path.normalize(p));
