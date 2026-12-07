@@ -8,13 +8,30 @@ function getConfig() {
   return { apiKey, fromEmail, fromName };
 }
 
+function status() {
+  const { apiKey, fromEmail } = getConfig();
+  const missing = [];
+  if (!apiKey) missing.push("BREVO_API_KEY");
+  if (!fromEmail) missing.push("MAIL_FROM (or SMTP_FROM)");
+  if (missing.length) return { ok: false, reason: "missing " + missing.join(" and ") };
+  return { ok: true, reason: "ready (Brevo API, from " + fromEmail + ")" };
+}
+
+function hint(e) {
+  const t = String((e && e.message) || e);
+  if (/BREVO_API_KEY/.test(t)) return "Set BREVO_API_KEY in .env (https://app.brevo.com/settings/keys/api).";
+  if (/MAIL_FROM|SMTP_FROM/.test(t)) return "Set MAIL_FROM to the sender address verified in Brevo.";
+  if (/Brevo API error 401/.test(t)) return "Brevo rejected the API key. Check BREVO_API_KEY.";
+  if (/Brevo API error 400/.test(t)) return "Brevo rejected the request. Make sure MAIL_FROM is a verified sender in Brevo.";
+  return t;
+}
+
 async function send({ to, subject, text, html }) {
   const { apiKey, fromEmail, fromName } = getConfig();
-  if (!apiKey) {
-    throw new Error("BREVO_API_KEY is not set in environment variables");
-  }
-  if (!fromEmail) {
-    throw new Error("MAIL_FROM (or SMTP_FROM) is not set in environment variables");
+  const s = status();
+  if (!s.ok) {
+    console.log("\n[EMAIL NOT SENT: " + s.reason + "]\nTo: " + to + "\nSubject: " + subject + "\n" + (text || "") + "\n");
+    return false;
   }
 
   const payload = {
@@ -37,10 +54,11 @@ async function send({ to, subject, text, html }) {
 
   if (!res.ok) {
     const errText = await res.text().catch(() => "");
-    throw new Error(`Brevo API error ${res.status}: ${errText}`);
+    throw new Error(hint("Brevo API error " + res.status + ": " + errText));
   }
 
+  console.log("Email sent to " + to + " (" + subject + ")");
   return res.json().catch(() => ({ ok: true }));
 }
 
-module.exports = { send };
+module.exports = { send, status, hint };
