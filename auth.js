@@ -56,7 +56,7 @@ function purge(){const n=Date.now();let c=false;
  if(c){store("sessions.json",sessions);store("resets.json",resets);store("saved.json",saved)}}
 purge();setInterval(purge,36e5).unref();
 const json=(res,s,o,h)=>{res.writeHead(s,Object.assign({"Content-Type":"application/json","Cache-Control":"no-store"},h||{}));res.end(JSON.stringify(o))};
-async function body(req){let b="";for await(const c of req){b+=c;if(b.length>60000)throw 0}return JSON.parse(b||"{}")}
+async function body(req){const pre=req.body;if(pre&&typeof pre==="object")return pre;if(typeof pre==="string"&&pre.trim())return JSON.parse(pre);let b="";for await(const c of req){b+=c;if(b.length>60000)throw 0}return JSON.parse(b||"{}")}
 const cookie=req=>((req.headers.cookie||"").match(/(?:^|;\s*)fs_session=([a-f0-9]+)/)||[])[1];
 const secure=()=>/^https:/.test(process.env.PUBLIC_URL||"")?"; Secure":"";
 const setC=t=>({"Set-Cookie":"fs_session="+(t||"")+"; HttpOnly; SameSite=Lax; Path=/; Max-Age="+(t?SESSION_DAYS*86400:0)+secure()});

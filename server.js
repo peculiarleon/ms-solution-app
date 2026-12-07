@@ -11,11 +11,14 @@ const SYSTEM="You are Favour Solutions (ATGSS2026), a patient, kind and thorough
 const hits=new Map(),cache=new Map();
 function limited(ip){const n=Date.now(),a=(hits.get(ip)||[]).filter(t=>n-t<60000);a.push(n);hits.set(ip,a);return a.length>15}
 async function ask(req,res){
- let b="";for await(const c of req){b+=c;if(b.length>5000)break}
  const send=(s,o)=>{res.writeHead(s,{"Content-Type":"application/json"});res.end(JSON.stringify(o))};
  if(!KEY)return send(503,{error:"AI is not configured on this server. Set GEMINI_API_KEY"});
- if(limited(req.socket.remoteAddress))return send(429,{error:"Too many questions, please wait a minute"});
- let j;try{j=JSON.parse(b)}catch{return send(400,{error:"Bad request"})}
+ if(limited((req.socket&&req.socket.remoteAddress)||""))return send(429,{error:"Too many questions, please wait a minute"});
+ let j;try{
+  const pre=req.body;
+  if(pre&&typeof pre==="object")j=pre;
+  else{let b=typeof pre==="string"?pre:"";if(!b){for await(const c of req){b+=c;if(b.length>5000)break}}j=JSON.parse(b)}
+ }catch{return send(400,{error:"Bad request"})}
  const q=String(j.question||"").slice(0,500).trim();if(!q)return send(400,{error:"Empty question"});
  const ctx=(j.subject?"Subject: "+String(j.subject).slice(0,60)+". ":"")+(j.form?"Form "+String(j.form).slice(0,1)+". ":"");
  const ck=ctx+q,hit=cache.get(ck);if(hit&&!j.fresh&&Date.now()-hit.t<864e5)return send(200,{answer:hit.a,cached:true});
