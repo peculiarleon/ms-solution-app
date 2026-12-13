@@ -61,6 +61,23 @@ async function ensureLoaded(){
 }
 ensureLoaded();
 
+/* Shared access for the community/rewards modules. */
+async function read(name,dflt){
+ const key=String(name).replace(/\.json$/,"");
+ if(useCloud()){
+  try{
+   const r=await fetch(sbUrl()+"/rest/v1/kv_store?select=value&key=eq."+encodeURIComponent(key),{headers:sbHeaders()});
+   if(r.ok){const rows=await r.json();if(rows.length&&rows[0].value!=null)return rows[0].value}
+  }catch(e){console.error("Supabase read error ("+key+"):",e.message)}
+ }
+ return load(key+".json",dflt);
+}
+const teacherEmail=()=>String(process.env.TEACHER_EMAIL||"peculiarleonard@gmail.com").trim().toLowerCase();
+function isTeacher(u){return Boolean(u&&u.email&&String(u.email).toLowerCase()===teacherEmail())}
+function getUsers(){return users}
+function userById(id){return Object.values(users).find(u=>u.id===id)||null}
+async function award(id,n){const u=userById(id);if(!u)return null;u.points=Math.max(0,(u.points|0)+n);await store("users.json",users);return u.points}
+
 const hits=new Map();function limit(k,max,ms){const n=Date.now(),a=(hits.get(k)||[]).filter(t=>n-t<ms);a.push(n);hits.set(k,a);return a.length>max}
 function purge(){const n=Date.now();let c=false;
  for(const k in resets)if(resets[k].exp<n){delete resets[k];c=true}
@@ -74,7 +91,7 @@ const secure=()=>/^https:/.test(process.env.PUBLIC_URL||"")?"; Secure":"";
 const setC=t=>({"Set-Cookie":"fs_session="+(t||"")+"; HttpOnly; SameSite=Lax; Path=/; Max-Age="+(t?SESSION_DAYS*86400:0)+secure()});
 function who(req){const t=readToken(cookie(req));if(!t)return null;const u=Object.values(users).find(x=>x.id===t.uid);if(!u||(u.sv||0)!==t.sv)return null;return u}
 function start(res,u){return setC(makeToken(u))}
-const pub=u=>({name:u.name,email:u.email}),okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)&&e.length<=120;
+const pub=u=>({id:u.id,name:u.name,email:u.email,points:u.points||0,teacher:isTeacher(u)}),okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)&&e.length<=120;
 async function hash(pw,salt){return(await scrypt(pw,salt,64)).toString("hex")}
 async function handle(req,res,url){
  const u=new URL(url,"http://x"),p=u.pathname,ip=req.socket.remoteAddress,m=req.method;
@@ -91,7 +108,7 @@ async function handle(req,res,url){
   if(pw.length<8)return json(res,400,{error:"Your password must have at least 8 characters"}),true;
   if(limit("reg"+ip,10,36e5))return json(res,429,{error:"Too many attempts. Please try again later"}),true;
   if(users[email])return json(res,409,{error:"An account with this email already exists. Please log in"}),true;
-  const salt=rid(16),us={id:rid(8),name,email,salt,hash:await hash(pw,salt),created:Date.now(),sv:0};users[email]=us;await store("users.json",users);
+  const salt=rid(16),us={id:rid(8),name,email,salt,hash:await hash(pw,salt),created:Date.now(),sv:0,points:0};users[email]=us;await store("users.json",users);
   json(res,200,{user:pub(us)},start(res,us));return true}
  if(p==="/api/login"&&m==="POST"){
   if(limit("login"+ip,10,6e4))return json(res,429,{error:"Too many attempts. Please wait a minute and try again"}),true;
@@ -136,4 +153,4 @@ async function handle(req,res,url){
    json(res,200,{item:it});return true}
   if(m==="DELETE"){const id=u.searchParams.get("id");saved[me.id]=list.filter(x=>x.id!==id);await store("saved.json",saved);json(res,200,{ok:true});return true}}
  json(res,405,{error:"Not allowed"});return true}
-module.exports={handle};
+module.exports={handle,ensureLoaded,who,store,read,award,getUsers,userById,isTeacher,teacherEmail};

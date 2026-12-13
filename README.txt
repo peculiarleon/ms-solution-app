@@ -42,6 +42,14 @@ ACCOUNTS AND SAVED WORK
   If email is not set up, the reset link is printed in the terminal instead (good for testing on your own computer).
 - Set PUBLIC_URL to the real web address when the site is online (use https), so reset links and secure cookies point to the right place.
 
+STUDENT COMMUNITY, POINTS AND THE 50 KWACHA PRIZE
+- Logged-in students can ask questions, answer classmates and share research notes. Posts are only visible to logged-in students.
+- Sharing a note by email sends it to the registered addresses the student enters (or to every registered student) as an attached HTML document. Replies go to the student's own login email. Only registered students can be recipients.
+- Points: asking a question +1, answering +2, having an answer marked most helpful +5, sharing a note +3.
+- The leaderboard shows the top students. The teacher account can record the 50 kwacha prize for the top student.
+- The teacher is the account registered with TEACHER_EMAIL (default peculiarleonard@gmail.com). Set TEACHER_EMAIL in .env or Vercel to use another address. The prize button only keeps a record; it does not move money.
+- Community posts and prize records are kept in Supabase when configured, otherwise in storage/.
+
 KEEPING LOGINS AFTER A RESTART (important when the site is online)
 - On hosts such as Render the storage/ folder is wiped on every restart or deploy, so accounts and saved work would disappear (you log in, then later you are told the account does not exist).
 - To fix this, the site can keep its data in Supabase (free) instead. Create a project at https://supabase.com, then in its SQL editor run:
@@ -70,7 +78,8 @@ DEPLOY ON VERCEL (serverless)
     GEMINI_API_KEY, PUBLIC_URL=https://your-app.vercel.app,
     AUTH_SECRET=any long random string,
     SUPABASE_URL, SUPABASE_SERVICE_KEY,
-    BREVO_API_KEY  (for reset emails; the sender defaults to peculiarleonard@gmail.com)
+    TEACHER_EMAIL=peculiarleonard@gmail.com  (the account that can award the prize),
+    BREVO_API_KEY  (for reset and note emails; the sender defaults to peculiarleonard@gmail.com)
 - Deploy: push this repo to GitHub, then on https://vercel.com import the repo. Framework preset: Other. Leave Build Command empty. Vercel serves public/ and the functions in api/ automatically.
 - Do NOT put secrets in the repo or .env on Vercel; use the Environment Variables screen. .env is ignored by Vercel.
 - For a clean production start, keep the Supabase kv_store table empty and do not run the app locally against it with an old storage/users.json, so no test accounts are seeded.

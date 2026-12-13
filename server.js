@@ -3,7 +3,7 @@
    Windows (PowerShell):  $env:GEMINI_API_KEY="your_key"; node server.js
    Optional: GEMINI_MODEL (first choice), GEMINI_FALLBACK_MODELS (tried automatically when it runs out), GEMINI_THINKING, PORT. See gemini.js. Node 18+, no packages needed. */
 const http=require("http"),fs=require("fs"),path=require("path");
-const {generate,MODEL}=require("./gemini.js"),auth=require("./auth.js");
+const {generate,MODEL}=require("./gemini.js"),auth=require("./auth.js"),community=require("./community.js");
 const PUBLIC=path.join(__dirname,"public");
 const PORT=process.env.PORT||3000,KEY=process.env.GEMINI_API_KEY;
 const TYPES={".html":"text/html",".css":"text/css",".js":"text/javascript",".json":"application/json",".svg":"image/svg+xml",".woff2":"font/woff2",".woff":"font/woff"};
@@ -52,6 +52,7 @@ function sendJSON(res,s,o){res.writeHead(s,{"Content-Type":"application/json"});
 function handler(req,res){
  if(req.method==="POST"&&(req.url||"").split("?")[0]==="/api/ask")return ask(req,res);
  if(req.method==="POST"&&(req.url||"").split("?")[0]==="/api/explain")return explain(req,res);
+ if(/^\/api\/(community|leaderboard|reward)(\?|$)/.test(req.url||""))return Promise.resolve(community.handle(req,res,req.url)).then(h=>{if(!h)return sendJSON(res,404,{error:"Not found"})}).catch(e=>{console.error("community api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})});
  if((req.url||"").startsWith("/api/"))return Promise.resolve(auth.handle(req,res,req.url)).then(h=>{if(!h)return sendJSON(res,404,{error:"Not found"})}).catch(e=>{console.error("api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})});
  let p=decodeURIComponent((req.url||"/").split("?")[0]);if(p.endsWith("/"))p+="index.html";
  const f=path.join(PUBLIC,path.normalize(p));

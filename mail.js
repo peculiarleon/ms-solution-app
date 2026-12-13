@@ -28,21 +28,24 @@ function hint(e) {
   return t;
 }
 
-async function send({ to, subject, text, html }) {
-  const { apiKey, fromEmail, fromName, replyTo } = getConfig();
+async function send({ to, subject, text, html, replyTo, attachments }) {
+  const cfg = getConfig();
+  const { apiKey, fromEmail, fromName } = cfg;
+  const recipients = (Array.isArray(to) ? to : [to]).map(e => String(e || "").trim()).filter(Boolean).slice(0, 90);
   const s = status();
   if (!s.ok) {
-    console.log("\n[EMAIL NOT SENT: " + s.reason + "]\nTo: " + to + "\nSubject: " + subject + "\n" + (text || "") + "\n");
+    console.log("\n[EMAIL NOT SENT: " + s.reason + "]\nTo: " + recipients.join(", ") + "\nSubject: " + subject + "\n" + (text || "") + "\n");
     return false;
   }
 
   const payload = {
     sender: { name: fromName, email: fromEmail },
-    replyTo: { email: replyTo },
-    to: [{ email: String(to).trim() }],
+    replyTo: { email: String(replyTo || cfg.replyTo).trim() },
+    to: recipients.map(email => ({ email })),
     subject: String(subject),
     textContent: String(text || ""),
-    ...(html ? { htmlContent: String(html) } : {})
+    ...(html ? { htmlContent: String(html) } : {}),
+    ...(attachments && attachments.length ? { attachment: attachments } : {})
   };
 
   const res = await fetch(BREVO_URL, {
@@ -60,7 +63,7 @@ async function send({ to, subject, text, html }) {
     throw new Error(hint("Brevo API error " + res.status + ": " + errText));
   }
 
-  console.log("Email sent to " + to + " (" + subject + ")");
+  console.log("Email sent to " + recipients.join(", ") + " (" + subject + ")");
   return res.json().catch(() => ({ ok: true }));
 }
 

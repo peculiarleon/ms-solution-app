@@ -93,8 +93,8 @@ function toast(t){var e=$("toast");e.textContent=t;e.classList.add("show");clear
 function bindDD(b){b.onclick=function(e){e.stopPropagation();var d=b.parentNode,o=!d.classList.contains("open");closeDD();if(o){d.classList.add("open");b.setAttribute("aria-expanded","true")}}}
 var CH='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 function renderAuth(){var a=$("authArea");
- if(me){a.innerHTML='<div class="dd"><button class="ddb" type="button" aria-haspopup="true" aria-expanded="false">Hi, '+esc(me.name.split(" ")[0])+" "+CH+'</button><div class="ddm right"><button type="button" id="mySaved">My saved work</button><button type="button" id="logout">Log out</button></div></div>';
-  bindDD(a.querySelector(".ddb"));$("mySaved").onclick=function(){closeDD();openSaved()};$("logout").onclick=function(){closeDD();api("POST","/api/logout",{}).catch(function(){}).then(function(){me=null;renderAuth();toast("You have been logged out.")})}}
+ if(me){a.innerHTML='<div class="dd"><button class="ddb" type="button" aria-haspopup="true" aria-expanded="false">Hi, '+esc(me.name.split(" ")[0])+" · "+(me.points||0)+" pts "+CH+'</button><div class="ddm right"><button type="button" id="myCommunity">Community</button><button type="button" id="mySaved">My saved work</button><button type="button" id="logout">Log out</button></div></div>';
+  bindDD(a.querySelector(".ddb"));$("myCommunity").onclick=function(){closeDD();go("community");if(me)loadCommunity()};$("mySaved").onclick=function(){closeDD();openSaved()};$("logout").onclick=function(){closeDD();api("POST","/api/logout",{}).catch(function(){}).then(function(){me=null;renderAuth();renderCommunity();toast("You have been logged out.")})}}
  else{a.innerHTML='<button class="btn ghost sm" id="liBtn" type="button">Log in</button><button class="btn sm" id="suBtn" type="button">Sign up</button>';$("liBtn").onclick=function(){openAuth("in")};$("suBtn").onclick=function(){openAuth("up")}}}
 function openAuth(m,note){mode=m;var C={in:["Log in","Log in"],up:["Create your account","Sign up"],forgot:["Forgot your password?","Send reset link"],reset:["Choose a new password","Save new password"]}[m];
  $("atitle").textContent=C[0];$("aGo").textContent=C[1];$("anote").textContent=note||(m==="forgot"?"Enter the email address you registered with. We will email you a link to choose a new password.":m==="up"?"Create an account to save your work for later reading.":"");$("aErr").textContent="";
@@ -115,7 +115,7 @@ $("aform").onsubmit=function(e){e.preventDefault();var n=$("aName").value,em=$("
  p.then(function(j){go.disabled=false;
   if(mode==="forgot")return openAuth("in","If that email is registered, we have sent a password reset link to it. Please check your inbox and your spam folder.");
   if(mode==="reset"){resetTok="";history.replaceState(null,"",location.pathname);return openAuth("in","Your password has been changed. Please log in with your new password.")}
-  me=j.user;adlg.close();renderAuth();toast("Welcome, "+me.name.split(" ")[0]+".");if(pendingSave){pendingSave=false;saveCur()}}).catch(function(x){go.disabled=false;bad(x.message)})};
+  me=j.user;adlg.close();renderAuth();renderCommunity();toast("Welcome, "+me.name.split(" ")[0]+".");if(pendingSave){pendingSave=false;saveCur()}if($("commBody"))loadCommunity()}).catch(function(x){go.disabled=false;bad(x.message)})};
 function saveCur(){if(!cur)return;if(!me){pendingSave=true;return openAuth("in","Please log in to save your work. Saved work is kept for 7 days.")}
  api("POST","/api/saved",cur).then(function(){toast("Saved. It will stay in My saved work for 7 days.");var b=$("savebtn");if(b)b.textContent="★ Saved"}).catch(function(x){if(x.status===401){me=null;renderAuth();pendingSave=true;openAuth("in","Your session has ended. Please log in again.")}else toast(x.message)})}
 document.addEventListener("click",function(e){if(e.target.closest("#savebtn"))saveCur()});
@@ -130,7 +130,87 @@ function openSavedItem(it){var x=all.filter(function(o){return o.k===it.key})[0]
  cur={key:it.key,title:it.title,meta:it.meta,answer:it.answer};
  $("lbody").innerHTML='<button class="back" id="bk">← Back</button><span class="pill">'+esc(it.meta)+"</span><h2>"+esc(it.title)+"</h2>"+SAVEBAR+'<div class="aibox" style="border:0;padding:0"><div class="out" id="aiout">'+md(it.answer||"")+"</div></div>";
  math($("lbody"));show("results",false);show("lesson",true);$("bk").onclick=backTo;go("lesson")}
-api("GET","/api/me").then(function(j){me=j.user;renderAuth()}).catch(function(){renderAuth()});
+/* ---- community: questions, shared notes, points, leaderboard ---- */
+var commTab="questions",commPosts=[],commLoaded=false,lbData=null,rewardData=null;
+function subjOpts(){var o='<option value="">Choose a subject</option>';D.forEach(function(s){o+='<option value="'+esc(s.name)+'">'+esc(s.name)+"</option>"});return o}
+function ago(t){var m=Math.round((Date.now()-t)/6e4);if(m<1)return"just now";if(m<60)return m+" min ago";var h=Math.round(m/60);if(h<24)return h+(h===1?" hour ago":" hours ago");var d=Math.round(h/24);return d+(d===1?" day ago":" days ago")}
+function nlb(s){return esc(s).replace(/\n/g,"<br>")}
+function cformQuestion(){return'<form class="card cform" id="qForm"><h3>Ask a question</h3><div class="crow"><label class="fld">Subject<select id="qSub">'+subjOpts()+'</select></label><label class="fld">Title<input id="qTitle" maxlength="160" placeholder="e.g. How do I solve simultaneous equations?"></label></div><label class="fld">Your question<textarea id="qBody" rows="3" maxlength="6000" placeholder="Explain what you have tried and where you are stuck."></textarea></label><p class="err" id="qErr"></p><button class="btn" type="submit">Post question · +1 point</button></form>'}
+function cformNote(){return'<form class="card cform" id="nForm"><h3>Share a research note</h3><div class="crow"><label class="fld">Subject<select id="nSub">'+subjOpts()+'</select></label><label class="fld">Title<input id="nTitle" maxlength="160" placeholder="e.g. Photosynthesis summary"></label></div><label class="fld">Your notes<textarea id="nBody" rows="4" maxlength="6000" placeholder="Write the notes you want to share with your classmates."></textarea></label><label class="fld">Email classmates (optional)<input id="nRecip" placeholder="Their registered email addresses, separated by commas"></label><label class="chk2"><input type="checkbox" id="nAll"> Email every registered student</label><p class="meta2">Notes are emailed as a document from your account and also appear here. Only registered students can receive them.</p><p class="err" id="nErr"></p><button class="btn" type="submit">Share note · +3 points</button></form>'}
+function postHTML(p){
+ var mine=p.authorId===me.id;
+ var h='<article class="card cpost"><div class="cphead"><span class="pill">'+esc(p.subject)+'</span><h3>'+esc(p.title)+'</h3><span class="meta2">'+esc(p.authorName)+" · "+ago(p.created)+(p.emailed?' · emailed to '+p.emailed+(p.emailed===1?" classmate":" classmates"):"")+'</span></div><div class="cpbody">'+nlb(p.body)+"</div>";
+ if(p.type==="question"){
+  h+='<div class="canswers"><h4>'+(p.answers.length?p.answers.length+(p.answers.length===1?" answer":" answers"):"No answers yet")+'</h4>';
+  h+=p.answers.map(function(a){return'<div class="canswer'+(a.accepted?" ok":"")+'"><div class="cahead"><strong>'+esc(a.authorName)+'</strong><span class="meta2">'+ago(a.created)+(a.accepted?" · most helpful":"")+'</span></div><div>'+nlb(a.body)+"</div>"+(mine&&!p.acceptedAnswerId?'<button class="back" type="button" data-accept="'+esc(a.id)+'" data-post="'+esc(p.id)+'">Mark most helpful · +5 points</button>':"")+"</div>"}).join("");
+  if(!mine)h+='<form class="aform" data-answer="'+esc(p.id)+'"><textarea rows="2" maxlength="4000" placeholder="Write a helpful answer…"></textarea><button class="btn sm" type="submit">Answer · +2 points</button></form>';
+  h+="</div>";
+ }
+ return h+"</article>";
+}
+function postsHTML(type){var items=commPosts.filter(function(p){return p.type===type});if(!items.length)return'<div class="empty">'+(type==="question"?"No questions yet. Be the first to ask.":"No notes yet. Share what you have researched.")+"</div>";return'<div class="cposts">'+items.map(postHTML).join("")+"</div>"}
+function rewardHTML(){
+ if(!rewardData)return'<div class="card cboard"><h3>Teacher reward</h3><p class="load">Loading…</p></div>';
+ var h='<div class="card cboard"><h3>Teacher reward · 50 kwacha</h3><p class="meta2">Record the prize for the highest-scoring student. This keeps a record; it does not send money automatically.</p>';
+ if(rewardData.top&&rewardData.top.points>0)h+='<div class="creward"><div><strong>'+esc(rewardData.top.name)+'</strong><span class="meta2">'+rewardData.top.points+' points · currently leading</span></div><button class="btn" type="button" id="payReward">Mark 50 kwacha paid</button></div>';
+ else h+='<p class="meta2">No student has points yet.</p>';
+ if(rewardData.history&&rewardData.history.length)h+='<h4>Reward history</h4><ul class="rhist">'+rewardData.history.map(function(r){return"<li><strong>"+esc(r.studentName)+"</strong> · K"+r.amount+" · "+new Date(r.at).toLocaleDateString()+(r.note?" · "+esc(r.note):"")+"</li>"}).join("")+"</ul>";
+ return h+"</div>";
+}
+function leaderboardHTML(){
+ if(!lbData)return'<div class="card cboard"><p class="load">Loading leaderboard…</p></div>';
+ var h='<div class="card cboard"><h3>Top students</h3><p class="meta2">The highest score receives 50 kwacha from the teacher.</p>';
+ h+=lbData.items.length?'<ol class="lb">'+lbData.items.map(function(s,i){return'<li'+(s.id===me.id?" class=\"me\"":"")+'><span class="lbr">'+(i+1)+'</span><span class="lbn">'+esc(s.name)+(s.id===me.id?" (you)":"")+'</span><strong>'+s.points+" pts</strong></li>"}).join("")+"</ol>":'<p class="meta2">No points yet. Ask a question or answer a classmate to start.</p>';
+ h+="</div>";
+ if(me.teacher)h+=rewardHTML();
+ return h;
+}
+function renderCommunity(){
+ var box=$("commBody");if(!box)return;
+ if(!me){box.innerHTML='<div class="card cgate"><h3>Join your classmates</h3><p>Log in or create a free account to ask questions, answer classmates, share research notes and earn points.</p><div class="crow"><button class="btn" type="button" id="cLogin">Log in</button><button class="btn ghost" type="button" id="cSignup">Sign up</button></div></div>';$("cLogin").onclick=function(){openAuth("in")};$("cSignup").onclick=function(){openAuth("up")};return}
+ var tabs=[["questions","Questions"],["notes","Shared notes"],["leaderboard","Leaderboard"]];
+ var h='<div class="ctabs">'+tabs.map(function(t){return'<button type="button" data-ctab="'+t[0]+'" aria-selected="'+(commTab===t[0])+'">'+t[1]+"</button>"}).join("")+'<span class="ctpoints">'+esc(me.name.split(" ")[0])+" · "+(me.points||0)+" pts"+(me.teacher?" · Teacher":"")+"</span></div>";
+ if(commTab==="questions")h+=cformQuestion()+postsHTML("question");
+ else if(commTab==="notes")h+=cformNote()+postsHTML("note");
+ else h+=leaderboardHTML();
+ box.innerHTML=h;bindCommunity();
+}
+function bindCommunity(){
+ var box=$("commBody");if(!box)return;
+ [].forEach.call(box.querySelectorAll("[data-ctab]"),function(b){b.onclick=function(){commTab=b.getAttribute("data-ctab");if(commTab==="leaderboard"){lbData=null;loadLeaderboard()}else{renderCommunity();loadCommunity();return}renderCommunity()}});
+ var qf=$("qForm");if(qf)qf.onsubmit=function(e){e.preventDefault();sendCommunity({type:"question",subject:$("qSub").value,title:$("qTitle").value,body:$("qBody").value},$("qErr"),qf.querySelector('button[type="submit"]'))};
+ var nf=$("nForm");if(nf)nf.onsubmit=function(e){e.preventDefault();sendCommunity({type:"note",subject:$("nSub").value,title:$("nTitle").value,body:$("nBody").value,emailRecipients:$("nRecip").value,emailAll:$("nAll").checked},$("nErr"),nf.querySelector('button[type="submit"]'))};
+ [].forEach.call(box.querySelectorAll("[data-answer]"),function(f){f.onsubmit=function(e){e.preventDefault();var ta=f.querySelector("textarea"),v=ta.value.trim(),btn=f.querySelector('button[type="submit"]');if(!v)return;btn.disabled=true;api("POST","/api/community",{action:"answer",postId:f.getAttribute("data-answer"),body:v}).then(function(j){if(typeof j.points==="number")me.points=j.points;toast("Answer posted · +2 points");return loadCommunity()}).catch(function(x){btn.disabled=false;toast(x.message)})}});
+ [].forEach.call(box.querySelectorAll("[data-accept]"),function(b){b.onclick=function(){b.disabled=true;api("POST","/api/community",{action:"accept",postId:b.getAttribute("data-post"),answerId:b.getAttribute("data-accept")}).then(function(){toast("Marked most helpful · +5 points");return loadCommunity()}).catch(function(x){b.disabled=false;toast(x.message)})}});
+ var pr=$("payReward");if(pr)pr.onclick=function(){if(!confirm("Record that 50 kwacha was paid to "+rewardData.top.name+"?"))return;pr.disabled=true;api("POST","/api/community?view=reward",{note:"50 kwacha prize"}).then(function(){toast("50 kwacha reward recorded");return loadLeaderboard()}).catch(function(x){pr.disabled=false;toast(x.message)})};
+}
+function sendCommunity(p,errEl,btn){
+ if(!p.subject)return errEl.textContent="Please choose a subject.";
+ if(!p.title.trim())return errEl.textContent="Please add a title.";
+ if(!p.body.trim())return errEl.textContent="Please write the details.";
+ errEl.textContent="";if(btn)btn.disabled=true;
+ api("POST","/api/community",p).then(function(j){
+  if(btn)btn.disabled=false;
+  var msg=p.type==="note"?(j.emailed?"Note shared and emailed to "+j.emailed+(j.emailed===1?" classmate":" classmates"):"Note shared"):"Question posted";
+  if(j.emailError)msg="Note shared, but the email could not be sent";
+  toast(msg);if(typeof j.points==="number"){me.points=j.points;renderAuth()}
+  commTab=p.type==="note"?"notes":"questions";return loadCommunity();
+ }).catch(function(x){if(btn)btn.disabled=false;errEl.textContent=x.message});
+}
+function loadCommunity(){
+ if(!me)return renderCommunity();
+ return api("GET","/api/community").then(function(j){
+  commPosts=j.items||[];if(typeof j.points==="number")me.points=j.points;if(typeof j.teacher==="boolean")me.teacher=j.teacher;
+  commLoaded=true;renderAuth();renderCommunity();
+ }).catch(function(x){if(x.status===401){me=null;renderAuth();renderCommunity()}else{toast(x.message);renderCommunity()}});
+}
+function loadLeaderboard(){
+ if(!me)return renderCommunity();
+ api("GET","/api/community?view=leaderboard").then(function(j){lbData=j;if(me.teacher)return api("GET","/api/community?view=reward").then(function(r){rewardData=r}).catch(function(){rewardData=null})}).catch(function(x){if(x.status===401){me=null;renderAuth();renderCommunity()}else toast(x.message)}).then(function(){renderCommunity()});
+}
+api("GET","/api/me").then(function(j){me=j.user;renderAuth();renderCommunity();if(me)loadCommunity()}).catch(function(){renderAuth();renderCommunity()});
+var navC=$("navCommunity");if(navC)navC.onclick=function(){$("links").classList.remove("open");$("menu").setAttribute("aria-expanded","false");if(me){if(!commLoaded)loadCommunity()}else renderCommunity()};
+
 var rt=new URLSearchParams(location.search).get("reset");if(rt&&/^[a-f0-9]{20,}$/.test(rt)){resetTok=rt;openAuth("reset")}
 /* moving words */
 var ty=$("typed"),words=D.map(function(s){return s.name});

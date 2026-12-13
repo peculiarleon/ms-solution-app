@@ -196,4 +196,46 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
 footer .wrap{display:flex;flex-direction:column;gap:.3rem}footer small{color:var(--muted);line-height:1.5}
 .card,.btn,.chip{-webkit-tap-highlight-color:transparent}
 img,svg{max-width:100%}
+/* ===== v6: student community ===== */
+.ctabs{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1rem}
+.ctabs button{font:inherit;font-weight:600;font-size:.9375rem;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:.5rem .95rem;border-radius:99px;cursor:pointer;transition:all .2s}
+.ctabs button:hover{color:var(--ink);border-color:var(--brand)}
+.ctabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.ctpoints{margin-left:auto;color:var(--muted);font-weight:600;font-size:.9375rem}
+.cgate,.cform{padding:1.25rem}
+.cgate .crow,.cform .crow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:640px){.cgate .crow,.cform .crow{grid-template-columns:1fr}}
+.cform h3,.cboard h3,.cgate h3{margin-bottom:.6rem}
+.cform .fld textarea{display:block;width:100%;margin-top:.35rem;font:inherit;font-weight:400;padding:.7rem .85rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.cform .fld textarea:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
+.cform .meta2{margin:.2rem 0 .6rem}
+.cform .btn{margin-top:.3rem}
+.chk2{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.9375rem;margin:.6rem 0 0;cursor:pointer}
+.chk2 input{width:auto;margin:0}
+.meta2{display:block;color:var(--muted);font-size:.875rem;line-height:1.45}
+.cposts{display:grid;gap:1rem;margin-top:1rem}
+.cpost{padding:1.2rem 1.3rem}
+.cphead .pill{margin-bottom:.5rem}
+.cphead h3{margin:.1rem 0 .3rem}
+.cpbody{margin:.8rem 0;line-height:1.7}
+.canswers{border-top:1px solid var(--line);padding-top:.8rem}
+.canswers h4{margin:.2rem 0 .6rem;font-size:1rem}
+.canswer{border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;margin:.5rem 0;background:var(--bg)}
+.canswer.ok{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 18%,transparent)}
+.cahead{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.2rem}
+.aform{display:flex;flex-direction:column;gap:.5rem;margin-top:.7rem}
+.aform textarea{font:inherit;padding:.65rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.aform textarea:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
+.aform .btn{align-self:flex-start}
+.cboard{padding:1.25rem}
+.lb{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.4rem}
+.lb li{display:flex;align-items:center;gap:.7rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.lb li.me{border-color:var(--brand);background:var(--soft)}
+.lbr{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--brand);font-weight:700;font-size:.8125rem;flex:none}
+.lbn{flex:1;font-weight:600}
+.lb li.me .lbr{background:var(--brand);color:var(--on-brand)}
+.creward{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin:.8rem 0}
+.rhist{margin:.5rem 0 0;padding-left:1.1rem;color:var(--muted);font-size:.9375rem}
+.rhist li{margin:.25rem 0}
+
 @media print{header,#prog,#totop,.marq,.savebar,#toast,.search,.chips,.hero,footer,.aibox button{display:none!important}body{background:#fff;color:#000}}
