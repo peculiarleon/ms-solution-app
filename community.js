@@ -1,7 +1,7 @@
 /* Student community: questions and answers, shared research notes (optionally
    emailed to classmates as an HTML document), activity points, the leaderboard,
    and the teacher-only prize record. */
-const crypto=require("crypto"),auth=require("./auth.js"),mail=require("./mail.js"),SITE=require("./public/data/site.js");
+const crypto=require("crypto"),auth=require("./auth.js"),mail=require("./mail.js"),quiz=require("./quiz.js"),SITE=require("./public/data/site.js");
 
 const json=(res,s,o)=>{res.writeHead(s,{"Content-Type":"application/json","Cache-Control":"no-store"});res.end(JSON.stringify(o))};
 async function body(req){const pre=req.body;if(pre&&typeof pre==="object")return pre;if(typeof pre==="string"&&pre.trim())return JSON.parse(pre);let b="";for await(const c of req){b+=c;if(b.length>160000)throw 0}return JSON.parse(b||"{}")}
@@ -133,9 +133,20 @@ async function reward(req,res,me,b,m){
  if(!auth.isTeacher(me))return json(res,403,{error:"Only the teacher can award the "+PRIZE+" "+PRIZE_LABEL+" prize."});
  const data=await getRewards();
  if(m==="GET"){
-  const list=students().slice(0,20);
-  json(res,200,{amount:PRIZE,currency:CURRENCY,top:list[0]||null,leaderboard:list,history:(data.items||[]).slice(0,30)});
+  const list=students().slice(0,20),quizWeek=await quiz.teacherWeek();
+  const paid={};for(const r of data.items||[])if(r.kind==="quiz"&&r.weekKey&&r.studentId)paid[r.weekKey+"|"+r.studentId]=true;
+  quizWeek.qualifiers=quizWeek.qualifiers.map(q=>Object.assign({},q,{paid:!!paid[quizWeek.weekKey+"|"+q.studentId]}));
+  json(res,200,{amount:PRIZE,currency:CURRENCY,top:list[0]||null,leaderboard:list,history:(data.items||[]).slice(0,30),quiz:quizWeek});
   return;
+ }
+ if(b.kind==="quiz"||b.weekKey){
+  const q=await quiz.qualifier(String(b.studentId||""),String(b.weekKey||""));
+  if(!q)return json(res,400,{error:"That student did not qualify for the weekly quiz prize."});
+  if((data.items||[]).some(r=>r.kind==="quiz"&&r.weekKey===q.weekKey&&r.studentId===q.studentId))return json(res,409,{error:"This weekly quiz prize has already been recorded."});
+  const entry={id:rid(8),kind:"quiz",weekKey:q.weekKey,studentId:q.studentId,studentName:q.name,form:q.form,percent:q.percent,points:q.score,amount:PRIZE,currency:CURRENCY,byId:me.id,byName:me.name,note:String(b.note||"").trim().slice(0,200)||"Weekly quiz prize",at:Date.now()};
+  data.items.unshift(entry);if(data.items.length>200)data.items.length=200;
+  await saveRewards(data);
+  json(res,200,{reward:entry});return;
  }
  const list=students();
  const student=b.studentId?list.find(s=>s.id===String(b.studentId)):list[0];
@@ -154,6 +165,7 @@ async function handle(req,res,url){
  if(m==="POST"&&!/application\/json/.test(req.headers["content-type"]||"")){json(res,415,{error:"Bad request"});return true}
  let b={};if(m==="POST"){try{b=await body(req)}catch{json(res,400,{error:"Bad request"});return true}}
  const me=auth.who(req);
+ if(p==="/api/community"&&view==="quiz"){await quiz.handle(req,res,me,url,b,m);return true}
  if(p==="/api/leaderboard"||(p==="/api/community"&&view==="leaderboard")){if(!me)return json(res,401,{error:"Please log in first"}),true;json(res,200,leaderboard(me));return true}
  if(p==="/api/reward"||(p==="/api/community"&&view==="reward")){if(!me)return json(res,401,{error:"Please log in first"}),true;await reward(req,res,me,b,m);return true}
  if(!me)return json(res,401,{error:"Please log in first"}),true;
@@ -162,7 +174,8 @@ async function handle(req,res,url){
   let items=data.items.filter(x=>!type||x.type===type);
   if(subject)items=items.filter(x=>x.subject===subject);
   items=items.slice().sort((a,c)=>c.created-a.created).slice(0,80).map(publicPost);
-  json(res,200,{items,points:me.points||0,teacher:auth.isTeacher(me),prize:PRIZE,scoring:POINTS});return true;
+  const list=students(),stats={students:list.length,points:list.reduce((n,s)=>n+s.points,0),questions:data.items.filter(x=>x.type==="question").length,notes:data.items.filter(x=>x.type==="note").length};
+  json(res,200,{items,stats,points:me.points||0,teacher:auth.isTeacher(me),prize:PRIZE,scoring:POINTS});return true;
  }
  if(p==="/api/community"&&m==="POST"){
   const action=String(b.action||"create");

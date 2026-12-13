@@ -91,7 +91,7 @@ const secure=()=>/^https:/.test(process.env.PUBLIC_URL||"")?"; Secure":"";
 const setC=t=>({"Set-Cookie":"fs_session="+(t||"")+"; HttpOnly; SameSite=Lax; Path=/; Max-Age="+(t?SESSION_DAYS*86400:0)+secure()});
 function who(req){const t=readToken(cookie(req));if(!t)return null;const u=Object.values(users).find(x=>x.id===t.uid);if(!u||(u.sv||0)!==t.sv)return null;return u}
 function start(res,u){return setC(makeToken(u))}
-const pub=u=>({id:u.id,name:u.name,email:u.email,points:u.points||0,teacher:isTeacher(u)}),okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)&&e.length<=120;
+const pub=u=>({id:u.id,name:u.name,email:u.email,points:u.points||0,form:u.form||0,teacher:isTeacher(u)}),okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)&&e.length<=120;
 async function hash(pw,salt){return(await scrypt(pw,salt,64)).toString("hex")}
 async function handle(req,res,url){
  const u=new URL(url,"http://x"),p=u.pathname,ip=req.socket.remoteAddress,m=req.method;
@@ -106,9 +106,10 @@ async function handle(req,res,url){
   if(!name)return json(res,400,{error:"Please enter your name"}),true;
   if(!okEmail(email))return json(res,400,{error:"Please enter a valid email address"}),true;
   if(pw.length<8)return json(res,400,{error:"Your password must have at least 8 characters"}),true;
+  const form=Number(b.form),safeForm=form>=1&&form<=4?form:0;
   if(limit("reg"+ip,10,36e5))return json(res,429,{error:"Too many attempts. Please try again later"}),true;
   if(users[email])return json(res,409,{error:"An account with this email already exists. Please log in"}),true;
-  const salt=rid(16),us={id:rid(8),name,email,salt,hash:await hash(pw,salt),created:Date.now(),sv:0,points:0};users[email]=us;await store("users.json",users);
+  const salt=rid(16),us={id:rid(8),name,email,salt,hash:await hash(pw,salt),created:Date.now(),sv:0,points:0,form:safeForm};users[email]=us;await store("users.json",users);
   json(res,200,{user:pub(us)},start(res,us));return true}
  if(p==="/api/login"&&m==="POST"){
   if(limit("login"+ip,10,6e4))return json(res,429,{error:"Too many attempts. Please wait a minute and try again"}),true;

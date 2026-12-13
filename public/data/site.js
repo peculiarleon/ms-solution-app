@@ -11,6 +11,21 @@
     syllabus: "ECZ O-Level",
     forms: [1, 2, 3, 4],
     prize: { amount: 50, currency: "ZMW", label: "kwacha" },
-    points: { question: 1, answer: 2, accepted: 5, note: 3 }
+    points: { question: 1, answer: 2, accepted: 5, note: 3 },
+    quiz: {
+      subjects: [
+        { id: "math", name: "Mathematics", source: "math" },
+        { id: "chem", name: "Chemistry", source: "chem" },
+        { id: "phys", name: "Physics", source: "phys" },
+        { id: "bio", name: "Biology", source: "bio" },
+        { id: "accounts", name: "Principles of Accounts", source: "comm", filter: "accounts" },
+        { id: "eng", name: "English", source: "eng" }
+      ],
+      questions: 10,
+      days: 4,
+      weight: 25,
+      pass: 80,
+      pointsPerCorrect: 1
+    }
   };
 });

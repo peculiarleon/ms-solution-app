@@ -42,13 +42,19 @@ ACCOUNTS AND SAVED WORK
   If email is not set up, the reset link is printed in the terminal instead (good for testing on your own computer).
 - Set PUBLIC_URL to the real web address when the site is online (use https), so reset links and secure cookies point to the right place.
 
-STUDENT COMMUNITY, POINTS AND THE TERM PRIZE
-- Logged-in students can ask questions, answer classmates and share research notes. Posts are only visible to logged-in students.
+DAILY QUIZZES, POINTS AND THE WEEKLY PRIZE
+- Logged-in students get one AI-generated quiz each Monday to Thursday. Each quiz has 10 curriculum-based multiple-choice questions for the student's form.
+- The six quiz subjects are Mathematics, Chemistry, Physics, Biology, Principles of Accounts and English. Four subjects run each week and the schedule rotates so all six are used over the following weeks.
+- Each quiz day is worth 25% of the weekly result. Friday is consolidation day: the four daily scores are added and shown as a weekly percentage.
+- A student who reaches 80% or more across the four quizzes qualifies for the 50 kwacha weekly prize. The teacher account sees the qualifiers and can mark the prize paid; this only keeps a record and does not move money.
+- The student's form is chosen when they sign up, or on their first quiz for an older account. It is saved so the AI keeps the questions at the right level.
+- Questions are personalised per student but follow the same subject, form and fairness rules. Correct answers are never sent to the browser before submission; the server marks the quiz and returns explanations afterwards.
+- Logged-in students can also ask questions, answer classmates and share research notes. Posts are only visible to logged-in students.
 - Sharing a note by email sends it to the registered addresses the student enters (or to every registered student) as an attached HTML document. Replies go to the student's own login email. Only registered students can be recipients.
-- The leaderboard shows the top students. The teacher account can record the prize for the top student.
-- The teacher is the account registered with TEACHER_EMAIL (default peculiarleonard@gmail.com). Set TEACHER_EMAIL in .env or Vercel to use another address. The prize button only keeps a record; it does not move money.
-- Community posts and prize records are kept in Supabase when configured, otherwise in storage/.
-- Site settings live in public/data/site.js: brand, syllabus, forms, prize amount/currency/label, and points for asking, answering, accepted answers and notes. The page and the community API both read this file, so change the values there once.
+- The leaderboard shows the top students by points. Points are earned for questions, answers, accepted answers, notes and quiz answers.
+- The teacher is the account registered with TEACHER_EMAIL (default peculiarleonard@gmail.com). Set TEACHER_EMAIL in .env or Vercel to use another address.
+- Quiz attempts, community posts and prize records are kept in Supabase when configured, otherwise in storage/quiz.json, storage/community.json and storage/rewards.json.
+- Site settings live in public/data/site.js: brand, syllabus, forms, prize amount/currency/label, points for asking, answering, accepted answers and notes, and the quiz subjects/questions/weight/pass mark/points per correct answer. The page and the server both read this file, so change the values there once.
 
 KEEPING LOGINS AFTER A RESTART (important when the site is online)
 - On hosts such as Render the storage/ folder is wiped on every restart or deploy, so accounts and saved work would disappear (you log in, then later you are told the account does not exist).

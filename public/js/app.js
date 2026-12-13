@@ -299,7 +299,7 @@
   }
   function doLogout() {
     api("POST", "/api/logout", {}).catch(function () {}).then(function () {
-      me = null; commPosts = []; lbData = null; rewardData = null; lbError = ""; commLoaded = false; commTab = "questions";
+      me = null; commPosts = []; commStats = null; lbData = null; rewardData = null; lbError = ""; commLoaded = false; commTab = "quiz"; quizData = null; quizError = ""; quizLoading = false; quizStarting = false;
       renderAuth(); renderCommunity(); toast("You have been logged out.");
     });
   }
@@ -325,9 +325,9 @@
     $("atitle").textContent = C[0]; $("aGo").textContent = C[1];
     $("anote").textContent = note || (m === "forgot" ? "Enter the email address you registered with. We will email you a link to choose a new password." : m === "up" ? "Create an account to save your work for later reading." : "");
     $("aErr").textContent = "";
-    $("lName").hidden = m !== "up"; $("lEmail").hidden = m === "reset"; $("lPass").hidden = m === "forgot"; $("lPass2").hidden = m !== "reset";
+    $("lName").hidden = m !== "up"; $("lForm").hidden = m !== "up"; $("lEmail").hidden = m === "reset"; $("lPass").hidden = m === "forgot"; $("lPass2").hidden = m !== "reset";
     $("lPass").firstChild.nodeValue = m === "reset" ? "New password" : "Password";
-    $("aPass").value = ""; $("aPass2").value = "";
+    $("aPass").value = ""; $("aPass2").value = ""; $("aForm").value = "";
     $("aPass").setAttribute("autocomplete", m === "in" ? "current-password" : "new-password");
     $("aForgot").hidden = m !== "in"; $("aSwitch").hidden = m === "reset";
     $("aSwitch").textContent = m === "in" ? "Create an account" : m === "up" ? "I already have an account" : "Back to log in";
@@ -347,20 +347,21 @@
     var n = $("aName").value, em = $("aEmail").value.trim(), pw = $("aPass").value, btn = $("aGo");
     function bad(t) { $("aErr").textContent = t; }
     if (mode === "up" && !n.trim()) return bad("Please enter your name.");
+    if (mode === "up" && !$("aForm").value) return bad("Please choose your form.");
     if (mode !== "reset" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return bad("Please enter a valid email address.");
     if (mode !== "forgot" && !pw) return bad("Please enter your password.");
     if ((mode === "up" || mode === "reset") && pw.length < 8) return bad("Your password must have at least 8 characters.");
     if (mode === "reset" && pw !== $("aPass2").value) return bad("The two passwords do not match.");
     btn.disabled = true; $("aErr").textContent = "";
     var p = mode === "in" ? api("POST", "/api/login", { email: em, password: pw })
-      : mode === "up" ? api("POST", "/api/register", { name: n, email: em, password: pw })
+      : mode === "up" ? api("POST", "/api/register", { name: n, email: em, password: pw, form: Number($("aForm").value) || 0 })
       : mode === "forgot" ? api("POST", "/api/forgot", { email: em })
       : api("POST", "/api/reset", { token: resetTok, password: pw });
     p.then(function (j) {
       btn.disabled = false;
       if (mode === "forgot") return openAuth("in", "If that email is registered, we have sent a password reset link to it. Please check your inbox and your spam folder.");
       if (mode === "reset") { resetTok = ""; history.replaceState(null, "", location.pathname); return openAuth("in", "Your password has been changed. Please log in with your new password."); }
-      me = j.user; adlg.close(); renderAuth(); renderCommunity();
+      me = j.user; commTab = "quiz"; commLoaded = false; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; adlg.close(); renderAuth(); renderCommunity();
       toast("Welcome, " + me.name.split(" ")[0] + ".");
       if (pendingSave) { pendingSave = false; saveCur(); }
       if ($("commBody")) loadCommunity();
@@ -418,8 +419,10 @@
     math($("lbody")); show("results", false); show("lesson", true); $("bk").onclick = backTo; go("lesson");
   }
 
-  /* ---------- community: questions, notes, points, leaderboard ---------- */
-  var commTab = "questions", commPosts = [], commLoaded = false, lbData = null, rewardData = null, lbError = "";
+  /* ---------- community: daily quiz, questions, notes, points ---------- */
+  var commTab = "quiz", commPosts = [], commLoaded = false, commStats = null;
+  var lbData = null, rewardData = null, lbError = "";
+  var quizData = null, quizLoading = false, quizError = "", quizStarting = false;
   function subjOpts() {
     var o = '<option value="">Choose a subject</option>';
     D.forEach(function (s) { o += '<option value="' + esc(s.name) + '">' + esc(s.name) + "</option>"; });
@@ -459,15 +462,76 @@
     if (!items.length) return '<div class="empty">' + (type === "question" ? "No questions yet. Be the first to ask." : "No notes yet. Share what you have researched.") + "</div>";
     return '<div class="cposts">' + items.map(postHTML).join("") + "</div>";
   }
+  function quizWeekHTML() {
+    if (!quizData || !quizData.week) return "";
+    var w = quizData.week, h = '<div class="card cboard qzweek"><div class="qzweekhead"><div><h3>Your week</h3><p class="meta2">Four quizzes · 25% each · final result on Friday</p></div><strong class="qzpct">' + (w.final ? w.percent : w.average) + '%</strong></div><div class="qzdays">';
+    h += w.days.map(function (d) {
+      var label = d.status === "done" ? d.score + "/" + d.total : d.status === "today" ? "Today" : d.status === "missed" ? "Missed" : "Upcoming";
+      return '<div class="qzday ' + d.status + '"><span>' + esc(d.day.slice(0, 3)) + '</span><strong>' + esc(d.subject.name) + '</strong><small>' + esc(label) + '</small></div>';
+    }).join("") + '</div><p class="qzsum">';
+    if (w.final) h += w.qualifies ? "Weekly result: <b>" + w.percent + "%</b>. You qualified for " + esc(money(prizeAmount)) + " this week." : "Weekly result: <b>" + w.percent + "%</b>. You need " + w.pass + "% across the four quizzes to qualify for " + esc(money(prizeAmount)) + ".";
+    else h += w.completed + " of 4 quizzes completed · average <b>" + w.average + "%</b>. Your weekly result is consolidated on Friday.";
+    return h + "</p></div>";
+  }
+  function quizLeadersHTML() {
+    if (!quizData || !quizData.leaders || !quizData.leaders.length) return "";
+    var h = '<div class="card cboard qzleaders"><h3>This week\'s quiz standings</h3><p class="meta2">' + (quizData.week && quizData.week.final ? "Final weekly percentages." : "Average of completed quizzes so far.") + '</p><ol class="lb">';
+    h += quizData.leaders.slice(0, 10).map(function (s, i) {
+      return '<li' + (s.id === me.id ? ' class="me"' : "") + '><span class="lbr">' + (i + 1) + '</span><span class="lbn">' + esc(s.name) + (s.id === me.id ? " (you)" : "") + (s.form ? ' <small>Form ' + s.form + '</small>' : "") + '</span><strong>' + s.percent + '%</strong></li>';
+    }).join("") + "</ol></div>";
+    return h;
+  }
+  function quizSavedHTML() {
+    return '<div class="card cboard qzsaved"><h3>Saved notes and shared notes</h3><p class="meta2">Open the lessons you saved for later, or read notes shared by your classmates.</p><div class="crow"><button class="btn ghost sm" type="button" id="quizSaved">My saved work</button><button class="btn ghost sm" type="button" id="quizNotes">Browse shared notes</button></div></div>';
+  }
+  function quizDraftHTML(a) {
+    var h = '<form class="card cquiz" id="quizAttemptForm" data-quiz="' + esc(a.id) + '"><div class="qzhead"><div><span class="pill">' + esc(a.subject.name) + '</span><h3>Today\'s quiz</h3><p class="meta2">' + esc(a.date) + ' · Form ' + a.form + ' · ' + a.questions.length + ' questions</p></div><span class="qzworth">25%</span></div><p class="meta2">Choose one answer for every question. Your score and explanations appear after you submit.</p>';
+    h += a.questions.map(function (q, i) {
+      return '<fieldset class="qzq"><legend><span class="qzno">' + q.n + '</span>' + esc(q.prompt) + '</legend><div class="qzopts">' + q.options.map(function (o, j) {
+        var id = "qz" + i + "_" + j;
+        return '<label class="qzopt" for="' + id + '"><input type="radio" id="' + id + '" name="qz' + i + '" value="' + j + '"><span>' + esc(o) + '</span></label>';
+      }).join("") + '</div></fieldset>';
+    }).join("");
+    h += '<p class="err" id="quizErr"></p><button class="btn" type="submit">Submit quiz</button></form>';
+    return h;
+  }
+  function quizResultHTML(a) {
+    var h = '<div class="card cquiz qzresult"><div class="qzhead"><div><span class="pill">' + esc(a.subject.name) + '</span><h3>Quiz result</h3><p class="meta2">' + esc(a.date) + ' · Form ' + a.form + '</p></div><span class="qzscore">' + a.percent + '%</span></div><div class="qzresultline"><strong>' + a.score + ' / ' + a.total + '</strong> correct · ' + pstr(a.points || 0) + (a.percent >= quizData.config.pass ? " · excellent work" : "") + '</div>';
+    h += '<div class="qzreview">' + a.review.map(function (r) {
+      var yours = r.chosen === null || r.chosen === undefined || !r.options[r.chosen] ? "No answer" : r.options[r.chosen];
+      return '<div class="qzr ' + (r.correct ? "ok" : "bad") + '"><p class="qzrq"><span class="qzno">' + r.n + '</span>' + esc(r.prompt) + '</p><p class="' + (r.correct ? "oktxt" : "badtxt") + '">' + (r.correct ? "Correct" : "Your answer: " + esc(yours)) + '</p>' + (r.correct ? "" : '<p class="badtxt">Correct answer: ' + esc(r.options[r.answer] || "") + '</p>') + (r.explanation ? '<p class="meta2">' + esc(r.explanation) + '</p>' : "") + '</div>';
+    }).join("") + '</div></div>';
+    return h;
+  }
+  function quizStartHTML() {
+    var q = quizData, t = q.today, total = (q.config && q.config.questions) || 10, h = '<div class="card cquiz"><div class="qzhead"><div><span class="pill">' + esc(t.subject ? t.subject.name : "Daily quiz") + '</span><h3>' + esc(t.day) + '\'s quiz</h3><p class="meta2">' + esc(t.date) + ' · ' + total + ' questions · curriculum-based</p></div><span class="qzworth">25%</span></div>';
+    if (!q.form) {
+      h += '<label class="fld qzform">Your form<select id="quizForm"><option value="">Choose your form</option>' + q.forms.map(function (f) { return '<option value="' + f + '">Form ' + f + '</option>'; }).join("") + '</select></label><p class="meta2">Your form is saved after your first quiz so the questions stay at the right level.</p>';
+    } else h += '<p class="meta2">Questions for Form ' + q.form + '. Your form is saved on your account.</p>';
+    h += '<p class="err" id="quizErr"></p><button class="btn" type="button" id="quizStart">' + (quizStarting ? "Preparing your questions…" : "Start today\'s quiz") + '</button><p class="meta2 qzhint">Each day is worth 25%. The quiz is available once per day, Monday to Thursday.</p></div>';
+    return h;
+  }
+  function quizHTML() {
+    if (quizLoading && !quizData) return '<div class="card cboard"><p class="load">Preparing today\'s quiz…</p></div>';
+    if (quizError && !quizData) return '<div class="card cboard fail"><p>' + esc(quizError) + '</p><p><button class="btn sm" type="button" id="quizRetry">Try again</button></p></div>';
+    if (!quizData) return '<div class="card cboard"><p class="load">Loading the quiz…</p></div>';
+    var h = "", a = quizData.attempt;
+    if (a) h += a.status === "submitted" ? quizResultHTML(a) : quizDraftHTML(a);
+    else if (quizData.today.quizDay) h += quizStartHTML();
+    else h += '<div class="card cgate qzclosed"><h3>Results day</h3><p>There is no new quiz today. ' + (quizData.today.final ? "This week\'s results are consolidated below." : "The next quiz is on Monday.") + '</p></div>';
+    return h + quizWeekHTML() + quizLeadersHTML() + quizSavedHTML();
+  }
   function rewardHTML() {
-    if (!rewardData) return '<div class="card cboard"><h3>Teacher reward</h3><p class="load">Loading…</p></div>';
-    var h = '<div class="card cboard"><h3>Teacher reward · ' + esc(money(prizeAmount)) + '</h3><p class="meta2">Record the prize for the highest-scoring student. This keeps a record; it does not send money automatically.</p>';
-    if (rewardData.top && rewardData.top.points > 0) {
-      h += '<div class="creward"><div><strong>' + esc(rewardData.top.name) + '</strong><span class="meta2">' + rewardData.top.points + ' points · currently leading</span></div><button class="btn" type="button" id="payReward">Mark ' + esc(money(prizeAmount)) + " paid</button></div>";
-    } else h += '<p class="meta2">No student has points yet.</p>';
+    if (!rewardData) return '<div class="card cboard"><h3>Weekly quiz prize</h3><p class="load">Loading…</p></div>';
+    var q = rewardData.quiz || {}, h = '<div class="card cboard"><h3>Weekly quiz prize · ' + esc(money(prizeAmount)) + '</h3><p class="meta2">Students who finish the week with ' + (q.pass || 80) + '% or more qualify. Recording a prize does not send money automatically.</p>';
+    if (q.qualifiers && q.qualifiers.length) {
+      h += '<ul class="rhist qzqual">' + q.qualifiers.map(function (s) {
+        return '<li><div><strong>' + esc(s.name) + '</strong><span class="meta2">Form ' + (s.form || "–") + ' · ' + s.percent + '% · week of ' + esc(q.weekKey) + '</span></div>' + (s.paid ? '<span class="pill">Recorded</span>' : '<button class="btn sm" type="button" data-quizpay="' + esc(s.studentId) + '" data-week="' + esc(q.weekKey) + '">Mark paid</button>') + '</li>';
+      }).join("") + '</ul>';
+    } else h += '<p class="meta2">No student reached ' + (q.pass || 80) + '% for the latest completed week.</p>';
     if (rewardData.history && rewardData.history.length) {
-      h += '<h4>Reward history</h4><ul class="rhist">' + rewardData.history.map(function (r) {
-        return "<li><strong>" + esc(r.studentName) + "</strong> · " + esc(r.amount + " " + (r.currency || prizeCurrency)) + " · " + new Date(r.at).toLocaleDateString() + (r.note ? " · " + esc(r.note) : "") + "</li>";
+      h += '<h4>Prize history</h4><ul class="rhist">' + rewardData.history.map(function (r) {
+        return "<li><strong>" + esc(r.studentName) + "</strong> · " + esc(r.amount + " " + (r.currency || prizeCurrency)) + " · " + new Date(r.at).toLocaleDateString() + (r.percent ? " · " + r.percent + "%" : "") + (r.note ? " · " + esc(r.note) : "") + "</li>";
       }).join("") + "</ul>";
     }
     return h + "</div>";
@@ -478,7 +542,7 @@
     if (lbError) {
       h += '<div class="fail"><p>' + esc(lbError) + '</p><p><button class="btn sm" type="button" id="lbRetry">Try again</button></p></div>';
     } else {
-      h += '<p class="meta2">The highest score receives ' + esc(money(prizeAmount)) + " from the teacher.</p>";
+      h += '<p class="meta2">Points reward participation in questions, answers and shared notes. The weekly quiz prize is separate: score ' + (quizData && quizData.config ? quizData.config.pass : 80) + '% or more across the four quizzes.</p>';
       h += lbData.items.length ? '<ol class="lb">' + lbData.items.map(function (s, i) {
         return "<li" + (s.id === me.id ? ' class="me"' : "") + '><span class="lbr">' + (i + 1) + '</span><span class="lbn">' + esc(s.name) + (s.id === me.id ? " (you)" : "") + "</span><strong>" + s.points + " pts</strong></li>";
       }).join("") + "</ol>" : '<p class="meta2">No points yet. Ask a question or answer a classmate to start.</p>';
@@ -490,16 +554,18 @@
   function renderCommunity() {
     var box = $("commBody"); if (!box) return;
     if (!me) {
-      box.innerHTML = '<div class="card cgate"><h3>Join your classmates</h3><p>Log in or create a free account to ask questions, answer classmates, share research notes and earn points. The top student receives <b>' + prizeAmount + "</b> " + esc(prizeLabel) + '.</p><ul class="cbenefits"><li>Earn points for asking, answering and sharing notes</li><li>Email research notes to your classmates</li><li>Climb the leaderboard and compete for the term prize</li></ul><div class="crow"><button class="btn" type="button" id="cLogin">Log in</button><button class="btn ghost" type="button" id="cSignup">Sign up</button></div></div>';
+      box.innerHTML = '<div class="card cgate"><h3>Join your classmates</h3><p>Log in or create a free account to take the daily quiz, ask questions, share notes and earn points. Each quiz day is worth 25%; score <b>80%</b> or more for the week to qualify for <b>' + prizeAmount + "</b> " + esc(prizeLabel) + '.</p><ul class="cbenefits"><li>10 curriculum-based questions each Monday to Thursday</li><li>Weekly consolidation and prize qualification on Friday</li><li>Questions, shared notes and saved work in one place</li></ul><div class="crow"><button class="btn" type="button" id="cLogin">Log in</button><button class="btn ghost" type="button" id="cSignup">Sign up</button></div></div>';
       $("cLogin").onclick = function () { openAuth("in"); };
       $("cSignup").onclick = function () { openAuth("up"); };
       return;
     }
-    var tabs = [["questions", "Questions"], ["notes", "Shared notes"], ["leaderboard", "Leaderboard"]];
+    var tabs = [["quiz", "Daily quiz"], ["questions", "Questions"], ["notes", "Shared notes"], ["leaderboard", "Leaderboard"]];
+    var info = commStats ? commStats.students + " students · " + commStats.notes + " shared notes · " + commStats.points + " pts" : "";
     var h = '<div class="ctabs">' + tabs.map(function (t) {
       return '<button type="button" data-ctab="' + t[0] + '" aria-selected="' + (commTab === t[0]) + '">' + t[1] + "</button>";
-    }).join("") + '<span class="ctpoints">' + esc(me.name.split(" ")[0]) + " · " + (me.points || 0) + " pts" + (me.teacher ? " · Teacher" : "") + "</span></div>";
-    if (commTab === "questions") h += cformQuestion() + postsHTML("question");
+    }).join("") + '<span class="ctmeta">' + esc(info) + '</span><span class="ctpoints">' + esc(me.name.split(" ")[0]) + " · " + (me.points || 0) + " pts" + (me.teacher ? " · Teacher" : "") + "</span></div>";
+    if (commTab === "quiz") h += quizHTML();
+    else if (commTab === "questions") h += cformQuestion() + postsHTML("question");
     else if (commTab === "notes") h += cformNote() + postsHTML("note");
     else h += leaderboardHTML();
     box.innerHTML = h; bindCommunity();
@@ -509,20 +575,77 @@
     [].forEach.call(box.querySelectorAll("[data-ctab]"), function (b) {
       b.onclick = function () {
         commTab = b.getAttribute("data-ctab");
-        if (commTab === "leaderboard") { lbData = null; lbError = ""; loadLeaderboard(); }
-        else { renderCommunity(); loadCommunity(); return; }
-        renderCommunity();
+        if (commTab === "leaderboard") {
+          if (!lbData) { lbData = null; lbError = ""; loadLeaderboard(); return; }
+          renderCommunity();
+        } else if (commTab === "quiz") {
+          if (!quizData && !quizLoading) { renderCommunity(); loadQuiz(); return; }
+          renderCommunity();
+        } else {
+          if (!commLoaded) { loadCommunity(); return; }
+          renderCommunity();
+        }
       };
     });
-    var qf = $("qForm");
+    var cs = $("commSaved");
+    if (cs) cs.onclick = function () { openSaved(); };
+    var qs = $("quizSaved");
+    if (qs) qs.onclick = function () { openSaved(); };
+    var qn = $("quizNotes");
+    if (qn) qn.onclick = function () { commTab = "notes"; if (!commLoaded) loadCommunity(); else renderCommunity(); };
+    var qr = $("quizRetry");
+    if (qr) qr.onclick = function () { quizData = null; quizError = ""; renderCommunity(); loadQuiz(); };
+    var start = $("quizStart");
+    if (start) start.onclick = function () {
+      var sel = $("quizForm"), form = sel ? Number(sel.value) : Number(quizData.form);
+      if (!form) { $("quizErr").textContent = "Please choose your form first."; return; }
+      start.disabled = true; quizStarting = true; start.textContent = "Preparing your questions…"; $("quizErr").textContent = "";
+      api("POST", "/api/community?view=quiz", { action: "startQuiz", form: form }).then(function (j) {
+        quizStarting = false; quizData.attempt = j.attempt; quizData.week = j.week; quizData.form = j.form || form;
+        if (typeof j.points === "number") me.points = j.points;
+        toast("Your quiz is ready."); renderCommunity();
+      }).catch(function (x) {
+        quizStarting = false; start.disabled = false; start.textContent = "Start today's quiz";
+        if (x.status === 409) { quizData = null; loadQuiz(); toast(x.message); }
+        else if ($("quizErr")) $("quizErr").textContent = x.message;
+      });
+    };
+    var qf = $("quizAttemptForm");
     if (qf) qf.onsubmit = function (e) {
       e.preventDefault();
-      sendCommunity({ type: "question", subject: $("qSub").value, title: $("qTitle").value, body: $("qBody").value }, $("qErr"), qf.querySelector('button[type="submit"]'));
+      var btn = qf.querySelector('button[type="submit"]'), answers = [];
+      var total = (quizData.config && quizData.config.questions) || 10;
+      for (var i = 0; i < total; i++) {
+        var picked = qf.querySelector('input[name="qz' + i + '"]:checked');
+        if (!picked) return $("quizErr").textContent = "Please answer question " + (i + 1) + ".";
+        answers.push(Number(picked.value));
+      }
+      btn.disabled = true; btn.textContent = "Marking…"; $("quizErr").textContent = "";
+      api("POST", "/api/community?view=quiz", { action: "submitQuiz", quizId: qf.getAttribute("data-quiz"), answers: answers }).then(function (j) {
+        quizData.attempt = j.result; quizData.week = j.week; quizData.leaders = j.weekLeaders || quizData.leaders;
+        if (typeof j.points === "number") me.points = j.points;
+        renderAuth(); toast("Quiz submitted · " + pstr(j.result.points || 0)); loadLeaderboard();
+      }).catch(function (x) { btn.disabled = false; btn.textContent = "Submit quiz"; $("quizErr").textContent = x.message; });
     };
-    var nf = $("nForm");
-    if (nf) nf.onsubmit = function (e) {
+    [].forEach.call(box.querySelectorAll("[data-quizpay]"), function (b) {
+      b.onclick = function () {
+        var name = b.closest("li").querySelector("strong").textContent;
+        if (!confirm("Record that " + money(prizeAmount) + " was paid to " + name + "?")) return;
+        b.disabled = true;
+        api("POST", "/api/community?view=reward", { kind: "quiz", studentId: b.getAttribute("data-quizpay"), weekKey: b.getAttribute("data-week") }).then(function () {
+          toast(money(prizeAmount) + " quiz prize recorded"); return loadLeaderboard();
+        }).catch(function (x) { b.disabled = false; toast(x.message); });
+      };
+    });
+    var qform = $("qForm");
+    if (qform) qform.onsubmit = function (e) {
       e.preventDefault();
-      sendCommunity({ type: "note", subject: $("nSub").value, title: $("nTitle").value, body: $("nBody").value, emailRecipients: $("nRecip").value, emailAll: $("nAll").checked }, $("nErr"), nf.querySelector('button[type="submit"]'));
+      sendCommunity({ type: "question", subject: $("qSub").value, title: $("qTitle").value, body: $("qBody").value }, $("qErr"), qform.querySelector('button[type="submit"]'));
+    };
+    var nform = $("nForm");
+    if (nform) nform.onsubmit = function (e) {
+      e.preventDefault();
+      sendCommunity({ type: "note", subject: $("nSub").value, title: $("nTitle").value, body: $("nBody").value, emailRecipients: $("nRecip").value, emailAll: $("nAll").checked }, $("nErr"), nform.querySelector('button[type="submit"]'));
     };
     [].forEach.call(box.querySelectorAll("[data-answer]"), function (f) {
       f.onsubmit = function (e) {
@@ -546,16 +669,6 @@
         }).catch(function (x) { b.disabled = false; toast(x.message); });
       };
     });
-    var pr = $("payReward");
-    if (pr) pr.onclick = function () {
-      var top = rewardData && rewardData.top;
-      if (!top) return;
-      if (!confirm("Record that " + money(prizeAmount) + " was paid to " + top.name + "?")) return;
-      pr.disabled = true;
-      api("POST", "/api/community?view=reward", { note: money(prizeAmount) + " prize" }).then(function () {
-        toast(money(prizeAmount) + " reward recorded"); return loadLeaderboard();
-      }).catch(function (x) { pr.disabled = false; toast(x.message); });
-    };
     var lr = $("lbRetry");
     if (lr) lr.onclick = function () { lbData = null; lbError = ""; renderCommunity(); loadLeaderboard(); };
   }
@@ -574,15 +687,34 @@
       return loadCommunity();
     }).catch(function (x) { if (btn) btn.disabled = false; errEl.textContent = x.message; });
   }
+  function loadQuiz() {
+    if (!me) return renderCommunity();
+    if (quizLoading) return;
+    quizLoading = true; quizError = "";
+    if (commTab === "quiz") renderCommunity();
+    return api("GET", "/api/community?view=quiz").then(function (j) {
+      quizLoading = false; quizData = j;
+      if (typeof j.points === "number") me.points = j.points;
+      if (j.config && j.config.prize && typeof j.config.prize.amount === "number") { prizeAmount = j.config.prize.amount; applyPrize(); }
+      if (j.config && j.config.prize && j.config.prize.currency) prizeCurrency = j.config.prize.currency;
+      renderAuth(); renderCommunity();
+    }).catch(function (x) {
+      quizLoading = false; quizError = x.message;
+      if (x.status === 401) { me = null; renderAuth(); renderCommunity(); }
+      else renderCommunity();
+    });
+  }
   function loadCommunity() {
     if (!me) return renderCommunity();
     return api("GET", "/api/community").then(function (j) {
       commPosts = j.items || [];
+      commStats = j.stats || null;
       if (typeof j.points === "number") me.points = j.points;
       if (typeof j.teacher === "boolean") me.teacher = j.teacher;
       if (typeof j.prize === "number") { prizeAmount = j.prize; applyPrize(); }
       if (j.scoring) pointsCfg = Object.assign({}, pointsCfg, j.scoring);
       commLoaded = true; renderAuth(); renderCommunity();
+      if (commTab === "quiz" && !quizData && !quizLoading) loadQuiz();
     }).catch(function (x) {
       if (x.status === 401) { me = null; renderAuth(); renderCommunity(); }
       else { toast(x.message); renderCommunity(); }
@@ -620,7 +752,7 @@
   var navC = $("navCommunity");
   if (navC) navC.onclick = function () {
     closeMenu();
-    if (me) { if (!commLoaded) loadCommunity(); } else renderCommunity();
+    if (me) { if (!commLoaded) loadCommunity(); else if (commTab === "quiz" && !quizData && !quizLoading) loadQuiz(); else renderCommunity(); } else renderCommunity();
   };
 
   var rt = new URLSearchParams(location.search).get("reset");
