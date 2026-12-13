@@ -11,7 +11,7 @@ Get a free key at https://aistudio.google.com/apikey
 Without a key the site still works (search, browse, written lessons). Only the AI explanations need the key.
 
 public/                     the website files served to visitors (index.html, css, js, data, vendor)
-public/data/topics.js      611 topics from the 13 ECZ O-Level syllabi (Biology, Chemistry, Physics use sub-topics)
+public/data/topics.js      612 topics from the 13 ECZ O-Level syllabi (Biology, Chemistry, Physics use sub-topics)
 public/data/lessons.js     hand-written lessons (Maths Form 1 plus samples in Biology, Chemistry, Physics). Key = subjectId:topicCode
 public/data/lessons.generated.js  draft lessons made by the generator (empty until you run it)
 tools/generate-lessons.js  writes a draft lesson for every topic that has none:
@@ -42,13 +42,13 @@ ACCOUNTS AND SAVED WORK
   If email is not set up, the reset link is printed in the terminal instead (good for testing on your own computer).
 - Set PUBLIC_URL to the real web address when the site is online (use https), so reset links and secure cookies point to the right place.
 
-STUDENT COMMUNITY, POINTS AND THE 50 KWACHA PRIZE
+STUDENT COMMUNITY, POINTS AND THE TERM PRIZE
 - Logged-in students can ask questions, answer classmates and share research notes. Posts are only visible to logged-in students.
 - Sharing a note by email sends it to the registered addresses the student enters (or to every registered student) as an attached HTML document. Replies go to the student's own login email. Only registered students can be recipients.
-- Points: asking a question +1, answering +2, having an answer marked most helpful +5, sharing a note +3.
-- The leaderboard shows the top students. The teacher account can record the 50 kwacha prize for the top student.
+- The leaderboard shows the top students. The teacher account can record the prize for the top student.
 - The teacher is the account registered with TEACHER_EMAIL (default peculiarleonard@gmail.com). Set TEACHER_EMAIL in .env or Vercel to use another address. The prize button only keeps a record; it does not move money.
 - Community posts and prize records are kept in Supabase when configured, otherwise in storage/.
+- Site settings live in public/data/site.js: brand, syllabus, forms, prize amount/currency/label, and points for asking, answering, accepted answers and notes. The page and the community API both read this file, so change the values there once.
 
 KEEPING LOGINS AFTER A RESTART (important when the site is online)
 - On hosts such as Render the storage/ folder is wiped on every restart or deploy, so accounts and saved work would disappear (you log in, then later you are told the account does not exist).

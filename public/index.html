@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Favour Solutions - ATGSS2026 | ECZ O-Level tutor for Forms 1–4</title>
-<meta name="theme-color" content="#e6e8eb">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b59d9'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='white'%3EMs%3C/text%3E%3C/svg%3E">
+<title>Favour Solutions - ATGSS2026 | ECZ O-Level Study Companion</title>
+<meta name="theme-color" content="#f4f6fb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232557d6'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='13' text-anchor='middle' fill='white'%3EFS%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("ms_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <meta property="og:title" content="Favour Solutions - ATGSS2026">
@@ -19,14 +19,14 @@
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a><div id="prog" aria-hidden="true"></div>
-<noscript><p style="padding:1rem;text-align:center">Please turn on JavaScript to search topics.</p></noscript>
+<noscript><p class="noscript">Please turn on JavaScript to search topics, read lessons and use the community.</p></noscript>
 <header><div class="wrap"><nav aria-label="Main">
 <a class="logo" href="#top"><i>FS</i><span>Favour Solutions<small>ATGSS2026</small></span></a>
 <div class="links" id="links">
 <div class="dd"><button class="ddb" type="button" aria-haspopup="true" aria-expanded="false">Subjects <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddm" id="subjMenu"></div></div>
 <div class="dd"><button class="ddb" type="button" aria-haspopup="true" aria-expanded="false">Form <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddm" id="formMenu"></div></div>
 <a href="#community" id="navCommunity">Community</a>
-<a href="#how">How it works</a>
+<a href="#how" id="navHow">How it works</a>
 </div>
 <div class="acts"><div id="authArea"></div><button class="icon tgl" id="theme" aria-label="Switch light or dark mode" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 <button class="icon" id="menu" aria-label="Open menu" aria-expanded="false"><span class="bars"></span></button></div>
@@ -40,21 +40,38 @@
 <form class="search" id="sform" role="search">
 <select id="ssub" aria-label="Subject"><option value="">All subjects</option></select>
 <select id="sform2" aria-label="Form"><option value="">All forms</option><option value="1">Form 1</option><option value="2">Form 2</option><option value="3">Form 3</option><option value="4">Form 4</option></select>
-<input id="sq" type="search" placeholder="Search a topic, e.g. angles or sets" aria-label="Search for a topic" autocomplete="off">
+<input id="sq" type="search" placeholder="Search a topic, e.g. angles or sets" aria-label="Search for a topic" autocomplete="off" maxlength="120">
 <button class="btn" type="submit">Search</button></form>
 <div class="chips"><span>Try:</span><button class="chip" data-s="Integers">Integers</button><button class="chip" data-s="Sets">Sets</button><button class="chip" data-s="Angles">Angles</button><button class="chip" data-s="Statistics">Statistics</button></div>
+<div class="hstats" aria-label="Site statistics">
+<div><strong id="statSubjects">13</strong><span>Subjects</span></div>
+<div><strong id="statTopics">612</strong><span>Topics</span></div>
+<div><strong>Forms 1–4</strong><span>Covered</span></div>
+<div><strong>Free</strong><span>To use</span></div>
+</div>
 </div></div></section>
 <div class="marq" aria-hidden="true"><div class="mtrack" id="mtrack"><span>Mathematics</span><span>Biology</span><span>Chemistry</span><span>Physics</span><span>English</span><span>Civic Education</span><span>Commerce</span><span>Computer Science</span><span>ICT</span><span>Religious Education</span><span>Favour Solutions - ATGSS2026</span></div></div>
-<section id="results" hidden><div class="wrap"><div class="head"><h2 id="rh">Results</h2><p id="rp"></p></div><div class="tgrid" id="rgrid"></div><div id="askbox"></div></div></section>
+<section id="results" hidden><div class="wrap"><div class="head"><p class="eyebrow">Search results</p><h2 id="rh">Results</h2><p id="rp"></p></div><div class="tgrid" id="rgrid"></div><div id="askbox"></div></div></section>
 <section id="lesson" class="alt" hidden><div class="wrap"><article class="lesson" id="lbody" tabindex="-1"></article></div></section>
-<section id="community"><div class="wrap"><div class="head"><h2>Student community</h2><p>Ask questions, help your classmates, share research notes by email and earn points. The student with the most points wins 50 kwacha from the teacher.</p></div><div id="commBody"></div></div></section>
-<section id="subjects"><div class="wrap"><div class="head"><h2>Browse by subject</h2><p>Pick a subject to see every topic in the syllabus.</p></div><div class="sg" id="sg"></div></div></section>
-<section id="how" class="alt"><div class="wrap"><div class="head"><h2>How it works</h2></div><div class="steps3">
+<section id="community" class="alt"><div class="wrap"><div class="head"><p class="eyebrow">Student community</p><h2>Learn together, earn points</h2><p>Ask questions, help your classmates, share research notes by email and climb the leaderboard. The top student receives <b data-prize>50</b> <span data-prize-label>kwacha</span> from the teacher.</p></div><div id="commBody"></div></div></section>
+<section id="subjects"><div class="wrap"><div class="head"><p class="eyebrow">Syllabus</p><h2>Browse by subject</h2><p>Pick a subject to see every topic in the syllabus, organised by form.</p></div><div class="sg" id="sg"></div></div></section>
+<section id="how" class="alt"><div class="wrap"><div class="head"><p class="eyebrow">Getting started</p><h2>How it works</h2><p>Three simple steps from a topic you are stuck on to an explanation you understand.</p></div><div class="steps3">
 <div class="card"><h3>Search or browse</h3><p>Type a topic or use the Subjects and Form menus. Results come from the official syllabus.</p></div>
 <div class="card"><h3>Read the explanation</h3><p>Each lesson explains the idea in simple words, with key points, a worked example and common mistakes.</p></div>
 <div class="card"><h3>Practise and ask</h3><p>Try the practice questions, then ask Favour Solutions anything that is still unclear.</p></div></div></div></section>
 </main>
-<footer><div class="wrap"><strong>Favour Solutions - ATGSS2026</strong><small>© 2026 Favour Solutions - ATGSS2026. Based on the ECZ O-Level syllabi, Forms 1–4. Explanations are study aids; always follow your teacher and the official syllabus.</small></div></footer>
+<footer><div class="wrap">
+<div class="fg">
+<div class="fbrand">
+<a class="logo" href="#top"><i>FS</i><span>Favour Solutions<small>ATGSS2026</small></span></a>
+<p>A free ECZ O-Level study companion for Zambian learners. Clear explanations, worked examples and a community of classmates.</p>
+</div>
+<div><h3>Explore</h3><a href="#subjects">Browse subjects</a><a href="#community">Community</a><a href="#how">How it works</a></div>
+<div><h3>Account</h3><a href="#" id="footSaved">My saved work</a><a href="#" id="footLogin">Log in</a><a href="#" id="footSignup">Create account</a></div>
+<div><h3>About</h3><p class="fnote">Built for Forms 1–4. Explanations are study aids; always follow your teacher and the official syllabus.</p></div>
+</div>
+<div class="fbot"><small>© <span id="year">2026</span> Favour Solutions · ATGSS2026. All rights reserved.</small><a class="back" href="#top">Back to top ↑</a></div>
+</div></footer>
 
 <dialog id="adlg" class="dlg" aria-labelledby="atitle"><form id="aform" novalidate>
 <div class="top"><h2 id="atitle">Log in</h2><button type="button" class="icon" id="aclose" aria-label="Close">✕</button></div>
@@ -73,5 +90,5 @@
 <div id="slist"></div></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <button id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button>
-<script src="data/topics.js"></script><script src="data/lessons.js"></script><script src="data/lessons.generated.js"></script><script src="vendor/katex/katex.min.js"></script><script src="vendor/katex/auto-render.min.js"></script><script src="js/app.js"></script>
+<script src="data/topics.js"></script><script src="data/lessons.js"></script><script src="data/lessons.generated.js"></script><script src="data/site.js"></script><script src="vendor/katex/katex.min.js"></script><script src="vendor/katex/auto-render.min.js"></script><script src="js/app.js"></script>
 </body></html>

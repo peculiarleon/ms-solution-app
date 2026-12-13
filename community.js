@@ -1,14 +1,14 @@
 /* Student community: questions and answers, shared research notes (optionally
    emailed to classmates as an HTML document), activity points, the leaderboard,
-   and the teacher-only 50 kwacha prize record. */
-const crypto=require("crypto"),auth=require("./auth.js"),mail=require("./mail.js");
+   and the teacher-only prize record. */
+const crypto=require("crypto"),auth=require("./auth.js"),mail=require("./mail.js"),SITE=require("./public/data/site.js");
 
 const json=(res,s,o)=>{res.writeHead(s,{"Content-Type":"application/json","Cache-Control":"no-store"});res.end(JSON.stringify(o))};
 async function body(req){const pre=req.body;if(pre&&typeof pre==="object")return pre;if(typeof pre==="string"&&pre.trim())return JSON.parse(pre);let b="";for await(const c of req){b+=c;if(b.length>160000)throw 0}return JSON.parse(b||"{}")}
 const rid=n=>crypto.randomBytes(n).toString("hex");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)&&e.length<=120;
-const POINTS={question:1,answer:2,accepted:5,note:3},PRIZE=50;
+const POINTS=SITE.points,PRIZE=SITE.prize.amount,CURRENCY=SITE.prize.currency,PRIZE_LABEL=SITE.prize.label,SITE_NAME=SITE.brand+" - "+SITE.tag;
 
 const RL=new Map();
 function limited(k,max,ms){const n=Date.now(),a=(RL.get(k)||[]).filter(t=>n-t<ms);a.push(n);RL.set(k,a);return a.length>max}
@@ -55,19 +55,19 @@ function noteDocument(item,me){
  return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+safeTitle+'</title></head><body style="font-family:Arial,Helvetica,sans-serif;max-width:720px;margin:32px auto;line-height:1.6;color:#1d2127">'
   +'<h1 style="margin:0 0 .4rem">'+safeTitle+'</h1><p style="color:#586070;margin:.2rem 0">'+safeSubject+' &middot; shared by '+safeAuthor+'</p>'
   +'<hr style="border:0;border-top:1px solid #d0d4da;margin:1.2rem 0">'+paras
-  +'<hr style="border:0;border-top:1px solid #d0d4da;margin:1.2rem 0"><p style="color:#586070;font-size:12px">Shared on Favour Solutions - ATGSS2026. Reply to this email to ask '+safeAuthor+' a question.</p></body></html>';
+  +'<hr style="border:0;border-top:1px solid #d0d4da;margin:1.2rem 0"><p style="color:#586070;font-size:12px">Shared on '+esc(SITE_NAME)+'. Reply to this email to ask '+safeAuthor+' a question.</p></body></html>';
 }
 
 async function sendNoteEmails(me,item,recipients){
  const doc=noteDocument(item,me);
  const filename=(String(item.title).replace(/[^\w\- ]+/g,"").trim().slice(0,60)||"research-note")+".html";
- const text="Hello,\n\n"+item.authorName+" shared a research note with you on Favour Solutions.\n\n"+item.title+"\n("+item.subject+")\n\n"+item.body+"\n\n---\nShared on Favour Solutions - ATGSS2026.";
+ const text="Hello,\n\n"+item.authorName+" shared a research note with you on "+SITE_NAME+".\n\n"+item.title+"\n("+item.subject+")\n\n"+item.body+"\n\n---\nShared on "+SITE_NAME+".";
  await mail.send({
   to:recipients,
   replyTo:me.email,
   subject:"Research note: "+item.title+" ("+item.subject+")",
   text,
-  html:'<p>Hello,</p><p><b>'+esc(item.authorName)+'</b> shared a research note with you on Favour Solutions.</p><h2 style="margin:.2rem 0">'+esc(item.title)+'</h2><p style="color:#586070">'+esc(item.subject)+'</p><div style="white-space:pre-wrap">'+esc(item.body)+'</div><p>Open the attached document to keep a copy.</p>',
+  html:'<p>Hello,</p><p><b>'+esc(item.authorName)+'</b> shared a research note with you on '+esc(SITE_NAME)+'.</p><h2 style="margin:.2rem 0">'+esc(item.title)+'</h2><p style="color:#586070">'+esc(item.subject)+'</p><div style="white-space:pre-wrap">'+esc(item.body)+'</div><p>Open the attached document to keep a copy.</p>',
   attachments:[{name:filename,content:Buffer.from(doc,"utf8").toString("base64")}]
  });
 }
@@ -126,22 +126,22 @@ async function accept(req,res,me,b){
 
 function leaderboard(me){
  const list=students().slice(0,50),idx=list.findIndex(s=>s.id===me.id);
- return{items:list,me:idx>-1?{rank:idx+1,points:list[idx].points}:null,teacher:auth.isTeacher(me),points:me.points||0};
+ return{items:list,me:idx>-1?{rank:idx+1,points:list[idx].points}:null,teacher:auth.isTeacher(me),points:me.points||0,prize:PRIZE,amount:PRIZE,currency:CURRENCY,scoring:POINTS};
 }
 
 async function reward(req,res,me,b,m){
- if(!auth.isTeacher(me))return json(res,403,{error:"Only the teacher can award the 50 kwacha prize."});
+ if(!auth.isTeacher(me))return json(res,403,{error:"Only the teacher can award the "+PRIZE+" "+PRIZE_LABEL+" prize."});
  const data=await getRewards();
  if(m==="GET"){
   const list=students().slice(0,20);
-  json(res,200,{amount:PRIZE,currency:"ZMW",top:list[0]||null,leaderboard:list,history:(data.items||[]).slice(0,30)});
+  json(res,200,{amount:PRIZE,currency:CURRENCY,top:list[0]||null,leaderboard:list,history:(data.items||[]).slice(0,30)});
   return;
  }
  const list=students();
  const student=b.studentId?list.find(s=>s.id===String(b.studentId)):list[0];
  if(!student)return json(res,400,{error:"There is no student to reward yet."});
  if(student.points<=0)return json(res,400,{error:"The top student does not have any points yet."});
- const entry={id:rid(8),studentId:student.id,studentName:student.name,points:student.points,amount:PRIZE,currency:"ZMW",byId:me.id,byName:me.name,note:String(b.note||"").trim().slice(0,200),at:Date.now()};
+ const entry={id:rid(8),studentId:student.id,studentName:student.name,points:student.points,amount:PRIZE,currency:CURRENCY,byId:me.id,byName:me.name,note:String(b.note||"").trim().slice(0,200),at:Date.now()};
  data.items.unshift(entry);if(data.items.length>200)data.items.length=200;
  await saveRewards(data);
  json(res,200,{reward:entry});
@@ -162,7 +162,7 @@ async function handle(req,res,url){
   let items=data.items.filter(x=>!type||x.type===type);
   if(subject)items=items.filter(x=>x.subject===subject);
   items=items.slice().sort((a,c)=>c.created-a.created).slice(0,80).map(publicPost);
-  json(res,200,{items,points:me.points||0,teacher:auth.isTeacher(me)});return true;
+  json(res,200,{items,points:me.points||0,teacher:auth.isTeacher(me),prize:PRIZE,scoring:POINTS});return true;
  }
  if(p==="/api/community"&&m==="POST"){
   const action=String(b.action||"create");
