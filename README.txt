@@ -51,14 +51,15 @@ KEEPING LOGINS AFTER A RESTART (important when the site is online)
       updated_at timestamptz default now()
     );
   Then set SUPABASE_URL and SUPABASE_SERVICE_KEY in .env (Project Settings > API). On a host, add them as environment variables, not in the repo.
-- When those two are set the site loads and saves accounts, sessions, resets and saved work in Supabase, so logins survive restarts. Without them it still works but only until the server restarts.
+- When those two are set the site loads and saves accounts, resets and saved work in Supabase, so logins survive restarts. Without them it still works but only until the server restarts.
+- Logins use a signed session cookie (not a shared sessions file), so saving work keeps working even when each /api endpoint runs as a separate serverless function on Vercel. Set AUTH_SECRET to any long random string in your environment variables; it must be the same for every function. If it is not set, the Supabase service key (or Gemini key) is used to sign the cookie.
 
 EMAIL SETUP (so the password-reset email arrives)
 The site sends reset emails through the Brevo HTTPS API (Gmail SMTP is often blocked on hosts like Render):
  1. Create a free account at https://www.brevo.com
- 2. Verify the sender address you want to send from (Senders & IP > Senders), e.g. your Gmail address.
+ 2. Verify the sender address you want to send from (Senders & IP > Senders). The sender defaults to peculiarleonard@gmail.com, so verify that address (or set MAIL_FROM to another verified address).
  3. Create an API key at https://app.brevo.com/settings/keys/api
- 4. In .env set BREVO_API_KEY=..., MAIL_FROM=Favour Solutions <your-address> and PUBLIC_URL=https://your-site-address
+ 4. In .env set BREVO_API_KEY=... and PUBLIC_URL=https://your-site-address (MAIL_FROM and MAIL_REPLY_TO are optional; both default to peculiarleonard@gmail.com)
  5. Restart the site (node server.js). The start-up lines say whether email is ready.
  6. Test:  node tools/test-email.js   (it sends a test email and explains any problem)
 Reset emails from a new sender can land in Spam at first; marking one "Not spam" fixes that.
@@ -67,8 +68,9 @@ DEPLOY ON VERCEL (serverless)
 - The site is ready for Vercel: public/ holds the website, the api/ folder runs the same server code (one function per /api endpoint).
 - Vercel has no permanent disk, so Supabase (see KEEPING LOGINS AFTER A RESTART) is required or logins will vanish. Set these in Vercel: Project > Settings > Environment Variables:
     GEMINI_API_KEY, PUBLIC_URL=https://your-app.vercel.app,
+    AUTH_SECRET=any long random string,
     SUPABASE_URL, SUPABASE_SERVICE_KEY,
-    BREVO_API_KEY, MAIL_FROM  (for reset emails)
+    BREVO_API_KEY  (for reset emails; the sender defaults to peculiarleonard@gmail.com)
 - Deploy: push this repo to GitHub, then on https://vercel.com import the repo. Framework preset: Other. Leave Build Command empty. Vercel serves public/ and the functions in api/ automatically.
 - Do NOT put secrets in the repo or .env on Vercel; use the Environment Variables screen. .env is ignored by Vercel.
 - For a clean production start, keep the Supabase kv_store table empty and do not run the app locally against it with an old storage/users.json, so no test accounts are seeded.
