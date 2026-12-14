@@ -375,12 +375,22 @@ async function handleInner(req, res, url) {
           );
           const link = baseUrl(req) + "/?reset=" + token;
           const esc = value => String(value).replace(/[&<>"]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
-          later = () => mail.send({
-            to: email,
-            subject: "Reset your Favour Solutions password",
-            text: "Hello " + user.name + ",\nOpen this link to choose a new password (valid for 1 hour):\n" + link + "\nIf you did not ask for this, you can ignore this email.",
-            html: '<div style="font-family:Arial,sans-serif;max-width:520px"><h2>Favour Solutions - ATGSS2026</h2><p>Hello ' + esc(user.name) + ',</p><p>We received a request to reset your password. Click the button below to choose a new one. The link works for 1 hour.</p><p><a href="' + link + '" style="background:#2b59d9;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;display:inline-block">Reset my password</a></p><p>If the button does not work, copy this link into your browser:<br>' + link + '</p><p>If you did not ask for this, you can safely ignore this email.</p></div>'
-          }).catch(error => console.error("Could not send reset email:", error.message));
+          const mailStatus = mail.status();
+          if (!mailStatus.ok) {
+            console.log("\n[PASSWORD RESET LINK] " + email + "\n" + link + "\n");
+            if (process.env.NODE_ENV !== "production" && !process.env.VERCEL) {
+              later = { devLink: link };
+            } else {
+              return json(res, 503, { error: "Password reset email is not set up on this server yet. Please contact the teacher or administrator." }), true;
+            }
+          } else {
+            later = () => mail.send({
+              to: email,
+              subject: "Reset your Favour Solutions password",
+              text: "Hello " + user.name + ",\nOpen this link to choose a new password (valid for 1 hour):\n" + link + "\nIf you did not ask for this, you can ignore this email.",
+              html: '<div style="font-family:Arial,sans-serif;max-width:520px"><h2>Favour Solutions - ATGSS2026</h2><p>Hello ' + esc(user.name) + ',</p><p>We received a request to reset your password. Click the button below to choose a new one. The link works for 1 hour.</p><p><a href="' + link + '" style="background:#2b59d9;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;display:inline-block">Reset my password</a></p><p>If the button does not work, copy this link into your browser:<br>' + link + '</p><p>If you did not ask for this, you can safely ignore this email.</p></div>'
+            }).catch(error => console.error("Could not send reset email:", error.message));
+          }
         }
       }
     } catch (error) {
@@ -388,8 +398,9 @@ async function handleInner(req, res, url) {
       json(res, 500, { error: "Could not send a reset email right now. Please try again." });
       return true;
     }
-    json(res, 200, { ok: true });
-    if (later) later();
+    const devLink = later && later.devLink;
+    json(res, 200, { ok: true, ...(devLink ? { devLink } : {}) });
+    if (typeof later === "function") later();
     return true;
   }
 

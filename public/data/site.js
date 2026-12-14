@@ -24,7 +24,8 @@
         { id: "chem", name: "Chemistry", source: "chem" },
         { id: "phys", name: "Physics", source: "phys" },
         { id: "bio", name: "Biology", source: "bio" },
-        { id: "eng", name: "English", source: "eng" }
+        { id: "eng", name: "English", source: "eng" },
+        { id: "civic", name: "Civic Education", source: "civic" }
       ],
       questions: 10,
       days: 4,

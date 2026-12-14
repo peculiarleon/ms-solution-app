@@ -47,7 +47,7 @@ ACCOUNTS, SESSIONS AND SAVED WORK
 
 DAILY QUIZZES, POINTS AND THE WEEKLY PRIZE
 - Logged-in students get one AI-generated quiz each Monday to Thursday. Each quiz has 10 curriculum-based multiple-choice questions for the student's form.
-- The five quiz subjects are Mathematics, Chemistry, Physics, Biology and English. Four subjects run each week and the schedule rotates so all five are used over the following weeks.
+- The six quiz subjects are Mathematics, Chemistry, Physics, Biology, English and Civic Education. Four subjects run each week and the schedule rotates so all six are used over the following weeks.
 - Each quiz day is worth 25% of the weekly result. Friday is consolidation day: the four daily scores are added and shown as a weekly percentage.
 - A student who reaches 80% or more across the four quizzes qualifies for the 50 kwacha weekly prize. The teacher account sees the qualifiers and can mark the prize paid; this only keeps a record and does not move money.
 - The student's form is chosen when they sign up, or on their first quiz for an older account. It is saved so the AI keeps the questions at the right level.

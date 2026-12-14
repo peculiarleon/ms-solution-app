@@ -397,7 +397,13 @@
       : api("POST", "/api/reset", { token: resetTok, password: pw });
     p.then(function (j) {
       btn.disabled = false;
-      if (mode === "forgot") return openAuth("in", "If that email is registered, we have sent a password reset link to it. Please check your inbox and your spam folder.");
+      if (mode === "forgot") {
+        if (j && j.devLink) {
+          resetTok = j.devLink.split("reset=")[1] || "";
+          return openAuth("reset", "Email is not set up on this server. Use this local reset link to choose a new password now.");
+        }
+        return openAuth("in", "If that email is registered, we have sent a password reset link to it. Please check your inbox and your spam folder.");
+      }
       if (mode === "reset") { resetTok = ""; history.replaceState(null, "", location.pathname); return openAuth("in", "Your password has been changed. Please log in with your new password."); }
       me = j.user; savedItems = []; savedPickerLoaded = false; commTab = "quiz"; commLoaded = false; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; adlg.close(); renderAuth(); renderCommunity();
       toast("Welcome, " + me.name.split(" ")[0] + ".");
