@@ -2,6 +2,7 @@
    emailed to classmates as an HTML document), activity points, the leaderboard,
    and the teacher-only prize record. */
 const crypto=require("crypto"),auth=require("./auth.js"),mail=require("./mail.js"),quiz=require("./quiz.js"),pdf=require("./pdf.js"),SITE=require("./public/data/site.js");
+const clean=s=>pdf.plain(s);
 
 const json=(res,s,o)=>{res.writeHead(s,{"Content-Type":"application/json","Cache-Control":"no-store"});res.end(JSON.stringify(o))};
 async function body(req){const pre=req.body;if(pre&&typeof pre==="object")return pre;if(typeof pre==="string"&&pre.trim())return JSON.parse(pre);let b="";for await(const c of req){b+=c;if(b.length>160000)throw 0}return JSON.parse(b||"{}")}
@@ -58,7 +59,8 @@ async function resolveRecipients(me,b){
 }
 
 function noteDocument(item,me){
- const paras=String(item.body).split(/\n{2,}/).map(p=>"<p>"+esc(p).replace(/\n/g,"<br>")+"</p>").join("");
+ const body=clean(item.body);
+ const paras=body.split(/\n{2,}/).map(p=>"<p>"+esc(p).replace(/\n/g,"<br>")+"</p>").join("");
  const safeTitle=esc(item.title),safeAuthor=esc(item.authorName),safeSubject=esc(item.subject);
  return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+safeTitle+'</title></head><body style="font-family:Arial,Helvetica,sans-serif;max-width:720px;margin:32px auto;line-height:1.6;color:#1d2127">'
   +'<h1 style="margin:0 0 .4rem">'+safeTitle+'</h1><p style="color:#586070;margin:.2rem 0">'+safeSubject+' &middot; shared by '+safeAuthor+'</p>'
@@ -67,17 +69,20 @@ function noteDocument(item,me){
 }
 
 async function sendNoteEmails(me,item,recipients){
+ const plainBody=clean(item.body);
  const doc=noteDocument(item,me);
  const filename=(String(item.title).replace(/[^\w\- ]+/g,"").trim().slice(0,60)||"research-note")+".html";
- const text="Hello,\n\n"+item.authorName+" shared a research note with you on "+SITE_NAME+".\n\n"+item.title+"\n("+item.subject+")\n\n"+item.body+"\n\n---\nShared on "+SITE_NAME+".";
- await mail.send({
+ const text="Hello,\n\n"+item.authorName+" shared a research note with you on "+SITE_NAME+".\n\n"+item.title+"\n("+item.subject+")\n\n"+plainBody+"\n\n---\nShared on "+SITE_NAME+".";
+ const sent=await mail.send({
   to:recipients,
   replyTo:me.email,
   subject:"Research note: "+item.title+" ("+item.subject+")",
   text,
-  html:'<p>Hello,</p><p><b>'+esc(item.authorName)+'</b> shared a research note with you on '+esc(SITE_NAME)+'.</p><h2 style="margin:.2rem 0">'+esc(item.title)+'</h2><p style="color:#586070">'+esc(item.subject)+'</p><div style="white-space:pre-wrap">'+esc(item.body)+'</div><p>Open the attached document to keep a copy.</p>',
+  html:'<p>Hello,</p><p><b>'+esc(item.authorName)+'</b> shared a research note with you on '+esc(SITE_NAME)+'.</p><h2 style="margin:.2rem 0">'+esc(item.title)+'</h2><p style="color:#586070">'+esc(item.subject)+'</p><div style="white-space:pre-wrap">'+esc(plainBody)+'</div><p>Open the attached document to keep a copy.</p>',
   attachments:[{name:filename,content:Buffer.from(doc,"utf8").toString("base64")}]
  });
+ if(!sent) throw new Error("Email is not set up on this server yet.");
+ return sent;
 }
 
 async function create(req,res,me,b){
@@ -93,11 +98,14 @@ async function create(req,res,me,b){
  const item={id:rid(8),type,subject,title,body:text,form,authorId:me.id,authorName:me.name,created:Date.now(),answers:[],acceptedAnswerId:null,emailed:0};
  let emailError="";
  if(type==="note"){
+  const wanted=(b.emailAll===true||b.emailAll==="true"||b.emailAll==="all") || String(b.emailRecipients||"").trim();
   const recipients=await resolveRecipients(me,b);
   if(recipients.length){
    if(limited("note"+me.id,10,36e5))return json(res,429,{error:"You can email notes to classmates up to 10 times an hour."});
    try{await sendNoteEmails(me,item,recipients);item.emailed=recipients.length}
    catch(e){emailError=String(e.message||e).slice(0,160);console.error("Note email failed:",emailError)}
+  } else if(wanted){
+   emailError="No registered student account matched that email address.";
   }
  }
  data.items.unshift(item);if(data.items.length>400)data.items.length=400;

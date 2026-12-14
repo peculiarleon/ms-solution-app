@@ -25,15 +25,68 @@ function ascii(value) {
     .replace(/[^\x20-\x7e\n]/g, "?");
 }
 
+function mathText(s) {
+  let t = String(s || "");
+  const frac = () => {
+    let prev;
+    do {
+      prev = t;
+      t = t.replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, "($1)/($2)");
+    } while (t !== prev);
+  };
+  frac();
+  t = t
+    .replace(/\\sqrt\s*\{([^{}]*)\}/g, "sqrt($1)")
+    .replace(/\\left|\\right/g, "")
+    .replace(/\\cdot|\\times/g, " x ")
+    .replace(/\\div/g, " / ")
+    .replace(/\\pm/g, "+/-")
+    .replace(/\\leq|\\le/g, "<=")
+    .replace(/\\geq|\\ge/g, ">=")
+    .replace(/\\neq|\\ne/g, "!=")
+    .replace(/\\approx/g, "~=")
+    .replace(/\\dots|\\ldots|\\cdots/g, "...")
+    .replace(/\\rightarrow|\\to/g, "->")
+    .replace(/\\langle/g, "<")
+    .replace(/\\rangle/g, ">")
+    .replace(/\\pi/g, "pi")
+    .replace(/\\theta/g, "theta")
+    .replace(/\\alpha/g, "alpha")
+    .replace(/\\beta/g, "beta")
+    .replace(/\\gamma/g, "gamma")
+    .replace(/\\Delta/g, "Delta")
+    .replace(/\\sum/g, "sum")
+    .replace(/\\infty/g, "infinity")
+    .replace(/\\text\s*\{([^{}]*)\}/g, "$1")
+    .replace(/\\mathrm\s*\{([^{}]*)\}/g, "$1")
+    .replace(/\^\{([^{}]*)\}/g, "^($1)")
+    .replace(/_\{([^{}]*)\}/g, "_($1)")
+    .replace(/\\([%$#&_{}])/g, "$1")
+    .replace(/\\([a-zA-Z]+)/g, "$1")
+    .replace(/[{}]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return t;
+}
+
 function plain(value) {
-  return ascii(value)
+  let s = ascii(value)
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-    .replace(/^\s*#{1,6}\s*/gm, "")
-    .replace(/[*_`~]/g, "")
+    .replace(/^\s*#{1,6}\s*/gm, "");
+  s = s.replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => "\n" + mathText(m) + "\n");
+  s = s.replace(/\$([^$\n]+?)\$/g, (_, m) => mathText(m));
+  s = s
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/__([^_]+)__/g, "$1")
+    .replace(/\*([^*\n]+)\*/g, "$1")
+    .replace(/_([^_\n]+)_/g, "$1")
+    .replace(/~~([^~]+)~~/g, "$1")
     .replace(/^\s*[-+]\s+/gm, "- ")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
+  return s;
 }
 
 function wrap(text, width) {
@@ -168,4 +221,4 @@ function filename(title) {
   return (name || "research-note") + ".pdf";
 }
 
-module.exports = { create, filename };
+module.exports = { create, filename, plain };

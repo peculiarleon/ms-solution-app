@@ -831,7 +831,7 @@
     api("POST", "/api/community", p).then(function (j) {
       if (btn) btn.disabled = false;
       var msg = p.type === "note" ? (j.emailed ? "Note shared and emailed to " + j.emailed + (j.emailed === 1 ? " classmate" : " classmates") : "Note shared") : "Question posted";
-      if (j.emailError) msg = "Note shared, but the email could not be sent";
+      if (j.emailError) msg = "Note shared, but email was not sent: " + j.emailError;
       toast(msg);
       if (typeof j.points === "number") { me.points = j.points; renderAuth(); }
       ["qSub", "qTitle", "qBody", "nSaved", "nSub", "nTitle", "nBody", "nRecip"].forEach(function (id) { var el = $(id); if (el) el.value = ""; });
