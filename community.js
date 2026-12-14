@@ -1,7 +1,7 @@
 /* Student community: questions and answers, shared research notes (optionally
    emailed to classmates as an HTML document), activity points, the leaderboard,
    and the teacher-only prize record. */
-const crypto=require("crypto"),auth=require("./auth.js"),mail=require("./mail.js"),quiz=require("./quiz.js"),SITE=require("./public/data/site.js");
+const crypto=require("crypto"),auth=require("./auth.js"),mail=require("./mail.js"),quiz=require("./quiz.js"),pdf=require("./pdf.js"),SITE=require("./public/data/site.js");
 
 const json=(res,s,o)=>{res.writeHead(s,{"Content-Type":"application/json","Cache-Control":"no-store"});res.end(JSON.stringify(o))};
 async function body(req){const pre=req.body;if(pre&&typeof pre==="object")return pre;if(typeof pre==="string"&&pre.trim())return JSON.parse(pre);let b="";for await(const c of req){b+=c;if(b.length>160000)throw 0}return JSON.parse(b||"{}")}
@@ -9,6 +9,8 @@ const rid=n=>crypto.randomBytes(n).toString("hex");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)&&e.length<=120;
 const POINTS=SITE.points,PRIZE=SITE.prize.amount,CURRENCY=SITE.prize.currency,PRIZE_LABEL=SITE.prize.label,SITE_NAME=SITE.brand+" - "+SITE.tag;
+const LEVELS=(SITE.levels||[]).slice().sort((a,b)=>b.min-a.min);
+function levelFor(points){const n=Number(points)||0;return LEVELS.find(l=>n>=Number(l.min))||{id:"rising",name:"Rising",min:0};}
 
 const RL=new Map();
 function limited(k,max,ms){const n=Date.now(),a=(RL.get(k)||[]).filter(t=>n-t<ms);a.push(n);RL.set(k,a);return a.length>max}
@@ -19,13 +21,19 @@ async function getRewards(){const d=await auth.read("rewards.json",{items:[]});r
 const saveRewards=d=>auth.store("rewards.json",d);
 
 function publicPost(x){
- return{id:x.id,type:x.type,subject:x.subject,title:x.title,body:x.body,authorId:x.authorId,authorName:x.authorName,created:x.created,emailed:x.emailed||0,acceptedAnswerId:x.acceptedAnswerId||null,
+ return{id:x.id,type:x.type,subject:x.subject,title:x.title,body:x.body,form:Number(x.form)||0,authorId:x.authorId,authorName:x.authorName,created:x.created,emailed:x.emailed||0,acceptedAnswerId:x.acceptedAnswerId||null,
   answers:(x.answers||[]).map(a=>({id:a.id,authorId:a.authorId,authorName:a.authorName,body:a.body,created:a.created,accepted:!!a.accepted}))};
+}
+
+function canSee(me,post){
+ if(auth.isTeacher(me))return true;
+ const mine=Number(me&&me.form)||0,theirs=Number(post&&post.form)||0;
+ return !mine||!theirs||mine===theirs;
 }
 
 async function students(){
  return (await auth.getUsers()).filter(u=>!auth.isTeacher(u))
-  .map(u=>({id:u.id,name:u.name,points:u.points|0}))
+  .map(u=>{const points=u.points|0,l=levelFor(points);return{id:u.id,name:u.name,form:Number(u.form)||0,points,level:{id:l.id,name:l.name,min:l.min}};})
   .sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
 }
 
@@ -80,7 +88,9 @@ async function create(req,res,me,b){
  if(!subject||!title||!text)return json(res,400,{error:"Please add a subject, a title and the explanation."});
  if(limited("post"+me.id,30,36e5))return json(res,429,{error:"You are posting too fast. Please take a short break."});
  const data=await getPosts();
- const item={id:rid(8),type,subject,title,body:text,authorId:me.id,authorName:me.name,created:Date.now(),answers:[],acceptedAnswerId:null,emailed:0};
+ let form=Number(me.form)||0;
+ if(!form){const requested=Number(b.form);if(SITE.forms.includes(requested)){await auth.setForm(me.id,requested);me.form=requested;form=requested;}}
+ const item={id:rid(8),type,subject,title,body:text,form,authorId:me.id,authorName:me.name,created:Date.now(),answers:[],acceptedAnswerId:null,emailed:0};
  let emailError="";
  if(type==="note"){
   const recipients=await resolveRecipients(me,b);
@@ -101,7 +111,7 @@ async function answer(req,res,me,b){
  if(!postId||!text)return json(res,400,{error:"Please write your answer."});
  if(limited("ans"+me.id,40,36e5))return json(res,429,{error:"You are answering too fast. Please slow down."});
  const data=await getPosts(),post=data.items.find(p=>p.id===postId);
- if(!post||post.type!=="question")return json(res,404,{error:"Question not found."});
+ if(!post||post.type!=="question"||!canSee(me,post))return json(res,404,{error:"Question not found."});
  if(post.authorId===me.id)return json(res,400,{error:"You cannot answer your own question."});
  post.answers=post.answers||[];
  if(post.answers.length>=50)return json(res,400,{error:"This question already has many answers."});
@@ -166,16 +176,29 @@ async function handle(req,res,url){
  let b={};if(m==="POST"){try{b=await body(req)}catch{json(res,400,{error:"Bad request"});return true}}
  const me=await auth.who(req);
  if(p==="/api/community"&&view==="quiz"){await quiz.handle(req,res,me,url,b,m);return true}
+ if(p==="/api/community"&&view==="pdf"){
+  if(!me)return json(res,401,{error:"Please log in first"}),true;
+  const data=await getPosts(),item=data.items.find(x=>x.id===String(u.searchParams.get("id")||""));
+  if(!item||item.type!=="note"||!canSee(me,item))return json(res,404,{error:"Note not found."}),true;
+  const buffer=pdf.create({title:item.title,subject:item.subject+(item.form?" - Form "+item.form:""),author:item.authorName,created:item.created,body:item.body});
+  res.writeHead(200,{"Content-Type":"application/pdf","Content-Disposition":'attachment; filename="'+pdf.filename(item.title)+'"',"Content-Length":buffer.length,"Cache-Control":"no-store"});
+  res.end(buffer);return true;
+ }
  if(p==="/api/leaderboard"||(p==="/api/community"&&view==="leaderboard")){if(!me)return json(res,401,{error:"Please log in first"}),true;json(res,200,await leaderboard(me));return true}
  if(p==="/api/reward"||(p==="/api/community"&&view==="reward")){if(!me)return json(res,401,{error:"Please log in first"}),true;await reward(req,res,me,b,m);return true}
  if(!me)return json(res,401,{error:"Please log in first"}),true;
  if(p==="/api/community"&&m==="GET"){
   const data=await getPosts(),type=u.searchParams.get("type"),subject=u.searchParams.get("subject");
-  let items=data.items.filter(x=>!type||x.type===type);
+  const teacher=auth.isTeacher(me),requested=Number(u.searchParams.get("form"))||0;
+  const scopeForm=teacher?(SITE.forms.includes(requested)?requested:0):(Number(me.form)||0);
+  let visible=data.items.filter(x=>canSee(me,x));
+  if(teacher&&scopeForm)visible=visible.filter(x=>!Number(x.form)||Number(x.form)===scopeForm);
+  let items=visible.filter(x=>!type||x.type===type);
   if(subject)items=items.filter(x=>x.subject===subject);
   items=items.slice().sort((a,c)=>c.created-a.created).slice(0,80).map(publicPost);
-  const list=await students(),stats={students:list.length,points:list.reduce((n,s)=>n+s.points,0),questions:data.items.filter(x=>x.type==="question").length,notes:data.items.filter(x=>x.type==="note").length};
-  json(res,200,{items,stats,points:me.points||0,teacher:auth.isTeacher(me),prize:PRIZE,scoring:POINTS});return true;
+  const list=(await students()).filter(s=>!scopeForm||!s.form||s.form===scopeForm);
+  const stats={students:list.length,points:list.reduce((n,s)=>n+s.points,0),questions:visible.filter(x=>x.type==="question").length,notes:visible.filter(x=>x.type==="note").length};
+  json(res,200,{items,stats,points:me.points||0,teacher,form:Number(me.form)||0,scopeForm,prize:PRIZE,scoring:POINTS,levels:LEVELS});return true;
  }
  if(p==="/api/community"&&m==="POST"){
   const action=String(b.action||"create");

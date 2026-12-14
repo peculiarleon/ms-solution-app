@@ -7,6 +7,7 @@ const { promisify } = require("util");
 const bcrypt = require("bcryptjs");
 const mail = require("./mail.js");
 const db = require("./db.js");
+const pdf = require("./pdf.js");
 
 const scrypt = promisify(crypto.scrypt);
 const DAY = 864e5, SAVE_DAYS = 7, SESSION_DAYS = 30;
@@ -427,6 +428,29 @@ async function handleInner(req, res, url) {
   if (pathname === "/api/saved") {
     const user = await who(req);
     if (!user) return json(res, 401, { error: "Please log in first" }), true;
+
+    if (method === "GET" && parsed.searchParams.get("format") === "pdf") {
+      const row = await db.one(
+        "SELECT id,title,meta,answer,saved_at FROM saved_work WHERE id = $1 AND user_id = $2 AND expires_at > now()",
+        [String(parsed.searchParams.get("id") || ""), user.id]
+      );
+      if (!row) return json(res, 404, { error: "Saved work not found" }), true;
+      const buffer = pdf.create({
+        title: row.title,
+        subject: row.meta,
+        author: user.name,
+        body: row.answer,
+        created: new Date(row.saved_at).getTime()
+      });
+      res.writeHead(200, {
+        "Content-Type": "application/pdf",
+        "Content-Disposition": 'attachment; filename="' + pdf.filename(row.title) + '"',
+        "Content-Length": buffer.length,
+        "Cache-Control": "no-store"
+      });
+      res.end(buffer);
+      return true;
+    }
 
     if (method === "GET") {
       await db.query("DELETE FROM saved_work WHERE expires_at <= now()");

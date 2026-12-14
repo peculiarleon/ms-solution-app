@@ -27,6 +27,21 @@
   }
   function pstr(n) { return "+" + n + " point" + (n === 1 ? "" : "s"); }
   function money(n) { return n + " " + (prizeLabel || prizeCurrency); }
+  var levelList = (S.levels && S.levels.length ? S.levels : [
+    { id: "gold", name: "Gold", min: 50 }, { id: "silver", name: "Silver", min: 25 },
+    { id: "bronze", name: "Bronze", min: 10 }, { id: "rising", name: "Rising", min: 0 }
+  ]).slice().sort(function (a, b) { return b.min - a.min; });
+  function levelFor(points) {
+    var n = Number(points) || 0;
+    for (var i = 0; i < levelList.length; i++) if (n >= levelList[i].min) return levelList[i];
+    return levelList[levelList.length - 1];
+  }
+  function levelHTML(points) { var l = levelFor(points); return '<span class="lvl ' + esc(l.id) + '">' + esc(l.name) + '</span>'; }
+  function nextLevel(points) {
+    var n = Number(points) || 0, up = levelList.slice().sort(function (a, b) { return a.min - b.min; });
+    for (var i = 0; i < up.length; i++) if (n < up[i].min) return up[i];
+    return null;
+  }
   function applyPrize() {
     [].forEach.call(document.querySelectorAll("[data-prize]"), function (e) { e.textContent = prizeAmount; });
     [].forEach.call(document.querySelectorAll("[data-prize-label]"), function (e) { e.textContent = prizeLabel; });
@@ -263,7 +278,7 @@
   $("totop").onclick = function () { scrollTo({ top: 0, behavior: rm ? "auto" : "smooth" }); };
 
   /* ---------- accounts, saved work ---------- */
-  var me = null, mode = "in", resetTok = "", pendingSave = false, savedItems = [], adlg = $("adlg"), sdlg = $("sdlg");
+  var me = null, mode = "in", resetTok = "", pendingSave = false, savedItems = [], savedPickerLoaded = false, savedPickerLoading = false, adlg = $("adlg"), sdlg = $("sdlg");
   function api(m, u, b) {
     return fetch(u, { method: m, headers: b ? { "Content-Type": "application/json" } : {}, body: b ? JSON.stringify(b) : undefined, credentials: "same-origin", cache: "no-store" })
       .catch(function () { throw new Error("Cannot reach the Favour Solutions server. Please check your connection."); })
@@ -299,7 +314,7 @@
   }
   function doLogout() {
     api("POST", "/api/logout", {}).catch(function () {}).then(function () {
-      me = null; commPosts = []; commStats = null; lbData = null; rewardData = null; lbError = ""; commLoaded = false; commTab = "quiz"; quizData = null; quizError = ""; quizLoading = false; quizStarting = false;
+      me = null; savedItems = []; savedPickerLoaded = false; savedPickerLoading = false; commPosts = []; commStats = null; lbData = null; rewardData = null; lbError = ""; commLoaded = false; commTab = "quiz"; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false;
       renderAuth(); renderCommunity(); toast("You have been logged out.");
     });
   }
@@ -307,7 +322,7 @@
   function renderAuth() {
     var a = $("authArea");
     if (me) {
-      a.innerHTML = '<div class="dd"><button class="ddb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Your account"><span class="avatar">' + esc(initials(me.name)) + '</span><span class="who">Hi, ' + esc(me.name.split(" ")[0]) + '</span><span class="pts">· ' + (me.points || 0) + " pts</span> " + CH + '</button><div class="ddm right"><button type="button" id="myCommunity">Community</button><button type="button" id="mySaved">My saved work</button><button type="button" id="logout">Log out</button></div></div>';
+      a.innerHTML = '<div class="dd"><button class="ddb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Your account"><span class="avatar">' + esc(initials(me.name)) + '</span><span class="who">Hi, ' + esc(me.name.split(" ")[0]) + '</span><span class="pts">· ' + levelHTML(me.points || 0) + ' · ' + (me.points || 0) + " pts</span> " + CH + '</button><div class="ddm right"><button type="button" id="myCommunity">Community</button><button type="button" id="mySaved">My saved work</button><button type="button" id="logout">Log out</button></div></div>';
       bindDD(a.querySelector(".ddb"));
       $("myCommunity").onclick = function () { closeDD(); go("community"); if (me) loadCommunity(); };
       $("mySaved").onclick = function () { closeDD(); openSaved(); };
@@ -361,7 +376,7 @@
       btn.disabled = false;
       if (mode === "forgot") return openAuth("in", "If that email is registered, we have sent a password reset link to it. Please check your inbox and your spam folder.");
       if (mode === "reset") { resetTok = ""; history.replaceState(null, "", location.pathname); return openAuth("in", "Your password has been changed. Please log in with your new password."); }
-      me = j.user; commTab = "quiz"; commLoaded = false; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; adlg.close(); renderAuth(); renderCommunity();
+      me = j.user; savedItems = []; savedPickerLoaded = false; commTab = "quiz"; commLoaded = false; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; adlg.close(); renderAuth(); renderCommunity();
       toast("Welcome, " + me.name.split(" ")[0] + ".");
       if (pendingSave) { pendingSave = false; saveCur(); }
       if ($("commBody")) loadCommunity();
@@ -373,6 +388,7 @@
     if (!cur) return;
     if (!me) { pendingSave = true; return openAuth("in", "Please log in to save your work. Saved work is kept for 7 days."); }
     api("POST", "/api/saved", cur).then(function () {
+      savedPickerLoaded = false;
       toast("Saved. It will stay in My saved work for 7 days.");
       var b = $("savebtn"); if (b) b.textContent = "★ Saved";
     }).catch(function (x) {
@@ -384,7 +400,7 @@
   function openSaved() {
     if (!me) return openAuth("in", "Please log in to see your saved work.");
     api("GET", "/api/saved").then(function (j) {
-      savedItems = j.items; listSaved();
+      savedItems = j.items; savedPickerLoaded = true; listSaved();
       if (!sdlg.open) sdlg.showModal();
     }).catch(function (x) {
       if (x.status === 401) { me = null; renderAuth(); openAuth("in", "Please log in to see your saved work."); }
@@ -394,17 +410,21 @@
   function listSaved() {
     $("slist").innerHTML = savedItems.length ? '<ul class="slist">' + savedItems.map(function (i) {
       var d = Math.max(1, Math.ceil((i.expires - Date.now()) / 864e5));
-      return '<li><div><strong>' + esc(i.title) + '</strong><span class="meta">' + esc(i.meta) + " · disappears in " + d + (d === 1 ? " day" : " days") + '</span></div><div class="row"><button class="btn sm" type="button" data-open="' + esc(i.id) + '">Open</button><button class="btn ghost sm" type="button" data-del="' + esc(i.id) + '">Remove</button></div></li>';
+      return '<li><div><strong>' + esc(i.title) + '</strong><span class="meta">' + esc(i.meta) + " · disappears in " + d + (d === 1 ? " day" : " days") + '</span></div><div class="row"><button class="btn sm" type="button" data-open="' + esc(i.id) + '">Open</button><button class="btn ghost sm" type="button" data-share="' + esc(i.id) + '">Share</button><a class="btn ghost sm" href="/api/saved?format=pdf&id=' + encodeURIComponent(i.id) + '">PDF</a><button class="btn ghost sm" type="button" data-del="' + esc(i.id) + '">Remove</button></div></li>';
     }).join("") + "</ul>" : '<p class="empty">Nothing saved yet. Open any topic and press “Save for later”. Saved work is kept for 7 days and then removed automatically.</p>';
   }
   $("slist").onclick = function (e) {
-    var o = e.target.closest("[data-open]"), d = e.target.closest("[data-del]");
+    var o = e.target.closest("[data-open]"), sh = e.target.closest("[data-share]"), d = e.target.closest("[data-del]");
     if (o) {
       var it = savedItems.filter(function (i) { return i.id === o.dataset.open; })[0];
       sdlg.close(); if (it) openSavedItem(it);
     }
+    if (sh) {
+      var share = savedItems.filter(function (i) { return i.id === sh.dataset.share; })[0];
+      if (share) shareSaved(share);
+    }
     if (d) api("DELETE", "/api/saved?id=" + encodeURIComponent(d.dataset.del)).then(function () {
-      savedItems = savedItems.filter(function (i) { return i.id !== d.dataset.del; }); listSaved();
+      savedItems = savedItems.filter(function (i) { return i.id !== d.dataset.del; }); savedPickerLoaded = false; listSaved();
     }).catch(function (x) { toast(x.message); });
   };
   function openSavedItem(it) {
@@ -418,15 +438,60 @@
     $("lbody").innerHTML = '<button class="back" id="bk" type="button">← Back</button><span class="pill">' + esc(it.meta) + "</span><h2>" + esc(it.title) + "</h2>" + SAVEBAR + '<div class="aibox plain"><div class="out" id="aiout">' + md(it.answer || "") + "</div></div>";
     math($("lbody")); show("results", false); show("lesson", true); $("bk").onclick = backTo; go("lesson");
   }
+  function shareSaved(it) {
+    sdlg.close();
+    commTab = "notes"; commSubject = "";
+    if (!savedPickerLoaded && !savedItems.some(function (i) { return i.id === it.id; })) savedItems = [it];
+    if (!commLoaded) {
+      loadCommunity().then(function () { prefillNote(it); });
+    } else {
+      renderCommunity(); prefillNote(it);
+    }
+    go("community");
+  }
+  function prefillNote(it) {
+    if (commTab !== "notes") return;
+    var subject = String(it.meta || "").split(" · ")[0], sel = $("nSub");
+    if (sel && subject) {
+      for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === subject) { sel.value = subject; break; }
+    }
+    if ($("nTitle")) $("nTitle").value = it.title || "";
+    if ($("nSaved")) $("nSaved").value = it.id;
+    var body = plainNote(it.answer || "").slice(0, 6000);
+    if ($("nBody")) $("nBody").value = body;
+    if ($("nFrom")) $("nFrom").textContent = body ? "Loaded from My saved work. Review the note before sharing." : "Loaded from My saved work. This item has no written answer yet, so add your notes below.";
+    var f = $("nBody"); if (f) f.focus({ preventScroll: true });
+  }
 
   /* ---------- community: daily quiz, questions, notes, points ---------- */
-  var commTab = "quiz", commPosts = [], commLoaded = false, commStats = null;
+  var commTab = "quiz", commSubject = "", commPosts = [], commLoaded = false, commStats = null;
   var lbData = null, rewardData = null, lbError = "";
   var quizData = null, quizLoading = false, quizError = "", quizStarting = false;
   function subjOpts() {
     var o = '<option value="">Choose a subject</option>';
     D.forEach(function (s) { o += '<option value="' + esc(s.name) + '">' + esc(s.name) + "</option>"; });
     return o;
+  }
+  function savedOptions() {
+    if (!savedItems.length) return '<option value="">No saved work yet</option>';
+    var o = '<option value="">Write a new note</option>';
+    savedItems.forEach(function (i) {
+      o += '<option value="' + esc(i.id) + '">' + esc(i.title) + ' · ' + esc(i.meta) + "</option>";
+    });
+    return o;
+  }
+  function loadSavedForNotes() {
+    if (!me || savedPickerLoading || savedPickerLoaded) return Promise.resolve();
+    savedPickerLoading = true;
+    return api("GET", "/api/saved").then(function (j) {
+      savedItems = j.items || [];
+      savedPickerLoaded = true;
+    }).catch(function (x) {
+      if (x.status === 401) { me = null; renderAuth(); }
+    }).then(function () {
+      savedPickerLoading = false;
+      if (commTab === "notes") renderCommunity();
+    });
   }
   function ago(t) {
     var m = Math.round((Date.now() - t) / 6e4);
@@ -438,15 +503,29 @@
     return d + (d === 1 ? " day ago" : " days ago");
   }
   function nlb(s) { return esc(s).replace(/\n/g, "<br>"); }
+  function plainNote(s) {
+    return String(s || "").replace(/\r/g, "")
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .replace(/^\s*#{1,6}\s*/gm, "")
+      .replace(/[*_`~]/g, "")
+      .replace(/^\s*[-+]\s+/gm, "- ")
+      .replace(/\n{3,}/g, "\n\n").trim();
+  }
   function cformQuestion() {
     return '<form class="card cform" id="qForm"><h3>Ask a question</h3><div class="crow"><label class="fld">Subject<select id="qSub">' + subjOpts() + '</select></label><label class="fld">Title<input id="qTitle" maxlength="160" placeholder="e.g. How do I solve simultaneous equations?"></label></div><label class="fld">Your question<textarea id="qBody" rows="3" maxlength="6000" placeholder="Explain what you have tried and where you are stuck."></textarea></label><p class="err" id="qErr"></p><button class="btn" type="submit">Post question · ' + pstr(pointsCfg.question) + "</button></form>";
   }
   function cformNote() {
-    return '<form class="card cform" id="nForm"><h3>Share a research note</h3><div class="crow"><label class="fld">Subject<select id="nSub">' + subjOpts() + '</select></label><label class="fld">Title<input id="nTitle" maxlength="160" placeholder="e.g. Photosynthesis summary"></label></div><label class="fld">Your notes<textarea id="nBody" rows="4" maxlength="6000" placeholder="Write the notes you want to share with your classmates."></textarea></label><label class="fld">Email classmates (optional)<input id="nRecip" placeholder="Their registered email addresses, separated by commas"></label><label class="chk2"><input type="checkbox" id="nAll"> Email every registered student</label><p class="meta2">Notes are emailed as a document and also appear here. Only registered students can receive them.</p><p class="err" id="nErr"></p><button class="btn" type="submit">Share note · ' + pstr(pointsCfg.note) + "</button></form>";
+    return '<form class="card cform" id="nForm"><h3>Share a research note</h3><label class="fld">Start from My saved work<select id="nSaved">' + savedOptions() + '</select></label><div class="crow"><label class="fld">Subject<select id="nSub">' + subjOpts() + '</select></label><label class="fld">Title<input id="nTitle" maxlength="160" placeholder="e.g. Photosynthesis summary"></label></div><label class="fld">Your notes<textarea id="nBody" rows="4" maxlength="6000" placeholder="Write the notes you want to share with your classmates."></textarea></label><label class="fld">Email classmates (optional)<input id="nRecip" placeholder="Their registered email addresses, separated by commas"></label><label class="chk2"><input type="checkbox" id="nAll"> Email every registered student</label><p class="meta2" id="nFrom"></p><p class="meta2">Notes are emailed as a document and can be downloaded as a PDF. Only students in your form see notes posted here.</p><p class="err" id="nErr"></p><button class="btn" type="submit">Share note · ' + pstr(pointsCfg.note) + "</button></form>";
+  }
+  function filterHTML() {
+    var o = '<option value="">All subjects</option>';
+    D.forEach(function (s) { o += '<option value="' + esc(s.name) + '"' + (commSubject === s.name ? " selected" : "") + '>' + esc(s.name) + "</option>"; });
+    return '<div class="cfilter"><label class="fld">Show subject<select id="cSubjectFilter">' + o + '</select></label><span class="meta2">' + (me.teacher ? "You can see every form." : me.form ? "Showing Form " + me.form + " conversations." : "Choose your form to see a smaller conversation group.") + '</span></div>';
   }
   function postHTML(p) {
     var mine = me && p.authorId === me.id;
-    var h = '<article class="card cpost"><div class="cphead"><span class="pill">' + esc(p.subject) + '</span><h3>' + esc(p.title) + '</h3><span class="meta2">' + esc(p.authorName) + " · " + ago(p.created) + (p.emailed ? " · emailed to " + p.emailed + (p.emailed === 1 ? " classmate" : " classmates") : "") + '</span></div><div class="cpbody">' + nlb(p.body) + "</div>";
+    var h = '<article class="card cpost"><div class="cphead"><div class="pills"><span class="pill">' + esc(p.subject) + '</span>' + (p.form ? '<span class="pill form">Form ' + p.form + '</span>' : "") + '</div><h3>' + esc(p.title) + '</h3><span class="meta2">' + esc(p.authorName) + " · " + ago(p.created) + (p.emailed ? " · emailed to " + p.emailed + (p.emailed === 1 ? " classmate" : " classmates") : "") + '</span></div><div class="cpbody">' + nlb(p.body) + "</div>";
     if (p.type === "question") {
       h += '<div class="canswers"><h4>' + (p.answers.length ? p.answers.length + (p.answers.length === 1 ? " answer" : " answers") : "No answers yet") + "</h4>";
       h += p.answers.map(function (a) {
@@ -454,13 +533,20 @@
       }).join("");
       if (!mine) h += '<form class="aform" data-answer="' + esc(p.id) + '"><textarea rows="2" maxlength="4000" placeholder="Write a helpful answer…"></textarea><button class="btn sm" type="submit">Answer · ' + pstr(pointsCfg.answer) + "</button></form>";
       h += "</div>";
+    } else {
+      h += '<div class="cpactions"><a class="btn ghost sm" href="/api/community?view=pdf&id=' + encodeURIComponent(p.id) + '">Download PDF</a></div>';
     }
     return h + "</article>";
   }
   function postsHTML(type) {
-    var items = commPosts.filter(function (p) { return p.type === type; });
-    if (!items.length) return '<div class="empty">' + (type === "question" ? "No questions yet. Be the first to ask." : "No notes yet. Share what you have researched.") + "</div>";
-    return '<div class="cposts">' + items.map(postHTML).join("") + "</div>";
+    var items = commPosts.filter(function (p) { return p.type === type && (!commSubject || p.subject === commSubject); });
+    if (!items.length) return '<div class="empty">' + (commSubject ? "No " + (type === "question" ? "questions" : "notes") + " under " + esc(commSubject) + " yet. Clear the subject filter to see everything." : type === "question" ? "No questions yet in your form. Be the first to ask." : "No notes yet in your form. Share what you have researched.") + "</div>";
+    if (commSubject) return '<div class="cposts">' + items.map(postHTML).join("") + "</div>";
+    var groups = {}, order = [];
+    items.forEach(function (p) { if (!groups[p.subject]) { groups[p.subject] = []; order.push(p.subject); } groups[p.subject].push(p); });
+    return order.map(function (subject) {
+      return '<details class="cgroup" open><summary><span>' + esc(subject) + '</span><small>' + groups[subject].length + (groups[subject].length === 1 ? " post" : " posts") + '</small></summary><div class="cposts">' + groups[subject].map(postHTML).join("") + "</div></details>";
+    }).join("");
   }
   function quizWeekHTML() {
     if (!quizData || !quizData.week) return "";
@@ -542,14 +628,32 @@
     if (lbError) {
       h += '<div class="fail"><p>' + esc(lbError) + '</p><p><button class="btn sm" type="button" id="lbRetry">Try again</button></p></div>';
     } else {
+      var myPoints = lbData.me && typeof lbData.me.points === "number" ? lbData.me.points : (me.points || 0);
+      var next = nextLevel(myPoints);
       h += '<p class="meta2">Points reward participation in questions, answers and shared notes. The weekly quiz prize is separate: score ' + (quizData && quizData.config ? quizData.config.pass : 80) + '% or more across the four quizzes.</p>';
+      h += '<div class="levelnow"><div>' + levelHTML(myPoints) + ' <strong>' + myPoints + ' pts</strong></div><span class="meta2">' + (next ? "Next: " + esc(next.name) + " at " + next.min + " pts" : "Top level reached") + '</span></div>';
+      h += '<p class="meta2 levelrule">' + levelList.slice().sort(function (a, b) { return a.min - b.min; }).map(function (l) { return esc(l.name) + " " + l.min + "+"; }).join(" · ") + '. Gold is the highest level.</p>';
       h += lbData.items.length ? '<ol class="lb">' + lbData.items.map(function (s, i) {
-        return "<li" + (s.id === me.id ? ' class="me"' : "") + '><span class="lbr">' + (i + 1) + '</span><span class="lbn">' + esc(s.name) + (s.id === me.id ? " (you)" : "") + "</span><strong>" + s.points + " pts</strong></li>";
+        return "<li" + (s.id === me.id ? ' class="me"' : "") + '><span class="lbr">' + (i + 1) + '</span><span class="lbn">' + esc(s.name) + (s.id === me.id ? " (you)" : "") + (s.form ? ' <small>Form ' + s.form + '</small>' : "") + "</span>" + levelHTML(s.points) + '<strong>' + s.points + " pts</strong></li>";
       }).join("") + "</ol>" : '<p class="meta2">No points yet. Ask a question or answer a classmate to start.</p>';
     }
     h += "</div>";
     if (!lbError && me.teacher) h += rewardHTML();
     return h;
+  }
+  function commDraft() {
+    var d = {};
+    ["qSub", "qTitle", "qBody", "nSaved", "nSub", "nTitle", "nBody", "nRecip"].forEach(function (id) { var el = $(id); if (el) d[id] = el.value; });
+    var all = $("nAll"); if (all) d.nAll = all.checked;
+    return d;
+  }
+  function restoreCommDraft(d) {
+    Object.keys(d).forEach(function (id) {
+      var el = $(id); if (!el) return;
+      if (id === "nAll") el.checked = d[id];
+      else if (id === "nSaved" && d[id] && !Array.prototype.some.call(el.options, function (o) { return o.value === d[id]; })) return;
+      else el.value = d[id];
+    });
   }
   function renderCommunity() {
     var box = $("commBody"); if (!box) return;
@@ -560,21 +664,25 @@
       return;
     }
     var tabs = [["quiz", "Daily quiz"], ["questions", "Questions"], ["notes", "Shared notes"], ["leaderboard", "Leaderboard"]];
-    var info = commStats ? commStats.students + " students · " + commStats.notes + " shared notes · " + commStats.points + " pts" : "";
+    var scope = me.teacher ? "All forms" : me.form ? "Form " + me.form + " only" : "All forms";
+    var info = commStats ? commStats.students + " students · " + commStats.notes + " shared notes · " + commStats.points + " pts · " + scope : "";
+    var draft = commDraft();
     var h = '<div class="ctabs">' + tabs.map(function (t) {
       return '<button type="button" data-ctab="' + t[0] + '" aria-selected="' + (commTab === t[0]) + '">' + t[1] + "</button>";
-    }).join("") + '<span class="ctmeta">' + esc(info) + '</span><span class="ctpoints">' + esc(me.name.split(" ")[0]) + " · " + (me.points || 0) + " pts" + (me.teacher ? " · Teacher" : "") + "</span></div>";
+    }).join("") + '<span class="ctmeta">' + esc(info) + '</span><span class="ctpoints">' + esc(me.name.split(" ")[0]) + " · " + levelHTML(me.points || 0) + " · " + (me.points || 0) + " pts" + (me.teacher ? " · Teacher" : "") + "</span></div>";
     if (commTab === "quiz") h += quizHTML();
-    else if (commTab === "questions") h += cformQuestion() + postsHTML("question");
-    else if (commTab === "notes") h += cformNote() + postsHTML("note");
+    else if (commTab === "questions") h += cformQuestion() + filterHTML() + postsHTML("question");
+    else if (commTab === "notes") h += cformNote() + filterHTML() + postsHTML("note");
     else h += leaderboardHTML();
-    box.innerHTML = h; bindCommunity();
+    box.innerHTML = h; bindCommunity(); restoreCommDraft(draft);
   }
   function bindCommunity() {
     var box = $("commBody"); if (!box) return;
     [].forEach.call(box.querySelectorAll("[data-ctab]"), function (b) {
       b.onclick = function () {
-        commTab = b.getAttribute("data-ctab");
+        var nextTab = b.getAttribute("data-ctab");
+        if (nextTab !== commTab) commSubject = "";
+        commTab = nextTab;
         if (commTab === "leaderboard") {
           if (!lbData) { lbData = null; lbError = ""; loadLeaderboard(); return; }
           renderCommunity();
@@ -584,6 +692,7 @@
         } else {
           if (!commLoaded) { loadCommunity(); return; }
           renderCommunity();
+          if (commTab === "notes") loadSavedForNotes();
         }
       };
     });
@@ -592,7 +701,7 @@
     var qs = $("quizSaved");
     if (qs) qs.onclick = function () { openSaved(); };
     var qn = $("quizNotes");
-    if (qn) qn.onclick = function () { commTab = "notes"; if (!commLoaded) loadCommunity(); else renderCommunity(); };
+    if (qn) qn.onclick = function () { commTab = "notes"; if (!commLoaded) loadCommunity(); else { renderCommunity(); loadSavedForNotes(); } };
     var qr = $("quizRetry");
     if (qr) qr.onclick = function () { quizData = null; quizError = ""; renderCommunity(); loadQuiz(); };
     var start = $("quizStart");
@@ -637,6 +746,13 @@
         }).catch(function (x) { b.disabled = false; toast(x.message); });
       };
     });
+    var sf = $("cSubjectFilter");
+    if (sf) sf.onchange = function () { commSubject = sf.value; renderCommunity(); };
+    var nSaved = $("nSaved");
+    if (nSaved) nSaved.onchange = function () {
+      var picked = savedItems.filter(function (i) { return i.id === nSaved.value; })[0];
+      if (picked) prefillNote(picked);
+    };
     var qform = $("qForm");
     if (qform) qform.onsubmit = function (e) {
       e.preventDefault();
@@ -683,6 +799,9 @@
       if (j.emailError) msg = "Note shared, but the email could not be sent";
       toast(msg);
       if (typeof j.points === "number") { me.points = j.points; renderAuth(); }
+      ["qSub", "qTitle", "qBody", "nSaved", "nSub", "nTitle", "nBody", "nRecip"].forEach(function (id) { var el = $(id); if (el) el.value = ""; });
+      if ($("nAll")) $("nAll").checked = false;
+      if ($("nFrom")) $("nFrom").textContent = "";
       commTab = p.type === "note" ? "notes" : "questions";
       return loadCommunity();
     }).catch(function (x) { if (btn) btn.disabled = false; errEl.textContent = x.message; });
@@ -711,10 +830,12 @@
       commStats = j.stats || null;
       if (typeof j.points === "number") me.points = j.points;
       if (typeof j.teacher === "boolean") me.teacher = j.teacher;
+      if (typeof j.form === "number" && j.form) me.form = j.form;
       if (typeof j.prize === "number") { prizeAmount = j.prize; applyPrize(); }
       if (j.scoring) pointsCfg = Object.assign({}, pointsCfg, j.scoring);
       commLoaded = true; renderAuth(); renderCommunity();
       if (commTab === "quiz" && !quizData && !quizLoading) loadQuiz();
+      if (commTab === "notes" && !savedPickerLoaded) return loadSavedForNotes();
     }).catch(function (x) {
       if (x.status === 401) { me = null; renderAuth(); renderCommunity(); }
       else { toast(x.message); renderCommunity(); }

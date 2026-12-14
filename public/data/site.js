@@ -12,6 +12,12 @@
     forms: [1, 2, 3, 4],
     prize: { amount: 50, currency: "ZMW", label: "kwacha" },
     points: { question: 1, answer: 2, accepted: 5, note: 3 },
+    levels: [
+      { id: "gold", name: "Gold", min: 50 },
+      { id: "silver", name: "Silver", min: 25 },
+      { id: "bronze", name: "Bronze", min: 10 },
+      { id: "rising", name: "Rising", min: 0 }
+    ],
     quiz: {
       subjects: [
         { id: "math", name: "Mathematics", source: "math" },

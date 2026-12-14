@@ -21,6 +21,7 @@ tools/generate-lessons.js  writes a draft lesson for every topic that has none:
 Drafts show a "Draft lesson" label until a teacher approves them (remove "draft":true).
 Older versions: _previous-version and _original-backup.
 gemini.js               the only file that talks to Google Gemini (used by server.js and the generator)
+pdf.js                  builds the PDF downloads for saved work and shared notes (no extra dependency)
 tools/test-gemini.js      checks your key and model and prints the exact problem:  node tools/test-gemini.js
 Maths in AI answers and lessons is typeset with KaTeX, bundled in public/vendor/katex so it works offline.
 The server (server.js) answers the website and /api routes locally; the api/ folder runs the same logic on Vercel.
@@ -41,6 +42,7 @@ ACCOUNTS, SESSIONS AND SAVED WORK
 - Set JWT_SECRET to a long random value and use the same value in every environment. Without JWT_SECRET the server falls back to AUTH_SECRET; if neither is set, it creates one random session secret in PostgreSQL app_meta and reuses it across instances and deployments.
 - Set PUBLIC_URL to the real https web address when the site is online. The cookie becomes Secure automatically on Vercel, HTTPS requests and https PUBLIC_URL.
 - "Save for later" keeps a topic or AI explanation for 7 days, then it is removed automatically.
+- My saved work can be downloaded as a PDF, or shared: Share opens Shared notes with the saved title, subject and answer already filled in so the student can review and post it.
 - Forgot password: the person enters their email and receives a link (valid 1 hour, works once) to choose a new password. This needs Brevo email settings in .env (BREVO_API_KEY, MAIL_FROM). See EMAIL SETUP below. If email is not set up, the reset link is printed in the terminal instead (good for testing on your own computer).
 
 DAILY QUIZZES, POINTS AND THE WEEKLY PRIZE
@@ -51,11 +53,15 @@ DAILY QUIZZES, POINTS AND THE WEEKLY PRIZE
 - The student's form is chosen when they sign up, or on their first quiz for an older account. It is saved so the AI keeps the questions at the right level.
 - Questions are personalised per student but follow the same subject, form and fairness rules. Correct answers are never sent to the browser before submission; the server marks the quiz and returns explanations afterwards.
 - Logged-in students can also ask questions, answer classmates and share research notes. Posts are only visible to logged-in students.
+- Conversations are separated by form. A student sees posts from their own form plus older posts that have no form; the teacher sees every form. New posts store the author's form, so one form's questions and notes do not appear to another form.
+- Questions and notes can be filtered by subject, or left grouped under collapsible subject headings.
+- Every shared note has a Download PDF link. Saved work has its own PDF link in My saved work.
 - Sharing a note by email sends it to the registered addresses the student enters (or to every registered student) as an attached HTML document. Replies go to the student's own login email. Only registered students can be recipients.
 - The leaderboard shows the top students by points. Points are earned for questions, answers, accepted answers, notes and quiz answers.
+- Points levels are Gold (50+), Silver (25+), Bronze (10+) and Rising (under 10). The level is shown beside the student's points and on the leaderboard.
 - The teacher is the account registered with TEACHER_EMAIL (default peculiarleonard@gmail.com). Set TEACHER_EMAIL in .env or Vercel to use another address.
 - Quiz attempts, community posts and prize records are kept in PostgreSQL (kv_store).
-- Site settings live in public/data/site.js: brand, syllabus, forms, prize amount/currency/label, points for asking, answering, accepted answers and notes, and the quiz subjects/questions/weight/pass mark/points per correct answer. The page and the server both read this file, so change the values there once.
+- Site settings live in public/data/site.js: brand, syllabus, forms, prize amount/currency/label, points for asking, answering, accepted answers and notes, point levels (Gold/Silver/Bronze/Rising thresholds), and the quiz subjects/questions/weight/pass mark/points per correct answer. The page and the server both read this file, so change the values there once.
 
 DATABASE AND LOGIN PERSISTENCE (required online)
 - The site now requires PostgreSQL. Set DATABASE_URL_POOLED (preferred on Vercel) or DATABASE_URL or POSTGRES_URL. The pool uses SSL with rejectUnauthorized: false in production.
