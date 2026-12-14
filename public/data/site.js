@@ -24,7 +24,6 @@
         { id: "chem", name: "Chemistry", source: "chem" },
         { id: "phys", name: "Physics", source: "phys" },
         { id: "bio", name: "Biology", source: "bio" },
-        { id: "accounts", name: "Principles of Accounts", source: "comm", filter: "accounts" },
         { id: "eng", name: "English", source: "eng" }
       ],
       questions: 10,
