@@ -1,12 +1,12 @@
 FAVOUR SOLUTIONS - ATGSS2026
 Easiest: put your key in the .env file (GEMINI_API_KEY=...), then run:  node server.js
 Keep .env private. Do not share it or the zip that contains it. Share .env.example instead.
-Or set it in the terminal (Node 18+):
+Or set it in the terminal (Node 20+):
     Linux/Mac:           GEMINI_API_KEY=your_key node server.js
     Windows PowerShell:  $env:GEMINI_API_KEY="your_key"; node server.js
     Windows CMD:         set GEMINI_API_KEY=your_key && node server.js
 then open http://localhost:3000
-Optional settings: GEMINI_MODEL (default gemini-3.8-flash; e.g. gemini-4-argon or gemini-4-carbon), GEMINI_THINKING (low, medium or high).
+Optional settings: GEMINI_MODEL (default gemini-3.5-flash-lite), GEMINI_THINKING (low, medium or high).
 Get a free key at https://aistudio.google.com/apikey
 Without a key the site still works (search, browse, written lessons). Only the AI explanations need the key.
 
@@ -29,18 +29,19 @@ GEMINI_THINKING defaults to high (set low, medium or off in .env if needed). If 
 RELIABILITY
 If the first Gemini model runs out of its free quota or fails, the server tries the next one automatically and
 skips models that are out of quota for a while. Settings (in .env): GEMINI_MODEL=first choice,
-GEMINI_FALLBACK_MODELS=comma list (default gemini-4-hydrogen,gemini-3.5-flash-lite,gemini-3.1-flash-lite).
+GEMINI_FALLBACK_MODELS=comma list (default gemini-3.1-flash-lite,gemini-4-hydrogen,gemini-3.8-flash).
 Free keys have small daily limits. For many learners, turn on billing in Google AI Studio, or write lessons ahead of time
 with tools/generate-lessons.js so learners rarely need a live AI request.
 
-ACCOUNTS AND SAVED WORK
-- People sign up and log in on the site. Accounts, saved work and reset links are kept in the storage/ folder (created automatically; keep it private and back it up).
-- Passwords are stored scrambled (scrypt), never as plain text.
+ACCOUNTS, SESSIONS AND SAVED WORK
+- People sign up and log in on the site. Accounts, password-reset tokens, saved work, quiz data and community data are stored in PostgreSQL.
+- Passwords are hashed with bcrypt (12 rounds by default). Existing scrypt hashes are still accepted once and are upgraded to bcrypt on the next successful login.
+- Emails are trimmed and lowercased during signup, login and password reset, and the database has a case-insensitive unique email index.
+- Login sessions are stateless HS256 JWTs in an HttpOnly, SameSite=Lax cookie. Every /api invocation checks the signed token and the user row, so sessions survive Vercel cold starts and different serverless instances.
+- Set JWT_SECRET to a long random value and use the same value in every environment. Without JWT_SECRET the server falls back to AUTH_SECRET; in production it refuses to create sessions without either secret.
+- Set PUBLIC_URL to the real https web address when the site is online. The cookie becomes Secure automatically on Vercel, HTTPS requests and https PUBLIC_URL.
 - "Save for later" keeps a topic or AI explanation for 7 days, then it is removed automatically.
-- Forgot password: the person enters their email and receives a link (valid 1 hour, works once) to choose a new password.
-  This needs Brevo email settings in .env (BREVO_API_KEY, MAIL_FROM). See EMAIL SETUP below.
-  If email is not set up, the reset link is printed in the terminal instead (good for testing on your own computer).
-- Set PUBLIC_URL to the real web address when the site is online (use https), so reset links and secure cookies point to the right place.
+- Forgot password: the person enters their email and receives a link (valid 1 hour, works once) to choose a new password. This needs Brevo email settings in .env (BREVO_API_KEY, MAIL_FROM). See EMAIL SETUP below. If email is not set up, the reset link is printed in the terminal instead (good for testing on your own computer).
 
 DAILY QUIZZES, POINTS AND THE WEEKLY PRIZE
 - Logged-in students get one AI-generated quiz each Monday to Thursday. Each quiz has 10 curriculum-based multiple-choice questions for the student's form.
@@ -53,20 +54,16 @@ DAILY QUIZZES, POINTS AND THE WEEKLY PRIZE
 - Sharing a note by email sends it to the registered addresses the student enters (or to every registered student) as an attached HTML document. Replies go to the student's own login email. Only registered students can be recipients.
 - The leaderboard shows the top students by points. Points are earned for questions, answers, accepted answers, notes and quiz answers.
 - The teacher is the account registered with TEACHER_EMAIL (default peculiarleonard@gmail.com). Set TEACHER_EMAIL in .env or Vercel to use another address.
-- Quiz attempts, community posts and prize records are kept in Supabase when configured, otherwise in storage/quiz.json, storage/community.json and storage/rewards.json.
+- Quiz attempts, community posts and prize records are kept in PostgreSQL (kv_store).
 - Site settings live in public/data/site.js: brand, syllabus, forms, prize amount/currency/label, points for asking, answering, accepted answers and notes, and the quiz subjects/questions/weight/pass mark/points per correct answer. The page and the server both read this file, so change the values there once.
 
-KEEPING LOGINS AFTER A RESTART (important when the site is online)
-- On hosts such as Render the storage/ folder is wiped on every restart or deploy, so accounts and saved work would disappear (you log in, then later you are told the account does not exist).
-- To fix this, the site can keep its data in Supabase (free) instead. Create a project at https://supabase.com, then in its SQL editor run:
-    create table if not exists kv_store (
-      key text primary key,
-      value jsonb,
-      updated_at timestamptz default now()
-    );
-  Then set SUPABASE_URL and SUPABASE_SERVICE_KEY in .env (Project Settings > API). On a host, add them as environment variables, not in the repo.
-- When those two are set the site loads and saves accounts, resets and saved work in Supabase, so logins survive restarts. Without them it still works but only until the server restarts.
-- Logins use a signed session cookie (not a shared sessions file), so saving work keeps working even when each /api endpoint runs as a separate serverless function on Vercel. Set AUTH_SECRET to any long random string in your environment variables; it must be the same for every function. If it is not set, the Supabase service key (or Gemini key) is used to sign the cookie.
+DATABASE AND LOGIN PERSISTENCE (required online)
+- The site now requires PostgreSQL. Set DATABASE_URL_POOLED (preferred on Vercel) or DATABASE_URL or POSTGRES_URL. The pool uses SSL with rejectUnauthorized: false in production.
+- Tables are created automatically on first use: users, password_resets, saved_work, kv_store and app_meta. The unique email index is case-insensitive.
+- On a fresh database, the server imports accounts from storage/users.json when that file is present. If SUPABASE_URL and SUPABASE_SERVICE_KEY are still configured, it also imports the legacy Supabase users and saved work once. For an existing production site, keep those two Supabase values set for the first PostgreSQL deploy, confirm the accounts appear, then remove them.
+- Set JWT_SECRET to any long random string and keep it identical across every Vercel environment/function. Sessions are signed JWTs checked against the users table, so a serverless instance does not need a shared sessions file.
+- If the database is unreachable, login returns a 500 server error instead of pretending the password was wrong. Account and session lookups fail closed.
+- Existing local storage/ files are no longer used for new data after the PostgreSQL migration.
 
 EMAIL SETUP (so the password-reset email arrives)
 The site sends reset emails through the Brevo HTTPS API (Gmail SMTP is often blocked on hosts like Render):
@@ -79,15 +76,14 @@ The site sends reset emails through the Brevo HTTPS API (Gmail SMTP is often blo
 Reset emails from a new sender can land in Spam at first; marking one "Not spam" fixes that.
 
 DEPLOY ON VERCEL (serverless)
-- The site is ready for Vercel: public/ holds the website, the api/ folder runs the same server code (one function per /api endpoint).
-- Vercel has no permanent disk, so Supabase (see KEEPING LOGINS AFTER A RESTART) is required or logins will vanish. Set these in Vercel: Project > Settings > Environment Variables:
-    GEMINI_API_KEY, PUBLIC_URL=https://your-app.vercel.app,
-    AUTH_SECRET=any long random string,
-    SUPABASE_URL, SUPABASE_SERVICE_KEY,
+- The site is ready for Vercel: public/ holds the website, the api/ folder runs the same server code (one function per /api endpoint). npm install installs pg and bcryptjs.
+- Vercel has no permanent disk, so PostgreSQL is required. Set these in Vercel: Project > Settings > Environment Variables:
+    DATABASE_URL_POOLED (or DATABASE_URL / POSTGRES_URL), JWT_SECRET=any long random string,
+    GEMINI_API_KEY, GEMINI_MODEL=gemini-3.5-flash-lite, PUBLIC_URL=https://your-app.vercel.app,
     TEACHER_EMAIL=peculiarleonard@gmail.com  (the account that can award the prize),
     BREVO_API_KEY  (for reset and note emails; the sender defaults to peculiarleonard@gmail.com)
-- Deploy: push this repo to GitHub, then on https://vercel.com import the repo. Framework preset: Other. Leave Build Command empty. Vercel serves public/ and the functions in api/ automatically.
+- Deploy: push this repo to GitHub, then on https://vercel.com import the repo. Framework preset: Other. Leave Build Command empty. Vercel runs npm install and serves public/ and the functions in api/ automatically.
 - Do NOT put secrets in the repo or .env on Vercel; use the Environment Variables screen. .env is ignored by Vercel.
-- For a clean production start, keep the Supabase kv_store table empty and do not run the app locally against it with an old storage/users.json, so no test accounts are seeded.
+- For a clean production start, use a fresh PostgreSQL database and do not copy old test accounts into it.
 - The AI request may take a while; vercel.json sets maxDuration 60s for the function (Hobby plan maximum). If your plan caps lower, lower it to match.
-- After deploying, open the site, register an account, redeploy (or wait), then log in again to confirm the account persists.
+- After deploying, open the site, register an account, redeploy, then log in again to confirm the account persists across serverless instances.

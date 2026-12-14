@@ -151,7 +151,7 @@ async function teacherWeek() {
   if (!wi.final) key = dateForDay(wi.key, -7);
   const w = weekFromKey(key);
 
-  const students = Object.values(auth.getUsers()).filter(u => !auth.isTeacher(u));
+  const students = (await auth.getUsers()).filter(u => !auth.isTeacher(u));
   const qualifiers = [];
   for (const u of students) {
     const s = summary(d, u.id, w);
@@ -166,7 +166,7 @@ async function qualifier(studentId, weekKey) {
   const w = weekFromKey(weekKey);
   if (!w.final && w.key !== weekInfo().key) return null;
   const d = await getData(), s = summary(d, String(studentId), w);
-  const u = auth.userById(String(studentId));
+  const u = await auth.userById(String(studentId));
   if (!u || auth.isTeacher(u) || !s.final || s.completed !== Q.days || s.percent < PASS) return null;
   return { studentId: u.id, name: u.name, form: u.form || 0, percent: s.percent, score: s.score, total: s.possible, weekKey: w.key };
 }
@@ -256,8 +256,8 @@ async function start(req, res, me, b) {
   let form = Number(me.form) || 0;
   if (!form) form = Number(b.form) || 0;
   if (!FORMS.includes(form)) return json(res, 400, { error: "Please choose your form before starting.", needsForm: true });
-  const user = auth.userById(me.id);
-  if (user && !user.form) { user.form = form; await auth.store("users.json", auth.getUsers()); me.form = form; }
+  const user = await auth.userById(me.id);
+  if (user && !user.form) { await auth.setForm(me.id, form); me.form = form; }
 
   const list = topicsFor(wi.subject, form);
   if (!list.length) return json(res, 400, { error: "No syllabus topics were found for that subject and form." });

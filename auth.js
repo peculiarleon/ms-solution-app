@@ -1,157 +1,483 @@
-/* Accounts, password reset by email, and saved work (kept 7 days).
-   Persists to Supabase REST API when SUPABASE_URL + SUPABASE_SERVICE_KEY are set (survives Render restarts),
-   otherwise falls back to the local storage/ folder. */
-const fs=require("fs"),os=require("os"),path=require("path"),crypto=require("crypto"),{promisify}=require("util"),mail=require("./mail.js");
-const scrypt=promisify(crypto.scrypt);
-const DIR=process.env.VERCEL?path.join(os.tmpdir(),"ms-storage"):path.join(__dirname,"storage");try{fs.mkdirSync(DIR,{recursive:true})}catch{}
-const load=(n,d)=>{try{return JSON.parse(fs.readFileSync(path.join(DIR,n),"utf8"))}catch{return d}};
-const storeLocal=(n,o)=>{try{const f=path.join(DIR,n);fs.writeFileSync(f+".tmp",JSON.stringify(o));fs.renameSync(f+".tmp",f)}catch{}};
+/* Accounts, password reset by email, saved work and stateless login sessions.
+   Users, password-reset tokens and saved lessons are stored in PostgreSQL.
+   The session cookie is a signed HS256 JWT checked against the user row on
+   every request, so every Vercel invocation can validate it independently. */
+const crypto = require("crypto");
+const { promisify } = require("util");
+const bcrypt = require("bcryptjs");
+const mail = require("./mail.js");
+const db = require("./db.js");
 
-let users=load("users.json",{}),resets=load("resets.json",{}),saved=load("saved.json",{});
-const DAY=864e5,SAVE_DAYS=7,SESSION_DAYS=30,sha=s=>crypto.createHash("sha256").update(s).digest("hex"),rid=n=>crypto.randomBytes(n).toString("hex");
+const scrypt = promisify(crypto.scrypt);
+const DAY = 864e5, SAVE_DAYS = 7, SESSION_DAYS = 30;
+const BCRYPT_ROUNDS = Math.max(10, Math.min(14, Number(process.env.BCRYPT_ROUNDS) || 12));
+const DUMMY_HASH = bcrypt.hashSync("favour-solutions-invalid-password", 10);
+const sha = value => crypto.createHash("sha256").update(String(value)).digest("hex");
+const rid = n => crypto.randomBytes(n).toString("hex");
+const normalizeEmail = value => String(value || "").trim().toLowerCase();
+const okEmail = value => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value) && value.length <= 120;
 
-/* Login sessions are signed, self-contained tokens. Every serverless function can
-   verify a login by itself, without reading a sessions file shared between them. */
-const SECRET=String(process.env.AUTH_SECRET||process.env.SUPABASE_SERVICE_KEY||process.env.GEMINI_API_KEY||"favour-solutions-local-secret");
-const sign=s=>crypto.createHmac("sha256",SECRET).update(s).digest("hex");
-function makeToken(u){const data=[u.id,Date.now()+SESSION_DAYS*DAY,u.sv||0].join(".");return data+"."+sign(data)}
-function readToken(t){
- const p=String(t||"").split(".");if(p.length!==4)return null;
- const want=sign(p[0]+"."+p[1]+"."+p[2]);
- if(p[3].length!==want.length||!crypto.timingSafeEqual(Buffer.from(p[3]),Buffer.from(want)))return null;
- if(!/^\d+$/.test(p[1])||Number(p[1])<Date.now())return null;
- return{uid:p[0],sv:Number(p[2])};
+const production =
+  process.env.NODE_ENV === "production" ||
+  Boolean(process.env.VERCEL) ||
+  /^https:/i.test(process.env.PUBLIC_URL || "");
+
+function jwtSecret() {
+  const secret = String(process.env.JWT_SECRET || process.env.AUTH_SECRET || "").trim();
+  if (secret) return Buffer.from(secret, "utf8");
+  if (production) throw new Error("Authentication is not configured. Set JWT_SECRET in the environment.");
+  return Buffer.from("favour-solutions-local-development-secret-change-me", "utf8");
 }
 
-/* Cloud persistence via Supabase REST API (no npm packages required) */
-const sbUrl=()=>String(process.env.SUPABASE_URL||"").trim().replace(/\/$/,"");
-const sbKey=()=>String(process.env.SUPABASE_SERVICE_KEY||"").trim();
-const useCloud=()=>Boolean(sbUrl()&&sbKey());
-const sbHeaders=()=>({"apikey":sbKey(),"Authorization":"Bearer "+sbKey(),"Content-Type":"application/json","Prefer":"resolution=merge-duplicates"});
+const b64 = value => Buffer.from(value).toString("base64url");
+const fromB64 = value => Buffer.from(value, "base64url").toString("utf8");
 
-let syncQueue=Promise.resolve(),cloudLoaded=false,cloudLoading=null,lastLoad=0;
-function store(name,obj){
- storeLocal(name,obj);
- if(!useCloud()||!cloudLoaded)return Promise.resolve();
- const key=name.replace(/\.json$/,""),payload=JSON.stringify({key,value:obj,updated_at:new Date().toISOString()});
- syncQueue=syncQueue.then(()=>fetch(sbUrl()+"/rest/v1/kv_store?on_conflict=key",{method:"POST",headers:sbHeaders(),body:payload})
-  .then(async r=>{if(!r.ok)console.error("Supabase save failed ("+key+"):",r.status,await r.text())})
-  .catch(e=>console.error("Supabase network error ("+key+"):",e.message)));
- return syncQueue;
+function signJWT(payload) {
+  const header = b64(JSON.stringify({ alg: "HS256", typ: "JWT" }));
+  const body = b64(JSON.stringify(payload));
+  const signature = crypto.createHmac("sha256", jwtSecret()).update(header + "." + body).digest("base64url");
+  return header + "." + body + "." + signature;
 }
-async function ensureLoaded(){
- if(!useCloud())return;
- if(cloudLoaded&&Date.now()-lastLoad<10000)return;
- if(cloudLoading){await cloudLoading;return}
- cloudLoading=(async()=>{
-  try{
-   const r=await fetch(sbUrl()+"/rest/v1/kv_store?select=key,value",{headers:sbHeaders()});
-   if(!r.ok)throw new Error("HTTP "+r.status+" "+(await r.text()));
-   const rows=await r.json(),map={};
-   for(const row of rows)if(row&&row.key)map[row.key]=row.value||{};
-   cloudLoaded=true;lastLoad=Date.now();
-   if(map.users)users=map.users;else if(Object.keys(users).length)store("users.json",users);
-   if(map.resets)resets=map.resets;
-   if(map.saved)saved=map.saved;
-   console.log("Loaded persistent auth store from Supabase ("+Object.keys(users).length+" users)");
-  }catch(e){console.error("Could not load Supabase store:",e.message)}
-  finally{cloudLoading=null}
- })();
- await cloudLoading;
-}
-ensureLoaded();
 
-/* Shared access for the community/rewards modules. */
-async function read(name,dflt){
- const key=String(name).replace(/\.json$/,"");
- if(useCloud()){
-  try{
-   const r=await fetch(sbUrl()+"/rest/v1/kv_store?select=value&key=eq."+encodeURIComponent(key),{headers:sbHeaders()});
-   if(r.ok){const rows=await r.json();if(rows.length&&rows[0].value!=null)return rows[0].value}
-  }catch(e){console.error("Supabase read error ("+key+"):",e.message)}
- }
- return load(key+".json",dflt);
-}
-const teacherEmail=()=>String(process.env.TEACHER_EMAIL||"peculiarleonard@gmail.com").trim().toLowerCase();
-function isTeacher(u){return Boolean(u&&u.email&&String(u.email).toLowerCase()===teacherEmail())}
-function getUsers(){return users}
-function userById(id){return Object.values(users).find(u=>u.id===id)||null}
-async function award(id,n){const u=userById(id);if(!u)return null;u.points=Math.max(0,(u.points|0)+n);await store("users.json",users);return u.points}
-
-const hits=new Map();function limit(k,max,ms){const n=Date.now(),a=(hits.get(k)||[]).filter(t=>n-t<ms);a.push(n);hits.set(k,a);return a.length>max}
-function purge(){const n=Date.now();let c=false;
- for(const k in resets)if(resets[k].exp<n){delete resets[k];c=true}
- for(const u in saved){const k=saved[u].filter(i=>i.expires>n);if(k.length!==saved[u].length){saved[u]=k;c=true}if(!k.length){delete saved[u];c=true}}
- if(c){store("resets.json",resets);store("saved.json",saved)}}
-purge();setInterval(purge,36e5).unref();
-const json=(res,s,o,h)=>{res.writeHead(s,Object.assign({"Content-Type":"application/json","Cache-Control":"no-store"},h||{}));res.end(JSON.stringify(o))};
-async function body(req){const pre=req.body;if(pre&&typeof pre==="object")return pre;if(typeof pre==="string"&&pre.trim())return JSON.parse(pre);let b="";for await(const c of req){b+=c;if(b.length>60000)throw 0}return JSON.parse(b||"{}")}
-const cookie=req=>((req.headers.cookie||"").match(/(?:^|;\s*)fs_session=([A-Za-z0-9._-]+)/)||[])[1];
-const secure=()=>/^https:/.test(process.env.PUBLIC_URL||"")?"; Secure":"";
-const setC=t=>({"Set-Cookie":"fs_session="+(t||"")+"; HttpOnly; SameSite=Lax; Path=/; Max-Age="+(t?SESSION_DAYS*86400:0)+secure()});
-function who(req){const t=readToken(cookie(req));if(!t)return null;const u=Object.values(users).find(x=>x.id===t.uid);if(!u||(u.sv||0)!==t.sv)return null;return u}
-function start(res,u){return setC(makeToken(u))}
-const pub=u=>({id:u.id,name:u.name,email:u.email,points:u.points||0,form:u.form||0,teacher:isTeacher(u)}),okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)&&e.length<=120;
-async function hash(pw,salt){return(await scrypt(pw,salt,64)).toString("hex")}
-async function handle(req,res,url){
- const u=new URL(url,"http://x"),p=u.pathname,ip=req.socket.remoteAddress,m=req.method;
- if(!/^\/api\/(register|login|logout|me|forgot|reset|saved)$/.test(p))return false;
- await ensureLoaded();
- if(m==="POST"||m==="DELETE"){if(m==="POST"&&!/application\/json/.test(req.headers["content-type"]||"")){json(res,415,{error:"Bad request"});return true}}
- let b={};if(m==="POST"){try{b=await body(req)}catch{json(res,400,{error:"Bad request"});return true}}
- const me=who(req);
- if(p==="/api/me"){json(res,200,{user:me?pub(me):null});return true}
- if(p==="/api/register"&&m==="POST"){
-  const name=String(b.name||"").trim().slice(0,60),email=String(b.email||"").trim().toLowerCase(),pw=String(b.password||"");
-  if(!name)return json(res,400,{error:"Please enter your name"}),true;
-  if(!okEmail(email))return json(res,400,{error:"Please enter a valid email address"}),true;
-  if(pw.length<8)return json(res,400,{error:"Your password must have at least 8 characters"}),true;
-  const form=Number(b.form),safeForm=form>=1&&form<=4?form:0;
-  if(limit("reg"+ip,10,36e5))return json(res,429,{error:"Too many attempts. Please try again later"}),true;
-  if(users[email])return json(res,409,{error:"An account with this email already exists. Please log in"}),true;
-  const salt=rid(16),us={id:rid(8),name,email,salt,hash:await hash(pw,salt),created:Date.now(),sv:0,points:0,form:safeForm};users[email]=us;await store("users.json",users);
-  json(res,200,{user:pub(us)},start(res,us));return true}
- if(p==="/api/login"&&m==="POST"){
-  if(limit("login"+ip,10,6e4))return json(res,429,{error:"Too many attempts. Please wait a minute and try again"}),true;
-  const email=String(b.email||"").trim().toLowerCase(),us=users[email],pw=String(b.password||"");
-  const good=us&&crypto.timingSafeEqual(Buffer.from(await hash(pw,us.salt),"hex"),Buffer.from(us.hash,"hex"));
-  if(!good)return json(res,401,{error:"Incorrect email or password"}),true;
-  json(res,200,{user:pub(us)},start(res,us));return true}
- if(p==="/api/logout"&&m==="POST"){json(res,200,{ok:true},setC(""));return true}
- if(p==="/api/forgot"&&m==="POST"){
-  const email=String(b.email||"").trim().toLowerCase();
-  if(limit("forgot"+ip,5,6e5))return json(res,429,{error:"Too many requests. Please try again in a few minutes"}),true;
-  let later=null,us=users[email];
-  if(us){
-   for(const k in resets)if(resets[k].email===email)delete resets[k];
-   const t=rid(32);resets[sha(t)]={email,exp:Date.now()+36e5};await store("resets.json",resets);
-   const link=(process.env.PUBLIC_URL||"http://localhost:"+(process.env.PORT||3000)).replace(/\/$/,"")+"/?reset="+t;
-   const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-   later=()=>mail.send({to:email,subject:"Reset your Favour Solutions password",text:"Hello "+us.name+",\nOpen this link to choose a new password (valid for 1 hour):\n"+link+"\nIf you did not ask for this, you can ignore this email.",
-    html:'<div style="font-family:Arial,sans-serif;max-width:520px"><h2>Favour Solutions - ATGSS2026</h2><p>Hello '+esc(us.name)+',</p><p>We received a request to reset your password. Click the button below to choose a new one. The link works for 1 hour.</p><p><a href="'+link+'" style="background:#2b59d9;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;display:inline-block">Reset my password</a></p><p>If the button does not work, copy this link into your browser:<br>'+link+'</p><p>If you did not ask for this, you can safely ignore this email.</p></div>'}).catch(e=>console.error("Could not send reset email:",e.message));
+function readToken(token) {
+  const parts = String(token || "").split(".");
+  if (parts.length !== 3) return null;
+  let header, payload;
+  try {
+    header = JSON.parse(fromB64(parts[0]));
+    payload = JSON.parse(fromB64(parts[1]));
+  } catch {
+    return null;
   }
-  json(res,200,{ok:true});
-  if(later)later();
-  return true}
- if(p==="/api/reset"&&m==="POST"){
-  if(limit("reset"+ip,10,6e5))return json(res,429,{error:"Too many attempts. Please try again later"}),true;
-  const k=sha(String(b.token||"")),r=resets[k],pw=String(b.password||"");
-  if(!r||r.exp<Date.now())return json(res,400,{error:"This reset link has expired or was already used. Please request a new one"}),true;
-  if(pw.length<8)return json(res,400,{error:"Your password must have at least 8 characters"}),true;
-  const us=users[r.email];if(!us)return json(res,400,{error:"Account not found"}),true;
-  us.salt=rid(16);us.hash=await hash(pw,us.salt);us.sv=(us.sv||0)+1;delete resets[k];
-  await store("users.json",users);await store("resets.json",resets);
-  json(res,200,{ok:true});return true}
- if(p==="/api/saved"){
-  if(!me)return json(res,401,{error:"Please log in first"}),true;
-  purge();const list=saved[me.id]||[];
-  if(m==="GET"){json(res,200,{items:list.slice().sort((a,c)=>c.savedAt-a.savedAt),days:SAVE_DAYS});return true}
-  if(m==="POST"){
-   const key=String(b.key||"").slice(0,200),title=String(b.title||"").slice(0,160),meta=String(b.meta||"").slice(0,160),answer=b.answer?String(b.answer).slice(0,24000):"";
-   if(!key||!title)return json(res,400,{error:"Nothing to save"}),true;
-   const n=Date.now(),it={id:rid(6),key,title,meta,answer,savedAt:n,expires:n+SAVE_DAYS*DAY},i=list.findIndex(x=>x.key===key);
-   if(i>-1)list.splice(i,1);list.push(it);while(list.length>30)list.shift();saved[me.id]=list;await store("saved.json",saved);
-   json(res,200,{item:it});return true}
-  if(m==="DELETE"){const id=u.searchParams.get("id");saved[me.id]=list.filter(x=>x.id!==id);await store("saved.json",saved);json(res,200,{ok:true});return true}}
- json(res,405,{error:"Not allowed"});return true}
-module.exports={handle,ensureLoaded,who,store,read,award,getUsers,userById,isTeacher,teacherEmail};
+  if (!header || header.alg !== "HS256" || header.typ !== "JWT") return null;
+  const expected = crypto.createHmac("sha256", jwtSecret()).update(parts[0] + "." + parts[1]).digest("base64url");
+  const got = Buffer.from(parts[2], "utf8"), want = Buffer.from(expected, "utf8");
+  if (got.length !== want.length || !crypto.timingSafeEqual(got, want)) return null;
+  const now = Math.floor(Date.now() / 1000);
+  if (!payload || payload.iss !== "favour-solutions" || !payload.sub) return null;
+  if (!Number.isInteger(payload.exp) || payload.exp <= now) return null;
+  if (payload.iat && payload.iat > now + 60) return null;
+  return payload;
+}
+
+function makeToken(user) {
+  const now = Math.floor(Date.now() / 1000);
+  return signJWT({
+    iss: "favour-solutions",
+    sub: String(user.id),
+    sv: Number(user.session_version) || 0,
+    iat: now,
+    exp: now + SESSION_DAYS * 86400,
+    jti: rid(8)
+  });
+}
+
+const cookie = req => {
+  const raw = ((req.headers.cookie || "").match(/(?:^|;\s*)fs_session=([^;]+)/) || [])[1];
+  if (!raw) return "";
+  try { return decodeURIComponent(raw); } catch { return raw; }
+};
+
+function isSecure(req) {
+  const proto = String((req.headers && req.headers["x-forwarded-proto"]) || "").split(",")[0].trim().toLowerCase();
+  return proto === "https" || Boolean(req.socket && req.socket.encrypted) ||
+    Boolean(process.env.VERCEL) || /^https:/i.test(process.env.PUBLIC_URL || "");
+}
+
+function cookieHeader(req, token) {
+  const maxAge = token ? SESSION_DAYS * 86400 : 0;
+  const expires = token
+    ? new Date(Date.now() + maxAge * 1000).toUTCString()
+    : "Thu, 01 Jan 1970 00:00:00 GMT";
+  const parts = [
+    "fs_session=" + encodeURIComponent(token || ""),
+    "Path=/",
+    "HttpOnly",
+    "SameSite=Lax",
+    "Max-Age=" + maxAge,
+    "Expires=" + expires
+  ];
+  if (isSecure(req)) parts.push("Secure");
+  return { "Set-Cookie": parts.join("; ") };
+}
+
+const json = (res, status, object, headers) => {
+  res.writeHead(status, Object.assign({ "Content-Type": "application/json", "Cache-Control": "no-store" }, headers || {}));
+  res.end(JSON.stringify(object));
+};
+
+async function body(req) {
+  const pre = req.body;
+  if (pre && typeof pre === "object") return pre;
+  if (typeof pre === "string" && pre.trim()) return JSON.parse(pre);
+  let text = "";
+  for await (const chunk of req) {
+    text += chunk;
+    if (text.length > 60000) throw new Error("Request too large");
+  }
+  return JSON.parse(text || "{}");
+}
+
+function rowToUser(row) {
+  return {
+    id: row.id,
+    name: row.name,
+    email: row.email,
+    points: Number(row.points) || 0,
+    form: Number(row.form) || 0,
+    session_version: Number(row.session_version) || 0,
+    created: row.created_at ? new Date(row.created_at).getTime() : 0
+  };
+}
+const pub = user => ({
+  id: user.id,
+  name: user.name,
+  email: user.email,
+  points: user.points || 0,
+  form: user.form || 0,
+  teacher: isTeacher(user)
+});
+
+async function hashPassword(password) {
+  return bcrypt.hash(password, BCRYPT_ROUNDS);
+}
+
+async function verifyPassword(password, stored) {
+  const value = String(stored || "");
+  if (!value) return { ok: false, needsRehash: false };
+  if (value.startsWith("$2")) {
+    return { ok: await bcrypt.compare(password, value), needsRehash: false };
+  }
+  if (value.startsWith("scrypt$")) {
+    const parts = value.split("$");
+    if (parts.length !== 3 || !parts[1] || !parts[2]) return { ok: false, needsRehash: false };
+    const expected = Buffer.from(parts[2], "hex");
+    if (!expected.length) return { ok: false, needsRehash: false };
+    const actual = await scrypt(password, parts[1], expected.length);
+    if (actual.length !== expected.length) return { ok: false, needsRehash: false };
+    const ok = crypto.timingSafeEqual(actual, expected);
+    return { ok, needsRehash: ok };
+  }
+  return { ok: false, needsRehash: false };
+}
+
+async function getUsers() {
+  const result = await db.query("SELECT id,name,email,points,form,session_version,created_at FROM users ORDER BY name,email");
+  return result.rows.map(rowToUser);
+}
+
+async function userById(id) {
+  const row = await db.one(
+    "SELECT id,name,email,points,form,session_version,created_at FROM users WHERE id = $1",
+    [String(id)]
+  );
+  return row ? rowToUser(row) : null;
+}
+
+async function setForm(id, form) {
+  await db.query("UPDATE users SET form = $2 WHERE id = $1", [String(id), Number(form)]);
+}
+
+async function award(id, amount) {
+  const delta = Math.trunc(Number(amount) || 0);
+  if (!delta) {
+    const user = await userById(id);
+    return user ? user.points : null;
+  }
+  const row = await db.one(
+    "UPDATE users SET points = GREATEST(0, points + $2) WHERE id = $1 RETURNING points",
+    [String(id), delta]
+  );
+  return row ? Number(row.points) : null;
+}
+
+async function ensureLoaded() {
+  await db.ready();
+}
+
+async function who(req) {
+  const payload = readToken(cookie(req));
+  if (!payload) return null;
+  const user = await userById(payload.sub);
+  if (!user || Number(user.session_version) !== Number(payload.sv)) return null;
+  return user;
+}
+
+async function store(name, value) {
+  const key = String(name).replace(/\.json$/, "");
+  await db.query(
+    "INSERT INTO kv_store (key,value,updated_at) VALUES ($1,$2::jsonb,now()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()",
+    [key, value]
+  );
+}
+
+async function read(name, fallback) {
+  const key = String(name).replace(/\.json$/, "");
+  const row = await db.one("SELECT value FROM kv_store WHERE key = $1", [key]);
+  return row && row.value != null ? row.value : fallback;
+}
+
+const teacherEmail = () => normalizeEmail(process.env.TEACHER_EMAIL || "peculiarleonard@gmail.com");
+function isTeacher(user) {
+  return Boolean(user && user.email && normalizeEmail(user.email) === teacherEmail());
+}
+
+const hits = new Map();
+function limit(key, max, ms) {
+  const now = Date.now();
+  const list = (hits.get(key) || []).filter(at => now - at < ms);
+  list.push(now);
+  hits.set(key, list);
+  return list.length > max;
+}
+
+function baseUrl(req) {
+  const configured = String(process.env.PUBLIC_URL || "").trim().replace(/\/$/, "");
+  if (configured) return configured;
+  const proto = String((req.headers && req.headers["x-forwarded-proto"]) || "").split(",")[0].trim() ||
+    (req.socket && req.socket.encrypted ? "https" : "http");
+  const host = String((req.headers && (req.headers["x-forwarded-host"] || req.headers.host)) || "localhost").split(",")[0].trim();
+  return proto + "://" + host;
+}
+
+async function handleInner(req, res, url) {
+  const parsed = new URL(url, "http://x"), pathname = parsed.pathname, method = req.method;
+  const ip = (req.socket && req.socket.remoteAddress) || "";
+  if (!/^\/api\/(register|login|logout|me|forgot|reset|saved)$/.test(pathname)) return false;
+
+  if (method === "POST" && !/application\/json/.test(req.headers["content-type"] || "")) {
+    json(res, 415, { error: "Bad request" });
+    return true;
+  }
+  let input = {};
+  if (method === "POST") {
+    try { input = await body(req); }
+    catch { json(res, 400, { error: "Bad request" }); return true; }
+  }
+
+  if (pathname === "/api/me" && method === "GET") {
+    const user = await who(req);
+    json(res, 200, { user: user ? pub(user) : null });
+    return true;
+  }
+
+  if (pathname === "/api/register" && method === "POST") {
+    const name = String(input.name || "").trim().slice(0, 60);
+    const email = normalizeEmail(input.email);
+    const password = String(input.password || "");
+    const form = Number(input.form), safeForm = form >= 1 && form <= 4 ? form : 0;
+    if (!name) return json(res, 400, { error: "Please enter your name" }), true;
+    if (!okEmail(email)) return json(res, 400, { error: "Please enter a valid email address" }), true;
+    if (password.length < 8) return json(res, 400, { error: "Your password must have at least 8 characters" }), true;
+    if (password.length > 200) return json(res, 400, { error: "Your password is too long" }), true;
+    if (limit("reg" + ip, 10, 36e5)) return json(res, 429, { error: "Too many attempts. Please try again later" }), true;
+
+    try {
+      const existing = await db.one("SELECT 1 FROM users WHERE lower(email) = lower($1)", [email]);
+      if (existing) return json(res, 409, { error: "An account with this email already exists. Please log in" }), true;
+      const password_hash = await hashPassword(password);
+      const row = await db.one(
+        `INSERT INTO users (id,email,name,password_hash,form,points,session_version)
+         VALUES ($1,$2,$3,$4,$5,0,0)
+         RETURNING id,name,email,points,form,session_version,created_at`,
+        [rid(12), email, name, password_hash, safeForm]
+      );
+      const user = rowToUser(row);
+      json(res, 200, { user: pub(user) }, cookieHeader(req, makeToken(user)));
+      return true;
+    } catch (error) {
+      if (error && error.code === "23505") {
+        json(res, 409, { error: "An account with this email already exists. Please log in" });
+        return true;
+      }
+      console.error("Registration failed:", error && (error.stack || error));
+      json(res, 500, { error: "Could not create your account right now. Please try again." });
+      return true;
+    }
+  }
+
+  if (pathname === "/api/login" && method === "POST") {
+    if (limit("login" + ip, 10, 6e4)) return json(res, 429, { error: "Too many attempts. Please wait a minute and try again" }), true;
+    const email = normalizeEmail(input.email);
+    const password = String(input.password || "");
+    if (!okEmail(email) || !password || password.length > 200) {
+      return json(res, 401, { error: "Incorrect email or password" }), true;
+    }
+    try {
+      const row = await db.one(
+        "SELECT id,name,email,password_hash,points,form,session_version,created_at FROM users WHERE lower(email) = lower($1)",
+        [email]
+      );
+      if (!row) {
+        await bcrypt.compare(password, DUMMY_HASH);
+        return json(res, 401, { error: "Incorrect email or password" }), true;
+      }
+      const verified = await verifyPassword(password, row.password_hash);
+      if (!verified.ok) return json(res, 401, { error: "Incorrect email or password" }), true;
+      if (verified.needsRehash) {
+        const upgraded = await hashPassword(password);
+        await db.query("UPDATE users SET password_hash = $2 WHERE id = $1", [row.id, upgraded]);
+      }
+      const user = rowToUser(row);
+      json(res, 200, { user: pub(user) }, cookieHeader(req, makeToken(user)));
+      return true;
+    } catch (error) {
+      console.error("Login failed:", error && (error.stack || error));
+      json(res, 500, { error: "Could not sign you in right now. Please try again." });
+      return true;
+    }
+  }
+
+  if (pathname === "/api/logout" && method === "POST") {
+    json(res, 200, { ok: true }, cookieHeader(req, ""));
+    return true;
+  }
+
+  if (pathname === "/api/forgot" && method === "POST") {
+    if (limit("forgot" + ip, 5, 6e5)) return json(res, 429, { error: "Too many requests. Please try again in a few minutes" }), true;
+    const email = normalizeEmail(input.email);
+    let later = null;
+    try {
+      if (okEmail(email)) {
+        const user = await db.one("SELECT id,name FROM users WHERE lower(email) = lower($1)", [email]);
+        if (user) {
+          await db.query("DELETE FROM password_resets WHERE user_id = $1 OR expires_at <= now()", [user.id]);
+          const token = rid(32);
+          await db.query(
+            "INSERT INTO password_resets (token_hash,user_id,expires_at) VALUES ($1,$2,$3)",
+            [sha(token), user.id, new Date(Date.now() + 36e5)]
+          );
+          const link = baseUrl(req) + "/?reset=" + token;
+          const esc = value => String(value).replace(/[&<>"]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
+          later = () => mail.send({
+            to: email,
+            subject: "Reset your Favour Solutions password",
+            text: "Hello " + user.name + ",\nOpen this link to choose a new password (valid for 1 hour):\n" + link + "\nIf you did not ask for this, you can ignore this email.",
+            html: '<div style="font-family:Arial,sans-serif;max-width:520px"><h2>Favour Solutions - ATGSS2026</h2><p>Hello ' + esc(user.name) + ',</p><p>We received a request to reset your password. Click the button below to choose a new one. The link works for 1 hour.</p><p><a href="' + link + '" style="background:#2b59d9;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;display:inline-block">Reset my password</a></p><p>If the button does not work, copy this link into your browser:<br>' + link + '</p><p>If you did not ask for this, you can safely ignore this email.</p></div>'
+          }).catch(error => console.error("Could not send reset email:", error.message));
+        }
+      }
+    } catch (error) {
+      console.error("Password reset request failed:", error && (error.stack || error));
+      json(res, 500, { error: "Could not send a reset email right now. Please try again." });
+      return true;
+    }
+    json(res, 200, { ok: true });
+    if (later) later();
+    return true;
+  }
+
+  if (pathname === "/api/reset" && method === "POST") {
+    if (limit("reset" + ip, 10, 6e5)) return json(res, 429, { error: "Too many attempts. Please try again later" }), true;
+    const token = String(input.token || ""), password = String(input.password || "");
+    if (!/^[a-f0-9]{20,}$/i.test(token)) return json(res, 400, { error: "This reset link has expired or was already used. Please request a new one" }), true;
+    if (password.length < 8) return json(res, 400, { error: "Your password must have at least 8 characters" }), true;
+    if (password.length > 200) return json(res, 400, { error: "Your password is too long" }), true;
+    try {
+      const password_hash = await hashPassword(password);
+      const userId = await db.transaction(async client => {
+        const found = await client.query(
+          "SELECT user_id FROM password_resets WHERE token_hash = $1 AND expires_at > now() FOR UPDATE",
+          [sha(token)]
+        );
+        if (!found.rows[0]) return null;
+        const id = found.rows[0].user_id;
+        await client.query(
+          "UPDATE users SET password_hash = $2, session_version = session_version + 1 WHERE id = $1",
+          [id, password_hash]
+        );
+        await client.query("DELETE FROM password_resets WHERE user_id = $1", [id]);
+        return id;
+      });
+      if (!userId) return json(res, 400, { error: "This reset link has expired or was already used. Please request a new one" }), true;
+      json(res, 200, { ok: true });
+      return true;
+    } catch (error) {
+      console.error("Password reset failed:", error && (error.stack || error));
+      json(res, 500, { error: "Could not reset your password right now. Please try again." });
+      return true;
+    }
+  }
+
+  if (pathname === "/api/saved") {
+    const user = await who(req);
+    if (!user) return json(res, 401, { error: "Please log in first" }), true;
+
+    if (method === "GET") {
+      await db.query("DELETE FROM saved_work WHERE expires_at <= now()");
+      const rows = await db.query(
+        "SELECT id,lesson_key,title,meta,answer,saved_at,expires_at FROM saved_work WHERE user_id = $1 AND expires_at > now() ORDER BY saved_at DESC",
+        [user.id]
+      );
+      json(res, 200, {
+        items: rows.rows.map(row => ({
+          id: row.id, key: row.lesson_key, title: row.title, meta: row.meta, answer: row.answer,
+          savedAt: new Date(row.saved_at).getTime(), expires: new Date(row.expires_at).getTime()
+        })),
+        days: SAVE_DAYS
+      });
+      return true;
+    }
+
+    if (method === "POST") {
+      const key = String(input.key || "").slice(0, 200);
+      const title = String(input.title || "").slice(0, 160);
+      const meta = String(input.meta || "").slice(0, 160);
+      const answer = input.answer ? String(input.answer).slice(0, 24000) : "";
+      if (!key || !title) return json(res, 400, { error: "Nothing to save" }), true;
+      const now = new Date(), expires = new Date(now.getTime() + SAVE_DAYS * DAY);
+      const row = await db.one(
+        `INSERT INTO saved_work (id,user_id,lesson_key,title,meta,answer,saved_at,expires_at)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+         ON CONFLICT (user_id,lesson_key) DO UPDATE SET title = EXCLUDED.title, meta = EXCLUDED.meta,
+           answer = EXCLUDED.answer, saved_at = EXCLUDED.saved_at, expires_at = EXCLUDED.expires_at
+         RETURNING id,lesson_key,title,meta,answer,saved_at,expires_at`,
+        [rid(6), user.id, key, title, meta, answer, now, expires]
+      );
+      await db.query(
+        "DELETE FROM saved_work WHERE user_id = $1 AND id NOT IN (SELECT id FROM saved_work WHERE user_id = $1 ORDER BY saved_at DESC LIMIT 30)",
+        [user.id]
+      );
+      json(res, 200, {
+        item: {
+          id: row.id, key: row.lesson_key, title: row.title, meta: row.meta, answer: row.answer,
+          savedAt: new Date(row.saved_at).getTime(), expires: new Date(row.expires_at).getTime()
+        }
+      });
+      return true;
+    }
+
+    if (method === "DELETE") {
+      await db.query("DELETE FROM saved_work WHERE id = $1 AND user_id = $2", [String(parsed.searchParams.get("id") || ""), user.id]);
+      json(res, 200, { ok: true });
+      return true;
+    }
+  }
+
+  json(res, 405, { error: "Not allowed" });
+  return true;
+}
+
+async function handle(req, res, url) {
+  try {
+    return await handleInner(req, res, url);
+  } catch (error) {
+    console.error("Auth API error:", error && (error.stack || error));
+    if (!res.headersSent) json(res, 500, { error: "Server error. Please try again." });
+    return true;
+  }
+}
+
+module.exports = {
+  handle,
+  ensureLoaded,
+  who,
+  store,
+  read,
+  award,
+  getUsers,
+  userById,
+  setForm,
+  isTeacher,
+  teacherEmail
+};

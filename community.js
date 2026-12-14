@@ -23,14 +23,14 @@ function publicPost(x){
   answers:(x.answers||[]).map(a=>({id:a.id,authorId:a.authorId,authorName:a.authorName,body:a.body,created:a.created,accepted:!!a.accepted}))};
 }
 
-function students(){
- return Object.values(auth.getUsers()).filter(u=>!auth.isTeacher(u))
+async function students(){
+ return (await auth.getUsers()).filter(u=>!auth.isTeacher(u))
   .map(u=>({id:u.id,name:u.name,points:u.points|0}))
   .sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
 }
 
-function resolveRecipients(me,b){
- const users=Object.values(auth.getUsers()),byEmail={};
+async function resolveRecipients(me,b){
+ const users=await auth.getUsers(),byEmail={};
  for(const u of users)if(u&&u.email)byEmail[String(u.email).toLowerCase()]=u;
  const mine=String(me.email).toLowerCase();
  let wanted=[];
@@ -83,7 +83,7 @@ async function create(req,res,me,b){
  const item={id:rid(8),type,subject,title,body:text,authorId:me.id,authorName:me.name,created:Date.now(),answers:[],acceptedAnswerId:null,emailed:0};
  let emailError="";
  if(type==="note"){
-  const recipients=resolveRecipients(me,b);
+  const recipients=await resolveRecipients(me,b);
   if(recipients.length){
    if(limited("note"+me.id,10,36e5))return json(res,429,{error:"You can email notes to classmates up to 10 times an hour."});
    try{await sendNoteEmails(me,item,recipients);item.emailed=recipients.length}
@@ -124,8 +124,8 @@ async function accept(req,res,me,b){
  json(res,200,{ok:true,points});
 }
 
-function leaderboard(me){
- const list=students().slice(0,50),idx=list.findIndex(s=>s.id===me.id);
+async function leaderboard(me){
+ const list=(await students()).slice(0,50),idx=list.findIndex(s=>s.id===me.id);
  return{items:list,me:idx>-1?{rank:idx+1,points:list[idx].points}:null,teacher:auth.isTeacher(me),points:me.points||0,prize:PRIZE,amount:PRIZE,currency:CURRENCY,scoring:POINTS};
 }
 
@@ -133,7 +133,7 @@ async function reward(req,res,me,b,m){
  if(!auth.isTeacher(me))return json(res,403,{error:"Only the teacher can award the "+PRIZE+" "+PRIZE_LABEL+" prize."});
  const data=await getRewards();
  if(m==="GET"){
-  const list=students().slice(0,20),quizWeek=await quiz.teacherWeek();
+  const list=(await students()).slice(0,20),quizWeek=await quiz.teacherWeek();
   const paid={};for(const r of data.items||[])if(r.kind==="quiz"&&r.weekKey&&r.studentId)paid[r.weekKey+"|"+r.studentId]=true;
   quizWeek.qualifiers=quizWeek.qualifiers.map(q=>Object.assign({},q,{paid:!!paid[quizWeek.weekKey+"|"+q.studentId]}));
   json(res,200,{amount:PRIZE,currency:CURRENCY,top:list[0]||null,leaderboard:list,history:(data.items||[]).slice(0,30),quiz:quizWeek});
@@ -148,7 +148,7 @@ async function reward(req,res,me,b,m){
   await saveRewards(data);
   json(res,200,{reward:entry});return;
  }
- const list=students();
+ const list=await students();
  const student=b.studentId?list.find(s=>s.id===String(b.studentId)):list[0];
  if(!student)return json(res,400,{error:"There is no student to reward yet."});
  if(student.points<=0)return json(res,400,{error:"The top student does not have any points yet."});
@@ -164,9 +164,9 @@ async function handle(req,res,url){
  await auth.ensureLoaded();
  if(m==="POST"&&!/application\/json/.test(req.headers["content-type"]||"")){json(res,415,{error:"Bad request"});return true}
  let b={};if(m==="POST"){try{b=await body(req)}catch{json(res,400,{error:"Bad request"});return true}}
- const me=auth.who(req);
+ const me=await auth.who(req);
  if(p==="/api/community"&&view==="quiz"){await quiz.handle(req,res,me,url,b,m);return true}
- if(p==="/api/leaderboard"||(p==="/api/community"&&view==="leaderboard")){if(!me)return json(res,401,{error:"Please log in first"}),true;json(res,200,leaderboard(me));return true}
+ if(p==="/api/leaderboard"||(p==="/api/community"&&view==="leaderboard")){if(!me)return json(res,401,{error:"Please log in first"}),true;json(res,200,await leaderboard(me));return true}
  if(p==="/api/reward"||(p==="/api/community"&&view==="reward")){if(!me)return json(res,401,{error:"Please log in first"}),true;await reward(req,res,me,b,m);return true}
  if(!me)return json(res,401,{error:"Please log in first"}),true;
  if(p==="/api/community"&&m==="GET"){
@@ -174,7 +174,7 @@ async function handle(req,res,url){
   let items=data.items.filter(x=>!type||x.type===type);
   if(subject)items=items.filter(x=>x.subject===subject);
   items=items.slice().sort((a,c)=>c.created-a.created).slice(0,80).map(publicPost);
-  const list=students(),stats={students:list.length,points:list.reduce((n,s)=>n+s.points,0),questions:data.items.filter(x=>x.type==="question").length,notes:data.items.filter(x=>x.type==="note").length};
+  const list=await students(),stats={students:list.length,points:list.reduce((n,s)=>n+s.points,0),questions:data.items.filter(x=>x.type==="question").length,notes:data.items.filter(x=>x.type==="note").length};
   json(res,200,{items,stats,points:me.points||0,teacher:auth.isTeacher(me),prize:PRIZE,scoring:POINTS});return true;
  }
  if(p==="/api/community"&&m==="POST"){

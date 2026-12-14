@@ -1,7 +1,7 @@
 /* Favour Solutions server: serves the site and answers /api/ask with Google Gemini.
    Linux/Mac:  GEMINI_API_KEY=your_key node server.js
    Windows (PowerShell):  $env:GEMINI_API_KEY="your_key"; node server.js
-   Optional: GEMINI_MODEL (first choice), GEMINI_FALLBACK_MODELS (tried automatically when it runs out), GEMINI_THINKING, PORT. See gemini.js. Node 18+, no packages needed. */
+   Optional: GEMINI_MODEL (first choice), GEMINI_FALLBACK_MODELS (tried automatically when it runs out), GEMINI_THINKING, PORT. See gemini.js. Node 20+, run npm install first. */
 const http=require("http"),fs=require("fs"),path=require("path");
 const {generate,MODEL}=require("./gemini.js"),auth=require("./auth.js"),community=require("./community.js");
 const PUBLIC=path.join(__dirname,"public");

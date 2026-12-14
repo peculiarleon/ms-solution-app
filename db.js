@@ -1,0 +1,256 @@
+/* PostgreSQL connection and schema for accounts, password resets, sessions and
+   app data. A single pool is reused across warm Vercel invocations. */
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
+const { Pool } = require("pg");
+
+const URL = String(
+  process.env.DATABASE_URL_POOLED ||
+  process.env.DATABASE_URL ||
+  process.env.POSTGRES_URL ||
+  ""
+).trim();
+const configured = Boolean(URL);
+const production =
+  process.env.NODE_ENV === "production" ||
+  Boolean(process.env.VERCEL) ||
+  /^https:/i.test(process.env.PUBLIC_URL || "");
+const useSsl = production || /sslmode=require/i.test(URL);
+
+const globalKey = "__favour_solutions_pg_pool";
+let pool = globalThis[globalKey];
+if (!pool) {
+  pool = new Pool({
+    connectionString: URL || undefined,
+    ssl: useSsl ? { rejectUnauthorized: false } : undefined,
+    max: Number(process.env.PG_POOL_MAX || (process.env.VERCEL ? 3 : 10)),
+    idleTimeoutMillis: 10000,
+    connectionTimeoutMillis: 10000,
+    allowExitOnIdle: true
+  });
+  pool.on("error", error => console.error("PostgreSQL pool error:", error.message));
+  globalThis[globalKey] = pool;
+}
+
+const SCHEMA = `
+CREATE TABLE IF NOT EXISTS users (
+  id text PRIMARY KEY,
+  email text NOT NULL,
+  name text NOT NULL,
+  password_hash text NOT NULL,
+  form integer NOT NULL DEFAULT 0,
+  points integer NOT NULL DEFAULT 0,
+  session_version integer NOT NULL DEFAULT 0,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS users_email_lower_uniq ON users ((lower(email)));
+
+CREATE TABLE IF NOT EXISTS password_resets (
+  token_hash text PRIMARY KEY,
+  user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at timestamptz NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS password_resets_user_idx ON password_resets (user_id);
+CREATE INDEX IF NOT EXISTS password_resets_expiry_idx ON password_resets (expires_at);
+
+CREATE TABLE IF NOT EXISTS saved_work (
+  id text PRIMARY KEY,
+  user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  lesson_key text NOT NULL,
+  title text NOT NULL,
+  meta text NOT NULL DEFAULT '',
+  answer text NOT NULL DEFAULT '',
+  saved_at timestamptz NOT NULL DEFAULT now(),
+  expires_at timestamptz NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS saved_work_user_key_uniq ON saved_work (user_id, lesson_key);
+CREATE INDEX IF NOT EXISTS saved_work_user_saved_idx ON saved_work (user_id, saved_at DESC);
+
+CREATE TABLE IF NOT EXISTS kv_store (
+  key text PRIMARY KEY,
+  value jsonb NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS app_meta (
+  key text PRIMARY KEY,
+  value jsonb NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+`;
+
+let readyPromise = null;
+function ready() {
+  if (!configured) return Promise.reject(new Error("DATABASE_URL_POOLED, DATABASE_URL or POSTGRES_URL is not set"));
+  if (!readyPromise) {
+    readyPromise = initialize().catch(error => {
+      readyPromise = null;
+      throw error;
+    });
+  }
+  return readyPromise;
+}
+
+async function initialize() {
+  await pool.query(SCHEMA);
+  await importLegacyData();
+}
+
+async function query(text, params) {
+  await ready();
+  return pool.query(text, params);
+}
+
+async function one(text, params) {
+  const result = await query(text, params);
+  return result.rows[0] || null;
+}
+
+async function transaction(fn) {
+  await ready();
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const result = await fn(client);
+    await client.query("COMMIT");
+    return result;
+  } catch (error) {
+    try { await client.query("ROLLBACK"); } catch {}
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+function legacyUsersFromLocal() {
+  try {
+    const file = path.join(__dirname, "storage", "users.json");
+    if (!fs.existsSync(file)) return null;
+    return JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch (error) {
+    console.error("Could not read legacy users.json:", error.message);
+    return null;
+  }
+}
+
+async function supabaseValue(name) {
+  const base = String(process.env.SUPABASE_URL || "").trim().replace(/\/$/, "");
+  const key = String(process.env.SUPABASE_SERVICE_KEY || "").trim();
+  if (!base || !key) return { configured: false, value: null };
+  try {
+    const response = await fetch(base + "/rest/v1/kv_store?select=value&key=eq." + encodeURIComponent(name), {
+      headers: { apikey: key, Authorization: "Bearer " + key },
+      signal: AbortSignal.timeout(5000)
+    });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const rows = await response.json();
+    return { configured: true, value: rows && rows[0] ? rows[0].value : null };
+  } catch (error) {
+    console.error("Could not read legacy Supabase " + name + ":", error.message);
+    return { configured: true, value: null, error };
+  }
+}
+
+function legacySavedFromLocal() {
+  const file = path.join(__dirname, "storage", "saved.json");
+  if (!fs.existsSync(file)) return null;
+  return JSON.parse(fs.readFileSync(file, "utf8"));
+}
+
+function legacyHash(user) {
+  if (user.password_hash) return String(user.password_hash);
+  if (user.hash && String(user.hash).startsWith("scrypt$")) return String(user.hash);
+  if (user.salt && user.hash) return "scrypt$" + user.salt + "$" + user.hash;
+  return "";
+}
+
+async function importLegacyData() {
+  const done = await pool.query("SELECT 1 FROM app_meta WHERE key = 'legacy_import_v1'");
+  if (done.rowCount) return;
+
+  let legacy = legacyUsersFromLocal();
+  let importComplete = true, migrationError = false;
+  if (!legacy || !Object.keys(legacy).length) {
+    const remote = await supabaseValue("users");
+    if (!remote.configured) importComplete = false;
+    if (remote.error) { importComplete = false; migrationError = true; }
+    legacy = remote.value;
+  }
+  const entries = legacy && !Array.isArray(legacy)
+    ? Object.values(legacy)
+    : Array.isArray(legacy) ? legacy : [];
+
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    let imported = 0;
+    for (const user of entries) {
+      if (!user || !user.email) continue;
+      const email = String(user.email).trim().toLowerCase();
+      const password_hash = legacyHash(user);
+      if (!email || !password_hash) continue;
+      const result = await client.query(
+        `INSERT INTO users (id, email, name, password_hash, form, points, session_version, created_at)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT DO NOTHING`,
+        [
+          String(user.id || crypto.randomBytes(8).toString("hex")),
+          email,
+          String(user.name || email.split("@")[0]).slice(0, 60),
+          password_hash,
+          Number(user.form) >= 1 && Number(user.form) <= 4 ? Number(user.form) : 0,
+          Number(user.points) || 0,
+          Number(user.sv) || 0,
+          new Date(Number(user.created) || Date.now())
+        ]
+      );
+      if (result.rowCount) imported++;
+    }
+
+    // Preserve saved lessons from storage/saved.json or the old Supabase store.
+    let saved = null;
+    try {
+      saved = legacySavedFromLocal();
+    } catch (error) {
+      console.error("Could not read legacy saved.json:", error.message);
+    }
+    if (!saved) {
+      const remoteSaved = await supabaseValue("saved");
+      if (remoteSaved.error) { importComplete = false; migrationError = true; }
+      else if (remoteSaved.value) saved = remoteSaved.value;
+    }
+    if (saved && typeof saved === "object") {
+      for (const [uid, items] of Object.entries(saved)) {
+        for (const item of Array.isArray(items) ? items : []) {
+          if (!item || !item.id || !item.key) continue;
+          await client.query(
+            `INSERT INTO saved_work (id,user_id,lesson_key,title,meta,answer,saved_at,expires_at)
+             SELECT $1,$2,$3,$4,$5,$6,$7,$8
+             WHERE EXISTS (SELECT 1 FROM users WHERE id = $2) ON CONFLICT DO NOTHING`,
+            [String(item.id), String(uid), String(item.key), String(item.title || ""),
+             String(item.meta || ""), String(item.answer || ""),
+             new Date(Number(item.savedAt) || Date.now()), new Date(Number(item.expires) || Date.now() + 7 * 864e5)]
+          );
+        }
+      }
+    }
+
+    if (importComplete) {
+      await client.query(
+        "INSERT INTO app_meta (key,value) VALUES ('legacy_import_v1','true'::jsonb) ON CONFLICT DO NOTHING"
+      );
+    } else if (migrationError) {
+      console.error("Legacy Supabase import failed; it will be retried on a future cold start.");
+    }
+    await client.query("COMMIT");
+    if (imported) console.log("Imported " + imported + " legacy account(s) into PostgreSQL");
+  } catch (error) {
+    try { await client.query("ROLLBACK"); } catch {}
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+module.exports = { pool, configured, query, one, transaction, ready };

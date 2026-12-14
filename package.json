@@ -5,5 +5,9 @@
   "description": "Favour Solutions - ATGSS2026 tutoring site",
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "pg": "^8.16.3"
   }
 }

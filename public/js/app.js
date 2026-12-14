@@ -265,7 +265,7 @@
   /* ---------- accounts, saved work ---------- */
   var me = null, mode = "in", resetTok = "", pendingSave = false, savedItems = [], adlg = $("adlg"), sdlg = $("sdlg");
   function api(m, u, b) {
-    return fetch(u, { method: m, headers: b ? { "Content-Type": "application/json" } : {}, body: b ? JSON.stringify(b) : undefined, credentials: "same-origin" })
+    return fetch(u, { method: m, headers: b ? { "Content-Type": "application/json" } : {}, body: b ? JSON.stringify(b) : undefined, credentials: "same-origin", cache: "no-store" })
       .catch(function () { throw new Error("Cannot reach the Favour Solutions server. Please check your connection."); })
       .then(function (r) {
         return r.text().then(function (t) {
