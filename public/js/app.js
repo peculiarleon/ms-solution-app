@@ -91,11 +91,17 @@
       var b = d.querySelector(".ddb"); if (b) b.setAttribute("aria-expanded", "false");
     });
   }
-  function closeMenu() {
-    var l = $("links"), m = $("menu");
-    if (l) l.classList.remove("open");
-    if (m) m.setAttribute("aria-expanded", "false");
+  function setMenu(open) {
+    var l = $("links"), m = $("menu"), b = $("navback");
+    if (l) l.classList.toggle("open", open);
+    if (m) {
+      m.setAttribute("aria-expanded", open);
+      m.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    if (b) b.hidden = !open;
+    document.body.classList.toggle("menu-open", !!open && innerWidth <= 960);
   }
+  function closeMenu() { setMenu(false); }
   [].forEach.call(document.querySelectorAll(".ddb"), function (b) {
     b.onclick = function (e) {
       e.stopPropagation();
@@ -104,10 +110,27 @@
       if (o) { d.classList.add("open"); b.setAttribute("aria-expanded", "true"); }
     };
   });
-  document.addEventListener("click", function (e) { if (!e.target.closest(".dd")) closeDD(); });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".dd")) closeDD();
+    if (!e.target.closest("#links") && !e.target.closest("#menu")) closeMenu();
+  });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeDD(); closeMenu(); } });
-  if ($("menu")) $("menu").onclick = function () { var o = $("links").classList.toggle("open"); this.setAttribute("aria-expanded", o); };
+  if ($("menu")) $("menu").onclick = function (e) {
+    e.stopPropagation();
+    setMenu(!$("links").classList.contains("open"));
+  };
+  if ($("navback")) $("navback").onclick = closeMenu;
   [].forEach.call(document.querySelectorAll("#links a"), function (a) { a.addEventListener("click", closeMenu); });
+  if ($("navSearch")) $("navSearch").onclick = function () {
+    closeMenu();
+    var f = $("sform"); if (f) f.scrollIntoView({ behavior: rm ? "auto" : "smooth", block: "center" });
+    setTimeout(function () { if ($("sq")) $("sq").focus({ preventScroll: true }); }, rm ? 0 : 350);
+  };
+  if ($("sfilterToggle")) $("sfilterToggle").onclick = function () {
+    var f = $("sform"), open = f.classList.toggle("filters-open");
+    this.setAttribute("aria-expanded", open);
+  };
+  addEventListener("resize", function () { if (innerWidth > 960) closeMenu(); });
 
   /* ---------- search ---------- */
   function run() {
@@ -460,7 +483,10 @@
     var body = plainNote(it.answer || "").slice(0, 6000);
     if ($("nBody")) $("nBody").value = body;
     if ($("nFrom")) $("nFrom").textContent = body ? "Loaded from My saved work. Review the note before sharing." : "Loaded from My saved work. This item has no written answer yet, so add your notes below.";
-    var f = $("nBody"); if (f) f.focus({ preventScroll: true });
+    var f = $("nBody");
+    var box = f && f.closest("details.ccompose");
+    if (box) box.open = true;
+    if (f) f.focus({ preventScroll: true });
   }
 
   /* ---------- community: daily quiz, questions, notes, points ---------- */
@@ -513,10 +539,13 @@
       .replace(/\n{3,}/g, "\n\n").trim();
   }
   function cformQuestion() {
-    return '<form class="card cform" id="qForm"><h3>Ask a question</h3><div class="crow"><label class="fld">Subject<select id="qSub">' + subjOpts() + '</select></label><label class="fld">Title<input id="qTitle" maxlength="160" placeholder="e.g. How do I solve simultaneous equations?"></label></div><label class="fld">Your question<textarea id="qBody" rows="3" maxlength="6000" placeholder="Explain what you have tried and where you are stuck."></textarea></label><p class="err" id="qErr"></p><button class="btn" type="submit">Post question · ' + pstr(pointsCfg.question) + "</button></form>";
+    return '<form class="cform" id="qForm"><div class="crow"><label class="fld">Subject<select id="qSub">' + subjOpts() + '</select></label><label class="fld">Title<input id="qTitle" maxlength="160" placeholder="e.g. How do I solve simultaneous equations?"></label></div><label class="fld">Your question<textarea id="qBody" rows="3" maxlength="6000" placeholder="Explain what you have tried and where you are stuck."></textarea></label><p class="err" id="qErr"></p><button class="btn" type="submit">Post question · ' + pstr(pointsCfg.question) + "</button></form>";
+  }
+  function composeHTML(form, title, hint) {
+    return '<details class="ccompose"><summary><span>' + esc(title) + '</span><small>' + esc(hint) + '</small></summary>' + form + '</details>';
   }
   function cformNote() {
-    return '<form class="card cform" id="nForm"><h3>Share a research note</h3><label class="fld">Start from My saved work<select id="nSaved">' + savedOptions() + '</select></label><div class="crow"><label class="fld">Subject<select id="nSub">' + subjOpts() + '</select></label><label class="fld">Title<input id="nTitle" maxlength="160" placeholder="e.g. Photosynthesis summary"></label></div><label class="fld">Your notes<textarea id="nBody" rows="4" maxlength="6000" placeholder="Write the notes you want to share with your classmates."></textarea></label><label class="fld">Email classmates (optional)<input id="nRecip" placeholder="Their registered email addresses, separated by commas"></label><label class="chk2"><input type="checkbox" id="nAll"> Email every registered student</label><p class="meta2" id="nFrom"></p><p class="meta2">Notes are emailed as a document and can be downloaded as a PDF. Only students in your form see notes posted here.</p><p class="err" id="nErr"></p><button class="btn" type="submit">Share note · ' + pstr(pointsCfg.note) + "</button></form>";
+    return '<form class="cform" id="nForm"><label class="fld">Start from My saved work<select id="nSaved">' + savedOptions() + '</select></label><div class="crow"><label class="fld">Subject<select id="nSub">' + subjOpts() + '</select></label><label class="fld">Title<input id="nTitle" maxlength="160" placeholder="e.g. Photosynthesis summary"></label></div><label class="fld">Your notes<textarea id="nBody" rows="4" maxlength="6000" placeholder="Write the notes you want to share with your classmates."></textarea></label><label class="fld">Email classmates (optional)<input id="nRecip" placeholder="Their registered email addresses, separated by commas"></label><label class="chk2"><input type="checkbox" id="nAll"> Email every registered student</label><p class="meta2" id="nFrom"></p><p class="meta2">Notes are emailed as a document and can be downloaded as a PDF. Only students in your form see notes posted here.</p><p class="err" id="nErr"></p><button class="btn" type="submit">Share note · ' + pstr(pointsCfg.note) + "</button></form>";
   }
   function filterHTML() {
     var o = '<option value="">All subjects</option>';
@@ -665,14 +694,14 @@
     }
     var tabs = [["quiz", "Daily quiz"], ["questions", "Questions"], ["notes", "Shared notes"], ["leaderboard", "Leaderboard"]];
     var scope = me.teacher ? "All forms" : me.form ? "Form " + me.form + " only" : "All forms";
-    var info = commStats ? commStats.students + " students · " + commStats.notes + " shared notes · " + commStats.points + " pts · " + scope : "";
     var draft = commDraft();
-    var h = '<div class="ctabs">' + tabs.map(function (t) {
+    var h = '<div class="ctop"><div class="ctabs">' + tabs.map(function (t) {
       return '<button type="button" data-ctab="' + t[0] + '" aria-selected="' + (commTab === t[0]) + '">' + t[1] + "</button>";
-    }).join("") + '<span class="ctmeta">' + esc(info) + '</span><span class="ctpoints">' + esc(me.name.split(" ")[0]) + " · " + levelHTML(me.points || 0) + " · " + (me.points || 0) + " pts" + (me.teacher ? " · Teacher" : "") + "</span></div>";
+    }).join("") + '</div><span class="ctpoints">' + levelHTML(me.points || 0) + ' <strong>' + (me.points || 0) + ' pts</strong>' + (me.teacher ? " · Teacher" : "") + "</span></div>";
+    if (commStats) h += '<div class="cmeta"><span>' + commStats.students + ' students</span><span>' + commStats.notes + ' shared notes</span><span>' + commStats.points + ' pts</span><span>' + esc(scope) + '</span></div>';
     if (commTab === "quiz") h += quizHTML();
-    else if (commTab === "questions") h += cformQuestion() + filterHTML() + postsHTML("question");
-    else if (commTab === "notes") h += cformNote() + filterHTML() + postsHTML("note");
+    else if (commTab === "questions") h += composeHTML(cformQuestion(), "Ask a question", pstr(pointsCfg.question) + " · your form only") + filterHTML() + postsHTML("question");
+    else if (commTab === "notes") h += composeHTML(cformNote(), "Share a research note", pstr(pointsCfg.note) + " · PDF ready") + filterHTML() + postsHTML("note");
     else h += leaderboardHTML();
     box.innerHTML = h; bindCommunity(); restoreCommDraft(draft);
   }
