@@ -43,7 +43,7 @@ ACCOUNTS, SESSIONS AND SAVED WORK
 - Set PUBLIC_URL to the real https web address when the site is online. The cookie becomes Secure automatically on Vercel, HTTPS requests and https PUBLIC_URL.
 - "Save for later" keeps a topic or AI explanation for 7 days, then it is removed automatically.
 - My saved work can be downloaded as a PDF, or shared: Share opens Shared notes with the saved title, subject and answer already filled in so the student can review and post it.
-- Forgot password: the person enters their email and receives a link (valid 1 hour, works once) to choose a new password. This needs Brevo email settings in .env (BREVO_API_KEY, MAIL_FROM). See EMAIL SETUP below. If email is not set up, the reset link is printed in the terminal instead (good for testing on your own computer).
+- Forgot password: the person enters their email and receives a link (valid 1 hour, works once) to choose a new password. This needs Brevo email settings in .env (BREVO_API_KEY, MAIL_FROM). See EMAIL SETUP below. If email is not set up locally, the reset link is printed in the terminal and the app opens the reset screen; in production it shows a clear setup message instead of pretending.
 
 DAILY QUIZZES, POINTS AND THE WEEKLY PRIZE
 - Logged-in students get one AI-generated quiz each Monday to Thursday. Each quiz has 10 curriculum-based multiple-choice questions for the student's form.
@@ -71,15 +71,20 @@ DATABASE AND LOGIN PERSISTENCE (required online)
 - If the database is unreachable, login returns a 500 server error instead of pretending the password was wrong. Account and session lookups fail closed.
 - Existing local storage/ files are no longer used for new data after the PostgreSQL migration.
 
-EMAIL SETUP (so the password-reset email arrives)
-The site sends reset emails through the Brevo HTTPS API (Gmail SMTP is often blocked on hosts like Render):
+EMAIL SETUP (password reset + shared-note emails, Brevo API)
+The site sends emails through the Brevo HTTPS API (Gmail SMTP is often blocked on hosts like Render):
  1. Create a free account at https://www.brevo.com
- 2. Verify the sender address you want to send from (Senders & IP > Senders). The sender defaults to peculiarleonard@gmail.com, so verify that address (or set MAIL_FROM to another verified address).
+ 2. Verify the sender address (Senders & IP > Senders). Default sender is peculiarleonard@gmail.com; verify it or set MAIL_FROM to a verified address.
  3. Create an API key at https://app.brevo.com/settings/keys/api
- 4. In .env set BREVO_API_KEY=... and PUBLIC_URL=https://your-site-address (MAIL_FROM and MAIL_REPLY_TO are optional; both default to peculiarleonard@gmail.com)
- 5. Restart the site (node server.js). The start-up lines say whether email is ready.
- 6. Test:  node tools/test-email.js   (it sends a test email and explains any problem)
-Reset emails from a new sender can land in Spam at first; marking one "Not spam" fixes that.
+ 4. Set env vars (local .env / Vercel Environment Variables):
+      BREVO_API_KEY=your-brevo-api-key
+      MAIL_FROM=peculiarleonard@gmail.com        (must be verified in Brevo)
+      MAIL_FROM_NAME=Favour Solutions
+      MAIL_REPLY_TO=peculiarleonard@gmail.com
+      PUBLIC_URL=https://ms-solution-app.vercel.app  (real https URL in production)
+ 5. Restart the site (node server.js). Start-up line shows "Email for password resets: ready...".
+ 6. Test:  node tools/test-email.js
+Notes: without email config, local dev prints the reset link and opens the reset screen; production shows a clear setup error. Shared-note emails also need these settings. New-sender emails can land in Spam at first.
 
 DEPLOY ON VERCEL (serverless)
 - The site is ready for Vercel: public/ holds the website, the api/ folder runs the same server code (one function per /api endpoint). npm install installs pg and bcryptjs.
