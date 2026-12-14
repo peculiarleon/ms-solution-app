@@ -168,7 +168,10 @@ function legacyHash(user) {
 
 async function importLegacyData() {
   const done = await pool.query("SELECT 1 FROM app_meta WHERE key = 'legacy_import_v1'");
-  if (done.rowCount) return;
+  if (done.rowCount) {
+    const existing = await pool.query("SELECT 1 FROM users LIMIT 1");
+    if (existing.rowCount) return;
+  }
 
   let legacy = legacyUsersFromLocal();
   let importComplete = true, migrationError = false;

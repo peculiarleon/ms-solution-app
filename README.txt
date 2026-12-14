@@ -38,7 +38,7 @@ ACCOUNTS, SESSIONS AND SAVED WORK
 - Passwords are hashed with bcrypt (12 rounds by default). Existing scrypt hashes are still accepted once and are upgraded to bcrypt on the next successful login.
 - Emails are trimmed and lowercased during signup, login and password reset, and the database has a case-insensitive unique email index.
 - Login sessions are stateless HS256 JWTs in an HttpOnly, SameSite=Lax cookie. Every /api invocation checks the signed token and the user row, so sessions survive Vercel cold starts and different serverless instances.
-- Set JWT_SECRET to a long random value and use the same value in every environment. Without JWT_SECRET the server falls back to AUTH_SECRET; in production it refuses to create sessions without either secret.
+- Set JWT_SECRET to a long random value and use the same value in every environment. Without JWT_SECRET the server falls back to AUTH_SECRET; if neither is set, it creates one random session secret in PostgreSQL app_meta and reuses it across instances and deployments.
 - Set PUBLIC_URL to the real https web address when the site is online. The cookie becomes Secure automatically on Vercel, HTTPS requests and https PUBLIC_URL.
 - "Save for later" keeps a topic or AI explanation for 7 days, then it is removed automatically.
 - Forgot password: the person enters their email and receives a link (valid 1 hour, works once) to choose a new password. This needs Brevo email settings in .env (BREVO_API_KEY, MAIL_FROM). See EMAIL SETUP below. If email is not set up, the reset link is printed in the terminal instead (good for testing on your own computer).
@@ -60,8 +60,8 @@ DAILY QUIZZES, POINTS AND THE WEEKLY PRIZE
 DATABASE AND LOGIN PERSISTENCE (required online)
 - The site now requires PostgreSQL. Set DATABASE_URL_POOLED (preferred on Vercel) or DATABASE_URL or POSTGRES_URL. The pool uses SSL with rejectUnauthorized: false in production.
 - Tables are created automatically on first use: users, password_resets, saved_work, kv_store and app_meta. The unique email index is case-insensitive.
-- On a fresh database, the server imports accounts from storage/users.json when that file is present. If SUPABASE_URL and SUPABASE_SERVICE_KEY are still configured, it also imports the legacy Supabase users and saved work once. For an existing production site, keep those two Supabase values set for the first PostgreSQL deploy, confirm the accounts appear, then remove them.
-- Set JWT_SECRET to any long random string and keep it identical across every Vercel environment/function. Sessions are signed JWTs checked against the users table, so a serverless instance does not need a shared sessions file.
+- On a fresh database, the server imports accounts from storage/users.json when that file is present. If SUPABASE_URL and SUPABASE_SERVICE_KEY are still configured, it also imports the legacy Supabase users and saved work once. The import retries while the users table is empty, even if an older deployment wrote the legacy_import_v1 marker. For an existing production site, keep those two Supabase values set for the first PostgreSQL deploy, confirm the accounts appear, then remove them.
+- Set JWT_SECRET to any long random string and keep it identical across every Vercel environment/function. If it is omitted, the app generates and stores a stable random secret in PostgreSQL app_meta. Sessions are signed JWTs checked against the users table, so a serverless instance does not need a shared sessions file.
 - If the database is unreachable, login returns a 500 server error instead of pretending the password was wrong. Account and session lookups fail closed.
 - Existing local storage/ files are no longer used for new data after the PostgreSQL migration.
 

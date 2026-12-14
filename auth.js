@@ -17,29 +17,48 @@ const rid = n => crypto.randomBytes(n).toString("hex");
 const normalizeEmail = value => String(value || "").trim().toLowerCase();
 const okEmail = value => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value) && value.length <= 120;
 
-const production =
-  process.env.NODE_ENV === "production" ||
-  Boolean(process.env.VERCEL) ||
-  /^https:/i.test(process.env.PUBLIC_URL || "");
+const SESSION_SECRET_KEY = "session_secret_v1";
+let sessionSecretPromise = null;
 
-function jwtSecret() {
-  const secret = String(process.env.JWT_SECRET || process.env.AUTH_SECRET || "").trim();
-  if (secret) return Buffer.from(secret, "utf8");
-  if (production) throw new Error("Authentication is not configured. Set JWT_SECRET in the environment.");
-  return Buffer.from("favour-solutions-local-development-secret-change-me", "utf8");
+async function jwtSecret() {
+  const configured = String(process.env.JWT_SECRET || process.env.AUTH_SECRET || "").trim();
+  if (configured) return Buffer.from(configured, "utf8");
+  if (!sessionSecretPromise) {
+    sessionSecretPromise = (async () => {
+      const usable = row => row && row.value && (typeof row.value === "object" ? row.value.secret : row.value);
+      const row = await db.one("SELECT value FROM app_meta WHERE key = $1", [SESSION_SECRET_KEY]);
+      if (usable(row)) return Buffer.from(String(usable(row)), "utf8");
+      const generated = crypto.randomBytes(48).toString("hex");
+      const inserted = await db.one(
+        "INSERT INTO app_meta (key,value) VALUES ($1,jsonb_build_object('secret',$2::text)) ON CONFLICT (key) DO NOTHING RETURNING value",
+        [SESSION_SECRET_KEY, generated]
+      );
+      if (usable(inserted)) {
+        console.warn("JWT_SECRET is not set; using the session secret stored in PostgreSQL.");
+        return Buffer.from(String(usable(inserted)), "utf8");
+      }
+      const again = await db.one("SELECT value FROM app_meta WHERE key = $1", [SESSION_SECRET_KEY]);
+      if (usable(again)) return Buffer.from(String(usable(again)), "utf8");
+      throw new Error("Could not initialise the session secret in PostgreSQL.");
+    })().catch(error => {
+      sessionSecretPromise = null;
+      throw error;
+    });
+  }
+  return sessionSecretPromise;
 }
 
 const b64 = value => Buffer.from(value).toString("base64url");
 const fromB64 = value => Buffer.from(value, "base64url").toString("utf8");
 
-function signJWT(payload) {
+async function signJWT(payload) {
   const header = b64(JSON.stringify({ alg: "HS256", typ: "JWT" }));
   const body = b64(JSON.stringify(payload));
-  const signature = crypto.createHmac("sha256", jwtSecret()).update(header + "." + body).digest("base64url");
+  const signature = crypto.createHmac("sha256", await jwtSecret()).update(header + "." + body).digest("base64url");
   return header + "." + body + "." + signature;
 }
 
-function readToken(token) {
+async function readToken(token) {
   const parts = String(token || "").split(".");
   if (parts.length !== 3) return null;
   let header, payload;
@@ -50,7 +69,7 @@ function readToken(token) {
     return null;
   }
   if (!header || header.alg !== "HS256" || header.typ !== "JWT") return null;
-  const expected = crypto.createHmac("sha256", jwtSecret()).update(parts[0] + "." + parts[1]).digest("base64url");
+  const expected = crypto.createHmac("sha256", await jwtSecret()).update(parts[0] + "." + parts[1]).digest("base64url");
   const got = Buffer.from(parts[2], "utf8"), want = Buffer.from(expected, "utf8");
   if (got.length !== want.length || !crypto.timingSafeEqual(got, want)) return null;
   const now = Math.floor(Date.now() / 1000);
@@ -60,7 +79,7 @@ function readToken(token) {
   return payload;
 }
 
-function makeToken(user) {
+async function makeToken(user) {
   const now = Math.floor(Date.now() / 1000);
   return signJWT({
     iss: "favour-solutions",
@@ -196,7 +215,7 @@ async function ensureLoaded() {
 }
 
 async function who(req) {
-  const payload = readToken(cookie(req));
+  const payload = await readToken(cookie(req));
   if (!payload) return null;
   const user = await userById(payload.sub);
   if (!user || Number(user.session_version) !== Number(payload.sv)) return null;
@@ -240,9 +259,15 @@ function baseUrl(req) {
   return proto + "://" + host;
 }
 
+function clientIp(req) {
+  const forwarded = String((req.headers && req.headers["x-forwarded-for"]) || "").split(",")[0].trim();
+  const real = String((req.headers && req.headers["x-real-ip"]) || "").trim();
+  return forwarded || real || (req.socket && req.socket.remoteAddress) || "";
+}
+
 async function handleInner(req, res, url) {
   const parsed = new URL(url, "http://x"), pathname = parsed.pathname, method = req.method;
-  const ip = (req.socket && req.socket.remoteAddress) || "";
+  const ip = clientIp(req);
   if (!/^\/api\/(register|login|logout|me|forgot|reset|saved)$/.test(pathname)) return false;
 
   if (method === "POST" && !/application\/json/.test(req.headers["content-type"] || "")) {
@@ -283,7 +308,7 @@ async function handleInner(req, res, url) {
         [rid(12), email, name, password_hash, safeForm]
       );
       const user = rowToUser(row);
-      json(res, 200, { user: pub(user) }, cookieHeader(req, makeToken(user)));
+      json(res, 200, { user: pub(user) }, cookieHeader(req, await makeToken(user)));
       return true;
     } catch (error) {
       if (error && error.code === "23505") {
@@ -319,7 +344,7 @@ async function handleInner(req, res, url) {
         await db.query("UPDATE users SET password_hash = $2 WHERE id = $1", [row.id, upgraded]);
       }
       const user = rowToUser(row);
-      json(res, 200, { user: pub(user) }, cookieHeader(req, makeToken(user)));
+      json(res, 200, { user: pub(user) }, cookieHeader(req, await makeToken(user)));
       return true;
     } catch (error) {
       console.error("Login failed:", error && (error.stack || error));
