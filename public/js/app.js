@@ -648,10 +648,12 @@
     return h;
   }
   function quizResultHTML(a) {
-    var h = '<div class="card cquiz qzresult"><div class="qzhead"><div><span class="pill">' + esc(a.subject.name) + '</span><h3>Quiz result</h3><p class="meta2">' + esc(a.date) + ' · Form ' + a.form + '</p></div><span class="qzscore">' + a.percent + '%</span></div><div class="qzresultline"><strong>' + a.score + ' / ' + a.total + '</strong> correct · ' + pstr(a.points || 0) + (a.percent >= quizData.config.pass ? " · excellent work" : "") + '</div>';
+    var h = '<div class="card cquiz qzresult"><div class="qzhead"><div><span class="pill">' + esc(a.subject.name) + '</span><h3>Quiz result</h3><p class="meta2">' + esc(a.date) + ' · Form ' + a.form + '</p></div><span class="qzscore">' + a.percent + '%</span></div><div class="qzresultline"><span><strong>' + a.score + ' / ' + a.total + '</strong> correct · ' + pstr(a.points || 0) + (a.percent >= quizData.config.pass ? " · excellent work" : "") + '</span><button class="btn ghost sm" type="button" id="qzExpandAll">Expand all</button></div>';
     h += '<div class="qzreview">' + a.review.map(function (r) {
       var yours = r.chosen === null || r.chosen === undefined || !r.options[r.chosen] ? "No answer" : r.options[r.chosen];
-      return '<div class="qzr ' + (r.correct ? "ok" : "bad") + '"><p class="qzrq"><span class="qzno">' + r.n + '</span>' + esc(r.prompt) + '</p><p class="' + (r.correct ? "oktxt" : "badtxt") + '">' + (r.correct ? "Correct" : "Your answer: " + esc(yours)) + '</p>' + (r.correct ? "" : '<p class="badtxt">Correct answer: ' + esc(r.options[r.answer] || "") + '</p>') + (r.explanation ? '<p class="meta2">' + esc(r.explanation) + '</p>' : "") + '</div>';
+      var status = r.correct ? "Correct" : (r.chosen === null || r.chosen === undefined ? "No answer" : "Incorrect");
+      var answers = r.correct ? '<span class="qzans okans">Your answer: ' + esc(yours) + '</span>' : '<span class="qzans badans">Yours: ' + esc(yours) + '</span><span class="qzans okans">Correct: ' + esc(r.options[r.answer] || "") + '</span>';
+      return '<article class="qzr ' + (r.correct ? "ok" : "bad") + '"><div class="qzrhead"><span class="qzno">' + r.n + '</span><p class="qzrq" title="' + esc(r.prompt) + '">' + esc(r.prompt) + '</p><span class="qzstatus">' + status + '</span></div><div class="qzra">' + answers + '</div>' + (r.explanation ? '<details class="qzexp"><summary>Explanation</summary><div class="qzexpbody">' + esc(r.explanation) + '</div></details>' : "") + '</article>';
     }).join("") + '</div></div>';
     return h;
   }
@@ -770,6 +772,19 @@
     if (qn) qn.onclick = function () { commTab = "notes"; if (!commLoaded) loadCommunity(); else { renderCommunity(); loadSavedForNotes(); } };
     var qr = $("quizRetry");
     if (qr) qr.onclick = function () { quizData = null; quizError = ""; renderCommunity(); loadQuiz(); };
+    var qexp = [].slice.call(box.querySelectorAll(".qzexp")), qall = $("qzExpandAll");
+    function syncExpandAll() {
+      if (qall) qall.textContent = qexp.length && qexp.every(function (d) { return d.open; }) ? "Collapse all" : "Expand all";
+    }
+    qexp.forEach(function (d) {
+      d.addEventListener("toggle", function () { if (d.open) math(d); syncExpandAll(); });
+    });
+    if (qall) qall.onclick = function () {
+      var open = qexp.some(function (d) { return !d.open; });
+      qexp.forEach(function (d) { d.open = open; if (open) math(d); });
+      qall.textContent = open ? "Collapse all" : "Expand all";
+    };
+    syncExpandAll();
     var start = $("quizStart");
     if (start) start.onclick = function () {
       var sel = $("quizForm"), form = sel ? Number(sel.value) : Number(quizData.form);
