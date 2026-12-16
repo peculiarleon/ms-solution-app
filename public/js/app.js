@@ -634,14 +634,17 @@
     return '<div class="card cboard qzsaved"><h3>Saved notes and shared notes</h3><p class="meta2">Open the lessons you saved for later, or read notes shared by your classmates.</p><div class="crow"><button class="btn ghost sm" type="button" id="quizSaved">My saved work</button><button class="btn ghost sm" type="button" id="quizNotes">Browse shared notes</button></div></div>';
   }
   function quizDraftHTML(a) {
-    var h = '<form class="card cquiz" id="quizAttemptForm" data-quiz="' + esc(a.id) + '"><div class="qzhead"><div><span class="pill">' + esc(a.subject.name) + '</span><h3>Today\'s quiz</h3><p class="meta2">' + esc(a.date) + ' · Form ' + a.form + ' · ' + a.questions.length + ' questions</p></div><span class="qzworth">25%</span></div><p class="meta2">Choose one answer for every question. Your score and explanations appear after you submit.</p>';
+    var total = a.questions.length;
+    var h = '<form class="card cquiz" id="quizAttemptForm" data-quiz="' + esc(a.id) + '"><div class="qzhead"><div><span class="pill">' + esc(a.subject.name) + '</span><h3>Today\'s quiz</h3><p class="meta2">' + esc(a.date) + ' · Form ' + a.form + ' · ' + total + ' questions</p></div><span class="qzworth">25%</span></div>';
+    h += '<div class="qzprogress"><div class="qzbar" id="quizProgress" role="progressbar" aria-label="Quiz progress" aria-valuemin="1" aria-valuemax="' + total + '" aria-valuenow="1"><i></i></div><span id="quizProgressText">Question 1 of ' + total + '</span></div>';
+    h += '<p class="meta2 qzintro">Choose one answer for each question. You can go back and change an answer before you submit.</p>';
     h += a.questions.map(function (q, i) {
-      return '<fieldset class="qzq"><legend><span class="qzno">' + q.n + '</span>' + esc(q.prompt) + '</legend><div class="qzopts">' + q.options.map(function (o, j) {
+      return '<fieldset class="qzq" data-qzstep="' + i + '"' + (i ? " hidden" : "") + '><legend><span class="qzno">' + q.n + '</span>' + esc(q.prompt) + '</legend><div class="qzopts">' + q.options.map(function (o, j) {
         var id = "qz" + i + "_" + j;
         return '<label class="qzopt" for="' + id + '"><input type="radio" id="' + id + '" name="qz' + i + '" value="' + j + '"><span>' + esc(o) + '</span></label>';
       }).join("") + '</div></fieldset>';
     }).join("");
-    h += '<p class="err" id="quizErr"></p><button class="btn" type="submit">Submit quiz</button></form>';
+    h += '<p class="err" id="quizErr"></p><div class="qznav"><button class="btn ghost sm" type="button" id="qzPrev" disabled>← Previous</button><button class="btn sm" type="button" id="qzNext">Next question →</button><button class="btn" type="submit" id="qzSubmit" hidden>Submit quiz</button></div></form>';
     return h;
   }
   function quizResultHTML(a) {
@@ -783,22 +786,48 @@
       });
     };
     var qf = $("quizAttemptForm");
-    if (qf) qf.onsubmit = function (e) {
-      e.preventDefault();
-      var btn = qf.querySelector('button[type="submit"]'), answers = [];
-      var total = (quizData.config && quizData.config.questions) || 10;
-      for (var i = 0; i < total; i++) {
-        var picked = qf.querySelector('input[name="qz' + i + '"]:checked');
-        if (!picked) return $("quizErr").textContent = "Please answer question " + (i + 1) + ".";
-        answers.push(Number(picked.value));
+    if (qf) {
+      var steps = [].slice.call(qf.querySelectorAll(".qzq"));
+      var bar = $("quizProgress"), prev = $("qzPrev"), next = $("qzNext"), submit = $("qzSubmit"), progressText = $("quizProgressText"), err = $("quizErr"), curStep = 0;
+      function stepTo(n, quiet) {
+        var count = steps.length || 1;
+        curStep = Math.max(0, Math.min(n, steps.length - 1));
+        steps.forEach(function (s, i) { s.hidden = i !== curStep; });
+        if (bar) {
+          bar.setAttribute("aria-valuenow", String(curStep + 1));
+          var fill = bar.querySelector("i");
+          if (fill) fill.style.width = ((curStep + 1) / count * 100) + "%";
+        }
+        if (progressText) progressText.textContent = curStep === count - 1 ? "Review & submit · " + count + " of " + count : "Question " + (curStep + 1) + " of " + count;
+        if (prev) prev.disabled = curStep === 0;
+        if (next) next.hidden = curStep === count - 1;
+        if (submit) submit.hidden = curStep !== count - 1;
+        if (err && !quiet) err.textContent = "";
+        if (!quiet) qf.scrollIntoView({ behavior: rm ? "auto" : "smooth", block: "start" });
       }
-      btn.disabled = true; btn.textContent = "Marking…"; $("quizErr").textContent = "";
-      api("POST", "/api/community?view=quiz", { action: "submitQuiz", quizId: qf.getAttribute("data-quiz"), answers: answers }).then(function (j) {
-        quizData.attempt = j.result; quizData.week = j.week; quizData.leaders = j.weekLeaders || quizData.leaders;
-        if (typeof j.points === "number") me.points = j.points;
-        renderAuth(); toast("Quiz submitted · " + pstr(j.result.points || 0)); loadLeaderboard();
-      }).catch(function (x) { btn.disabled = false; btn.textContent = "Submit quiz"; $("quizErr").textContent = x.message; });
-    };
+      if (prev) prev.onclick = function () { stepTo(curStep - 1); };
+      if (next) next.onclick = function () {
+        var picked = qf.querySelector('input[name="qz' + curStep + '"]:checked');
+        if (!picked) { if (err) err.textContent = "Choose an answer before moving to the next question."; return; }
+        stepTo(curStep + 1);
+      };
+      stepTo(0, true);
+      qf.onsubmit = function (e) {
+        e.preventDefault();
+        var btn = qf.querySelector('button[type="submit"]'), answers = [];
+        for (var i = 0; i < steps.length; i++) {
+          var picked = qf.querySelector('input[name="qz' + i + '"]:checked');
+          if (!picked) { stepTo(i, true); if (err) err.textContent = "Please answer question " + (i + 1) + "."; return; }
+          answers.push(Number(picked.value));
+        }
+        btn.disabled = true; btn.textContent = "Marking…"; if (err) err.textContent = "";
+        api("POST", "/api/community?view=quiz", { action: "submitQuiz", quizId: qf.getAttribute("data-quiz"), answers: answers }).then(function (j) {
+          quizData.attempt = j.result; quizData.week = j.week; quizData.leaders = j.weekLeaders || quizData.leaders;
+          if (typeof j.points === "number") me.points = j.points;
+          renderAuth(); toast("Quiz submitted · " + pstr(j.result.points || 0)); loadLeaderboard();
+        }).catch(function (x) { btn.disabled = false; btn.textContent = "Submit quiz"; if (err) err.textContent = x.message; });
+      };
+    }
     [].forEach.call(box.querySelectorAll("[data-quizpay]"), function (b) {
       b.onclick = function () {
         var name = b.closest("li").querySelector("strong").textContent;
