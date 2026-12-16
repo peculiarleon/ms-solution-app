@@ -5,7 +5,7 @@ const crypto=require("crypto"),auth=require("./auth.js"),mail=require("./mail.js
 const clean=s=>pdf.plain(s);
 
 const json=(res,s,o)=>{res.writeHead(s,{"Content-Type":"application/json","Cache-Control":"no-store"});res.end(JSON.stringify(o))};
-async function body(req){const pre=req.body;if(pre&&typeof pre==="object")return pre;if(typeof pre==="string"&&pre.trim())return JSON.parse(pre);let b="";for await(const c of req){b+=c;if(b.length>160000)throw 0}return JSON.parse(b||"{}")}
+async function body(req){const pre=req.body;if(pre&&typeof pre==="object")return pre;if(typeof pre==="string"&&pre.trim())return JSON.parse(pre);let b="";for await(const c of req){b+=c;if(b.length>400000)throw 0}return JSON.parse(b||"{}")}
 const rid=n=>crypto.randomBytes(n).toString("hex");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)&&e.length<=120;
@@ -60,11 +60,21 @@ async function resolveRecipients(me,b){
 
 function noteDocument(item,me){
  const body=clean(item.body);
- const paras=body.split(/\n{2,}/).map(p=>"<p>"+esc(p).replace(/\n/g,"<br>")+"</p>").join("");
+ const blocks=body.split(/\n{2,}/).map(function(block){
+  const lines=block.split("\n").map(l=>l.trimEnd()).filter(Boolean);
+  if(!lines.length) return "";
+  const allBullets=lines.length>1 && lines.every(l=>/^[-*]\s+/.test(l));
+  if(allBullets){
+   return "<ul>"+lines.map(l=>"<li>"+esc(l.replace(/^[-*]\s+/,""))+"</li>").join("")+"</ul>";
+  }
+  const heading=lines.length===1 && lines[0].length<=90 && !/[.:]$/.test(lines[0]) && !/\$/.test(lines[0]) && /^[A-Z0-9]/.test(lines[0]);
+  if(heading) return "<h2 style=\"font-size:18px;margin:1rem 0 .4rem\">"+esc(lines[0])+"</h2>";
+  return "<p>"+lines.map(l=>esc(l)).join("<br>")+"</p>";
+ }).join("");
  const safeTitle=esc(item.title),safeAuthor=esc(item.authorName),safeSubject=esc(item.subject);
- return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+safeTitle+'</title></head><body style="font-family:Arial,Helvetica,sans-serif;max-width:720px;margin:32px auto;line-height:1.6;color:#1d2127">'
-  +'<h1 style="margin:0 0 .4rem">'+safeTitle+'</h1><p style="color:#586070;margin:.2rem 0">'+safeSubject+' &middot; shared by '+safeAuthor+'</p>'
-  +'<hr style="border:0;border-top:1px solid #d0d4da;margin:1.2rem 0">'+paras
+ return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+safeTitle+'</title></head><body style="font-family:Arial,Helvetica,sans-serif;max-width:720px;margin:32px auto;padding:0 16px;line-height:1.7;color:#1d2127">'
+  +'<h1 style="margin:0 0 .4rem;line-height:1.25">'+safeTitle+'</h1><p style="color:#586070;margin:.2rem 0">'+safeSubject+' &middot; shared by '+safeAuthor+'</p>'
+  +'<hr style="border:0;border-top:1px solid #d0d4da;margin:1.2rem 0">'+(blocks||"<p></p>")
   +'<hr style="border:0;border-top:1px solid #d0d4da;margin:1.2rem 0"><p style="color:#586070;font-size:12px">Shared on '+esc(SITE_NAME)+'. Reply to this email to ask '+safeAuthor+' a question.</p></body></html>';
 }
 
@@ -72,13 +82,14 @@ async function sendNoteEmails(me,item,recipients){
  const plainBody=clean(item.body);
  const doc=noteDocument(item,me);
  const filename=(String(item.title).replace(/[^\w\- ]+/g,"").trim().slice(0,60)||"research-note")+".html";
- const text="Hello,\n\n"+item.authorName+" shared a research note with you on "+SITE_NAME+".\n\n"+item.title+"\n("+item.subject+")\n\n"+plainBody+"\n\n---\nShared on "+SITE_NAME+".";
+ const preview=plainBody.length>4000?plainBody.slice(0,4000)+"\n\n[Full note is attached as an HTML document.]":plainBody;
+ const text="Hello,\n\n"+item.authorName+" shared a research note with you on "+SITE_NAME+".\n\n"+item.title+"\n("+item.subject+")\n\n"+preview+"\n\n---\nShared on "+SITE_NAME+".";
  const sent=await mail.send({
   to:recipients,
   replyTo:me.email,
   subject:"Research note: "+item.title+" ("+item.subject+")",
   text,
-  html:'<p>Hello,</p><p><b>'+esc(item.authorName)+'</b> shared a research note with you on '+esc(SITE_NAME)+'.</p><h2 style="margin:.2rem 0">'+esc(item.title)+'</h2><p style="color:#586070">'+esc(item.subject)+'</p><div style="white-space:pre-wrap">'+esc(plainBody)+'</div><p>Open the attached document to keep a copy.</p>',
+  html:'<p>Hello,</p><p><b>'+esc(item.authorName)+'</b> shared a research note with you on '+esc(SITE_NAME)+'.</p><h2 style="margin:.2rem 0">'+esc(item.title)+'</h2><p style="color:#586070">'+esc(item.subject)+'</p><div style="white-space:pre-wrap;line-height:1.6">'+esc(preview)+'</div><p style="margin-top:1rem;color:#586070">The full formatted note is attached as an HTML document.</p>',
   attachments:[{name:filename,content:Buffer.from(doc,"utf8").toString("base64")}]
  });
  if(!sent) throw new Error("Email is not set up on this server yet.");
@@ -89,7 +100,7 @@ async function create(req,res,me,b){
  const type=b.type==="note"?"note":"question";
  const subject=String(b.subject||"").trim().slice(0,80);
  const title=String(b.title||"").trim().slice(0,160);
- const text=String(b.body||"").trim().slice(0,6000);
+ const text=String(b.body||"").trim().slice(0,25000);
  if(!subject||!title||!text)return json(res,400,{error:"Please add a subject, a title and the explanation."});
  if(limited("post"+me.id,30,36e5))return json(res,429,{error:"You are posting too fast. Please take a short break."});
  const data=await getPosts();
@@ -115,7 +126,7 @@ async function create(req,res,me,b){
 }
 
 async function answer(req,res,me,b){
- const postId=String(b.postId||""),text=String(b.body||"").trim().slice(0,4000);
+ const postId=String(b.postId||""),text=String(b.body||"").trim().slice(0,12000);
  if(!postId||!text)return json(res,400,{error:"Please write your answer."});
  if(limited("ans"+me.id,40,36e5))return json(res,429,{error:"You are answering too fast. Please slow down."});
  const data=await getPosts(),post=data.items.find(p=>p.id===postId);

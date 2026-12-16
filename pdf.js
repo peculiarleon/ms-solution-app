@@ -26,66 +26,147 @@ function ascii(value) {
 }
 
 function mathText(s) {
-  let t = String(s || "");
+  let t = String(s || "").replace(/\r/g, "").trim();
+  if (!t) return "";
+  // Normalise common delimiters that sometimes leak into stored notes.
+  t = t.replace(/^\\\[|\\\]$/g, "").replace(/^\\\(|\\\)$/g, "").trim();
+
   const frac = () => {
     let prev;
     do {
       prev = t;
-      t = t.replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, "($1)/($2)");
+      t = t.replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, function (_, a, b) {
+        a = String(a).trim(); b = String(b).trim();
+        const simple = (x) => /^[A-Za-z0-9]+$/.test(x);
+        if (simple(a) && simple(b)) return a + "/" + b;
+        return "(" + a + ")/(" + b + ")";
+      });
     } while (t !== prev);
+    // Handle broken/unclosed \frac{...}{... (missing closing brace) from truncated notes.
+    t = t.replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}\n]*)$/g, function (_, a, b) {
+      a = String(a).trim(); b = String(b).trim();
+      const simple = (x) => /^[A-Za-z0-9]+$/.test(x);
+      if (simple(a) && simple(b)) return a + "/" + b;
+      return "(" + a + ")/(" + b + ")";
+    });
+    t = t.replace(/\\frac\s*\{([^{}\n]*)$/g, function (_, a) { return "(" + String(a).trim() + ")/("; });
+    t = t.replace(/\\frac\b/g, "");
   };
   frac();
+
+  // Roots, powers, subscripts (brace and bare forms) before generic command stripping.
   t = t
+    .replace(/\\sqrt\s*\[([^\]]+)\]\s*\{([^{}]*)\}/g, "root($1,$2)")
     .replace(/\\sqrt\s*\{([^{}]*)\}/g, "sqrt($1)")
+    .replace(/\^\{([^{}]*)\}/g, function (_, p) { p = String(p).trim(); return /^[A-Za-z0-9]+$/.test(p) ? "^" + p : "^(" + p + ")"; })
+    .replace(/_\{([^{}]*)\}/g, function (_, p) { p = String(p).trim(); return /^[A-Za-z0-9]+$/.test(p) ? "_" + p : "_(" + p + ")"; })
+    .replace(/\^([A-Za-z0-9])/g, "^$1")
+    .replace(/_([A-Za-z0-9])/g, "_$1");
+
+  t = t
     .replace(/\\left|\\right/g, "")
-    .replace(/\\cdot|\\times/g, " x ")
+    .replace(/\\cdot|\\times/g, " * ")
     .replace(/\\div/g, " / ")
     .replace(/\\pm/g, "+/-")
-    .replace(/\\leq|\\le/g, "<=")
-    .replace(/\\geq|\\ge/g, ">=")
-    .replace(/\\neq|\\ne/g, "!=")
+    .replace(/\\mp/g, "-/+")
+    .replace(/\\leq|\\le\b/g, "<=")
+    .replace(/\\geq|\\ge\b/g, ">=")
+    .replace(/\\neq|\\ne\b/g, "!=")
     .replace(/\\approx/g, "~=")
+    .replace(/\\equiv/g, "===")
     .replace(/\\dots|\\ldots|\\cdots/g, "...")
-    .replace(/\\rightarrow|\\to/g, "->")
+    .replace(/\\rightarrow|\\to\b/g, "->")
+    .replace(/\\leftarrow/g, "<-")
+    .replace(/\\leftrightarrow/g, "<->")
+    .replace(/\\implies/g, "=>")
+    .replace(/\\therefore/g, "therefore")
+    .replace(/\\because/g, "because")
+    .replace(/\\angle/g, "angle ")
+    .replace(/\\degree/g, " degrees")
+    .replace(/\\circ/g, " degrees")
     .replace(/\\langle/g, "<")
     .replace(/\\rangle/g, ">")
-    .replace(/\\pi/g, "pi")
-    .replace(/\\theta/g, "theta")
-    .replace(/\\alpha/g, "alpha")
-    .replace(/\\beta/g, "beta")
-    .replace(/\\gamma/g, "gamma")
-    .replace(/\\Delta/g, "Delta")
-    .replace(/\\sum/g, "sum")
-    .replace(/\\infty/g, "infinity")
+    .replace(/\\pi\b/g, "pi")
+    .replace(/\\theta\b/g, "theta")
+    .replace(/\\alpha\b/g, "alpha")
+    .replace(/\\beta\b/g, "beta")
+    .replace(/\\gamma\b/g, "gamma")
+    .replace(/\\mu\b/g, "mu")
+    .replace(/\\lambda\b/g, "lambda")
+    .replace(/\\Delta\b/g, "Delta")
+    .replace(/\\delta\b/g, "delta")
+    .replace(/\\sum\b/g, "sum")
+    .replace(/\\prod\b/g, "product")
+    .replace(/\\infty\b/g, "infinity")
+    .replace(/\\sin\b/g, "sin")
+    .replace(/\\cos\b/g, "cos")
+    .replace(/\\tan\b/g, "tan")
+    .replace(/\\log\b/g, "log")
+    .replace(/\\ln\b/g, "ln")
     .replace(/\\text\s*\{([^{}]*)\}/g, "$1")
     .replace(/\\mathrm\s*\{([^{}]*)\}/g, "$1")
-    .replace(/\^\{([^{}]*)\}/g, "^($1)")
-    .replace(/_\{([^{}]*)\}/g, "_($1)")
+    .replace(/\\operatorname\s*\{([^{}]*)\}/g, "$1")
+    .replace(/\\mathbf\s*\{([^{}]*)\}/g, "$1")
+    .replace(/\\mathit\s*\{([^{}]*)\}/g, "$1")
+    .replace(/\\boxed\s*\{([^{}]*)\}/g, "$1")
     .replace(/\\([%$#&_{}])/g, "$1")
+    .replace(/\\[,;:!]/g, " ")
+    .replace(/\\\\/g, "\n")
     .replace(/\\([a-zA-Z]+)/g, "$1")
     .replace(/[{}]/g, "")
-    .replace(/\s+/g, " ")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .replace(/[ \t]{2,}/g, " ")
     .trim();
   return t;
 }
 
 function plain(value) {
-  let s = ascii(value)
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-    .replace(/^\s*#{1,6}\s*/gm, "");
-  s = s.replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => "\n" + mathText(m) + "\n");
-  s = s.replace(/\$([^$\n]+?)\$/g, (_, m) => mathText(m));
+  let s = ascii(value).replace(/\r/g, "");
+  // Protect math before stripping markdown markers so subscripts like x_{1} survive.
+  const M = [];
+  const keep = (m) => { M.push(m); return "\u0000M" + (M.length - 1) + "\u0000"; };
+  const looksMath = (m) => /[\\^_={}<>0-9+*/=]/.test(m);
+  s = s.replace(/```([\s\S]*?)```/g, (_, code) => keep("\n" + String(code || "").trim() + "\n"));
+  s = s.replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => keep("\n" + mathText(m) + "\n"));
+  s = s.replace(/\\\[([\s\S]+?)\\\]/g, (_, m) => keep("\n" + mathText(m) + "\n"));
+  s = s.replace(/\\\(([\s\S]+?)\\\)/g, (_, m) => keep(mathText(m)));
+  s = s.replace(/\$([^$\n]+?)\$/g, function (match, m) {
+    // Avoid swallowing prose when delimiters are unbalanced/malformed.
+    const hasMath = looksMath(m);
+    const words = (m.match(/[A-Za-z]{2,}/g) || []);
+    if (!hasMath && words.length > 0) return match; // prose or malformed like "m), and "
+    if (hasMath && words.length >= 3 && !/\\[a-zA-Z]/.test(m)) return match; // likely prose containing numbers
+    return keep(mathText(m));
+  });
+
   s = s
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]+)\]\(([^)]*)\)/g, "$1")
+    .replace(/^\s*#{1,6}\s+/gm, "")
+    .replace(/^\s*>\s?/gm, "")
     .replace(/`([^`]+)`/g, "$1")
     .replace(/\*\*([^*]+)\*\*/g, "$1")
     .replace(/__([^_]+)__/g, "$1")
-    .replace(/\*([^*\n]+)\*/g, "$1")
-    .replace(/_([^_\n]+)_/g, "$1")
     .replace(/~~([^~]+)~~/g, "$1")
-    .replace(/^\s*[-+]\s+/gm, "- ")
+    .replace(/^\s*[-*+]\s+/gm, "- ")
+    .replace(/^\s*\d+[.)]\s+/gm, function (m) { return m.trim() + " "; })
     .replace(/\n{3,}/g, "\n\n")
     .trim();
+
+  // Restore math. Any unclosed $...$ left behind is rendered as plain math text, not a broken delimiter.
+  s = s.replace(/\u0000M(\d+)\u0000/g, function (_, i) { return M[+i] || ""; });
+  s = s.replace(/\$\$([\s\S]*?)$/g, function (_, m) { return m.trim() ? "\n" + mathText(m) : ""; });
+  s = s.replace(/\$([^$\n]*)$/g, function (_, m) { return m.trim() ? mathText(m) : ""; });
+  // Clean leftover stray dollar signs from malformed/truncated math.
+  s = s.replace(/\$(?=[A-Za-z0-9(\\])/g, "").replace(/([A-Za-z0-9)\}])\$(?!\$)/g, "$1");
+  // Convert residual LaTeX-like subscripts/superscripts that survived malformed delimiters.
+  s = s.replace(/([A-Za-z0-9\)])_\{([^{}\n]+)\}/g, function(_, a, p){ p=p.trim(); return /^[A-Za-z0-9]+$/.test(p)? a+"_"+p : a+"_("+p+")"; });
+  s = s.replace(/([A-Za-z0-9\)])\^\{([^{}\n]+)\}/g, function(_, a, p){ p=p.trim(); return /^[A-Za-z0-9]+$/.test(p)? a+"^"+p : a+"^("+p+")"; });
+  s = s.replace(/[{}]/g, "");
+  // Tidy math punctuation spacing left by conversions (e.g. "m), andx_1").
+  s = s.replace(/([A-Za-z0-9\)])([,;:])(?=[A-Za-z0-9(\\])/g, "$1$2 ");
+  s = s.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
   return s;
 }
 
