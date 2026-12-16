@@ -644,7 +644,7 @@
         return '<label class="qzopt" for="' + id + '"><input type="radio" id="' + id + '" name="qz' + i + '" value="' + j + '"><span>' + esc(o) + '</span></label>';
       }).join("") + '</div></fieldset>';
     }).join("");
-    h += '<p class="err" id="quizErr"></p><div class="qznav"><button class="btn ghost sm" type="button" id="qzPrev" disabled>← Previous</button><button class="btn sm" type="button" id="qzNext">Next question →</button><button class="btn" type="submit" id="qzSubmit" hidden>Submit quiz</button></div></form>';
+    h += '<p class="err" id="quizErr"></p><div class="qznav"><button class="btn ghost sm" type="button" id="qzPrev" disabled>← Previous</button><label class="qzjump"><span>Jump to</span><select id="qzJump" aria-label="Jump to question">' + a.questions.map(function (q, i) { return '<option value="' + i + '">Question ' + (i + 1) + '</option>'; }).join("") + '</select></label><button class="btn sm" type="button" id="qzNext">Next question →</button><button class="btn" type="submit" id="qzSubmit" hidden>Submit quiz</button></div></form>';
     return h;
   }
   function quizResultHTML(a) {
@@ -788,7 +788,15 @@
     var qf = $("quizAttemptForm");
     if (qf) {
       var steps = [].slice.call(qf.querySelectorAll(".qzq"));
-      var bar = $("quizProgress"), prev = $("qzPrev"), next = $("qzNext"), submit = $("qzSubmit"), progressText = $("quizProgressText"), err = $("quizErr"), curStep = 0;
+      var bar = $("quizProgress"), prev = $("qzPrev"), next = $("qzNext"), submit = $("qzSubmit"), progressText = $("quizProgressText"), err = $("quizErr"), jump = $("qzJump"), curStep = 0;
+      function refreshJump() {
+        if (!jump) return;
+        [].forEach.call(jump.options, function (o, i) {
+          var picked = qf.querySelector('input[name="qz' + i + '"]:checked');
+          o.textContent = "Question " + (i + 1) + (picked ? " ✓" : "");
+        });
+        jump.value = String(curStep);
+      }
       function stepTo(n, quiet) {
         var count = steps.length || 1;
         curStep = Math.max(0, Math.min(n, steps.length - 1));
@@ -802,10 +810,15 @@
         if (prev) prev.disabled = curStep === 0;
         if (next) next.hidden = curStep === count - 1;
         if (submit) submit.hidden = curStep !== count - 1;
+        refreshJump();
         if (err && !quiet) err.textContent = "";
         if (!quiet) qf.scrollIntoView({ behavior: rm ? "auto" : "smooth", block: "start" });
       }
       if (prev) prev.onclick = function () { stepTo(curStep - 1); };
+      if (jump) jump.onchange = function () { stepTo(Number(jump.value)); };
+      qf.addEventListener("change", function (e) {
+        if (e.target && e.target.name && /^qz\d+$/.test(e.target.name)) refreshJump();
+      });
       if (next) next.onclick = function () {
         var picked = qf.querySelector('input[name="qz' + curStep + '"]:checked');
         if (!picked) { if (err) err.textContent = "Choose an answer before moving to the next question."; return; }
