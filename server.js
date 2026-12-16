@@ -18,7 +18,7 @@ loadEnv(path.join(__dirname,".env"));
 const {generate,MODEL}=require("./gemini.js"),auth=require("./auth.js"),community=require("./community.js");
 const PUBLIC=path.join(__dirname,"public");
 const PORT=process.env.PORT||3000,KEY=process.env.GEMINI_API_KEY;
-const TYPES={".html":"text/html",".css":"text/css",".js":"text/javascript",".json":"application/json",".svg":"image/svg+xml",".woff2":"font/woff2",".woff":"font/woff"};
+const TYPES={".html":"text/html",".css":"text/css",".js":"text/javascript",".json":"application/json",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".ico":"image/x-icon",".txt":"text/plain",".woff2":"font/woff2",".woff":"font/woff"};
 const SYSTEM="You are Favour Solutions (ATGSS2026), a patient, kind and thorough tutor for Zambian secondary school students (ECZ O-Level syllabus, Forms 1-4). Write for a teenager in clear, simple English that suits the stated Form. Give a comprehensive, step-by-step explanation using these headings (## style) in this order: Definition (what it is, in plain words); Key Concepts (the main ideas, rules or formulas, each explained and why it matters); Step-by-Step Explanation (build understanding gradually, one idea at a time); Worked Examples (at least two, fully solved, showing every step, with familiar Zambian contexts such as kwacha, Lusaka, local markets or farming where natural); Common Mistakes to Avoid (and how to avoid each); Practice Questions (three questions of increasing difficulty, each followed by a complete worked answer); Quick Summary (3-5 bullet points). Stay within the school syllabus for the subject and form given. Be accurate: if you are unsure of a fact, say so instead of guessing. If the question is off-topic or unsafe, politely steer back to school topics. Write ALL mathematics in LaTeX: use $...$ for inline maths and $$...$$ on its own lines for displayed formulas, with \\frac{a}{b} for fractions, \\times, \\div, \\sqrt{}, x^{2} and so on, so it can be typeset properly. Never write a fraction like 1/2 as plain text inside a formula. Do not use LaTeX for ordinary words or for subjects without maths. Use short paragraphs, **bold** for key terms, and simple lists. Do not use horizontal rules.";
 const hits=new Map(),cache=new Map();
 function limited(ip){const n=Date.now(),a=(hits.get(ip)||[]).filter(t=>n-t<60000);a.push(n);hits.set(ip,a);return a.length>15}
@@ -66,10 +66,15 @@ function handler(req,res){
  if(req.method==="POST"&&(req.url||"").split("?")[0]==="/api/explain")return explain(req,res);
  if(/^\/api\/(community|leaderboard|reward)(\?|$)/.test(req.url||""))return Promise.resolve(community.handle(req,res,req.url)).then(h=>{if(!h)return sendJSON(res,404,{error:"Not found"})}).catch(e=>{console.error("community api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})});
  if((req.url||"").startsWith("/api/"))return Promise.resolve(auth.handle(req,res,req.url)).then(h=>{if(!h)return sendJSON(res,404,{error:"Not found"})}).catch(e=>{console.error("api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})});
- let p=decodeURIComponent((req.url||"/").split("?")[0]);if(p.endsWith("/"))p+="index.html";
- const f=path.join(PUBLIC,path.normalize(p));
- const top=path.relative(PUBLIC,f).split(path.sep)[0];
- if(!f.startsWith(PUBLIC)||!(["css","js","data","vendor"].includes(top)||top==="index.html")||top.startsWith(".")){res.writeHead(404);return res.end("Not found")}
+ let p=decodeURIComponent((req.url||"/").split("?")[0]);
+ if(p.endsWith("/"))p+="index.html";
+ const rel=path.normalize(p).replace(/^[/\\]+/,"");
+ let f=path.join(PUBLIC,rel);
+ if(rel.startsWith("..")||!f.startsWith(PUBLIC)){res.writeHead(404);return res.end("Not found")}
+ const top=rel.split(/[/\\]/)[0];
+ if(top.startsWith(".")){res.writeHead(404);return res.end("Not found")}
+ const asset=["css","js","data","vendor"].includes(top)||!!path.extname(rel);
+ if(!asset)f=path.join(PUBLIC,"index.html");
  fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);return res.end("Not found")}res.writeHead(200,{"Content-Type":TYPES[path.extname(f)]||"application/octet-stream"});res.end(d)})
 }
 module.exports=handler;
