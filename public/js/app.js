@@ -298,6 +298,10 @@
     setTimeout(function () { root.classList.remove("theming"); }, 450);
   };
   paint();
+  var scheme = matchMedia("(prefers-color-scheme: dark)");
+  function onScheme() { if (!root.dataset.theme) paint(); }
+  if (scheme.addEventListener) scheme.addEventListener("change", onScheme);
+  else if (scheme.addListener) scheme.addListener(onScheme);
 
   var hdr = document.querySelector("header");
   var spy = [["community", "navCommunity"], ["how", "navHow"]];

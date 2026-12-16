@@ -37,8 +37,8 @@
 
 /* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:var(--scroll-offset);-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html{scroll-behavior:smooth;scroll-padding-top:var(--scroll-offset);overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 main[id],section[id],[id].card,.cgroup,.cquiz,.anchor-alias{scroll-margin-top:var(--scroll-offset)}
 #lbody{scroll-margin-top:var(--scroll-offset)}
 .anchor-alias{display:block;height:0;overflow:hidden}
@@ -434,7 +434,7 @@ footer a:hover{color:var(--brand)}
 .fbot .back{display:inline-flex}
 
 /* ---------- Dialogs and forms ---------- */
-dialog{border:1px solid var(--line);border-radius:18px;padding:0;width:min(440px,calc(100% - 2rem));max-height:90vh;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(8,15,35,.35);margin:auto}
+dialog{border:1px solid var(--line);border-radius:18px;padding:0;width:min(440px,calc(100% - 2rem));max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(8,15,35,.35);margin:auto}
 #sdlg{width:min(560px,calc(100% - 2rem))}
 dialog[open]{animation:pop .22s cubic-bezier(.2,.8,.2,1)}
 dialog::backdrop{background:rgba(10,16,28,.55);backdrop-filter:blur(4px)}
@@ -575,6 +575,16 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
   #sdlg,.dlg{width:calc(100% - 1.25rem)}
 }
 
+@media (prefers-contrast:more){
+  :root{--muted:#354358;--muted-2:#16202e;--line:#aab6c8}
+  :root[data-theme="dark"]{--muted:#c7d3e2;--muted-2:#f4f6fb;--line:#68778b}
+  :focus-visible{outline:4px solid var(--brand);outline-offset:3px}
+  .card,.btn,.chip,.ctabs,.fld input,.fld select,.fld textarea,.dlg input,.dlg select{border-color:var(--muted)}
+}
+@media (prefers-contrast:more) and (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--muted:#c7d3e2;--muted-2:#f4f6fb;--line:#68778b}
+  :root[data-theme="light"]{--muted:#354358;--muted-2:#16202e;--line:#aab6c8}
+}
 /* ---------- Reduced motion and print ---------- */
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
