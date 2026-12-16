@@ -91,7 +91,7 @@
   D.forEach(function (s) {
     var b = document.createElement("button");
     b.className = "card"; b.dataset.sub = s.id;
-    b.innerHTML = '<i class="sicon">' + esc(initials(s.name)) + "</i><strong>" + esc(s.name) + "</strong><span>" + s.topics.length + " topics · " + formsLabel(s) + "</span>";
+    b.innerHTML = '<i class="sicon">' + esc(initials(s.name)) + '</i><strong>' + esc(s.name) + '</strong><span class="scount">' + s.topics.length + " topics · " + formsLabel(s) + "</span>";
     $("sg").appendChild(b);
   });
   applySite();
