@@ -11,7 +11,7 @@
   --shadow-sm:0 1px 2px rgba(16,24,40,.05);
   --shadow:0 1px 2px rgba(16,24,40,.05),0 14px 34px rgba(16,24,40,.08);
   --r:14px;--r-sm:10px;--r-lg:20px;--wrap:1160px;
-  --hdr-h:68px;--scroll-offset:calc(var(--hdr-h) + env(safe-area-inset-top,0px) + 12px);--section-y:clamp(3.25rem,6vw,5rem);--card-pad:clamp(1.1rem,2vw,1.35rem);
+  --hdr-h:68px;--scroll-offset:calc(var(--hdr-h) + env(safe-area-inset-top,0px) + 16px);--section-y:clamp(3.25rem,6vw,5rem);--card-pad:clamp(1.1rem,2vw,1.35rem);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -39,6 +39,9 @@
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:var(--scroll-offset);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+main[id],section[id],[id].card,.cgroup,.cquiz,.anchor-alias{scroll-margin-top:var(--scroll-offset)}
+#lbody{scroll-margin-top:var(--scroll-offset)}
+.anchor-alias{display:block;height:0;overflow:hidden}
 img,svg{max-width:100%}
 a{color:inherit}
 button{font:inherit}

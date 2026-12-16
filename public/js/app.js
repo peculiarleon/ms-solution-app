@@ -19,7 +19,17 @@
 
   function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function show(id, on) { var e = $(id); if (e) e.hidden = !on; }
-  function go(id) { var e = $(id); if (e) e.scrollIntoView({ behavior: rm ? "auto" : "smooth", block: "start" }); }
+  function scrollOffset() {
+    var h = (hdr || document.querySelector("header"));
+    var hh = h && h.getBoundingClientRect().height;
+    return (hh || 68) + 16;
+  }
+  function go(id) {
+    var e = $(id);
+    if (!e) return;
+    var top = e.getBoundingClientRect().top + window.scrollY - scrollOffset();
+    window.scrollTo({ top: Math.max(0, top), behavior: rm ? "auto" : "smooth" });
+  }
   function initials(name) { return String(name).split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase(); }
   function formsLabel(s) {
     var f = s.topics.map(function (t) { return t.f; });
@@ -124,7 +134,11 @@
   [].forEach.call(document.querySelectorAll("#links a"), function (a) { a.addEventListener("click", closeMenu); });
   if ($("navSearch")) $("navSearch").onclick = function () {
     closeMenu();
-    var f = $("sform"); if (f) f.scrollIntoView({ behavior: rm ? "auto" : "smooth", block: "center" });
+    var f = $("sform");
+    if (f) {
+      var top = f.getBoundingClientRect().top + window.scrollY - (scrollOffset() + 12);
+      window.scrollTo({ top: Math.max(0, top), behavior: rm ? "auto" : "smooth" });
+    }
     setTimeout(function () { if ($("sq")) $("sq").focus({ preventScroll: true }); }, rm ? 0 : 350);
   };
   if ($("sfilterToggle")) $("sfilterToggle").onclick = function () {
@@ -286,12 +300,16 @@
 
   var hdr = document.querySelector("header");
   var spy = [["community", "navCommunity"], ["how", "navHow"]];
+  function syncHdr() {
+    var h = hdr && hdr.getBoundingClientRect().height;
+    if (h) root.style.setProperty("--scroll-offset", Math.ceil(h + 16) + "px");
+  }
   function onS() {
     var y = scrollY, m = root.scrollHeight - innerHeight;
     $("prog").style.transform = "scaleX(" + (m > 0 ? y / m : 0) + ")";
     hdr.classList.toggle("scrolled", y > 8);
     $("totop").classList.toggle("show", y > 600);
-    var mark = null, line = y + (hdr && hdr.offsetHeight ? hdr.offsetHeight : 68) + 16;
+    var mark = null, line = y + ((hdr && hdr.offsetHeight) || 68) + 16;
     spy.forEach(function (p) {
       var s = $(p[0]);
       if (s && s.offsetTop <= line && s.offsetTop + s.offsetHeight > line) mark = p[1];
@@ -299,7 +317,20 @@
     [].forEach.call(document.querySelectorAll(".links > a"), function (a) { a.classList.toggle("active", a.id === mark); });
   }
   addEventListener("scroll", onS, { passive: true });
+  addEventListener("resize", syncHdr, { passive: true });
+  function jumpHash() {
+    var id = location.hash && location.hash.slice(1);
+    if (!id || !$(id)) return;
+    var e = $(id), off = scrollOffset(), top = e.getBoundingClientRect().top;
+    if (top < off - 2 || top > off + 48) {
+      window.scrollTo({ top: Math.max(0, e.getBoundingClientRect().top + window.scrollY - off), behavior: "auto" });
+    }
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { syncHdr(); onS(); if (location.hash) jumpHash(); });
+  syncHdr();
   onS();
+  if (location.hash) setTimeout(jumpHash, 60);
+  addEventListener("hashchange", jumpHash);
   $("totop").onclick = function () { scrollTo({ top: 0, behavior: rm ? "auto" : "smooth" }); };
 
   /* ---------- accounts, saved work ---------- */
@@ -828,7 +859,10 @@
         if (submit) submit.hidden = curStep !== count - 1;
         refreshJump();
         if (err && !quiet) err.textContent = "";
-        if (!quiet) qf.scrollIntoView({ behavior: rm ? "auto" : "smooth", block: "start" });
+        if (!quiet) {
+          var top = qf.getBoundingClientRect().top + window.scrollY - scrollOffset();
+          window.scrollTo({ top: Math.max(0, top), behavior: rm ? "auto" : "smooth" });
+        }
       }
       if (prev) prev.onclick = function () { stepTo(curStep - 1); };
       if (jump) jump.onchange = function () { stepTo(Number(jump.value)); };
