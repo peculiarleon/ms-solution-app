@@ -8,6 +8,7 @@
   var S = window.MS_SITE || { brand: "Favour Solutions", tag: "ATGSS2026", forms: [1, 2, 3, 4], prize: { amount: 50, currency: "ZMW", label: "kwacha" }, points: { question: 1, answer: 2, accepted: 5, note: 3 } };
   var root = document.documentElement;
   var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var NAV_BREAK = 1100;
   var all = [];
   D.forEach(function (s) { s.topics.forEach(function (t) { all.push({ s: s, t: t, k: s.id + ":" + t.c }); }); });
 
@@ -99,7 +100,7 @@
       m.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     }
     if (b) b.hidden = !open;
-    document.body.classList.toggle("menu-open", !!open && innerWidth <= 960);
+    document.body.classList.toggle("menu-open", !!open && innerWidth <= NAV_BREAK);
   }
   function closeMenu() { setMenu(false); }
   [].forEach.call(document.querySelectorAll(".ddb"), function (b) {
@@ -130,7 +131,7 @@
     var f = $("sform"), open = f.classList.toggle("filters-open");
     this.setAttribute("aria-expanded", open);
   };
-  addEventListener("resize", function () { if (innerWidth > 960) closeMenu(); });
+  addEventListener("resize", function () { if (innerWidth > NAV_BREAK) closeMenu(); });
 
   /* ---------- search ---------- */
   function run() {
@@ -290,7 +291,7 @@
     $("prog").style.transform = "scaleX(" + (m > 0 ? y / m : 0) + ")";
     hdr.classList.toggle("scrolled", y > 8);
     $("totop").classList.toggle("show", y > 600);
-    var mark = null, line = y + 140;
+    var mark = null, line = y + (hdr && hdr.offsetHeight ? hdr.offsetHeight : 68) + 16;
     spy.forEach(function (p) {
       var s = $(p[0]);
       if (s && s.offsetTop <= line && s.offsetTop + s.offsetHeight > line) mark = p[1];
