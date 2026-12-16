@@ -245,15 +245,16 @@
     c();
     return o.join("").replace(/\u0001(\d+)\u0001/g, function (_, i) { return esc(M[+i]); });
   }
-  function math(el) {
-    if (window.renderMathInElement) {
-      try {
-        renderMathInElement(el, {
-          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }, { left: "$", right: "$", display: false }],
-          throwOnError: false
-        });
-      } catch (e) {}
-    }
+  function math(el, ignoredClasses) {
+    if (!window.renderMathInElement || !el) return;
+    try {
+      var opts = {
+        delimiters: [{ left: "$$", right: "$$", display: true }, { left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }, { left: "$", right: "$", display: false }],
+        throwOnError: false
+      };
+      if (ignoredClasses && ignoredClasses.length) opts.ignoredClasses = ignoredClasses;
+      renderMathInElement(el, opts);
+    } catch (e) {}
   }
   function ask(q, out, x, fresh) {
     var ref = cur;
@@ -680,12 +681,17 @@
     return h;
   }
   function quizResultHTML(a) {
-    var h = '<div class="card cquiz qzresult"><div class="qzhead"><div><span class="pill">' + esc(a.subject.name) + '</span><h3>Quiz result</h3><p class="meta2">' + esc(a.date) + ' · Form ' + a.form + '</p></div><span class="qzscore">' + a.percent + '%</span></div><div class="qzresultline"><span><strong>' + a.score + ' / ' + a.total + '</strong> correct · ' + pstr(a.points || 0) + (a.percent >= quizData.config.pass ? " · excellent work" : "") + '</span><button class="btn ghost sm" type="button" id="qzExpandAll">Expand all</button></div>';
-    h += '<div class="qzreview">' + a.review.map(function (r) {
-      var yours = r.chosen === null || r.chosen === undefined || !r.options[r.chosen] ? "No answer" : r.options[r.chosen];
-      var status = r.correct ? "Correct" : (r.chosen === null || r.chosen === undefined ? "No answer" : "Incorrect");
-      var answers = r.correct ? '<span class="qzans okans">Your answer: ' + esc(yours) + '</span>' : '<span class="qzans badans">Yours: ' + esc(yours) + '</span><span class="qzans okans">Correct: ' + esc(r.options[r.answer] || "") + '</span>';
-      return '<article class="qzr ' + (r.correct ? "ok" : "bad") + '"><div class="qzrhead"><span class="qzno">' + r.n + '</span><p class="qzrq" title="' + esc(r.prompt) + '">' + esc(r.prompt) + '</p><span class="qzstatus">' + status + '</span></div><div class="qzra">' + answers + '</div>' + (r.explanation ? '<details class="qzexp"><summary>Explanation</summary><div class="qzexpbody">' + esc(r.explanation) + '</div></details>' : "") + '</article>';
+    var h = '<div class="card cquiz qzresult"><div class="qzhead"><div><span class="pill">' + esc(a.subject.name) + '</span><h3>Quiz result</h3><p class="meta2">' + esc(a.date) + ' · Form ' + a.form + '</p></div><span class="qzscore">' + a.percent + '%</span></div><div class="qzresultline"><span><strong>' + a.score + ' / ' + a.total + '</strong> correct · ' + pstr(a.points || 0) + (a.percent >= quizData.config.pass ? " · excellent work" : "") + '</span><button class="btn ghost sm" type="button" id="qzExpandAll" aria-controls="qzReview" aria-expanded="false">Expand all</button></div>';
+    h += '<div class="qzreview" id="qzReview">' + a.review.map(function (r) {
+      var noAnswer = r.chosen === null || r.chosen === undefined || !r.options[r.chosen];
+      var yours = noAnswer ? "No answer" : r.options[r.chosen];
+      var correct = r.options[r.answer] || "";
+      var status = r.correct ? "Correct" : (noAnswer ? "No answer" : "Incorrect");
+      var answers = r.correct
+        ? '<span class="qzans okans" title="' + esc(yours) + '">You: ' + esc(yours) + '</span>'
+        : '<span class="qzans badans" title="' + esc(yours) + '">You: ' + esc(yours) + '</span><span class="qzans okans" title="' + esc(correct) + '">Correct: ' + esc(correct) + '</span>';
+      var exp = r.explanation ? '<details class="qzexp"><summary>Explanation</summary><div class="qzexpbody">' + esc(r.explanation) + '</div></details>' : "";
+      return '<article class="qzr ' + (r.correct ? "ok" : "bad") + '"><div class="qzrhead"><span class="qzno">' + r.n + '</span><p class="qzrq" title="' + esc(r.prompt) + '">' + esc(r.prompt) + '</p><span class="qzstatus">' + status + '</span></div><div class="qzra">' + answers + '</div>' + exp + '</article>';
     }).join("") + '</div></div>';
     return h;
   }
@@ -774,7 +780,7 @@
     else if (commTab === "questions") h += composeHTML(cformQuestion(), "Ask a question", pstr(pointsCfg.question) + " · your form only") + filterHTML() + postsHTML("question");
     else if (commTab === "notes") h += composeHTML(cformNote(), "Share a research note", pstr(pointsCfg.note) + " · PDF ready") + filterHTML() + postsHTML("note");
     else h += leaderboardHTML();
-    box.innerHTML = h; math(box); bindCommunity(); restoreCommDraft(draft);
+    box.innerHTML = h; math(box, ["qzexpbody"]); bindCommunity(); restoreCommDraft(draft);
   }
   function bindCommunity() {
     var box = $("commBody"); if (!box) return;
@@ -805,16 +811,27 @@
     var qr = $("quizRetry");
     if (qr) qr.onclick = function () { quizData = null; quizError = ""; renderCommunity(); loadQuiz(); };
     var qexp = [].slice.call(box.querySelectorAll(".qzexp")), qall = $("qzExpandAll");
+    function renderExpMath(d) {
+      if (!d || d.dataset.mathDone) return;
+      math(d.querySelector(".qzexpbody") || d);
+      d.dataset.mathDone = "1";
+    }
     function syncExpandAll() {
-      if (qall) qall.textContent = qexp.length && qexp.every(function (d) { return d.open; }) ? "Collapse all" : "Expand all";
+      if (!qall) return;
+      var allOpen = qexp.length > 0 && qexp.every(function (d) { return d.open; });
+      qall.hidden = !qexp.length;
+      qall.textContent = allOpen ? "Collapse all" : "Expand all";
+      qall.setAttribute("aria-expanded", allOpen ? "true" : "false");
+      qall.setAttribute("aria-label", allOpen ? "Collapse all explanations" : "Expand all explanations");
     }
     qexp.forEach(function (d) {
-      d.addEventListener("toggle", function () { if (d.open) math(d); syncExpandAll(); });
+      d.addEventListener("toggle", function () { if (d.open) renderExpMath(d); syncExpandAll(); });
+      if (d.open) renderExpMath(d);
     });
     if (qall) qall.onclick = function () {
       var open = qexp.some(function (d) { return !d.open; });
-      qexp.forEach(function (d) { d.open = open; if (open) math(d); });
-      qall.textContent = open ? "Collapse all" : "Expand all";
+      qexp.forEach(function (d) { d.open = open; if (open) renderExpMath(d); });
+      syncExpandAll();
     };
     syncExpandAll();
     var start = $("quizStart");
