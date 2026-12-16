@@ -3,6 +3,18 @@
    Windows (PowerShell):  $env:GEMINI_API_KEY="your_key"; node server.js
    Optional: GEMINI_MODEL (first choice), GEMINI_FALLBACK_MODELS (tried automatically when it runs out), GEMINI_THINKING, PORT. See gemini.js. Node 20+, run npm install first. */
 const http=require("http"),fs=require("fs"),path=require("path");
+function loadEnv(file){
+ try{
+  const text=fs.readFileSync(file,"utf8");
+  for(const line of text.split(/\r?\n/)){
+   const m=line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
+   if(!m||process.env[m[1]]!==undefined)continue;
+   let v=m[2]; if((v.startsWith('"')&&v.endsWith('"'))||(v.startsWith("'")&&v.endsWith("'"))) v=v.slice(1,-1);
+   process.env[m[1]]=v;
+  }
+ }catch(e){ if(e&&e.code!=="ENOENT") console.warn("Could not load .env:",e.message); }
+}
+loadEnv(path.join(__dirname,".env"));
 const {generate,MODEL}=require("./gemini.js"),auth=require("./auth.js"),community=require("./community.js");
 const PUBLIC=path.join(__dirname,"public");
 const PORT=process.env.PORT||3000,KEY=process.env.GEMINI_API_KEY;

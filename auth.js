@@ -407,9 +407,34 @@ async function handleInner(req, res, url) {
   if (pathname === "/api/reset" && method === "POST") {
     if (limit("reset" + ip, 10, 6e5)) return json(res, 429, { error: "Too many attempts. Please try again later" }), true;
     const token = String(input.token || ""), password = String(input.password || "");
-    if (!/^[a-f0-9]{20,}$/i.test(token)) return json(res, 400, { error: "This reset link has expired or was already used. Please request a new one" }), true;
+    const email = normalizeEmail(input.email);
     if (password.length < 8) return json(res, 400, { error: "Your password must have at least 8 characters" }), true;
     if (password.length > 200) return json(res, 400, { error: "Your password is too long" }), true;
+
+    // Direct reset by registered email (simple flow requested for students).
+    if (!token && email) {
+      if (!okEmail(email)) return json(res, 400, { error: "Please enter a valid email address" }), true;
+      try {
+        const user = await db.one("SELECT id FROM users WHERE lower(email) = lower($1)", [email]);
+        if (!user) return json(res, 404, { error: "No account was found with that email address. Please check the email or create an account." }), true;
+        const password_hash = await hashPassword(password);
+        await db.transaction(async client => {
+          await client.query(
+            "UPDATE users SET password_hash = $2, session_version = session_version + 1 WHERE id = $1",
+            [user.id, password_hash]
+          );
+          await client.query("DELETE FROM password_resets WHERE user_id = $1", [user.id]);
+        });
+        json(res, 200, { ok: true, direct: true });
+        return true;
+      } catch (error) {
+        console.error("Password reset failed:", error && (error.stack || error));
+        json(res, 500, { error: "Could not reset your password right now. Please try again." });
+        return true;
+      }
+    }
+
+    if (!/^[a-f0-9]{20,}$/i.test(token)) return json(res, 400, { error: "This reset link has expired or was already used. Please request a new one" }), true;
     try {
       const password_hash = await hashPassword(password);
       const userId = await db.transaction(async client => {

@@ -359,14 +359,14 @@
   }
   function openAuth(m, note) {
     mode = m;
-    var C = { in: ["Log in", "Log in"], up: ["Create your account", "Sign up"], forgot: ["Forgot your password?", "Send reset link"], reset: ["Choose a new password", "Save new password"] }[m];
+    var C = { in: ["Log in", "Log in"], up: ["Create your account", "Sign up"], forgot: ["Reset your password", "Save new password"], reset: ["Choose a new password", "Save new password"] }[m];
     $("atitle").textContent = C[0]; $("aGo").textContent = C[1];
-    $("anote").textContent = note || (m === "forgot" ? "Enter the email address you registered with. We will email you a link to choose a new password." : m === "up" ? "Create an account to save your work for later reading." : "");
+    $("anote").textContent = note || (m === "forgot" ? "Enter your registered email address, then choose a new password." : m === "reset" ? "Choose a new password for your account." : m === "up" ? "Create an account to save your work for later reading." : "");
     $("aErr").textContent = "";
-    $("lName").hidden = m !== "up"; $("lForm").hidden = m !== "up"; $("lEmail").hidden = m === "reset"; $("lPass").hidden = m === "forgot"; $("lPass2").hidden = m !== "reset";
-    $("lPass").firstChild.nodeValue = m === "reset" ? "New password" : "Password";
+    $("lName").hidden = m !== "up"; $("lForm").hidden = m !== "up"; $("lEmail").hidden = m === "reset"; $("lPass").hidden = false; $("lPass2").hidden = !(m === "reset" || m === "forgot");
+    $("lPass").firstChild.nodeValue = (m === "reset" || m === "forgot") ? "New password" : "Password";
     $("aPass").value = ""; $("aPass2").value = ""; $("aForm").value = "";
-    $("aPass").setAttribute("autocomplete", m === "in" ? "current-password" : "new-password");
+    $("aPass").setAttribute("autocomplete", (m === "in") ? "current-password" : "new-password");
     $("aForgot").hidden = m !== "in"; $("aSwitch").hidden = m === "reset";
     $("aSwitch").textContent = m === "in" ? "Create an account" : m === "up" ? "I already have an account" : "Back to log in";
     if (!adlg.open) adlg.showModal();
@@ -386,23 +386,19 @@
     function bad(t) { $("aErr").textContent = t; }
     if (mode === "up" && !n.trim()) return bad("Please enter your name.");
     if (mode === "up" && !$("aForm").value) return bad("Please choose your form.");
-    if (mode !== "reset" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return bad("Please enter a valid email address.");
-    if (mode !== "forgot" && !pw) return bad("Please enter your password.");
-    if ((mode === "up" || mode === "reset") && pw.length < 8) return bad("Your password must have at least 8 characters.");
-    if (mode === "reset" && pw !== $("aPass2").value) return bad("The two passwords do not match.");
+    if ((mode !== "reset" || !resetTok) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return bad("Please enter a valid email address.");
+    if (!pw) return bad("Please enter your password.");
+    if ((mode === "up" || mode === "reset" || mode === "forgot") && pw.length < 8) return bad("Your password must have at least 8 characters.");
+    if ((mode === "reset" || mode === "forgot") && pw !== $("aPass2").value) return bad("The two passwords do not match.");
     btn.disabled = true; $("aErr").textContent = "";
     var p = mode === "in" ? api("POST", "/api/login", { email: em, password: pw })
       : mode === "up" ? api("POST", "/api/register", { name: n, email: em, password: pw, form: Number($("aForm").value) || 0 })
-      : mode === "forgot" ? api("POST", "/api/forgot", { email: em })
-      : api("POST", "/api/reset", { token: resetTok, password: pw });
+      : mode === "forgot" ? api("POST", "/api/reset", { email: em, password: pw })
+      : api("POST", "/api/reset", { token: resetTok, password: pw, email: em });
     p.then(function (j) {
       btn.disabled = false;
       if (mode === "forgot") {
-        if (j && j.devLink) {
-          resetTok = j.devLink.split("reset=")[1] || "";
-          return openAuth("reset", "Email is not set up on this server. Use this local reset link to choose a new password now.");
-        }
-        return openAuth("in", "If that email is registered, we have sent a password reset link to it. Please check your inbox and your spam folder.");
+        return openAuth("in", "Your password has been changed. Please log in with your new password.");
       }
       if (mode === "reset") { resetTok = ""; history.replaceState(null, "", location.pathname); return openAuth("in", "Your password has been changed. Please log in with your new password."); }
       me = j.user; savedItems = []; savedPickerLoaded = false; commTab = "quiz"; commLoaded = false; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; adlg.close(); renderAuth(); renderCommunity();
@@ -949,6 +945,6 @@
     _oa(m, n);
     $("showpw").checked = false;
     $("aPass").type = "password"; $("aPass2").type = "password";
-    $("lShow").hidden = m === "forgot";
+    $("lShow").hidden = false;
   };
 })();
