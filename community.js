@@ -41,21 +41,32 @@ async function students(){
 async function resolveRecipients(me,b){
  const users=await auth.getUsers(),byEmail={};
  for(const u of users)if(u&&u.email)byEmail[String(u.email).toLowerCase()]=u;
- const mine=String(me.email).toLowerCase();
+ const mine=String(me&&me.email||"").toLowerCase();
+ const emailAll=b.emailAll===true||b.emailAll==="true"||b.emailAll==="all";
  let wanted=[];
- if(b.emailAll===true||b.emailAll==="true"||b.emailAll==="all"){
-  wanted=users.map(u=>u&&u.email).filter(Boolean);
+ let invalid=0;
+ if(emailAll){
+  wanted=users.filter(u=>!auth.isTeacher(u)).map(u=>u&&u.email).filter(Boolean);
  }else if(b.emailRecipients){
-  wanted=String(b.emailRecipients).split(/[\s,;]+/).map(e=>e.trim().toLowerCase()).filter(Boolean);
+  const raw=String(b.emailRecipients).split(/[\s,;]+/).map(e=>e.trim().toLowerCase()).filter(Boolean);
+  for(const em of raw){
+   if(!okEmail(em)) { invalid++; continue; }
+   wanted.push(em);
+  }
  }
- const seen={},out=[];
+ const seen={},out=[],skippedUnregistered=0;
  for(const e of wanted){
   const em=String(e||"").toLowerCase();
-  if(!okEmail(em)||em===mine||seen[em]||!byEmail[em])continue;
-  seen[em]=1;out.push(em);
+  if(!em||seen[em]||em===mine)continue;
+  if(!okEmail(em)){ invalid++; continue; }
+  seen[em]=1;
+  // "Email every registered student" sends only to registered accounts.
+  // Manual recipients may be any valid email address.
+  if(emailAll && !byEmail[em]) { skippedUnregistered++; continue; }
+  out.push(em);
   if(out.length>=60)break;
  }
- return out;
+ return {recipients:out, invalid, skippedUnregistered, emailAll, entered:!!(emailAll || String(b.emailRecipients||"").trim())};
 }
 
 function noteDocument(item,me){
@@ -83,16 +94,16 @@ async function sendNoteEmails(me,item,recipients){
  const doc=noteDocument(item,me);
  const filename=(String(item.title).replace(/[^\w\- ]+/g,"").trim().slice(0,60)||"research-note")+".html";
  const preview=plainBody.length>4000?plainBody.slice(0,4000)+"\n\n[Full note is attached as an HTML document.]":plainBody;
- const text="Hello,\n\n"+item.authorName+" shared a research note with you on "+SITE_NAME+".\n\n"+item.title+"\n("+item.subject+")\n\n"+preview+"\n\n---\nShared on "+SITE_NAME+".";
+ const sharer=String(item.authorName||"A classmate");
+ const text="Hello,\n\n"+sharer+" shared a research note with you on "+SITE_NAME+".\n\nShared by: "+sharer+"\nTitle: "+item.title+"\nSubject: "+item.subject+"\n\n"+preview+"\n\n---\nShared on "+SITE_NAME+" by "+sharer+".";
  const sent=await mail.send({
   to:recipients,
-  replyTo:me.email,
-  subject:"Research note: "+item.title+" ("+item.subject+")",
+  subject:"Research note shared by "+sharer+": "+item.title+" ("+item.subject+")",
   text,
-  html:'<p>Hello,</p><p><b>'+esc(item.authorName)+'</b> shared a research note with you on '+esc(SITE_NAME)+'.</p><h2 style="margin:.2rem 0">'+esc(item.title)+'</h2><p style="color:#586070">'+esc(item.subject)+'</p><div style="white-space:pre-wrap;line-height:1.6">'+esc(preview)+'</div><p style="margin-top:1rem;color:#586070">The full formatted note is attached as an HTML document.</p>',
+  html:'<p>Hello,</p><p><b>'+esc(sharer)+'</b> shared a research note with you on '+esc(SITE_NAME)+'.</p><p style="color:#586070;margin:.2rem 0">Shared by: <b>'+esc(sharer)+'</b></p><h2 style="margin:.2rem 0">'+esc(item.title)+'</h2><p style="color:#586070">'+esc(item.subject)+'</p><div style="white-space:pre-wrap;line-height:1.6">'+esc(preview)+'</div><p style="margin-top:1rem;color:#586070">The full formatted note is attached as an HTML document. This note was shared by '+esc(sharer)+'.</p>',
   attachments:[{name:filename,content:Buffer.from(doc,"utf8").toString("base64")}]
  });
- if(!sent) throw new Error("Email is not set up on this server yet.");
+ if(!sent) throw new Error("Email is not set up on this server yet. Ask the administrator to set BREVO_API_KEY and MAIL_FROM.");
  return sent;
 }
 
@@ -109,14 +120,19 @@ async function create(req,res,me,b){
  const item={id:rid(8),type,subject,title,body:text,form,authorId:me.id,authorName:me.name,created:Date.now(),answers:[],acceptedAnswerId:null,emailed:0};
  let emailError="";
  if(type==="note"){
-  const wanted=(b.emailAll===true||b.emailAll==="true"||b.emailAll==="all") || String(b.emailRecipients||"").trim();
-  const recipients=await resolveRecipients(me,b);
+  const resolved=await resolveRecipients(me,b);
+  const recipients=resolved.recipients||[];
   if(recipients.length){
    if(limited("note"+me.id,10,36e5))return json(res,429,{error:"You can email notes to classmates up to 10 times an hour."});
-   try{await sendNoteEmails(me,item,recipients);item.emailed=recipients.length}
-   catch(e){emailError=String(e.message||e).slice(0,160);console.error("Note email failed:",emailError)}
-  } else if(wanted){
-   emailError="No registered student account matched that email address.";
+   try{
+    await sendNoteEmails(me,item,recipients);
+    item.emailed=recipients.length;
+    if(resolved.invalid) emailError=resolved.invalid+" email address"+(resolved.invalid===1?" was":"es were")+" invalid and skipped.";
+   }catch(e){emailError=String(e.message||e).slice(0,160);console.error("Note email failed:",emailError)}
+  } else if(resolved.entered){
+   if(resolved.invalid) emailError="No valid email address was found. Check the addresses and try again.";
+   else if(resolved.emailAll) emailError="No registered student accounts were found to email.";
+   else emailError="No valid email address was found. Check the addresses and try again.";
   }
  }
  data.items.unshift(item);if(data.items.length>400)data.items.length=400;
