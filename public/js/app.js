@@ -230,7 +230,7 @@
   function md(t) {
     var o = [], ul = false, ol = false, M = [];
     t = String(t == null ? "" : t).replace(/\r/g, "");
-    t = t.replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$(?=\S)[^$\n]+?(?<=\S)\$/g, function (m) { M.push(m); return "\u0001" + (M.length - 1) + "\u0001"; });
+    t = t.replace(/(^|[^\\])(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$(?!\$)(?:\S(?:[^$\\\n]|\\.)*?\S|\S)\$)/g, function (m, pre, tok) { M.push(tok); return pre + "\u0001" + (M.length - 1) + "\u0001"; });
     function c() { if (ul) { o.push("</ul>"); ul = false; } if (ol) { o.push("</ol>"); ol = false; } }
     function inl(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>"); }
     t.split("\n").forEach(function (l) {
@@ -574,11 +574,11 @@
     if (!max || t.length <= max) return t;
     t = t.slice(0, max).replace(/\s+\S*$/, "");
     // If we cut inside a math delimiter, close it so rendering never breaks.
-    var dollars = (t.match(/(?<!\\)\$\$/g) || []).length;
+    var dollars = (t.match(/(^|[^\\])\$\$/g) || []).length;
     if (dollars % 2) t += "\n$$";
     else {
-      var inline = t.replace(/\$\$[\s\S]*?\$\$/g, "");
-      var singles = (inline.match(/(?<!\\)\$(?!\$)/g) || []).length;
+      var inline = t.replace(/(^|[^\\])\$\$[\s\S]*?[^\\]\$\$/g, "$1");
+      var singles = (inline.replace(/(^|[^\\])\$\$/g, "$1").match(/(^|[^\\])\$(?!\$)/g) || []).length;
       if (singles % 2) t += "$";
     }
     var opens = (t.match(/\\\[/g) || []).length, closes = (t.match(/\\\]/g) || []).length;
@@ -595,7 +595,7 @@
     t = t.replace(/\$\$[\s\S]+?\$\$/g, keep);
     t = t.replace(/\\\[[\s\S]+?\\\]/g, keep);
     t = t.replace(/\\\([\s\S]+?\\\)/g, keep);
-    t = t.replace(/\$(?=\S)[^$\n]+?(?<=\S)\$/g, keep);
+    t = t.replace(/(^|[^\\])(\$(?!\$)(?:\S(?:[^$\\\n]|\\.)*?\S|\S)\$)/g, function (m, pre, tok) { M.push(tok); return pre + "\u0000M" + (M.length - 1) + "\u0000"; });
     t = t
       .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
       .replace(/\[([^\]]+)\]\(([^)]*)\)/g, "$1")
