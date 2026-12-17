@@ -59,7 +59,7 @@ async function generateContent(o){
  o=Object.assign({maxOutputTokens:8192,temperature:0.6},o);
  await discover();await acquire();
  try{
-  const deadline=Date.now()+(+process.env.GEMINI_TOTAL_MS||45000);o.deadline=deadline;
+  const deadline=o.deadline|| (Date.now()+(+process.env.GEMINI_TOTAL_MS||45000));o.deadline=deadline;
   const now=Date.now();
   let order=o.models&&o.models.length?uniq(o.models):uniq([o.model||PRIMARY,...chain]);
   let usable=order.filter(m=>(cool.get(m)||0)<=now);if(!usable.length)usable=order.slice();

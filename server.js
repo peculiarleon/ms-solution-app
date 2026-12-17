@@ -107,22 +107,28 @@ function fallbackSvg(q,subject){
   +'<text x="380" y="318" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#556">'+row3+'</text>'
   +'</svg>';
 }
-async function maybeDiagram(q,ctx,ip){
+async function maybeDiagram(q,ctx,ip,opts){
+ opts=opts||{};
  const ck="diag:"+ctx+String(q||"").toLowerCase().trim().slice(0,300);
- const hit=diagramCache.get(ck); if(hit&&Date.now()-hit.t<864e5)return {diagram:hit.d,cached:true,diagramNotice:hit.n||"",diagramSource:hit.s||"cache"};
+ const hit=diagramCache.get(ck); if(hit&&!opts.fresh&&hit.exp>Date.now())return {diagram:hit.d,cached:true,diagramNotice:hit.n||"",diagramSource:hit.s||"cache"};
  if(limitedDiagram(ip||""))return {diagram:fallbackSvg(q,ctx),diagramNotice:"Diagram limit reached for now (to protect quota). Showing a simple fallback diagram.",diagramSource:"fallback-limit"};
+ const imageModel=String(IMAGE||"").trim();
+ if(!imageModel){const fb={kind:"svg",svg:fallbackSvg(q,ctx),alt:String(q).slice(0,120)}; return {diagram:fb,diagramNotice:"Diagram model is not configured (GEMINI_IMAGE_MODEL). Showing a simple fallback diagram instead.",diagramSource:"fallback-config"}}
+ const rem=opts.deadline?(opts.deadline-Date.now()):Infinity;
+ if(rem < 8000){const fb={kind:"svg",svg:fallbackSvg(q,ctx),alt:String(q).slice(0,120)}; return {diagram:fb,diagramNotice:"Answer was ready, but there was not enough time left to generate an image diagram. Showing a simple fallback diagram.",diagramSource:"fallback-time"} }
  try{
-  const out=await generateContent({system:SYSTEM_DIAGRAM,user:"Create a clear educational diagram for this ECZ O-Level request. Subject/context: "+(ctx||"General")+". Request: "+q,maxOutputTokens:2048,temperature:0.2,model:IMAGE,models:[IMAGE],image:true,responseModalities:["TEXT","IMAGE"]});
+  const out=await generateContent({system:SYSTEM_DIAGRAM,user:"Create a clear educational diagram for this ECZ O-Level request. Subject/context: "+(ctx||"General")+". Request: "+q,maxOutputTokens:2048,temperature:0.2,model:imageModel,models:[imageModel],image:true,responseModalities:["TEXT","IMAGE"],deadline:opts.deadline});
   const image=(out.images||[])[0];
-  if(image&&image.data){const d={kind:"image",mimeType:image.mimeType||"image/png",data:image.data,alt:String(q).slice(0,120)}; diagramCache.set(ck,{d,t:Date.now(),s:"image",n:""}); trimCache(diagramCache,120); return {diagram:d,diagramSource:"image",model:out.model}}
+  if(image&&image.data){const d={kind:"image",mimeType:image.mimeType||"image/png",data:image.data,alt:String(q).slice(0,120)}; diagramCache.set(ck,{d,t:Date.now(),exp:Date.now()+864e5,s:"image",n:""}); trimCache(diagramCache,120); return {diagram:d,diagramSource:"image",model:out.model}}
   const svg=cleanSvg(out.text||"");
-  if(svg){const d={kind:"svg",svg:svg,alt:String(q).slice(0,120)}; diagramCache.set(ck,{d,t:Date.now(),s:"svg",n:""}); trimCache(diagramCache,120); return {diagram:d,diagramSource:"svg",model:out.model}}
+  if(svg){const d={kind:"svg",svg:svg,alt:String(q).slice(0,120)}; diagramCache.set(ck,{d,t:Date.now(),exp:Date.now()+864e5,s:"svg",n:""}); trimCache(diagramCache,120); return {diagram:d,diagramSource:"svg",model:out.model}}
   throw Object.assign(new Error("Diagram model returned no usable diagram"),{status:502});
  }catch(e){
   console.error("Diagram error:",e.status===undefined?"":e.status,String(e.message||e).slice(0,180));
   const fb={kind:"svg",svg:fallbackSvg(q,ctx),alt:String(q).slice(0,120)};
   const notice=e.status===429?"The diagram service is busy or quota-limited right now. Showing a simple fallback diagram instead.":"A generated diagram was not available right now. Showing a simple fallback diagram instead.";
-  diagramCache.set(ck,{d:fb,t:Date.now(),s:"fallback",n:notice}); trimCache(diagramCache,120);
+  // Cache fallbacks briefly (not 24h) so quota/model recovery is picked up.
+  diagramCache.set(ck,{d:fb,t:Date.now(),exp:Date.now()+((e.status===429||e.status===0)?5*60000:10*60000),s:"fallback",n:notice}); trimCache(diagramCache,120);
   return {diagram:fb,diagramNotice:notice,diagramSource:"fallback",diagramError:String(e.message||"").slice(0,120)};
  }
 }
@@ -137,9 +143,10 @@ async function ask(req,res){
  const ck=(deepWanted?"deep:":"light:")+(diagramWanted?"d:":"")+(j.fresh?"f:":"")+ctx+q;
  const hit=cache.get(ck);if(hit&&!j.fresh&&Date.now()-hit.t<864e5)return sendJSON(res,200,Object.assign({cached:true,model:hit.m||route.models[0],tier:hit.tier||route.tier},hit.v));
  try{
-  const t=await generateContent({system:SYSTEM,user:ctx+q,maxOutputTokens:deepWanted?8192:4096,temperature:0.6,models:route.models});
+  const deadline=Date.now()+(+process.env.GEMINI_TOTAL_MS||45000);
+  const t=await generateContent({system:SYSTEM,user:ctx+q,maxOutputTokens:deepWanted?8192:4096,temperature:0.6,models:route.models,deadline:deadline});
   let out={answer:t.text||"",model:t.model||route.models[0],tier:route.tier};
-  if(diagramWanted)out=Object.assign(out,await maybeDiagram(q,ctx,(req.socket&&req.socket.remoteAddress)||""));
+  if(diagramWanted)out=Object.assign(out,await maybeDiagram(q,ctx,(req.socket&&req.socket.remoteAddress)||"",{fresh:!!j.fresh,deadline:deadline}));
   cache.set(ck,{v:out,t:Date.now(),m:out.model,tier:route.tier});trimCache(cache,300);
   return sendJSON(res,200,out);
  }catch(e){
@@ -157,10 +164,11 @@ async function explain(req,res){
  const ck="explain:"+(diagramWanted?"d:":"")+(j.fresh?"f:":"")+ctx+p;
  const hit=cache.get(ck);if(hit&&!j.fresh&&Date.now()-hit.t<864e5)return sendJSON(res,200,Object.assign({cached:true,model:hit.m||route.models[0],tier:hit.tier||"deep"},hit.v));
  try{
-  const t=await generateContent({system:SYSTEM,user:ctx+p,maxOutputTokens:8192,temperature:0.6,models:route.models});
+  const deadline=Date.now()+(+process.env.GEMINI_TOTAL_MS||45000);
+  const t=await generateContent({system:SYSTEM,user:ctx+p,maxOutputTokens:8192,temperature:0.6,models:route.models,deadline:deadline});
   const explanation=t.text||"";
   let out={explanation,answer:explanation,model:t.model||route.models[0],tier:"deep"};
-  if(diagramWanted)out=Object.assign(out,await maybeDiagram(p,ctx,(req.socket&&req.socket.remoteAddress)||""));
+  if(diagramWanted)out=Object.assign(out,await maybeDiagram(p,ctx,(req.socket&&req.socket.remoteAddress)||"",{fresh:!!j.fresh,deadline:deadline}));
   cache.set(ck,{v:out,t:Date.now(),m:out.model,tier:"deep"});trimCache(cache,300);
   return sendJSON(res,200,out);
  }catch(e){
