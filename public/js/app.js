@@ -212,13 +212,16 @@
         '<p class="ans">Answer: ' + esc(ls.ex.a) + "</p></div><h3>Common mistakes</h3>" + list(ls.mistakes, "ul") +
         "<h3>Try it yourself</h3>" + ls.practice.map(function (p) { return "<details><summary>" + esc(p.q) + "</summary><p>" + esc(p.a) + "</p></details>"; }).join("");
     }
-    h += '<div class="aibox">' + (ls ? "<h3>Still unclear?</h3>" : "") + '<button class="btn" id="askt" type="button">' + (ls ? "Explain it differently" : "Explain this topic in detail") + '</button><div class="out" id="aiout" aria-live="polite"></div></div>';
+    h += '<div class="aibox">' + (ls ? "<h3>Still unclear?</h3>" : "") + '<div class="airow"><button class="btn" id="askt" type="button">' + (ls ? "Explain it differently" : "Explain this topic in detail") + '</button><button class="btn ghost" id="askd" type="button">Explain with diagram</button></div><div class="out" id="aiout" aria-live="polite"></div></div>';
     $("lbody").innerHTML = h;
     math($("lbody")); show("results", false); show("lesson", true);
     $("lbody").focus({ preventScroll: true }); go("lesson");
     $("bk").onclick = backTo;
     $("askt").onclick = function () {
       ask("Explain the topic “" + x.t.t + "” (" + x.s.name + ", Form " + x.t.f + ", ECZ O-Level syllabus) in detail" + (ls ? " in a different way from a standard textbook, using a new example" : ""), $("aiout"), x, !!ls);
+    };
+    if ($("askd")) $("askd").onclick = function () {
+      ask("Explain the topic “" + x.t.t + "” (" + x.s.name + ", Form " + x.t.f + ", ECZ O-Level syllabus) in detail with a clear labelled diagram. " + (ls ? "Use a different example from the lesson." : "Include the key parts of the diagram."), $("aiout"), x, !!ls);
     };
     if (!ls && !noAuto) $("askt").click();
   }
@@ -256,10 +259,43 @@
       renderMathInElement(el, opts);
     } catch (e) {}
   }
+  function wantsDiagram(q, subject) {
+    var text = String(q || "");
+    if (/\b(diagram|draw|sketch|graph\w*|plot|figure|illustration|illustrate|label(?:led|ed)?\s+(?:diagram|figure|graph|drawing)|flow\s*chart|pie\s*chart|bar\s*chart|number\s*line|coordinate\s*plane|tree\s*diagram|venn\s*diagram|cross[- ]section|schematic|blueprint)\b/i.test(text)) return true;
+    if (/^\s*(?:simplify|solve|calculate|evaluate|factoris(?:e|e)|expand|find\s+the\s+value\s+of|what\s+is)\s+[\d\s+\-*/=^().xya-z]+\s*[?.]?\s*$/i.test(text)) return false;
+    if (/\b(angle|triangle|quadrilateral|rectangle|square|parallelogram|trapez(?:ium|oid)|rhombus|kite|polygon|circle|radius|diameter|circumference|chord|arc|sector|segment|tangent|cube|cuboid|cylinder|cone|sphere|prism|pyramid|net\s+of|bearing|locus|loci|construction|bisect(?:or|ion)?|symmetry|reflection|rotation|translation|enlargement|transformation|congruent|similar\s+(?:shape|triangle)|coordinate|cartesian|x-?axis|y-?axis|gradient|intercept|linear\s+graph|quadratic\s+graph|simultaneous\s+graph|vector|circuit|series\s+circuit|parallel\s+circuit|resistor|ammeter|voltmeter|battery|cell|switch|magnet(?:ic|ism)?|electromagnet|ray\s+diagram|lens|mirror|refraction|reflection\s+of\s+light|wave|transverse|longitudinal|pendulum|pulley|lever|inclined\s+plane|free[- ]body|force\s+diagram|equilibrium\s+of\s+forces|moment|pressure|hydraulic|heart|lung|digestive\s+system|respiratory\s+system|circulatory\s+system|excretory\s+system|reproductive\s+system|skeleton|eye|ear|brain|neuron|leaf|flower|root|stem|plant\s+cell|animal\s+cell|microscope|photosynthesis|food\s+chain|food\s+web|water\s+cycle|carbon\s+cycle|nitrogen\s+cycle|rock\s+cycle|volcano|earthquake|soil\s+profile|weather|climate\s+graph|map|scale\s+drawing|plan\s+and\s+elevation)\b/i.test(text)) return true;
+    var s = String(subject || "").toLowerCase();
+    if (/\b(draw|label|structure|parts?\s+of|process\s+of|stages?\s+of|life\s+cycle)\b/i.test(text) && /\b(biology|science|physics|geography|agric|design|technology|computer)\b/.test(s)) return true;
+    return false;
+  }
+  function sanitizeSvg(svg) {
+    var s = String(svg || "").trim();
+    var m = s.match(/<svg[\s\S]*?<\/svg>/i);
+    if (!m) return "";
+    s = m[0].replace(/<script[\s\S]*?<\/script>/gi, "").replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+    if (!/^<svg[\s\S]*<\/svg>$/i.test(s)) return "";
+    if (!/viewBox\s*=/.test(s)) s = s.replace(/<svg/i, '<svg viewBox="0 0 760 420"');
+    if (!/width\s*=/.test(s)) s = s.replace(/<svg/i, '<svg width="100%"');
+    s = s.replace(/<svg/i, '<svg class="aid-svg"');
+    return s;
+  }
+  function renderDiagram(d) {
+    if (!d) return "";
+    if (d.kind === "image" && d.data) {
+      var mime = String(d.mimeType || "image/png").replace(/[^a-z0-9/+.\-]/gi, "");
+      return '<figure class="aidiagram"><img class="aid-img" alt="' + esc(d.alt || "Diagram") + '" loading="lazy" src="data:' + mime + ';base64,' + String(d.data).replace(/[^A-Za-z0-9+/=_\-]/g, "") + '"></figure>';
+    }
+    if (d.kind === "svg") {
+      var svg = sanitizeSvg(d.svg);
+      if (svg) return '<figure class="aidiagram">' + svg + '</figure>';
+    }
+    return "";
+  }
   function ask(q, out, x, fresh) {
     var ref = cur;
-    out.innerHTML = '<p class="load">Favour Solutions is writing your explanation…</p>';
-    fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, subject: x ? x.s.name : "", form: x ? x.t.f : "", fresh: !!fresh }) })
+    var diagram = wantsDiagram(q, x && x.s && x.s.name);
+    out.innerHTML = '<p class="load">' + (diagram ? "Favour Solutions is writing your explanation and diagram…" : "Favour Solutions is writing your explanation…") + '</p>';
+    fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, subject: x ? x.s.name : "", form: x ? x.t.f : "", fresh: !!fresh, diagram: diagram }) })
       .then(function (r) {
         return r.text().then(function (t) {
           var j;
@@ -268,7 +304,15 @@
           return j;
         });
       })
-      .then(function (j) { out.innerHTML = md(j.answer); math(out); if (cur && cur === ref) cur.answer = j.answer; })
+      .then(function (j) {
+        var html = "";
+        if (j.diagramNotice) html += '<p class="meta notice">' + esc(j.diagramNotice) + '</p>';
+        html += renderDiagram(j.diagram);
+        html += md(j.answer || j.explanation || "");
+        out.innerHTML = html || '<p class="meta">No answer was returned.</p>';
+        math(out);
+        if (cur && cur === ref) cur.answer = j.answer || j.explanation || "";
+      })
       .catch(function (e) {
         out.innerHTML = '<div class="fail"><p><strong>We are sorry, Favour Solutions could not prepare this explanation just now.</strong></p><p>Please check your connection and try again in a moment.</p><p><button class="btn" id="retry" type="button">Try again</button></p><details class="tech"><summary>Technical details</summary><p>' + esc(e.message) + "</p></details></div>";
         if ($("retry")) $("retry").onclick = function () { ask(q, out, x, fresh); };
