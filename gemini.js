@@ -3,7 +3,8 @@
      GEMINI_MODEL              legacy default text model (default gemini-3.5-flash-lite)
      GEMINI_LIGHT_MODEL        quick/routine answers (default: GEMINI_MODEL)
      GEMINI_DEEP_MODEL         detailed multi-step explanations (default gemini-4-hydrogen)
-     GEMINI_IMAGE_MODEL        diagram/image generation (default gemini-nano-banana-3)
+     GEMINI_IMAGE_MODEL        primary diagram/image model (default gemini-3.1-flash-lite-image)
+     GEMINI_IMAGE_FALLBACK_MODEL  secondary diagram/image model if primary fails (default gemini-3.1-flash-image)
      GEMINI_FALLBACK_MODELS    comma list tried when the chosen text model is out of quota/fails
                                (default gemini-3.1-flash-lite,gemini-4-hydrogen,gemini-3.8-flash)
      GEMINI_THINKING           high | medium | low | minimal | off (unset = API default/dynamic)
@@ -18,7 +19,8 @@ const clean=m=>String(m||"").trim().replace(/^models\//,"");
 const PRIMARY=clean(process.env.GEMINI_MODEL||"gemini-3.5-flash-lite");
 const LIGHT=clean(process.env.GEMINI_LIGHT_MODEL||PRIMARY);
 const DEEP=clean(process.env.GEMINI_DEEP_MODEL||"gemini-4-hydrogen");
-const IMAGE=clean(process.env.GEMINI_IMAGE_MODEL||"gemini-nano-banana-3");
+const IMAGE=clean(process.env.GEMINI_IMAGE_MODEL||"gemini-3.1-flash-lite-image");
+const IMAGE_FALLBACK=clean(process.env.GEMINI_IMAGE_FALLBACK_MODEL||"gemini-3.1-flash-image");
 const FALLBACKS=(process.env.GEMINI_FALLBACK_MODELS||"gemini-3.1-flash-lite,gemini-4-hydrogen,gemini-3.8-flash").split(",").map(clean).filter(Boolean);
 let chain=[PRIMARY,...FALLBACKS.filter(m=>m!==PRIMARY)],lastModel="",ready=null,active=0;
 const cool=new Map(),noThink=new Set(),waiters=[],sleep=ms=>new Promise(r=>setTimeout(r,ms)),KEY=()=>process.env.GEMINI_API_KEY;
@@ -76,4 +78,4 @@ async function generateContent(o){
  finally{release()}}
 async function generateText(o){const out=await generateContent(o);return out.text||""}
 async function generate(o){return generateText(o)}
-module.exports={generate,generateText,generateContent,listModels,MODEL:PRIMARY,LIGHT,DEEP,IMAGE,info:()=>({chain,lastModel,cooling:[...cool].filter(([,t])=>t>Date.now()).map(([m])=>m),light:LIGHT,deep:DEEP,image:IMAGE})};
+module.exports={generate,generateText,generateContent,listModels,MODEL:PRIMARY,LIGHT,DEEP,IMAGE,IMAGE_FALLBACK,info:()=>({chain,lastModel,cooling:[...cool].filter(([,t])=>t>Date.now()).map(([m])=>m),light:LIGHT,deep:DEEP,image:IMAGE,imageFallback:IMAGE_FALLBACK})};

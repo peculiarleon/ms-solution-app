@@ -15,7 +15,7 @@ function loadEnv(file){
  }catch(e){ if(e&&e.code!=="ENOENT") console.warn("Could not load .env:",e.message); }
 }
 loadEnv(path.join(__dirname,".env"));
-const {generateText,generateContent,MODEL,LIGHT,DEEP,IMAGE}=require("./gemini.js"),auth=require("./auth.js"),community=require("./community.js");
+const {generateText,generateContent,MODEL,LIGHT,DEEP,IMAGE,IMAGE_FALLBACK}=require("./gemini.js"),auth=require("./auth.js"),community=require("./community.js");
 const PUBLIC=path.join(__dirname,"public");
 const PORT=process.env.PORT||3000,KEY=()=>process.env.GEMINI_API_KEY;
 const TYPES={".html":"text/html",".css":"text/css",".js":"text/javascript",".json":"application/json",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".ico":"image/x-icon",".txt":"text/plain",".woff2":"font/woff2",".woff":"font/woff"};
@@ -112,25 +112,52 @@ async function maybeDiagram(q,ctx,ip,opts){
  const ck="diag:"+ctx+String(q||"").toLowerCase().trim().slice(0,300);
  const hit=diagramCache.get(ck); if(hit&&!opts.fresh&&hit.exp>Date.now())return {diagram:hit.d,cached:true,diagramNotice:hit.n||"",diagramSource:hit.s||"cache"};
  if(limitedDiagram(ip||""))return {diagram:fallbackSvg(q,ctx),diagramNotice:"Diagram limit reached for now (to protect quota). Showing a simple fallback diagram.",diagramSource:"fallback-limit"};
- const imageModel=String(IMAGE||"").trim();
- if(!imageModel){const fb={kind:"svg",svg:fallbackSvg(q,ctx),alt:String(q).slice(0,120)}; return {diagram:fb,diagramNotice:"Diagram model is not configured (GEMINI_IMAGE_MODEL). Showing a simple fallback diagram instead.",diagramSource:"fallback-config"}}
- const rem=opts.deadline?(opts.deadline-Date.now()):Infinity;
- if(rem < 8000){const fb={kind:"svg",svg:fallbackSvg(q,ctx),alt:String(q).slice(0,120)}; return {diagram:fb,diagramNotice:"Answer was ready, but there was not enough time left to generate an image diagram. Showing a simple fallback diagram.",diagramSource:"fallback-time"} }
- try{
-  const out=await generateContent({system:SYSTEM_DIAGRAM,user:"Create a clear educational diagram for this ECZ O-Level request. Subject/context: "+(ctx||"General")+". Request: "+q,maxOutputTokens:2048,temperature:0.2,model:imageModel,models:[imageModel],image:true,responseModalities:["TEXT","IMAGE"],deadline:opts.deadline});
-  const image=(out.images||[])[0];
-  if(image&&image.data){const d={kind:"image",mimeType:image.mimeType||"image/png",data:image.data,alt:String(q).slice(0,120)}; diagramCache.set(ck,{d,t:Date.now(),exp:Date.now()+864e5,s:"image",n:""}); trimCache(diagramCache,120); return {diagram:d,diagramSource:"image",model:out.model}}
-  const svg=cleanSvg(out.text||"");
-  if(svg){const d={kind:"svg",svg:svg,alt:String(q).slice(0,120)}; diagramCache.set(ck,{d,t:Date.now(),exp:Date.now()+864e5,s:"svg",n:""}); trimCache(diagramCache,120); return {diagram:d,diagramSource:"svg",model:out.model}}
-  throw Object.assign(new Error("Diagram model returned no usable diagram"),{status:502});
- }catch(e){
-  console.error("Diagram error:",e.status===undefined?"":e.status,String(e.message||e).slice(0,180));
-  const fb={kind:"svg",svg:fallbackSvg(q,ctx),alt:String(q).slice(0,120)};
-  const notice=e.status===429?"The diagram service is busy or quota-limited right now. Showing a simple fallback diagram instead.":"A generated diagram was not available right now. Showing a simple fallback diagram instead.";
-  // Cache fallbacks briefly (not 24h) so quota/model recovery is picked up.
-  diagramCache.set(ck,{d:fb,t:Date.now(),exp:Date.now()+((e.status===429||e.status===0)?5*60000:10*60000),s:"fallback",n:notice}); trimCache(diagramCache,120);
-  return {diagram:fb,diagramNotice:notice,diagramSource:"fallback",diagramError:String(e.message||"").slice(0,120)};
+ const primary=String(IMAGE||"").trim();
+ const secondary=String(IMAGE_FALLBACK||"").trim();
+ const models=[];
+ [primary,secondary].forEach(function(m){ if(m && models.indexOf(m)===-1) models.push(m); });
+ if(!models.length){const fb={kind:"svg",svg:fallbackSvg(q,ctx),alt:String(q).slice(0,120)}; return {diagram:fb,diagramNotice:"Diagram model is not configured (GEMINI_IMAGE_MODEL). Showing a simple fallback diagram instead.",diagramSource:"fallback-config"}}
+ const prompt="Create a clear, educational, well-labelled diagram for this tutoring request.\n"
+  +"Syllabus/level: ECZ O-Level (Zambia), "+(ctx||"General subject/form not specified")+".\n"
+  +"Topic/question: "+String(q||"").slice(0,500)+"\n"
+  +"Visual instructions: show the main parts/steps/relationships with short readable labels; use simple layout, high contrast, arrows where helpful; keep text minimal and accurate; no decorative clutter.";
+ const errors=[];
+ for(let i=0;i<models.length;i++){
+  const model=models[i];
+  const rem=opts.deadline?(opts.deadline-Date.now()):Infinity;
+  const minMs = i===0 ? 8000 : 6000;
+  if(rem < minMs){
+   errors.push(model+": skipped (insufficient time budget)");
+   console.warn("Diagram skipped for "+model+": only "+Math.max(0,Math.round(rem))+"ms left");
+   continue;
+  }
+  try{
+   const out=await generateContent({system:SYSTEM_DIAGRAM,user:prompt,maxOutputTokens:2048,temperature:0.2,model:model,models:[model],image:true,responseModalities:["TEXT","IMAGE"],deadline:opts.deadline});
+   const image=(out.images||[])[0];
+   const notice = i>0 ? "Primary diagram model was unavailable; used fallback image model." : "";
+   if(image&&image.data){const d={kind:"image",mimeType:image.mimeType||"image/png",data:image.data,alt:String(q).slice(0,120)}; diagramCache.set(ck,{d,t:Date.now(),exp:Date.now()+864e5,s:"image",n:notice}); trimCache(diagramCache,120); return {diagram:d,diagramSource:"image",model:out.model,diagramNotice:notice,diagramAttempts:errors.concat([model+": success(image)"])}}
+   const svg=cleanSvg(out.text||"");
+   if(svg){const d={kind:"svg",svg:svg,alt:String(q).slice(0,120)}; diagramCache.set(ck,{d,t:Date.now(),exp:Date.now()+864e5,s:"svg",n:notice}); trimCache(diagramCache,120); return {diagram:d,diagramSource:"model-svg",model:out.model,diagramNotice:notice,diagramAttempts:errors.concat([model+": success(svg)"])}}
+   throw Object.assign(new Error("Diagram model returned no usable diagram"),{status:502});
+  }catch(e){
+   const reason=(e&&e.status===429)?"quota/rate-limit":(e&&e.status===0?"timeout/network":"error");
+   errors.push(model+": "+reason+" ("+String(e&&e.status===undefined?"":e.status)+")");
+   console.error("Diagram model "+model+" failed:",e&&e.status===undefined?"":e.status,String(e&&e.message||e).slice(0,180));
+   const canFallback = i < models.length-1;
+   if(canFallback){
+    const remAfter=opts.deadline?(opts.deadline-Date.now()):Infinity;
+    if(remAfter < 6000){ errors.push((models[i+1]||"fallback")+": skipped (insufficient time budget)"); break; }
+    continue; // try secondary on 429/quota/transient/timeout/other failure
+   }
+  }
  }
+ const fb={kind:"svg",svg:fallbackSvg(q,ctx),alt:String(q).slice(0,120)};
+ const hadQuota=errors.some(function(x){return /quota|rate-limit/.test(x)});
+ const hadTimeout=errors.some(function(x){return /timeout|insufficient time/.test(x)});
+ const notice=hadQuota?"Diagram image models were unavailable or quota-limited. Showing a simple fallback diagram instead.":(hadTimeout?"Diagram image generation ran out of time. Showing a simple fallback diagram instead.":"A generated image diagram was not available right now. Showing a simple fallback diagram instead.");
+ // Cache fallbacks briefly (not 24h) so quota/model recovery is picked up.
+ diagramCache.set(ck,{d:fb,t:Date.now(),exp:Date.now()+((hadQuota||hadTimeout)?5*60000:10*60000),s:"fallback",n:notice}); trimCache(diagramCache,120);
+ return {diagram:fb,diagramNotice:notice,diagramSource:"fallback",diagramAttempts:errors};
 }
 async function ask(req,res){
  if(!aiGuard(req,res))return;
@@ -197,5 +224,5 @@ function handler(req,res){
 }
 module.exports=handler;
 
-if(require.main===module)http.createServer(handler).listen(PORT,()=>{console.log("Favour Solutions running at http://localhost:"+PORT+(KEY()?"  (models: light="+(LIGHT||MODEL)+", deep="+(DEEP||MODEL)+", diagram="+IMAGE+")":"  (AI off: add GEMINI_API_KEY to the .env file)"));
+if(require.main===module)http.createServer(handler).listen(PORT,()=>{console.log("Favour Solutions running at http://localhost:"+PORT+(KEY()?"  (models: light="+(LIGHT||MODEL)+", deep="+(DEEP||MODEL)+", diagram="+IMAGE+(IMAGE_FALLBACK&&IMAGE_FALLBACK!==IMAGE?" -> "+IMAGE_FALLBACK:"")+")":"  (AI off: add GEMINI_API_KEY to the .env file)"));
  const em=require("./mail.js").status();console.log("Email for password resets: "+(em.ok?em.reason:"NOT set up. "+em.reason+". Reset links will be printed here instead"))});
