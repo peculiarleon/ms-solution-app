@@ -53,6 +53,52 @@ test("sanitizeLesson strips dangerous tags and marks draft", () => {
   assert.equal(clean.kw, "a b c d e f g h");
 });
 
+test("tolerant normalization strips surplus fields and saves a mocked retry", async () => {
+  const root = tmpRoot();
+  writeTopics(root, { math: { name:"Mathematics", topics:[{id:"math:1:1.1", f:1, c:"1.1", t:"Sets"}] } });
+  writeLessons(root, {});
+  const surplus = goodLesson({
+    points: ["P1.","P2.","P3.","P4.","P5.","P6.","P7.","P8.","P9."],
+    ex: { q:"Q?", steps:["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10","S11","S12","S13"], a:"A" },
+    mistakes: ["M1","M2","M3","M4","M5"],
+    practice: [{q:"Q1",a:"A1"},{q:"Q2",a:"A2"},{q:"Q3",a:"A3"},{q:"Q4",a:"A4"}],
+    extraTop: "ignored"
+  });
+  const norm = gen.normalizeGeneratedLesson(surplus);
+  assert.equal(norm.ok, true);
+  assert.deepEqual(norm.stripped, ["extraTop"]);
+  assert.equal(norm.trimmed.points, 1);
+  assert.equal(norm.trimmed.practice, 1);
+  let calls = 0;
+  const fakeGenerate = async () => { calls++; return JSON.stringify(calls === 1 ? surplus : goodLesson()); };
+  const result = await gen.run({ rootDir:root, subject:"math", form:null, limit:10, dryRun:false, force:false, rpm:6000, maxAttempts:4 }, { generate:fakeGenerate });
+  assert.equal(result.written, 1);
+  assert.equal(result.failed, 0);
+  assert.equal(calls, 1);
+  const out = JSON.parse(fs.readFileSync(path.join(root, "tools/generated.json"), "utf8"));
+  const lesson = out["math:1:1.1"];
+  assert.equal(lesson.points.length, 8);
+  assert.equal(lesson.mistakes.length, 5);
+  assert.equal(lesson.practice.length, 3);
+  assert.equal(lesson.ex.steps.length, 12);
+  assert.ok(!("extraTop" in lesson));
+  assert.equal(gen.validateLesson(lesson), "");
+  console.log("Mocked retry savings: 1 retry per surplus-only response");
+});
+
+test("generation failures file stores the exact validation reason", async () => {
+  const root = tmpRoot();
+  writeTopics(root, { math: { name:"Mathematics", topics:[{id:"math:1:1.1", f:1, c:"1.1", t:"Sets"}] } });
+  writeLessons(root, {});
+  const fakeGenerate = async () => JSON.stringify(goodLesson({ intro:"$x^2" }));
+  const result = await gen.run({ rootDir:root, subject:"math", form:null, limit:10, dryRun:false, force:false, rpm:6000, maxAttempts:1 }, { generate:fakeGenerate });
+  assert.equal(result.failed, 1);
+  assert.equal(result.rejected.length, 1);
+  const failures = JSON.parse(fs.readFileSync(path.join(root, "tools/generation-failures.json"), "utf8"));
+  assert.match(failures[0].reason, /intro: unbalanced LaTeX delimiters/);
+  assert.equal(failures[0].reason, result.rejected[0].reason);
+});
+
 test("buildJobs skips hidden/suspect/physics/commerce and uses unique ids; resume skips only when legacy key is unique", () => {
   const root = tmpRoot();
   writeTopics(root, {

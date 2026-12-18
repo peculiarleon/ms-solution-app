@@ -105,6 +105,38 @@ function sanitizeLesson(L) {
   return out;
 }
 
+const GENERATED_ALLOWED = new Set(["intro", "points", "ex", "mistakes", "practice", "kw", "draft"]);
+function normalizeGeneratedLesson(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return { ok:false, error:"lesson: not an object", stripped:[], trimmed:{} };
+  const stripped = Object.keys(raw).filter(k => !GENERATED_ALLOWED.has(k));
+  const exRaw = raw.ex && typeof raw.ex === "object" && !Array.isArray(raw.ex) ? raw.ex : raw.ex;
+  const ex = exRaw && typeof exRaw === "object" && !Array.isArray(exRaw) ? {
+    q: exRaw.q,
+    steps: Array.isArray(exRaw.steps) ? exRaw.steps.slice(0, 12) : exRaw.steps,
+    a: exRaw.a
+  } : exRaw;
+  const lesson = {
+    intro: raw.intro,
+    points: Array.isArray(raw.points) ? raw.points.slice(0, 8) : raw.points,
+    ex,
+    mistakes: Array.isArray(raw.mistakes) ? raw.mistakes.slice(0, 5) : raw.mistakes,
+    practice: Array.isArray(raw.practice) ? raw.practice.slice(0, 3).map(p => (p && typeof p === "object" && !Array.isArray(p)) ? { q:p.q, a:p.a } : p) : raw.practice,
+    kw: raw.kw
+  };
+  if (Object.prototype.hasOwnProperty.call(raw, "draft")) lesson.draft = raw.draft;
+  return {
+    ok: true,
+    lesson,
+    stripped,
+    trimmed: {
+      points: Array.isArray(raw.points) ? Math.max(0, raw.points.length - lesson.points.length) : 0,
+      mistakes: Array.isArray(raw.mistakes) ? Math.max(0, raw.mistakes.length - lesson.mistakes.length) : 0,
+      practice: Array.isArray(raw.practice) ? Math.max(0, raw.practice.length - lesson.practice.length) : 0,
+      steps: Array.isArray(ex && ex.steps) ? Math.max(0, exRaw.steps.length - ex.steps.length) : 0
+    }
+  };
+}
+
 function loadJson(file, fallback) {
   try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return fallback; }
 }
@@ -210,14 +242,14 @@ async function generateOne(job, opts, deps) {
       const cleaned = String(txt || "").replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
       let parsed;
       try { parsed = JSON.parse(cleaned); } catch (e) { throw new Error("invalid JSON: " + e.message); }
-      const err = validateLesson(parsed);
+      const norm = normalizeGeneratedLesson(parsed);
+      if (!norm.ok) throw new Error("bad shape: " + norm.error);
+      const err = validateLesson(norm.lesson);
       if (err) throw new Error("bad shape: " + err);
-      const lesson = sanitizeLesson(parsed);
-      // revalidate after sanitize to be safe
+      const lesson = sanitizeLesson(norm.lesson);
       const err2 = validateLesson(lesson);
       if (err2) throw new Error("bad shape after sanitize: " + err2);
-      lesson.draft = true;
-      return { ok: true, lesson, attempts: attempt };
+      return { ok: true, lesson, attempts: attempt, normalized: { stripped: norm.stripped, trimmed: norm.trimmed } };
     } catch (e) {
       const retryable = attempt < maxAttempts;
       const waitMs = isRateLimitErr(e) ? Math.min(30000, 3000 * attempt) : (1000 * Math.pow(2, attempt - 1));
@@ -251,7 +283,7 @@ async function run(opts, deps) {
   };
 
   if (opts.dryRun) {
-    return { ok: true, dryRun: true, estimate, jobs: selected.map(j => ({ id: j.id, subject: j.subjectId, form: j.form, title: j.title, strand: j.strand })) };
+    return { ok: true, dryRun: true, estimate, skippedBySubject: skipped, rejected: [], jobs: selected.map(j => ({ id: j.id, subject: j.subjectId, form: j.form, title: j.title, strand: j.strand })) };
   }
 
   if (!deps || typeof deps.generate !== "function") throw new Error("generate function required");
@@ -264,6 +296,7 @@ async function run(opts, deps) {
   const failures = loadJson(failuresPath, []);
   const limiterState = { lastAt: 0 };
   let ok = 0, fail = 0;
+  const rejected = [];
   appendLog(progressPath, `[${new Date().toISOString()}] START selected=${selected.length} subject=${opts.subject||"all"} form=${opts.form||"all"} force=${!!opts.force}`);
   for (let i = 0; i < selected.length; i++) {
     const job = selected[i];
@@ -273,19 +306,22 @@ async function run(opts, deps) {
       generated[job.id] = res.lesson;
       saveGenerated(rootDir, generated);
       ok++;
-      appendLog(progressPath, `[${new Date().toISOString()}] OK ${job.id} attempts=${res.attempts}`);
-      console.log(`OK ${ok}/${selected.length} ${job.subjectName} F${job.form} ${job.code} ${job.title} [${job.id}]`);
+      const normalized = res.normalized || { stripped:[], trimmed:{} };
+      const tolerated = normalized.stripped.length + Object.keys(normalized.trimmed).reduce((sum, k) => sum + (Number(normalized.trimmed[k]) || 0), 0);
+      appendLog(progressPath, `[${new Date().toISOString()}] OK ${job.id} attempts=${res.attempts} tolerated=${tolerated}`);
+      console.log(`OK ${ok}/${selected.length} ${job.subjectName} F${job.form} ${job.code} ${job.title} [${job.id}]${tolerated ? " (tolerated " + tolerated + " extra item" + (tolerated === 1 ? "" : "s") + ")" : ""}`);
     } else {
       fail++;
-      const rec = { id: job.id, subject: job.subjectId, form: job.form, code: job.code, title: job.title, error: res.error, at: new Date().toISOString() };
+      const rec = { id: job.id, subject: job.subjectId, form: job.form, code: job.code, title: job.title, error: res.error, reason: res.error, at: new Date().toISOString() };
       failures.push(rec);
+      rejected.push(rec);
       saveJson(failuresPath, failures);
       appendLog(progressPath, `[${new Date().toISOString()}] FAIL ${job.id} attempts=${res.attempts} error=${res.error}`);
       console.log(`FAIL ${job.id}: ${res.error}`);
     }
   }
   appendLog(progressPath, `[${new Date().toISOString()}] END ok=${ok} fail=${fail} selected=${selected.length}`);
-  return { ok: true, dryRun: false, estimate, written: ok, failed: fail, failuresPath, progressPath, generatedPath };
+  return { ok: true, dryRun: false, estimate, written: ok, failed: fail, skippedBySubject: skipped, rejected, failuresPath, progressPath, generatedPath };
 }
 
 async function main() {
@@ -322,6 +358,7 @@ async function main() {
     console.log("Dry run - no Gemini requests made.");
     console.log("Selected IDs:");
     selected.forEach(j => console.log(` - ${j.id} | ${j.subjectName} F${j.form} ${j.code} | ${j.title}${j.strand ? " | strand=" + j.strand : ""}`));
+    console.log("Summary: " + JSON.stringify({ generated:0, rejected:[], skipped:skipped }, null, 2));
     return;
   }
 
@@ -336,11 +373,16 @@ async function main() {
 
   const { generate } = require("../gemini.js");
   const result = await run(opts, { generate });
-  console.log(`Done. ${result.written} written, ${result.failed} failed. Draft output: public/data/lessons.generated.js`);
+  console.log("Summary: " + JSON.stringify({
+    generated: result.written,
+    rejected: result.rejected.map(r => ({ id:r.id, reason:r.reason || r.error })),
+    skipped: result.skippedBySubject,
+    files: { drafts: result.generatedPath, failures: result.failuresPath, progress: result.progressPath }
+  }, null, 2));
 }
 
 if (require.main === module) {
   main().catch(e => { console.error(e && e.stack || e); process.exit(1); });
 }
 
-module.exports = { SYS, COMM_STRAND_BY_ID, loadTopics, loadLessons, commStrand, topicEligible, buildLegacyIndex, validateLesson, sanitizeLesson, buildJobs, promptFor, parseArgs, generateOne, run, saveGenerated };
+module.exports = { SYS, COMM_STRAND_BY_ID, loadTopics, loadLessons, commStrand, topicEligible, buildLegacyIndex, validateLesson, normalizeGeneratedLesson, sanitizeLesson, buildJobs, promptFor, parseArgs, generateOne, run, saveGenerated };
