@@ -79,6 +79,58 @@ CREATE TABLE IF NOT EXISTS app_meta (
   value jsonb NOT NULL,
   updated_at timestamptz NOT NULL DEFAULT now()
 );
+
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key text NOT NULL,
+  bucket timestamptz NOT NULL,
+  count integer NOT NULL DEFAULT 0,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (key, bucket)
+);
+CREATE INDEX IF NOT EXISTS rate_limits_updated_idx ON rate_limits (updated_at);
+
+CREATE TABLE IF NOT EXISTS prize_audit (
+  id text PRIMARY KEY,
+  kind text NOT NULL DEFAULT 'quiz',
+  week_key text NOT NULL,
+  student_id text NOT NULL,
+  student_name text NOT NULL DEFAULT '',
+  amount numeric NOT NULL DEFAULT 0,
+  currency text NOT NULL DEFAULT '',
+  percent integer NOT NULL DEFAULT 0,
+  marked_by text NOT NULL DEFAULT '',
+  marked_by_name text NOT NULL DEFAULT '',
+  note text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+-- One prize per student per week (any kind). kind kept for audit detail.
+CREATE UNIQUE INDEX IF NOT EXISTS prize_audit_week_student_uniq ON prize_audit (week_key, student_id);
+CREATE INDEX IF NOT EXISTS prize_audit_week_idx ON prize_audit (week_key, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS quiz_attempts (
+  id text PRIMARY KEY,
+  user_id text NOT NULL,
+  user_name text NOT NULL DEFAULT '',
+  form integer NOT NULL DEFAULT 0,
+  quiz_date date NOT NULL,
+  week_key text NOT NULL,
+  day_index integer NOT NULL DEFAULT 0,
+  subject_id text NOT NULL,
+  subject_name text NOT NULL DEFAULT '',
+  status text NOT NULL DEFAULT 'draft',
+  questions jsonb NOT NULL DEFAULT '[]'::jsonb,
+  answers jsonb NOT NULL DEFAULT '[]'::jsonb,
+  score integer NOT NULL DEFAULT 0,
+  total integer NOT NULL DEFAULT 0,
+  percent integer NOT NULL DEFAULT 0,
+  points integer NOT NULL DEFAULT 0,
+  seed text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now(),
+  submitted_at timestamptz
+);
+CREATE UNIQUE INDEX IF NOT EXISTS quiz_attempts_user_date_subject_uniq ON quiz_attempts (user_id, quiz_date, subject_id);
+CREATE INDEX IF NOT EXISTS quiz_attempts_week_idx ON quiz_attempts (week_key, user_id);
+CREATE INDEX IF NOT EXISTS quiz_attempts_user_date_idx ON quiz_attempts (user_id, quiz_date DESC);
 `;
 
 let readyPromise = null;
@@ -95,7 +147,13 @@ function ready() {
 
 async function initialize() {
   await pool.query(SCHEMA);
+  await ensureQuizSeedColumn();
   await importLegacyData();
+}
+
+async function ensureQuizSeedColumn() {
+  // additive only; safe if table already existed without seed
+  await pool.query("ALTER TABLE quiz_attempts ADD COLUMN IF NOT EXISTS seed text NOT NULL DEFAULT ''");
 }
 
 async function query(text, params) {

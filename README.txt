@@ -98,3 +98,15 @@ DEPLOY ON VERCEL (serverless)
 - For a clean production start, use a fresh PostgreSQL database and do not copy old test accounts into it.
 - The AI request may take a while; vercel.json sets maxDuration 60s for the function (Hobby plan maximum). If your plan caps lower, lower it to match.
 - After deploying, open the site, register an account, redeploy, then log in again to confirm the account persists across serverless instances.
+
+PHASE 1 SECURITY NOTES
+- Rotate exposed secrets by following ROTATE_SECRETS.md before redeploying.
+- A shared PostgreSQL rate limiter (rate_limits table) protects AI, quiz, community and account routes. Per-user limits are strict; per-IP limits are high backstops because schools share IPs.
+- Security headers are shipped as Content-Security-Policy-Report-Only first. CSP is defined once in security-headers.js and reused by server.js and vercel.json. Review browser console/Network CSP reports and /api/csp-report server logs before enforcing by renaming the header to Content-Security-Policy.
+- CSP external sources currently required by the page: Google Fonts CSS (https://fonts.googleapis.com) and font files (https://fonts.gstatic.com) loaded by public/index.html; KaTeX is local (/vendor/katex/*). connect-src allows https: for same-origin/API needs and future fetches; tighten after report review.
+- CSRF: the site reads the fs_csrf cookie and echoes it in X-CSRF-Token on state-changing POST/DELETE requests. Login/register return a fresh csrf value; GET /api/me also provides csrf. State-changing requests without a valid matching token/origin are rejected with 403. GET requests are unaffected.
+- Password reset requests and direct resets return generic responses (no email enumeration) with a minimum response time on the server.
+- Quiz attempts are stored in quiz_attempts (unique user+date+subject); regeneration uses a per-student seed and an overlap cap of 3 prompts. Resubmission returns HTTP 409 with the stored result and never re-scores or re-awards points.
+- Prize marking uses prize_audit (unique kind+week+student); week keys use Africa/Lusaka (UTC+2) Monday boundaries.
+- storage/users.json was NOT scrubbed during Phase 1 pending confirmation that accounts exist in PostgreSQL. Keep it private; do not commit it.
+- Manual verification before enforcing CSP: open the Vercel preview, use DevTools Console/Network for "Content Security Policy" report-only violations, and check server logs for [CSP-REPORT] from /api/csp-report.

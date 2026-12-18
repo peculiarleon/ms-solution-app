@@ -3,6 +3,9 @@
    Windows (PowerShell):  $env:GEMINI_API_KEY="your_key"; node server.js
    Optional: GEMINI_MODEL (first choice), GEMINI_FALLBACK_MODELS (tried automatically when it runs out), GEMINI_THINKING, PORT. See gemini.js. Node 20+, run npm install first. */
 const http=require("http"),fs=require("fs"),path=require("path");
+const { clientIp, isSecure, originOf } = require("./lib_http.js");
+const { sanitizeSvg, sanitizeAiText } = require("./sanitize.js");
+const { limitPair } = require("./rate-limit.js");
 function loadEnv(file){
  try{
   const text=fs.readFileSync(file,"utf8");
@@ -21,21 +24,19 @@ const PORT=process.env.PORT||3000,KEY=()=>process.env.GEMINI_API_KEY;
 const TYPES={".html":"text/html",".css":"text/css",".js":"text/javascript",".json":"application/json",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".ico":"image/x-icon",".txt":"text/plain",".woff2":"font/woff2",".woff":"font/woff"};
 const SYSTEM="You are Favour Solutions (ATGSS2026), a patient, kind and thorough tutor for Zambian secondary school students (ECZ O-Level syllabus, Forms 1-4). Write for a teenager in clear, simple English that suits the stated Form. Give a comprehensive, step-by-step explanation using these headings (## style) in this order: Definition (what it is, in plain words); Key Concepts (the main ideas, rules or formulas, each explained and why it matters); Step-by-Step Explanation (build understanding gradually, one idea at a time); Worked Examples (at least two, fully solved, showing every step, with familiar Zambian contexts such as kwacha, Lusaka, local markets or farming where natural); Common Mistakes to Avoid (and how to avoid each); Practice Questions (three questions of increasing difficulty, each followed by a complete worked answer); Quick Summary (3-5 bullet points). Stay within the school syllabus for the subject and form given. Be accurate: if you are unsure of a fact, say so instead of guessing. If the question is off-topic or unsafe, politely steer back to school topics. Write ALL mathematics in LaTeX: use $...$ for inline maths and $$...$$ on its own lines for displayed formulas, with \\frac{a}{b} for fractions, \\times, \\div, \\sqrt{}, x^{2} and so on, so it can be typeset properly. Never write a fraction like 1/2 as plain text inside a formula. Do not use LaTeX for ordinary words or for subjects without maths. Use short paragraphs, **bold** for key terms, and simple lists. Do not use horizontal rules.";
 const SYSTEM_DIAGRAM="You are Favour Solutions (ATGSS2026), a patient tutor for Zambian secondary school students (ECZ O-Level syllabus, Forms 1-4). Return ONLY a single valid SVG diagram. No markdown fences, no explanation outside the SVG. Use viewBox='0 0 760 420', width='100%', readable labels, clear shapes/arrows, and high contrast. Keep it simple and educational. Do not include scripts, external images, or foreignObject.";
-const hits=new Map(),cache=new Map(),diagramCache=new Map(),diagramHits=new Map();
+const cache=new Map(),diagramCache=new Map();
 const DIAGRAM_RE=/\b(diagram|draw|sketch|graph\w*|plot|figure|illustration|illustrate|label(?:led|ed)?\s+(?:diagram|figure|graph|drawing)|flow\s*chart|pie\s*chart|bar\s*chart|number\s*line|coordinate\s*plane|tree\s*diagram|venn\s*diagram|cross[- ]section|schematic|blueprint)\b/i;
 const VISUAL_TOPIC_RE=/\b(angle|triangle|quadrilateral|rectangle|square|parallelogram|trapez(?:ium|oid)|rhombus|kite|polygon|circle|radius|diameter|circumference|chord|arc|sector|segment|tangent|cube|cuboid|cylinder|cone|sphere|prism|pyramid|net\s+of|bearing|locus|loci|construction|bisect(?:or|ion)?|symmetry|reflection|rotation|translation|enlargement|transformation|congruent|similar\s+(?:shape|triangle)|coordinate|cartesian|x-?axis|y-?axis|gradient|intercept|linear\s+graph|quadratic\s+graph|simultaneous\s+graph|vector|circuit|series\s+circuit|parallel\s+circuit|resistor|ammeter|voltmeter|battery|cell|switch|magnet(?:ic|ism)?|electromagnet|ray\s+diagram|lens|mirror|refraction|reflection\s+of\s+light|wave|transverse|longitudinal|pendulum|pulley|lever|inclined\s+plane|free[- ]body|force\s+diagram|equilibrium\s+of\s+forces|moment|pressure|hydraulic|heart|lung|digestive\s+system|respiratory\s+system|circulatory\s+system|excretory\s+system|reproductive\s+system|skeleton|eye|ear|brain|neuron|leaf|flower|root|stem|plant\s+cell|animal\s+cell|microscope|photosynthesis|food\s+chain|food\s+web|water\s+cycle|carbon\s+cycle|nitrogen\s+cycle|rock\s+cycle|volcano|earthquake|soil\s+profile|weather|climate\s+graph|map|scale\s+drawing|plan\s+and\s+elevation)\b/i;
 const PLAIN_MATH_RE=/^\s*(?:simplify|solve|calculate|evaluate|factoris(?:e|e)|expand|find\s+the\s+value\s+of|what\s+is)\s+[\d\s+\-*/=^().xya-z]+\s*[?.]?\s*$/i;
 const DEEP_RE=/\b(explain|explanation|step[- ]by[- ]step|in detail|detailed|why|how|worked example|teach me|break down|compare|derive|show me how)\b/i;
-function limited(ip){const n=Date.now(),a=(hits.get(ip)||[]).filter(t=>n-t<60000);a.push(n);hits.set(ip,a);return a.length>15}
-function limitedDiagram(ip){const n=Date.now(),k="d:"+ip,a=(diagramHits.get(k)||[]).filter(t=>n-t<60000);a.push(n);diagramHits.set(k,a);return a.length>4}
 async function readBody(req,limit){
  const pre=req.body;
  if(pre&&typeof pre==="object")return pre;
  if(typeof pre==="string"&&pre)return pre;
- let b="";for await(const c of req){b+=c;if(b.length>limit)break}
+ let b="";for await(const c of req){b+=c;if(b.length>limit)throw Object.assign(new Error("Request too large"),{status:413})}
  return b;
 }
-async function readJson(req,limit){const raw=await readBody(req,limit);if(raw&&typeof raw==="object")return raw;return JSON.parse(raw)}
+async function readJson(req,limit){const raw=await readBody(req,limit);if(raw&&typeof raw==="object")return raw; if(!raw||!String(raw).trim())return {}; try{return JSON.parse(raw)}catch{const e=new Error("Bad request");e.status=400;throw e}}
 function geminiError(e){
  return e.status===429?"Gemini is busy or the free-tier limit was reached. Please try again in a minute"
   :e.status===404?"The AI model was not found. Check the GEMINI_*_MODEL settings (run: node tools/test-gemini.js)"
@@ -48,9 +49,11 @@ function safeError(e,fallback){
  if(e.status===429||e.status===422||e.status===0||(e.status>=400&&e.status<500))return geminiError(e);
  return fallback;
 }
-function aiGuard(req,res){
+async function aiGuard(req,res,who){
  if(!KEY()){sendJSON(res,503,{error:"AI is not configured on this server. Set GEMINI_API_KEY in .env or your host settings."});return false}
- if(limited((req.socket&&req.socket.remoteAddress)||"")){sendJSON(res,429,{error:"Too many requests, please wait a minute"});return false}
+ const uid = who && who.id;
+ const lim = await limitPair(req, uid, "ai", 20, 60000, 120, 60000); // per-user strict, per-IP high backstop
+ if(lim.limited){sendJSON(res,429,{error:"Too many requests, please wait a minute"});return false}
  return true;
 }
 function wantsDiagram(j,q,subject){
@@ -76,14 +79,7 @@ function trimCache(map,max){if(map.size>max)map.delete(map.keys().next().value)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]))}
 function cleanSvg(raw){
  let s=String(raw||"").trim().replace(/^```(?:svg|xml)?\s*/i,"").replace(/\s*```$/,"");
- const m=s.match(/<svg[\s\S]*?<\/svg>/i); if(m)s=m[0];
- if(!/^<svg[\s\S]*<\/svg>$/i.test(s))return "";
- s=s.replace(/<script[\s\S]*?<\/script>/gi,"").replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,"").replace(/\s(?:xlink:)?href\s*=\s*("\s*javascript:[^"]*"|'\s*javascript:[^']*')/gi,"");
- if(!/viewBox\s*=/.test(s))s=s.replace(/<svg/i,'<svg viewBox="0 0 760 420"');
- if(!/width\s*=/.test(s))s=s.replace(/<svg/i,'<svg width="100%"');
- if(!/height\s*=/.test(s))s=s.replace(/<svg/i,'<svg height="auto"');
- if(s.length>120000)return "";
- return s;
+ return sanitizeSvg(s);
 }
 function fallbackSvg(q,subject){
  const title=esc(String(q||"Diagram").slice(0,90));
@@ -111,7 +107,9 @@ async function maybeDiagram(q,ctx,ip,opts){
  opts=opts||{};
  const ck="diag:"+ctx+String(q||"").toLowerCase().trim().slice(0,300);
  const hit=diagramCache.get(ck); if(hit&&!opts.fresh&&hit.exp>Date.now())return {diagram:hit.d,cached:true,diagramNotice:hit.n||"",diagramSource:hit.s||"cache"};
- if(limitedDiagram(ip||""))return {diagram:fallbackSvg(q,ctx),diagramNotice:"Diagram limit reached for now (to protect quota). Showing a simple fallback diagram.",diagramSource:"fallback-limit"};
+ const uid = opts.userId || null;
+ const dlim = await limitPair({headers:opts.headers||{},socket:{remoteAddress:ip||""}}, uid, "ai-diagram", 8, 60000, 40, 60000);
+ if(dlim.limited)return {diagram:fallbackSvg(q,ctx),diagramNotice:"Diagram limit reached for now (to protect quota). Showing a simple fallback diagram.",diagramSource:"fallback-limit"};
  const primary=String(IMAGE||"").trim();
  const secondary=String(IMAGE_FALLBACK||"").trim();
  const models=[];
@@ -160,20 +158,23 @@ async function maybeDiagram(q,ctx,ip,opts){
  return {diagram:fb,diagramNotice:notice,diagramSource:"fallback",diagramAttempts:errors};
 }
 async function ask(req,res){
- if(!aiGuard(req,res))return;
- let j;try{j=await readJson(req,8000)}catch{return sendJSON(res,400,{error:"Bad request"})}
+ const me = await auth.who(req).catch(()=>null);
+ if(!(await aiGuard(req,res,me)))return;
+ let j;try{j=await readJson(req,8000)}catch(e){return sendJSON(res,e&&e.status===413?413:400,{error:e&&e.status===413?"Request too large":"Bad request"})}
  const q=String(j.question||j.prompt||"").slice(0,700).trim();if(!q)return sendJSON(res,400,{error:"Empty question"});
- const ctx=(j.subject?"Subject: "+String(j.subject).slice(0,60)+". ":"")+(j.form?"Form "+String(j.form).slice(0,1)+". ":"");
+ const subject=String(j.subject||"").slice(0,80);
+ const form=String(j.form||"").slice(0,1);
+ const ctx=(subject?"Subject: "+subject+". ":"")+(form?"Form "+form+". ":"");
  const deepWanted=!!j.deep || /detail|explain|step|why|how|worked/i.test(q) && q.length>120;
  const route=pickTextModel(q,deepWanted);
- const diagramWanted=wantsDiagram(j,q,j.subject||"");
+ const diagramWanted=wantsDiagram(j,q,subject);
  const ck=(deepWanted?"deep:":"light:")+(diagramWanted?"d:":"")+(j.fresh?"f:":"")+ctx+q;
  const hit=cache.get(ck);if(hit&&!j.fresh&&Date.now()-hit.t<864e5)return sendJSON(res,200,Object.assign({cached:true,model:hit.m||route.models[0],tier:hit.tier||route.tier},hit.v));
  try{
   const deadline=Date.now()+(+process.env.GEMINI_TOTAL_MS||45000);
   const t=await generateContent({system:SYSTEM,user:ctx+q,maxOutputTokens:deepWanted?8192:4096,temperature:0.6,models:route.models,deadline:deadline});
-  let out={answer:t.text||"",model:t.model||route.models[0],tier:route.tier};
-  if(diagramWanted)out=Object.assign(out,await maybeDiagram(q,ctx,(req.socket&&req.socket.remoteAddress)||"",{fresh:!!j.fresh,deadline:deadline}));
+  let out={answer:sanitizeAiText(t.text||""),model:t.model||route.models[0],tier:route.tier};
+  if(diagramWanted)out=Object.assign(out,await maybeDiagram(q,ctx,clientIp(req),{fresh:!!j.fresh,deadline:deadline,userId:me&&me.id}));
   cache.set(ck,{v:out,t:Date.now(),m:out.model,tier:route.tier});trimCache(cache,300);
   return sendJSON(res,200,out);
  }catch(e){
@@ -182,20 +183,23 @@ async function ask(req,res){
  }
 }
 async function explain(req,res){
- if(!aiGuard(req,res))return;
- let j;try{j=await readJson(req,8000)}catch{return sendJSON(res,400,{error:"Bad request"})}
+ const me = await auth.who(req).catch(()=>null);
+ if(!(await aiGuard(req,res,me)))return;
+ let j;try{j=await readJson(req,8000)}catch(e){return sendJSON(res,e&&e.status===413?413:400,{error:e&&e.status===413?"Request too large":"Bad request"})}
  const p=typeof j.prompt==="string"?j.prompt.trim().slice(0,700):"";if(!p)return sendJSON(res,400,{error:"Empty prompt"});
- const ctx=(j.subject?"Subject: "+String(j.subject).slice(0,60)+". ":"")+(j.form?"Form "+String(j.form).slice(0,1)+". ":"");
+ const subject=String(j.subject||"").slice(0,80);
+ const form=String(j.form||"").slice(0,1);
+ const ctx=(subject?"Subject: "+subject+". ":"")+(form?"Form "+form+". ":"");
  const route=pickTextModel(p,true);
- const diagramWanted=wantsDiagram(j,p,j.subject||"");
+ const diagramWanted=wantsDiagram(j,p,subject);
  const ck="explain:"+(diagramWanted?"d:":"")+(j.fresh?"f:":"")+ctx+p;
  const hit=cache.get(ck);if(hit&&!j.fresh&&Date.now()-hit.t<864e5)return sendJSON(res,200,Object.assign({cached:true,model:hit.m||route.models[0],tier:hit.tier||"deep"},hit.v));
  try{
   const deadline=Date.now()+(+process.env.GEMINI_TOTAL_MS||45000);
   const t=await generateContent({system:SYSTEM,user:ctx+p,maxOutputTokens:8192,temperature:0.6,models:route.models,deadline:deadline});
-  const explanation=t.text||"";
+  const explanation=sanitizeAiText(t.text||"");
   let out={explanation,answer:explanation,model:t.model||route.models[0],tier:"deep"};
-  if(diagramWanted)out=Object.assign(out,await maybeDiagram(p,ctx,(req.socket&&req.socket.remoteAddress)||"",{fresh:!!j.fresh,deadline:deadline}));
+  if(diagramWanted)out=Object.assign(out,await maybeDiagram(p,ctx,clientIp(req),{fresh:!!j.fresh,deadline:deadline,userId:me&&me.id}));
   cache.set(ck,{v:out,t:Date.now(),m:out.model,tier:"deep"});trimCache(cache,300);
   return sendJSON(res,200,out);
  }catch(e){
@@ -203,11 +207,41 @@ async function explain(req,res){
   return sendJSON(res,e.status===429?429:502,{error:safeError(e,"Could not get an explanation from Gemini. Please try again.")});
  }
 }
-function sendJSON(res,s,o){res.writeHead(s,{"Content-Type":"application/json"});res.end(JSON.stringify(o))}
+const { SECURITY_HEADERS, CSP_REPORT_ONLY } = require("./security-headers.js");
+function applySecurity(res, req){
+ const h = Object.assign({}, SECURITY_HEADERS);
+ // HSTS only in production/https to avoid breaking local dev
+ if(isSecure(req)) h["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains";
+ for(const k in h) res.setHeader(k, h[k]);
+}
+function sendJSON(res,s,o,extra){const h=Object.assign({"Content-Type":"application/json","Cache-Control":"no-store"},extra||{});res.writeHead(s,h);res.end(JSON.stringify(o))}
+async function cspReport(req,res){
+ let raw=""; try{ raw=await readBody(req,20000); }catch{ raw=""; }
+ const text=typeof raw==="string"?raw:(Buffer.isBuffer(raw)?raw.toString("utf8"):"");
+ try{ const j=JSON.parse(text||"{}"); console.warn("[CSP-REPORT]", JSON.stringify(j).slice(0,4000)); }catch{ if(text) console.warn("[CSP-REPORT]", text.slice(0,2000)); }
+ res.writeHead(204,{"Cache-Control":"no-store"}); res.end();
+}
+function parseCookies(req){ const out={}; String((req.headers&&req.headers.cookie)||"").split(/;\s*/).forEach(p=>{const i=p.indexOf("="); if(i<1) return; try{out[p.slice(0,i).trim()]=decodeURIComponent(p.slice(i+1)||"");}catch{out[p.slice(0,i).trim()]=p.slice(i+1)||"";} }); return out; }
+function sameOrigin(req){
+  const h=req.headers||{}; const origin=String(h.origin||"").trim(); const referer=String(h.referer||"").trim();
+  const host=String(h["x-forwarded-host"]||h.host||"").split(",")[0].trim();
+  const proto=String(h["x-forwarded-proto"]||((req.socket&&req.socket.encrypted)?"https":"http")).split(",")[0].trim();
+  const expected=host?(proto+"://"+host):"";
+  if(origin){ try{return new URL(origin).origin===expected;}catch{return false;} }
+  if(referer){ try{return new URL(referer).origin===expected;}catch{return false;} }
+  return !String(h.cookie||"");
+}
+function csrfOk(req){ const c=parseCookies(req); const a=String(c.fs_csrf||""); const b=String((req.headers&&(req.headers["x-csrf-token"]||req.headers["x-xsrf-token"]))||""); if(!a||!b||a.length!==b.length) return false; try{return require("crypto").timingSafeEqual(Buffer.from(a),Buffer.from(b));}catch{return false;} }
+function requireCsrf(req,res){ if(!sameOrigin(req)||!csrfOk(req)){ sendJSON(res,403,{error:"Security check failed. Please refresh and try again."}); return false; } return true; }
 function handler(req,res){
  try{
-  if(req.method==="POST"&&(req.url||"").split("?")[0]==="/api/ask")return ask(req,res);
-  if(req.method==="POST"&&(req.url||"").split("?")[0]==="/api/explain")return explain(req,res);
+  applySecurity(res, req);
+  if((req.url||"").split("?")[0]==="/api/csp-report" && (req.method==="POST"||req.method==="OPTIONS")){
+    if(req.method==="OPTIONS"){res.writeHead(204,{"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type"}); return res.end();}
+    return cspReport(req,res).catch(()=>{ if(!res.headersSent){res.writeHead(204);res.end();} });
+  }
+  if(req.method==="POST"&&(req.url||"").split("?")[0]==="/api/ask"){ if(!requireCsrf(req,res)) return; return ask(req,res); }
+  if(req.method==="POST"&&(req.url||"").split("?")[0]==="/api/explain"){ if(!requireCsrf(req,res)) return; return explain(req,res); }
   if(/^\/api\/(community|leaderboard|reward)(\?|$)/.test(req.url||""))return Promise.resolve(community.handle(req,res,req.url)).then(h=>{if(!h)return sendJSON(res,404,{error:"Not found"})}).catch(e=>{console.error("community api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})});
   if((req.url||"").startsWith("/api/"))return Promise.resolve(auth.handle(req,res,req.url)).then(h=>{if(!h)return sendJSON(res,404,{error:"Not found"})}).catch(e=>{console.error("api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})});
   let p=decodeURIComponent((req.url||"/").split("?")[0]);
@@ -219,7 +253,7 @@ function handler(req,res){
   if(top.startsWith(".")){res.writeHead(404);return res.end("Not found")}
   const asset=["css","js","data","vendor"].includes(top)||!!path.extname(rel);
   if(!asset)f=path.join(PUBLIC,"index.html");
-  fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);return res.end("Not found")}res.writeHead(200,{"Content-Type":TYPES[path.extname(f)]||"application/octet-stream"});res.end(d)})
+  fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);return res.end("Not found")}const ext=path.extname(f);const h={"Content-Type":TYPES[ext]||"application/octet-stream"}; if(asset){ if([".css",".js",".woff2",".woff",".png",".jpg",".jpeg",".svg",".ico"].includes(ext)) h["Cache-Control"]="public, max-age=31536000, immutable"; else h["Cache-Control"]="public, max-age=3600"; } else { h["Cache-Control"]="no-cache"; } applySecurity(res,req); res.writeHead(200,h);res.end(d)})
  }catch(e){console.error("server error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})}
 }
 module.exports=handler;

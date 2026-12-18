@@ -272,17 +272,53 @@
     var s = String(svg || "").trim();
     var m = s.match(/<svg[\s\S]*?<\/svg>/i);
     if (!m) return "";
-    s = m[0].replace(/<script[\s\S]*?<\/script>/gi, "").replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+    s = m[0];
+    s = s.replace(/<script[\s\S]*?<\/script>/gi, "");
+    s = s.replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, "");
+    s = s.replace(/<style[\s\S]*?<\/style>/gi, "");
+    s = s.replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+    s = s.replace(/\s(?:xlink:)?href\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/gi, function (_, _q, d, sq, bare) {
+      var v = String(d != null ? d : (sq != null ? sq : bare || "")).trim();
+      if (/^#[-A-Za-z0-9_]+$/.test(v)) return ' href="' + v + '"';
+      return "";
+    });
+    s = s.replace(/<([A-Za-z0-9:-]+)([^>]*)>/g, function (full, name, attrs) {
+      var tag = String(name || "").toLowerCase();
+      var allowed = {svg:1,g:1,path:1,rect:1,circle:1,ellipse:1,line:1,polyline:1,polygon:1,text:1,tspan:1,defs:1,marker:1,title:1,desc:1,use:1,symbol:1,lineargradient:1,stop:1,clippath:1};
+      if (!allowed[tag]) return "";
+      if (full.charAt(1) === "/") return "</" + tag + ">";
+      var out = "<" + tag;
+      var re = /([A-Za-z_:][A-Za-z0-9:_.-]*)\s*=\s*("([^"]*)"|'([^']*)'|([^\s"'>]+))/g;
+      var a;
+      var okAttr = {viewbox:1,width:1,height:1,xmlns:1,fill:1,stroke:1,"stroke-width":1,"stroke-linecap":1,"stroke-linejoin":1,"stroke-dasharray":1,d:1,x:1,y:1,x1:1,y1:1,x2:1,y2:1,cx:1,cy:1,r:1,rx:1,ry:1,points:1,transform:1,opacity:1,"fill-opacity":1,"stroke-opacity":1,"font-size":1,"font-family":1,"text-anchor":1,"dominant-baseline":1,id:1,class:1,offset:1,"stop-color":1,"stop-opacity":1,gradientunits:1,gradienttransform:1,"marker-end":1,"marker-start":1,refx:1,refy:1,markerwidth:1,markerheight:1,orient:1,"clip-path":1,role:1,"aria-label":1};
+      while ((a = re.exec(attrs || ""))) {
+        var attr = String(a[1] || "").toLowerCase();
+        var val = a[3] != null ? a[3] : (a[4] != null ? a[4] : a[5] || "");
+        if (attr === "href" || attr === "xlink:href") {
+          if (tag === "use" && /^#[-A-Za-z0-9_]+$/.test(val)) out += ' href="' + val + '"';
+          continue;
+        }
+        if (!okAttr[attr]) continue;
+        if (/javascript:/i.test(val) || /^data:/i.test(val)) continue;
+        out += " " + (attr === "viewbox" ? "viewBox" : attr) + '="' + esc(val) + '"';
+      }
+      if (tag === "svg") {
+        if (!/viewBox\s*=/.test(out)) out += ' viewBox="0 0 760 420"';
+        if (!/\swidth\s*=/.test(out)) out += ' width="100%"';
+        if (!/\sheight\s*=/.test(out)) out += ' height="auto"';
+        if (!/xmlns\s*=/.test(out)) out += ' xmlns="http://www.w3.org/2000/svg"';
+        out += ' class="aid-svg"';
+      }
+      return out + ">";
+    });
     if (!/^<svg[\s\S]*<\/svg>$/i.test(s)) return "";
-    if (!/viewBox\s*=/.test(s)) s = s.replace(/<svg/i, '<svg viewBox="0 0 760 420"');
-    if (!/width\s*=/.test(s)) s = s.replace(/<svg/i, '<svg width="100%"');
-    s = s.replace(/<svg/i, '<svg class="aid-svg"');
     return s;
   }
   function renderDiagram(d) {
     if (!d) return "";
     if (d.kind === "image" && d.data) {
-      var mime = String(d.mimeType || "image/png").replace(/[^a-z0-9/+.\-]/gi, "");
+      var mime = String(d.mimeType || "image/png").toLowerCase();
+      if (!/^image\/(png|jpeg|jpg|gif|webp|svg\+xml)$/.test(mime)) mime = "image/png";
       return '<figure class="aidiagram"><img class="aid-img" alt="' + esc(d.alt || "Diagram") + '" loading="lazy" src="data:' + mime + ';base64,' + String(d.data).replace(/[^A-Za-z0-9+/=_\-]/g, "") + '"></figure>';
     }
     if (d.kind === "svg") {
@@ -295,7 +331,7 @@
     var ref = cur;
     var diagram = wantsDiagram(q, x && x.s && x.s.name);
     out.innerHTML = '<p class="load">' + (diagram ? "Favour Solutions is writing your explanation and diagram…" : "Favour Solutions is writing your explanation…") + '</p>';
-    fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, subject: x ? x.s.name : "", form: x ? x.t.f : "", fresh: !!fresh, diagram: diagram }) })
+    fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json", "X-CSRF-Token": getCookie("fs_csrf") }, body: JSON.stringify({ question: q, subject: x ? x.s.name : "", form: x ? x.t.f : "", fresh: !!fresh, diagram: diagram }), credentials: "same-origin" })
       .then(function (r) {
         return r.text().then(function (t) {
           var j;
@@ -306,9 +342,10 @@
       })
       .then(function (j) {
         var html = "";
-        if (j.diagramNotice) html += '<p class="meta notice">' + esc(j.diagramNotice) + '</p>';
+        if (j.diagramNotice) html += '<p class="meta notice">' + esc(String(j.diagramNotice)) + '</p>';
         html += renderDiagram(j.diagram);
-        html += md(j.answer || j.explanation || "");
+        var answer = j.answer || j.explanation || "";
+        html += md(answer);
         out.innerHTML = html || '<p class="meta">No answer was returned.</p>';
         math(out);
         if (cur && cur === ref) cur.answer = j.answer || j.explanation || "";
@@ -384,8 +421,19 @@
 
   /* ---------- accounts, saved work ---------- */
   var me = null, mode = "in", resetTok = "", pendingSave = false, savedItems = [], savedPickerLoaded = false, savedPickerLoading = false, adlg = $("adlg"), sdlg = $("sdlg");
+  function csrfToken() {
+    var m = document.cookie.match(/(?:^|;\s*)fs_csrf=([^;]+)/);
+    if (!m) return "";
+    try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
+  }
   function api(m, u, b) {
-    return fetch(u, { method: m, headers: b ? { "Content-Type": "application/json" } : {}, body: b ? JSON.stringify(b) : undefined, credentials: "same-origin", cache: "no-store" })
+    var headers = {};
+    if (b) headers["Content-Type"] = "application/json";
+    if (m !== "GET" && m !== "HEAD") {
+      var t = csrfToken();
+      if (t) headers["X-CSRF-Token"] = t;
+    }
+    return fetch(u, { method: m, headers: headers, body: b ? JSON.stringify(b) : undefined, credentials: "same-origin", cache: "no-store" })
       .catch(function () { throw new Error("Cannot reach the Favour Solutions server. Please check your connection."); })
       .then(function (r) {
         return r.text().then(function (t) {
@@ -893,8 +941,7 @@
         toast("Your quiz is ready."); renderCommunity();
       }).catch(function (x) {
         quizStarting = false; start.disabled = false; start.textContent = "Start today's quiz";
-        if (x.status === 409) { quizData = null; loadQuiz(); toast(x.message); }
-        else if ($("quizErr")) $("quizErr").textContent = x.message;
+        if ($("quizErr")) $("quizErr").textContent = x.message;
       });
     };
     var qf = $("quizAttemptForm");
@@ -1123,7 +1170,7 @@
   }
   if (!rm) {
     var h1 = document.querySelector("h1");
-    if (h1) h1.innerHTML = h1.textContent.split(" ").map(function (w, i) { return '<span class="w" style="--i:' + i + '">' + w + "</span>"; }).join(" ");
+    if (h1) h1.innerHTML = h1.textContent.split(" ").map(function (w, i) { return '<span class="w" style="--i:' + i + '">' + esc(w) + "</span>"; }).join(" ");
   }
   $("showpw").onchange = function () {
     var t = this.checked ? "text" : "password";
