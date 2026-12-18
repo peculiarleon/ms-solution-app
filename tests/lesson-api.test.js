@@ -53,6 +53,23 @@ test("GET /api/lesson returns approved lesson", async () => {
   assert.match(String(res.headers["Cache-Control"]||""), /max-age=300/);
 });
 
+test("GET /api/lesson never returns draft:true in approved content", async () => {
+  const { server } = loadServer({
+    async one(sql, params){
+      if (String(sql).includes("FROM lessons")) {
+        return { topic_id: params[0], subject_id:"math", form:1, content:{intro:"hi",points:["p1","p2","p3","p4","p5"],ex:{q:"q",steps:["s"],a:"a"},mistakes:["m1","m2","m3"],practice:[{q:"q1",a:"a1"},{q:"q2",a:"a2"},{q:"q3",a:"a3"}],kw:"a b c d e f g h",draft:true}, status:"approved", version:2, generated_at:"2026-01-01", reviewed_at:"2026-01-02" };
+      }
+      return null;
+    }
+  });
+  const {req,res} = makeReqRes("/api/lesson?id=math:1:1.1");
+  await server(req,res);
+  assert.equal(res.status, 200);
+  const j = JSON.parse(res.body);
+  assert.equal(j.lesson.content.draft, false);
+  assert.ok(!/"draft"\s*:\s*true/.test(res.body));
+});
+
 test("GET /api/lesson returns 404 for missing lesson", async () => {
   const { server } = loadServer({ async one(){ return null; } });
   const {req,res} = makeReqRes("/api/lesson?id=math:1:1.1");

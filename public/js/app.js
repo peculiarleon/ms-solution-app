@@ -199,7 +199,7 @@
       var b = document.createElement("button");
       b.className = "card"; b.dataset.k = x.k;
       var ls = lessonFor(x);
-      b.innerHTML = '<span class="meta">' + esc(x.s.name) + " · Form " + x.t.f + (x.t.g ? " · " + esc(x.t.g) : "") + "</span><h3>" + esc(x.t.t) + '</h3><span class="badge' + (ls ? "" : " ai") + '">' + (ls ? (ls.draft ? "Draft lesson" : "Full lesson") : "Explained by Favour Solutions") + "</span>";
+      b.innerHTML = '<span class="meta">' + esc(x.s.name) + " · Form " + x.t.f + (x.t.g ? " · " + esc(x.t.g) : "") + "</span><h3>" + esc(x.t.t) + '</h3><span class="badge' + (ls ? "" : " ai") + '">' + lessonBadge(ls) + "</span>";
       g.appendChild(b);
     });
     $("askbox").innerHTML = q ? '<p class="meta">' + (total ? "Not what you were looking for?" : "No syllabus topic matched.") + ' <button class="back" id="askq" type="button">Ask Favour Solutions about “' + esc($("sq").value.trim()) + '”</button></p>' : "";
@@ -224,6 +224,7 @@
 
   /* ---------- lessons ---------- */
   function list(a, t) { return "<" + t + ">" + a.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</" + t + ">"; }
+  function lessonBadge(ls) { return !ls ? "Explained by Favour Solutions" : (ls.draft ? "Draft lesson" : "Full lesson"); }
   function lessonSourceLabel(src, ls) {
     if (src === "db") return '<p class="meta">Approved lesson.</p>';
     if (ls && ls.draft) return '<p class="meta">Draft lesson, awaiting teacher review.</p>';

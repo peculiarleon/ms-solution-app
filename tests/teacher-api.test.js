@@ -73,6 +73,11 @@ function loadTeacher({ user=null, rows=[], topics=[], rateLimited=false }) {
         const row = store.rows.find(r=>r.id===id); Object.assign(row,{content:JSON.parse(contentJson),status:'draft',reviewed_by,reviewed_at:new Date().toISOString(),review_note:note});
         return { rows:[row], rowCount:1 };
       }
+      if (s.startsWith("UPDATE lessons SET content=$2::jsonb, status='rejected'")) {
+        const [id, contentJson, reviewed_by, note] = params;
+        const row = store.rows.find(r=>r.id===id); Object.assign(row,{content:JSON.parse(contentJson),status:'rejected',reviewed_by,reviewed_at:new Date().toISOString(),review_note:note});
+        return { rows:[row], rowCount:1 };
+      }
       if (s.startsWith("UPDATE lessons SET status='rejected'")) {
         const [id, reviewed_by, note] = params;
         const row = store.rows.find(r=>r.id===id); Object.assign(row,{status:'rejected',reviewed_by,reviewed_at:new Date().toISOString(),review_note:note});
@@ -150,6 +155,7 @@ test("save writes revision and updates lesson; approve/reject/revert record revi
   await teacher.handle(makeReq("POST","/api/teacher/lesson/save",{topicId:"math:1:1.1", expectedVersion:1, content:good, note:"edit note"}), res);
   assert.equal(res.status, 200);
   assert.equal(store.rows[0].status, "draft");
+  assert.equal(store.rows[0].content.draft, true);
   assert.equal(store.rows[0].reviewed_by, "teacher1");
   assert.ok(store.rows[0].reviewed_at);
   assert.equal(store.revisions.length, 1);
@@ -160,6 +166,7 @@ test("save writes revision and updates lesson; approve/reject/revert record revi
   await teacher.handle(makeReq("POST","/api/teacher/lesson/approve",{topicId:"math:1:1.1", expectedVersion:1, note:"ok"}), res);
   assert.equal(res.status, 200);
   assert.equal(store.rows[0].status, "approved");
+  assert.equal(store.rows[0].content.draft, false);
   assert.equal(store.rows[0].reviewed_by, "teacher1");
 
   // revert
@@ -167,6 +174,7 @@ test("save writes revision and updates lesson; approve/reject/revert record revi
   await teacher.handle(makeReq("POST","/api/teacher/lesson/revert",{topicId:"math:1:1.1", expectedVersion:1, note:"back"}), res);
   assert.equal(res.status, 200);
   assert.equal(store.rows[0].status, "draft");
+  assert.equal(store.rows[0].content.draft, true);
 
   // reject requires note
   res = makeRes();
@@ -176,6 +184,7 @@ test("save writes revision and updates lesson; approve/reject/revert record revi
   await teacher.handle(makeReq("POST","/api/teacher/lesson/reject",{topicId:"math:1:1.1", expectedVersion:1, note:"bad fact"}), res);
   assert.equal(res.status, 200);
   assert.equal(store.rows[0].status, "rejected");
+  assert.equal(store.rows[0].content.draft, false);
   assert.equal(store.rows[0].review_note, "bad fact");
 });
 
@@ -213,6 +222,7 @@ test("approve-all approves only valid drafts and records audit fields", async ()
   const a = store.rows.find(r=>r.topic_id==="math:1:1.1");
   const b = store.rows.find(r=>r.topic_id==="math:1:1.2");
   assert.equal(a.status, "approved");
+  assert.equal(a.content.draft, false);
   assert.equal(a.reviewed_by, "teacher1");
   assert.ok(a.reviewed_at);
   assert.equal(b.status, "draft"); // invalid untouched

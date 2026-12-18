@@ -111,3 +111,21 @@ test("storage validator accepts realistic Gemini variations but rejects unsafe/i
   assert.match(validateLesson({ ...base, evil: true }), /unexpected field/);
   assert.match(validateLesson({ ...base, practice: [{q:"q",a:"a",extra:"x"}, ...base.practice.slice(1)] }), /unexpected practice field/);
 });
+
+test("LaTeX validation allows escaped and currency dollars, and names the bad field", () => {
+  const { validateLesson } = require("../lesson-shape.js");
+  const base = {
+    intro: "Intro text.",
+    points: ["P1.","P2.","P3.","P4.","P5."],
+    ex: { q: "Q?", steps: ["S1","S2"], a: "A" },
+    mistakes: ["M1","M2","M3"],
+    practice: [{q:"Q1",a:"A1"},{q:"Q2",a:"A2"},{q:"Q3",a:"A3"}],
+    kw: "one two three four five six seven eight"
+  };
+  assert.equal(validateLesson({ ...base, intro: "A price of $5 and a literal \\$ are fine." }), "");
+  assert.equal(validateLesson({ ...base, intro: "K5 becomes $ 5 in the note." }), "");
+  assert.match(validateLesson({ ...base, intro: "A price of $5 and $x^2" }), /intro: unbalanced LaTeX/);
+  assert.match(validateLesson({ ...base, points: ["P1.","P2.","P3.","$x^2"] }), /points\[3\]: unbalanced LaTeX/);
+  assert.match(validateLesson({ ...base, ex: { ...base.ex, steps: ["$x^2"] } }), /ex\.steps\[0\]: unbalanced LaTeX/);
+  assert.match(validateLesson({ ...base, practice: [{q:"$x^2",a:"A1"}, ...base.practice.slice(1)] }), /practice\[0\]\.q: unbalanced LaTeX/);
+});

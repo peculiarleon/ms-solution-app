@@ -6,6 +6,7 @@ const http=require("http"),fs=require("fs"),path=require("path");
 const { clientIp, isSecure, originOf } = require("./lib_http.js");
 const { sanitizeSvg, sanitizeAiText } = require("./sanitize.js");
 const { limitPair } = require("./rate-limit.js");
+const { publicLessonContent } = require("./lesson-shape.js");
 function loadEnv(file){
  try{
   const text=fs.readFileSync(file,"utf8");
@@ -235,7 +236,7 @@ async function lesson(req,res){
       form: row.form,
       status: row.status,
       version: row.version,
-      content: row.content,
+      content: publicLessonContent(row.content, row.status),
       generatedAt: row.generated_at,
       reviewedAt: row.reviewed_at
     }}, { "Cache-Control":"public, max-age=300" });

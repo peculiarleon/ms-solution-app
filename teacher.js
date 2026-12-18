@@ -4,7 +4,7 @@
 const db = require("./db.js");
 const auth = require("./auth.js");
 const { limitPair } = require("./rate-limit.js");
-const { validateLesson, sanitizeLesson } = require("./lesson-shape.js");
+const { validateLesson, sanitizeLesson, setDraftFlag } = require("./lesson-shape.js");
 
 function json(res, status, body, extra) {
   const h = Object.assign({ "Content-Type": "application/json", "Cache-Control": "no-store" }, extra || {});
@@ -210,7 +210,7 @@ async function handleApprove(req, res, me) {
     const ver = ensureVersionMatch(row, body.expectedVersion);
     if (!ver.ok) return ver;
     if (!row && !content) return { ok: false, status: 400, error: "No lesson content to approve" };
-    const clean = sanitizeLesson(content || row.content);
+    const clean = sanitizeLesson(content || row.content, false);
     const err = validateLesson(clean);
     if (err) return { ok: false, status: 400, error: "Invalid lesson", detail: err };
     if (!row) {
@@ -248,12 +248,13 @@ async function handleReject(req, res, me) {
     const ver = ensureVersionMatch(row, body.expectedVersion);
     if (!ver.ok) return ver;
     if (!row) return { ok: false, status: 404, error: "Lesson not found" };
+    const clean = setDraftFlag(row.content || {}, false);
     await tx.query(`INSERT INTO lesson_revisions (lesson_id, topic_id, version, content, edited_by, edited_at, note) VALUES ($1,$2,$3,$4::jsonb,$5,now(),$6)`,
-      [row.id, topicId, row.version, JSON.stringify(row.content || {}), me.id, "rejected: " + note]);
+      [row.id, topicId, row.version, JSON.stringify(clean), me.id, "rejected: " + note]);
     const upd = await tx.one(
-      `UPDATE lessons SET status='rejected', reviewed_by=$2, reviewed_at=now(), review_note=$3 WHERE id=$1
+      `UPDATE lessons SET content=$2::jsonb, status='rejected', reviewed_by=$3, reviewed_at=now(), review_note=$4 WHERE id=$1
        RETURNING id, topic_id, subject_id, form, content, status, version, generated_at, reviewed_by, reviewed_at, review_note`,
-      [row.id, me.id, note]
+      [row.id, JSON.stringify(clean), me.id, note]
     );
     return { ok: true, row: upd };
   });
@@ -271,12 +272,13 @@ async function handleRevert(req, res, me) {
     const ver = ensureVersionMatch(row, body.expectedVersion);
     if (!ver.ok) return ver;
     if (!row) return { ok: false, status: 404, error: "Lesson not found" };
+    const clean = setDraftFlag(row.content || {}, true);
     await tx.query(`INSERT INTO lesson_revisions (lesson_id, topic_id, version, content, edited_by, edited_at, note) VALUES ($1,$2,$3,$4::jsonb,$5,now(),$6)`,
-      [row.id, topicId, row.version, JSON.stringify(row.content || {}), me.id, note]);
+      [row.id, topicId, row.version, JSON.stringify(clean), me.id, note]);
     const upd = await tx.one(
-      `UPDATE lessons SET status='draft', reviewed_by=$2, reviewed_at=now(), review_note=$3 WHERE id=$1
+      `UPDATE lessons SET content=$2::jsonb, status='draft', reviewed_by=$3, reviewed_at=now(), review_note=$4 WHERE id=$1
        RETURNING id, topic_id, subject_id, form, content, status, version, generated_at, reviewed_by, reviewed_at, review_note`,
-      [row.id, me.id, note]
+      [row.id, JSON.stringify(clean), me.id, note]
     );
     return { ok: true, row: upd };
   });
@@ -308,7 +310,7 @@ async function handleApproveAll(req, res, me) {
       const row = byId.get(t.id);
       if (!row) { missing.push(t.id); continue; }
       if (row.status !== "draft") { skippedNotDraft.push(t.id); continue; }
-      const clean = sanitizeLesson(normLessonInput(row.content) || row.content);
+      const clean = sanitizeLesson(normLessonInput(row.content) || row.content, false);
       const err = validateLesson(clean);
       if (err) { skippedInvalid.push({ id: t.id, error: err }); continue; }
       await tx.query(`INSERT INTO lesson_revisions (lesson_id, topic_id, version, content, edited_by, edited_at, note) VALUES ($1,$2,$3,$4::jsonb,$5,now(),$6)`,
