@@ -349,6 +349,11 @@ function handler(req,res){
   if(req.method==="GET"&&(req.url||"").split("?")[0]==="/api/lesson"){ return lesson(req,res); }
   if(req.method==="POST"&&(req.url||"").split("?")[0]==="/api/ask"){ if(!requireCsrf(req,res)) return; return ask(req,res); }
   if(req.method==="POST"&&(req.url||"").split("?")[0]==="/api/explain"){ if(!requireCsrf(req,res)) return; return explain(req,res); }
+  if((req.url||"").split("?")[0].startsWith("/api/teacher")){
+    if(req.method==="POST"||req.method==="PUT"||req.method==="DELETE"||req.method==="PATCH"){ if(!requireCsrf(req,res)) return; }
+    const teacher=require("./teacher.js");
+    return Promise.resolve(teacher.handle(req,res)).catch(e=>{console.error("teacher api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})});
+  }
   if(/^\/api\/(community|leaderboard|reward)(\?|$)/.test(req.url||""))return Promise.resolve(community.handle(req,res,req.url)).then(h=>{if(!h)return sendJSON(res,404,{error:"Not found"})}).catch(e=>{console.error("community api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})});
   if((req.url||"").startsWith("/api/"))return Promise.resolve(auth.handle(req,res,req.url)).then(h=>{if(!h)return sendJSON(res,404,{error:"Not found"})}).catch(e=>{console.error("api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})});
   let p=decodeURIComponent((req.url||"/").split("?")[0]);

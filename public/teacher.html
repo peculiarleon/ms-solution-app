@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teacher Review · Favour Solutions</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <style>
+    .twrap{max-width:1200px;margin:0 auto;padding:24px 16px 60px}
+    .tgrid{display:grid;grid-template-columns:320px 1fr;gap:16px;align-items:start}
+    .tpanel{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px}
+    .tlist{list-style:none;padding:0;margin:0;max-height:65vh;overflow:auto}
+    .tlist li{border-bottom:1px solid #f0f0f0}
+    .tlist button{display:block;width:100%;text-align:left;background:none;border:0;padding:14px 10px;min-height:48px;cursor:pointer}
+    .tlist button:hover{background:#f8fafc}
+    .tmeta{font-size:12px;color:#6b7280}
+    .tstatus{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#3730a3;margin-left:6px}
+    .tstatus.draft{background:#fff7ed;color:#9a3412}.tstatus.approved{background:#ecfdf5;color:#166534}.tstatus.rejected{background:#fef2f2;color:#991b1b}.tstatus.missing{background:#f3f4f6;color:#374151}
+    .tstatus.excluded{background:#fefce8;color:#854d0e}
+    .tcounts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+    .tcount{font-size:12px;padding:6px 10px;border-radius:999px;background:#f3f4f6}
+    .trow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .tfield{margin-bottom:10px}
+    .tfield label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+    .tfield input,.tfield textarea,.tfield select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font:inherit}
+    .tfield textarea{min-height:80px;resize:vertical}
+    .tactions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .btn.danger{background:#b91c1c;color:#fff}.btn.secondary{background:#e5e7eb;color:#111}
+    .tactions .btn,.crow .btn{min-height:44px;padding:10px 14px}
+    .crow label,.crow select,.crow input{min-height:44px}
+    .crow select,.crow input{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;background:#fff}
+    .tpreview{border:1px solid #e5e7eb;border-radius:12px;padding:16px;background:#fcfcfd}
+    .terr{color:#b91c1c;margin:8px 0;white-space:pre-wrap}.tok{color:#166534;margin:8px 0}
+    .thist{font-size:12px;color:#4b5563;max-height:180px;overflow:auto}
+    @media (max-width:900px){.tgrid,.trow{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="twrap">
+    <p><a class="back" href="/">← Back to site</a></p>
+    <div class="head"><p class="eyebrow">Teacher review</p><h2>Lesson drafts</h2><p class="meta">Review, edit, approve or reject draft lessons before students see them.</p></div>
+    <p class="err" id="tErr"></p>
+    <div class="tpanel" style="margin-bottom:16px">
+      <div class="crow">
+        <label class="fld">Subject<select id="tSubject"></select></label>
+        <label class="fld">Form<select id="tForm"><option value="">All forms</option><option value="1">Form 1</option><option value="2">Form 2</option><option value="3">Form 3</option><option value="4">Form 4</option></select></label>
+        <label class="fld">Status<select id="tStatus"><option value="">All statuses</option><option value="missing">Missing</option><option value="draft">Draft</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></label>
+        <label class="fld">Search<input id="tSearch" placeholder="Topic title/code"></label>
+      </div>
+      <div class="tcounts" id="tCounts"></div>
+      <div class="tactions">
+        <button class="btn sm" id="tRefresh" type="button">Refresh</button>
+        <button class="btn ghost sm" id="tApproveAll" type="button">Approve all drafts in this subject+form</button>
+      </div>
+      <p class="meta2" id="tApproveAllNote">Approve-all is limited to one subject and one form at a time.</p>
+    </div>
+    <div class="tgrid">
+      <div class="tpanel">
+        <h3>Topics</h3>
+        <ul class="tlist" id="tList"></ul>
+      </div>
+      <div class="tpanel">
+        <div id="tEmpty" class="meta2">Select a topic to review.</div>
+        <div id="tEditor" hidden>
+          <h3 id="tTopicTitle"></h3>
+          <p class="tmeta" id="tTopicMeta"></p>
+          <p class="tmeta" id="tLessonMeta"></p>
+          <div class="trow">
+            <div>
+              <h4>Student preview</h4>
+              <div class="tpreview" id="tPreview"></div>
+            </div>
+            <div>
+              <h4>Edit lesson</h4>
+              <div class="tfield"><label for="fIntro">Intro</label><textarea id="fIntro"></textarea></div>
+              <div class="tfield"><label for="fPoints">Key points (one per line)</label><textarea id="fPoints"></textarea></div>
+              <div class="tfield"><label for="fExQ">Worked example question</label><textarea id="fExQ"></textarea></div>
+              <div class="tfield"><label for="fExSteps">Worked example steps (one per line)</label><textarea id="fExSteps"></textarea></div>
+              <div class="tfield"><label for="fExA">Worked example answer</label><textarea id="fExA"></textarea></div>
+              <div class="tfield"><label for="fMistakes">Common mistakes (one per line)</label><textarea id="fMistakes"></textarea></div>
+              <div class="tfield"><label for="fPractice">Practice (3+ lines, format: question || answer)</label><textarea id="fPractice" placeholder="Question one || Answer one"></textarea></div>
+              <div class="tfield"><label for="fKw">Keywords</label><input id="fKw"></div>
+              <div class="tfield"><label for="fNote">Review note (required for reject)</label><textarea id="fNote"></textarea></div>
+              <p class="terr" id="tSaveErr"></p>
+              <p class="tok" id="tSaveOk"></p>
+              <div class="tactions">
+                <button class="btn sm" id="btnSaveDraft" type="button">Save draft</button>
+                <button class="btn sm" id="btnApprove" type="button">Approve</button>
+                <button class="btn danger sm" id="btnReject" type="button">Reject</button>
+                <button class="btn secondary sm" id="btnRevert" type="button">Revert approved to draft</button>
+              </div>
+            </div>
+          </div>
+          <h4>Revision history</h4>
+          <div class="thist" id="tHistory"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/vendor/katex/katex.min.js"></script>
+  <script src="/vendor/katex/auto-render.min.js"></script>
+  <script src="/js/teacher.js"></script>
+</body>
+</html>

@@ -44,12 +44,13 @@ const browser = await chromium.launch({
 
 let failed = false;
 try {
+  for (const pagePath of ["/index.html", "/teacher.html"]) {
   for (const width of widths) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     await page.route("**/api/me", route => route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify({ user: { id: 1, name: "Test", form: 1, points: 0, teacher: false } })
+      body: JSON.stringify({ user: { id: 1, name: "Test", form: 1, points: 0, teacher: pagePath === "/teacher.html" } })
     }));
     await page.route("**/api/community", route => route.fulfill({
       status: 200,
@@ -76,12 +77,24 @@ try {
         week: null
       })
     }));
-    await page.goto(`http://127.0.0.1:${port}/index.html`, { waitUntil: "domcontentloaded" });
-    await page.waitForSelector(".ctabs [data-ctab]", { timeout: 5000 });
+    await page.route("**/api/teacher/topics**", route => route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ items: [], counts: {} })
+    }));
+    await page.route("**/api/teacher/lesson**", route => route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ topic: null, lesson: null, revisions: [] })
+    }));
+    await page.goto(`http://127.0.0.1:${port}${pagePath}`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector(pagePath === "/teacher.html" ? "#tList" : ".ctabs [data-ctab]", { timeout: 5000 });
 
-    const result = await page.evaluate(() => {
+    const result = await page.evaluate((pagePath) => {
       const width = document.documentElement.clientWidth;
-      const selectors = ["#theme", "#menu", "#authArea .ddb", "#authArea .btn.sm", ".btn", ".chip", ".sfilterbtn", ".ctabs button", ".sg .card", ".search input", ".search select"];
+      const selectors = pagePath === "/teacher.html"
+        ? ["#tSubject", "#tForm", "#tStatus", "#tSearch", ".tactions .btn", ".tlist button", ".tfield input", ".tfield textarea", ".tfield select"]
+        : ["#theme", "#menu", "#authArea .ddb", "#authArea .btn.sm", ".btn", ".chip", ".sfilterbtn", ".ctabs button", ".sg .card", ".search input", ".search select"];
       const controls = [];
       selectors.forEach(selector => {
         document.querySelectorAll(selector).forEach(el => {
@@ -107,16 +120,17 @@ try {
         body: document.body.scrollWidth,
         controls
       };
-    });
+    }, pagePath);
 
     if (result.doc > result.width + 1 || result.body > result.width + 1 || result.controls.length) {
       failed = true;
-      console.error(`FAIL ${width}px doc=${result.doc} body=${result.body} viewport=${result.width}`);
+      console.error(`FAIL ${pagePath} ${width}px doc=${result.doc} body=${result.body} viewport=${result.width}`);
       result.controls.forEach(item => console.error(" ", JSON.stringify(item)));
     } else {
-      console.log(`PASS ${width}px doc=${result.doc} viewport=${result.width}`);
+      console.log(`PASS ${pagePath} ${width}px doc=${result.doc} viewport=${result.width}`);
     }
     await page.close();
+  }
   }
 
   const themePage = await browser.newPage({ colorScheme: "dark", viewport: { width: 375, height: 900 } });

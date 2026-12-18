@@ -1,0 +1,297 @@
+"use strict";
+process.env.DATABASE_URL = "";
+process.env.DATABASE_URL_POOLED = "";
+process.env.POSTGRES_URL = "";
+process.env.JWT_SECRET = "test-secret";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+
+function makeRes() {
+  return { status:0, headers:{}, body:"", writeHead(s,h){this.status=s; this.headers=Object.assign({},h||{}); this.headersSent=true;}, setHeader(k,v){this.headers[k]=v;}, end(b){this.body=String(b||""); this.headersSent=true;} };
+}
+function makeReq(method, url, body, opts={}) {
+  const raw = body == null ? "" : JSON.stringify(body);
+  const headers = Object.assign({ host:"localhost:3000", "content-type":"application/json", cookie:"fs_csrf=t", "x-csrf-token":"t", origin:"http://localhost:3000" }, opts.headers||{});
+  return { method, url, headers, socket:{remoteAddress:"127.0.0.1"}, [Symbol.asyncIterator]: async function*(){ if(raw) yield Buffer.from(raw); } };
+}
+
+function baseLesson(contentOverride={}) {
+  return Object.assign({
+    intro:"Intro text", points:["P1","P2","P3","P4","P5"],
+    ex:{q:"Q?",steps:["S1","S2"],a:"A"},
+    mistakes:["M1","M2","M3"],
+    practice:[{q:"Q1",a:"A1"},{q:"Q2",a:"A2"},{q:"Q3",a:"A3"}],
+    kw:"a b c d e f g h"
+  }, contentOverride);
+}
+
+function loadTeacher({ user=null, rows=[], topics=[], rateLimited=false }) {
+  for (const k of Object.keys(require.cache)) {
+    if (k.includes("/teacher.js") || k.includes("/db.js") || k.includes("/auth.js") || k.includes("/rate-limit.js") || k.includes("/lesson-shape.js")) delete require.cache[k];
+  }
+  const store = { rows: rows.map(r=>Object.assign({},r)), revisions: [] };
+  const db = {
+    configured: true,
+    async query(sql, params=[]) {
+      const s = String(sql);
+      if (s.includes("SELECT DISTINCT ON (topic_id) id, topic_id") && s.includes("ORDER BY topic_id, version DESC") && !s.includes("FOR UPDATE")) {
+        const ids = params[0] || [];
+        const out = ids.map(id => store.rows.filter(r=>r.topic_id===id).sort((a,b)=>b.version-a.version)[0]).filter(Boolean);
+        return { rows: out, rowCount: out.length };
+      }
+      if (s.includes("FROM lessons WHERE topic_id=$1 ORDER BY version DESC LIMIT 1 FOR UPDATE")) {
+        const out = store.rows.filter(r=>r.topic_id===params[0]).sort((a,b)=>b.version-a.version).slice(0,1);
+        return { rows: out, rowCount: out.length };
+      }
+      if (s.includes("FROM lessons WHERE topic_id=$1 ORDER BY version DESC LIMIT 1")) {
+        const out = store.rows.filter(r=>r.topic_id===params[0]).sort((a,b)=>b.version-a.version).slice(0,1);
+        return { rows: out, rowCount: out.length };
+      }
+      if (s.includes("SELECT DISTINCT ON (topic_id) * FROM lessons WHERE topic_id = ANY") && s.includes("FOR UPDATE")) {
+        const ids = params[0] || [];
+        const out = ids.map(id => store.rows.filter(r=>r.topic_id===id).sort((a,b)=>b.version-a.version)[0]).filter(Boolean);
+        return { rows: out, rowCount: out.length };
+      }
+      if (s.startsWith("INSERT INTO lesson_revisions")) {
+        const [lesson_id, topic_id, version, contentJson, edited_by, note] = params;
+        store.revisions.push({ lesson_id, topic_id, version, content: JSON.parse(contentJson), edited_by, edited_at: new Date().toISOString(), note });
+        return { rows: [], rowCount: 1 };
+      }
+      if (s.startsWith("INSERT INTO lessons")) {
+        const [topic_id, subject_id, form, contentJson, reviewed_by, note] = params;
+        const row = { id: store.rows.length+1, topic_id, subject_id, form, content: JSON.parse(contentJson), status:'draft', version:1, generated_at:new Date().toISOString(), reviewed_by, reviewed_at:new Date().toISOString(), review_note:note };
+        store.rows.push(row); return { rows:[row], rowCount:1 };
+      }
+      if (s.startsWith("UPDATE lessons SET content=$2::jsonb, status='approved'")) {
+        const [id, contentJson, reviewed_by, note] = params;
+        const row = store.rows.find(r=>r.id===id); Object.assign(row,{content:JSON.parse(contentJson),status:'approved',reviewed_by,reviewed_at:new Date().toISOString(),review_note:note});
+        return { rows:[row], rowCount:1 };
+      }
+      if (s.startsWith("UPDATE lessons SET content=$2::jsonb, status='draft'")) {
+        const [id, contentJson, reviewed_by, note] = params;
+        const row = store.rows.find(r=>r.id===id); Object.assign(row,{content:JSON.parse(contentJson),status:'draft',reviewed_by,reviewed_at:new Date().toISOString(),review_note:note});
+        return { rows:[row], rowCount:1 };
+      }
+      if (s.startsWith("UPDATE lessons SET status='rejected'")) {
+        const [id, reviewed_by, note] = params;
+        const row = store.rows.find(r=>r.id===id); Object.assign(row,{status:'rejected',reviewed_by,reviewed_at:new Date().toISOString(),review_note:note});
+        return { rows:[row], rowCount:1 };
+      }
+      if (s.startsWith("UPDATE lessons SET status='draft'")) {
+        const [id, reviewed_by, note] = params;
+        const row = store.rows.find(r=>r.id===id); Object.assign(row,{status:'draft',reviewed_by,reviewed_at:new Date().toISOString(),review_note:note});
+        return { rows:[row], rowCount:1 };
+      }
+      if (s.includes("FROM lesson_revisions WHERE lesson_id=$1")) {
+        return { rows: store.revisions.filter(r=>r.lesson_id===params[0]), rowCount: 0 };
+      }
+      throw new Error("unexpected sql: " + s.slice(0,120));
+    },
+    async one(sql, params=[]) { const r = await this.query(sql, params); return r.rows[0] || null; },
+    async transaction(fn) { return fn(this); }
+  };
+  const auth = { who: async ()=>user, isTeacher: (u)=>!!(u && u.teacher) };
+  const rate = { async limitPair(){ return {limited:rateLimited}; } };
+  require.cache[require.resolve("../db.js")] = { id: require.resolve("../db.js"), filename: require.resolve("../db.js"), loaded:true, exports: db };
+  require.cache[require.resolve("../auth.js")] = { id: require.resolve("../auth.js"), filename: require.resolve("../auth.js"), loaded:true, exports: auth };
+  require.cache[require.resolve("../rate-limit.js")] = { id: require.resolve("../rate-limit.js"), filename: require.resolve("../rate-limit.js"), loaded:true, exports: rate };
+  const teacher = require("../teacher.js");
+  // monkey-patch topic loader for deterministic tests
+  const realList = teacher._test.listTopics;
+  const realFind = teacher._test.findTopic;
+  teacher._test.listTopics = (subjectId, form) => {
+    if (topics.length) return topics.filter(t => (!subjectId || t.subjectId===subjectId) && (!form || Number(t.form)===Number(form)));
+    return realList(subjectId, form);
+  };
+  teacher._test.findTopic = (id) => {
+    if (topics.length) return topics.find(t => t.id === id) || null;
+    return realFind(id);
+  };
+  return { teacher, store, db };
+}
+
+test("teacher endpoint returns 401 when logged out, 403 for student", async () => {
+  for (const user of [null, {id:"s1", teacher:false}]) {
+    const { teacher } = loadTeacher({ user });
+    const res = makeRes();
+    await teacher.handle(makeReq("GET","/api/teacher/topics?subject=math&form=1"), res);
+    assert.equal(res.status, user ? 403 : 401);
+  }
+});
+
+test("approve blocked for invalid lesson (missing required field)", async () => {
+  const topics=[{id:"math:1:1.1",subjectId:"math",subjectName:"Mathematics",form:1,code:"1.1",title:"Sets",hidden:false,suspect:false,verified:false}];
+  const bad = baseLesson(); delete bad.intro;
+  const { teacher, store } = loadTeacher({ user:{id:"t1",teacher:true}, rows:[{id:1,topic_id:"math:1:1.1",subject_id:"math",form:1,content:bad,status:"draft",version:1,generated_at:new Date().toISOString()}], topics });
+  // patch findTopic/listTopics used internally by requiring module and mutating exported _test isn't enough; instead use save/approve route on real module with real topic by using real topic id
+  const res = makeRes();
+  // call approve; teacher.js uses real topics loader for findTopic but not needed for approve (approve reads DB row). It does use db.transaction.
+  await teacher.handle(makeReq("POST","/api/teacher/lesson/approve",{topicId:"math:1:1.1", expectedVersion:1}), res);
+  assert.equal(res.status, 400);
+  const j=JSON.parse(res.body);
+  assert.match(j.detail || j.error, /intro/i);
+  assert.equal(store.rows[0].status, "draft");
+});
+
+test("stale version returns 409", async () => {
+  const good = baseLesson();
+  const { teacher } = loadTeacher({ user:{id:"t1",teacher:true}, rows:[{id:1,topic_id:"math:1:1.1",subject_id:"math",form:1,content:good,status:"draft",version:2,generated_at:new Date().toISOString()}] });
+  const res = makeRes();
+  await teacher.handle(makeReq("POST","/api/teacher/lesson/save",{topicId:"math:1:1.1", expectedVersion:1, content:good, note:"x"}), res);
+  assert.equal(res.status, 409);
+});
+
+test("save writes revision and updates lesson; approve/reject/revert record reviewed_by/at", async () => {
+  const good = baseLesson();
+  const { teacher, store } = loadTeacher({ user:{id:"teacher1",teacher:true}, rows:[{id:1,topic_id:"math:1:1.1",subject_id:"math",form:1,content:good,status:"draft",version:1,generated_at:new Date().toISOString(),reviewed_by:null,reviewed_at:null,review_note:null}] });
+  // save
+  let res = makeRes();
+  await teacher.handle(makeReq("POST","/api/teacher/lesson/save",{topicId:"math:1:1.1", expectedVersion:1, content:good, note:"edit note"}), res);
+  assert.equal(res.status, 200);
+  assert.equal(store.rows[0].status, "draft");
+  assert.equal(store.rows[0].reviewed_by, "teacher1");
+  assert.ok(store.rows[0].reviewed_at);
+  assert.equal(store.revisions.length, 1);
+  assert.equal(store.revisions[0].note, "edit note");
+
+  // approve
+  res = makeRes();
+  await teacher.handle(makeReq("POST","/api/teacher/lesson/approve",{topicId:"math:1:1.1", expectedVersion:1, note:"ok"}), res);
+  assert.equal(res.status, 200);
+  assert.equal(store.rows[0].status, "approved");
+  assert.equal(store.rows[0].reviewed_by, "teacher1");
+
+  // revert
+  res = makeRes();
+  await teacher.handle(makeReq("POST","/api/teacher/lesson/revert",{topicId:"math:1:1.1", expectedVersion:1, note:"back"}), res);
+  assert.equal(res.status, 200);
+  assert.equal(store.rows[0].status, "draft");
+
+  // reject requires note
+  res = makeRes();
+  await teacher.handle(makeReq("POST","/api/teacher/lesson/reject",{topicId:"math:1:1.1", expectedVersion:1, note:""}), res);
+  assert.equal(res.status, 400);
+  res = makeRes();
+  await teacher.handle(makeReq("POST","/api/teacher/lesson/reject",{topicId:"math:1:1.1", expectedVersion:1, note:"bad fact"}), res);
+  assert.equal(res.status, 200);
+  assert.equal(store.rows[0].status, "rejected");
+  assert.equal(store.rows[0].review_note, "bad fact");
+});
+
+test("rejected lesson is not served by /api/lesson (approved-only query)", async () => {
+  // use lesson-api style by loading server
+  for (const k of Object.keys(require.cache)) { if (k.includes('/server.js')||k.includes('/db.js')||k.includes('/auth.js')||k.includes('/rate-limit.js')||k.includes('/gemini.js')) delete require.cache[k]; }
+  const db = { configured:true, async one(sql){ if(String(sql).includes("status='approved'")) return null; return {status:'rejected'}; }, async query(){return {rows:[],rowCount:0};}, pool:{async end(){}} };
+  require.cache[require.resolve('../db.js')] = {id:require.resolve('../db.js'),filename:require.resolve('../db.js'),loaded:true,exports:db};
+  require.cache[require.resolve('../auth.js')] = {id:require.resolve('../auth.js'),filename:require.resolve('../auth.js'),loaded:true,exports:{who:async()=>null}};
+  require.cache[require.resolve('../gemini.js')] = {id:require.resolve('../gemini.js'),filename:require.resolve('../gemini.js'),loaded:true,exports:{generateContent:async()=>({text:''}),MODEL:'m',LIGHT:'l',DEEP:'d',IMAGE:'i',IMAGE_FALLBACK:'i2',info:()=>({})}};
+  require.cache[require.resolve('../rate-limit.js')] = {id:require.resolve('../rate-limit.js'),filename:require.resolve('../rate-limit.js'),loaded:true,exports:{async limitPair(){return {limited:false};}, async consume(){return {limited:false};}}};
+  const server = require('../server.js');
+  const req = { method:'GET', url:'/api/lesson?id=math:1:1.1', headers:{host:'localhost:3000'}, socket:{remoteAddress:'127.0.0.1'} };
+  const res = makeRes();
+  await server(req,res);
+  assert.equal(res.status, 404);
+});
+
+test("approve-all approves only valid drafts and records audit fields", async () => {
+  const good = baseLesson();
+  const bad = baseLesson(); delete bad.kw; // invalid
+  const rows = [
+    {id:1,topic_id:"math:1:1.1",subject_id:"math",form:1,content:good,status:"draft",version:1,generated_at:new Date().toISOString(),reviewed_by:null,reviewed_at:null,review_note:null},
+    {id:2,topic_id:"math:1:1.2",subject_id:"math",form:1,content:bad,status:"draft",version:1,generated_at:new Date().toISOString(),reviewed_by:null,reviewed_at:null,review_note:null},
+    {id:3,topic_id:"math:1:1.3",subject_id:"math",form:1,content:good,status:"approved",version:2,generated_at:new Date().toISOString(),reviewed_by:"old",reviewed_at:new Date().toISOString(),review_note:null}
+  ];
+  const { teacher, store } = loadTeacher({ user:{id:"teacher1",teacher:true}, rows });
+  const res = makeRes();
+  await teacher.handle(makeReq("POST","/api/teacher/lessons/approve-all",{subject:"math", form:1, note:"bulk"}), res);
+  assert.equal(res.status, 200);
+  const j = JSON.parse(res.body);
+  assert.deepEqual(j.approved, ["math:1:1.1"]);
+  assert.deepEqual((j.skippedInvalid||[]).map(x=>x.id||x), ["math:1:1.2"]);
+  assert.ok((j.skippedNotDraft||[]).includes("math:1:1.3"));
+  const a = store.rows.find(r=>r.topic_id==="math:1:1.1");
+  const b = store.rows.find(r=>r.topic_id==="math:1:1.2");
+  assert.equal(a.status, "approved");
+  assert.equal(a.reviewed_by, "teacher1");
+  assert.ok(a.reviewed_at);
+  assert.equal(b.status, "draft"); // invalid untouched
+  // audit revisions created for approved one
+  assert.ok(store.revisions.some(r=>r.topic_id==="math:1:1.1" && r.note==="bulk"));
+});
+
+test("CSRF required for teacher POST endpoints (server)", async () => {
+  for (const k of Object.keys(require.cache)) { if (k.includes('/server.js')||k.includes('/teacher.js')||k.includes('/db.js')||k.includes('/auth.js')||k.includes('/rate-limit.js')||k.includes('/gemini.js')) delete require.cache[k]; }
+  const db = { configured:true, async one(){return null;}, async query(){return {rows:[],rowCount:0};}, async transaction(fn){return fn(this);} };
+  require.cache[require.resolve('../db.js')] = {id:require.resolve('../db.js'),filename:require.resolve('../db.js'),loaded:true,exports:db};
+  require.cache[require.resolve('../auth.js')] = {id:require.resolve('../auth.js'),filename:require.resolve('../auth.js'),loaded:true,exports:{who:async()=>({id:'t1',teacher:true}), isTeacher:()=>true}};
+  require.cache[require.resolve('../gemini.js')] = {id:require.resolve('../gemini.js'),filename:require.resolve('../gemini.js'),loaded:true,exports:{generateContent:async()=>({text:''}),MODEL:'m',LIGHT:'l',DEEP:'d',IMAGE:'i',IMAGE_FALLBACK:'i2',info:()=>({})}};
+  require.cache[require.resolve('../rate-limit.js')] = {id:require.resolve('../rate-limit.js'),filename:require.resolve('../rate-limit.js'),loaded:true,exports:{async limitPair(){return {limited:false};}, async consume(){return {limited:false};}}};
+  const server = require('../server.js');
+  // missing csrf/origin
+  const req = { method:'POST', url:'/api/teacher/lesson/save', headers:{host:'localhost:3000','content-type':'application/json'}, socket:{remoteAddress:'127.0.0.1'}, [Symbol.asyncIterator]: async function*(){ yield Buffer.from(JSON.stringify({topicId:'math:1:1.1'})); } };
+  const res = makeRes();
+  await server(req,res);
+  assert.equal(res.status, 403);
+});
+
+test("every teacher route returns 401 logged out and 403 for students", async () => {
+  const routes = [
+    ["GET", "/api/teacher/topics"],
+    ["GET", "/api/teacher/lesson?id=math:1:1.1"],
+    ["POST", "/api/teacher/lesson/save", {}],
+    ["POST", "/api/teacher/lesson/approve", {}],
+    ["POST", "/api/teacher/lesson/reject", {}],
+    ["POST", "/api/teacher/lesson/revert", {}],
+    ["POST", "/api/teacher/lessons/approve-all", {}]
+  ];
+  for (const [method, url, body] of routes) {
+    for (const user of [null, { id: "s1", teacher: false }]) {
+      const { teacher } = loadTeacher({ user });
+      const res = makeRes();
+      await teacher.handle(makeReq(method, url, body), res);
+      assert.equal(res.status, user ? 403 : 401, method + " " + url);
+    }
+  }
+});
+
+test("no student personal data is returned by teacher dashboard/lesson endpoints", async () => {
+  const good = baseLesson();
+  const { teacher } = loadTeacher({
+    user: { id: "teacher1", teacher: true },
+    rows: [{ id:1, topic_id:"math:1:1.1", subject_id:"math", form:1, content:good, status:"draft", version:1, generated_at:new Date().toISOString(), reviewed_by:"teacher1", reviewed_at:new Date().toISOString(), review_note:"x" }]
+  });
+  for (const url of ["/api/teacher/topics?subject=math&form=1", "/api/teacher/lesson?id=math:1:1.1"]) {
+    const res = makeRes();
+    await teacher.handle(makeReq("GET", url), res);
+    assert.equal(res.status, 200);
+    const j = JSON.parse(res.body);
+    assert.ok(!Object.keys(j).some(k => /password|email|phone|student|points/i.test(k)), url + " must not expose student fields");
+    assert.ok(!JSON.stringify(j.topic || {}).match(/password|email|phone|student/i), url + " topic must not expose student data");
+  }
+});
+
+test("all state-changing teacher routes use the shared rate limiter", async () => {
+  const routes = [
+    "/api/teacher/lesson/save",
+    "/api/teacher/lesson/approve",
+    "/api/teacher/lesson/reject",
+    "/api/teacher/lesson/revert",
+    "/api/teacher/lessons/approve-all"
+  ];
+  for (const url of routes) {
+    const { teacher } = loadTeacher({ user:{id:'t1',teacher:true}, rateLimited:true });
+    const res = makeRes();
+    await teacher.handle(makeReq("POST", url, {}), res);
+    assert.equal(res.status, 429, url);
+  }
+});
+
+test("GET teacher routes use the shared rate limiter", async () => {
+  for (const url of ["/api/teacher/topics", "/api/teacher/lesson?id=math:1:1.1"]) {
+    const { teacher } = loadTeacher({ user:{id:'t1',teacher:true}, rateLimited:true });
+    const res = makeRes();
+    await teacher.handle(makeReq("GET", url), res);
+    assert.equal(res.status, 429, url);
+  }
+});

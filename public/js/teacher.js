@@ -1,0 +1,270 @@
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c]; }); }
+  function getCookie(name) {
+    var m = document.cookie.match(new RegExp("(?:^|; )" + name.replace(/([.$?*|{}()[\]\\/+^])/g, "\\$1") + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+  async function readData(res) { const t = await res.text(); try { return JSON.parse(t); } catch { return { error: t || ("HTTP " + res.status) }; } }
+  async function api(url, opts) {
+    opts = opts || {};
+    const method = (opts.method || "GET").toUpperCase();
+    const headers = Object.assign({ "Accept": "application/json" }, opts.headers || {});
+    let body = opts.body;
+    if (body && typeof body === "object" && !(body instanceof FormData)) { headers["Content-Type"] = "application/json"; body = JSON.stringify(body); }
+    if (["POST","PUT","DELETE","PATCH"].includes(method)) {
+      let csrf = getCookie("fs_csrf");
+      if (!csrf) { try { const m = await fetch("/api/me", { credentials: "same-origin" }); const md = await readData(m); csrf = (md && md.csrf) || getCookie("fs_csrf") || ""; } catch {} }
+      if (csrf) headers["X-CSRF-Token"] = csrf;
+    }
+    const res = await fetch(url, Object.assign({}, opts, { method, headers, body, credentials: "same-origin" }));
+    const data = await readData(res);
+    if (!res.ok) { const err = new Error((data && data.error) || ("HTTP " + res.status)); err.status = res.status; err.data = data; throw err; }
+    return data;
+  }
+
+  function list(a, t) { return "<" + t + ">" + (a||[]).map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</" + t + ">"; }
+  function renderLessonHTML(topic, ls) {
+    var h = '<span class="pill">' + esc(topic.subjectName) + " · Form " + topic.form + " · Topic " + esc(topic.code) + "</span><h2>" + esc(topic.title) + "</h2>";
+    if (!ls) return h + '<p class="meta2">No lesson version yet.</p>';
+    h += "<p>" + esc(ls.intro || "") + "</p><h3>Key ideas</h3>" + list(ls.points || [], "ul");
+    h += '<h3>Worked example</h3><div class="ex"><p><strong>' + esc((ls.ex && ls.ex.q) || "") + "</strong></p>" + list(((ls.ex && ls.ex.steps) || []), "ol") + '<p class="ans">Answer: ' + esc((ls.ex && ls.ex.a) || "") + "</p></div>";
+    h += "<h3>Common mistakes</h3>" + list(ls.mistakes || [], "ul");
+    h += "<h3>Try it yourself</h3>" + ((ls.practice || []).map(function (p) { return "<details><summary>" + esc(p && p.q || "") + "</summary><p>" + esc(p && p.a || "") + "</p></details>"; }).join(""));
+    return h;
+  }
+  function math(el) {
+    if (!window.renderMathInElement || !el) return;
+    try { window.renderMathInElement(el, { delimiters: [{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false},{left:"$",right:"$",display:false}], throwOnError:false }); } catch(e) {}
+  }
+
+  var state = { me:null, items:[], current:null, lesson:null, topic:null };
+  function setErr(msg) { $("tErr").textContent = msg || ""; }
+  function setSaveErr(msg) { $("tSaveErr").textContent = msg || ""; $("tSaveOk").textContent = ""; }
+  function setSaveOk(msg) { $("tSaveOk").textContent = msg || ""; $("tSaveErr").textContent = ""; }
+
+  function fillSubjects(items) {
+    var sel = $("tSubject"); var cur = sel.value;
+    var subs = {};
+    items.forEach(function(it){ subs[it.subjectId] = it.subjectName; });
+    var html = '<option value="">All subjects</option>';
+    Object.keys(subs).sort().forEach(function(id){ html += '<option value="'+esc(id)+'"'+(cur===id?' selected':'')+'>'+esc(subs[id])+' ('+esc(id)+')</option>'; });
+    if (!sel.options.length || sel.options.length === 1) {
+      // initial: load from global list by fetching with no filter
+    }
+    sel.innerHTML = html || sel.innerHTML;
+    if (cur) sel.value = cur;
+  }
+  function ensureSubjectOptions(allItems) {
+    var sel=$("tSubject");
+    if (sel.options.length > 1) return;
+    var subs={};
+    allItems.forEach(function(it){ subs[it.subjectId]=it.subjectName; });
+    var html='<option value="">All subjects</option>';
+    Object.keys(subs).sort().forEach(function(id){ html += '<option value="'+esc(id)+'">'+esc(subs[id])+' ('+esc(id)+')</option>'; });
+    sel.innerHTML=html;
+  }
+
+  function renderCounts(c) {
+    $("tCounts").innerHTML = ["approved","draft","rejected","missing","hidden","suspect","total"].map(function(k){
+      return '<span class="tcount">'+esc(k)+': <strong>'+Number(c[k]||0)+'</strong></span>';
+    }).join("");
+  }
+
+  function renderList() {
+    var ul = $("tList");
+    ul.innerHTML = state.items.map(function(it){
+      var excl = it.excluded ? ' <span class="tstatus excluded">'+(it.hidden?'hidden':'suspect')+'</span>' : '';
+      return '<li><button type="button" data-id="'+esc(it.id)+'"><div><strong>'+esc(it.title)+'</strong>'+excl+' <span class="tstatus '+esc(it.status)+'">'+esc(it.status)+'</span></div><div class="tmeta">'+esc(it.subjectName)+' · Form '+esc(it.form)+' · '+esc(it.code)+'</div></button></li>';
+    }).join("") || '<li class="tmeta" style="padding:10px">No topics match.</li>';
+    ul.querySelectorAll("button[data-id]").forEach(function(btn){ btn.onclick = function(){ loadLesson(btn.getAttribute("data-id")); }; });
+  }
+
+  function linesToArr(v){ return String(v||"").split(/\n/).map(function(s){return s.trim();}).filter(Boolean); }
+  function arrToLines(a){ return (a||[]).join("\n"); }
+  function practiceToText(pr){ return (pr||[]).map(function(p){ return String((p&&p.q)||"") + " || " + String((p&&p.a)||""); }).join("\n"); }
+  function textToPractice(v){
+    return String(v||"").split(/\n/).map(function(line){
+      var m = line.split(/\s*\|\|\s*/);
+      if (m.length >= 2) return { q: m[0].trim(), a: m.slice(1).join(" || ").trim() };
+      return { q: line.trim(), a: "" };
+    }).filter(function(p){ return p.q || p.a; });
+  }
+
+  function fillEditor(topic, lessonRow) {
+    state.topic = topic; state.lesson = lessonRow;
+    $("tEmpty").hidden = true; $("tEditor").hidden = false;
+    $("tTopicTitle").textContent = topic.title;
+    $("tTopicMeta").textContent = topic.subjectName + " · Form " + topic.form + " · " + topic.code + " · " + topic.id + (topic.excluded ? " · EXCLUDED ("+(topic.hidden?"hidden":"suspect")+")" : "");
+    var L = lessonRow && lessonRow.content ? lessonRow.content : null;
+    $("tLessonMeta").textContent = lessonRow ? ("Status: " + lessonRow.status + " · Version: " + lessonRow.version + (lessonRow.reviewedAt ? " · Reviewed: " + lessonRow.reviewedAt : "")) : "No DB lesson yet (missing).";
+    $("fIntro").value = L ? (L.intro||"") : "";
+    $("fPoints").value = L ? arrToLines(L.points) : "";
+    $("fExQ").value = L && L.ex ? (L.ex.q||"") : "";
+    $("fExSteps").value = L && L.ex ? arrToLines(L.ex.steps) : "";
+    $("fExA").value = L && L.ex ? (L.ex.a||"") : "";
+    $("fMistakes").value = L ? arrToLines(L.mistakes) : "";
+    $("fPractice").value = L ? practiceToText(L.practice) : "";
+    $("fKw").value = L ? (L.kw||"") : "";
+    $("fNote").value = (lessonRow && lessonRow.reviewNote) || "";
+    renderPreview();
+    renderHistory([]);
+  }
+
+  function gatherContent() {
+    return {
+      intro: $("fIntro").value,
+      points: linesToArr($("fPoints").value),
+      ex: { q: $("fExQ").value, steps: linesToArr($("fExSteps").value), a: $("fExA").value },
+      mistakes: linesToArr($("fMistakes").value),
+      practice: textToPractice($("fPractice").value),
+      kw: $("fKw").value
+    };
+  }
+
+  function renderPreview() {
+    var topic = state.topic; if (!topic) return;
+    var content = gatherContent();
+    $("tPreview").innerHTML = renderLessonHTML(topic, content);
+    math($("tPreview"));
+  }
+
+  function renderHistory(revisions) {
+    var el = $("tHistory");
+    if (!revisions || !revisions.length) { el.innerHTML = '<p class="tmeta">No revision history.</p>'; return; }
+    el.innerHTML = '<ul>' + revisions.map(function(r){
+      return '<li>v'+esc(r.version)+' · '+esc(r.editedAt||'')+' · '+esc(r.editedBy||'')+(r.note?(' · '+esc(r.note)):'')+'</li>';
+    }).join('') + '</ul>';
+  }
+
+  async function loadDashboard() {
+    setErr("");
+    const subject=$("tSubject").value; const form=$("tForm").value; const status=$("tStatus").value; const q=$("tSearch").value.trim();
+    const qs = new URLSearchParams();
+    if(subject) qs.set("subject", subject);
+    if(form) qs.set("form", form);
+    if(status) qs.set("status", status);
+    if(q) qs.set("q", q);
+    const data = await api("/api/teacher/topics?" + qs.toString());
+    state.items = data.items || [];
+    ensureSubjectOptions(state.items.length ? state.items : state.allItems || state.items);
+    renderCounts(data.counts || {});
+    renderList();
+  }
+
+  async function loadAllSubjectsOnce() {
+    // populate subject dropdown from unfiltered list
+    try {
+      const data = await api("/api/teacher/topics");
+      state.allItems = data.items || [];
+      ensureSubjectOptions(state.allItems);
+    } catch(e) { /* ignore */ }
+  }
+
+  async function loadLesson(id) {
+    setErr(""); setSaveErr(""); setSaveOk("");
+    const data = await api("/api/teacher/lesson?id=" + encodeURIComponent(id));
+    state.current = id;
+    fillEditor(data.topic, data.lesson);
+    renderHistory(data.revisions || []);
+  }
+
+  async function saveDraft() {
+    if (!state.topic) return;
+    setSaveErr("");
+    try {
+      const body = { topicId: state.topic.id, expectedVersion: state.lesson ? state.lesson.version : null, content: gatherContent(), note: $("fNote").value };
+      const data = await api("/api/teacher/lesson/save", { method:"POST", body });
+      state.lesson = data.lesson;
+      setSaveOk("Draft saved (v" + data.lesson.version + ").");
+      $("tLessonMeta").textContent = "Status: " + data.lesson.status + " · Version: " + data.lesson.version + (data.lesson.reviewedAt ? " · Reviewed: " + data.lesson.reviewedAt : "");
+      await loadDashboard();
+      await loadLesson(state.topic.id);
+    } catch (e) { setSaveErr((e && e.message) || "Save failed" + (e && e.data && e.data.detail ? "\n" + e.data.detail : "")); }
+  }
+
+  async function approve() {
+    if (!state.topic) return;
+    setSaveErr("");
+    try {
+      const body = { topicId: state.topic.id, expectedVersion: state.lesson ? state.lesson.version : null, content: gatherContent(), note: $("fNote").value };
+      const data = await api("/api/teacher/lesson/approve", { method:"POST", body });
+      state.lesson = data.lesson;
+      setSaveOk("Approved (v" + data.lesson.version + "). Students will see this version.");
+      await loadDashboard();
+      await loadLesson(state.topic.id);
+    } catch (e) { setSaveErr(((e && e.message) || "Approve failed") + (e && e.data && e.data.detail ? "\n" + e.data.detail : "")); }
+  }
+
+  async function reject() {
+    if (!state.topic) return;
+    const note = $("fNote").value.trim();
+    if (!note) { setSaveErr("A note is required when rejecting a lesson."); return; }
+    setSaveErr("");
+    try {
+      const data = await api("/api/teacher/lesson/reject", { method:"POST", body: { topicId: state.topic.id, expectedVersion: state.lesson ? state.lesson.version : null, note } });
+      state.lesson = data.lesson;
+      setSaveOk("Rejected.");
+      await loadDashboard();
+      await loadLesson(state.topic.id);
+    } catch (e) { setSaveErr(((e && e.message) || "Reject failed") + (e && e.data && e.data.detail ? "\n" + e.data.detail : "")); }
+  }
+
+  async function revert() {
+    if (!state.topic) return;
+    setSaveErr("");
+    try {
+      const data = await api("/api/teacher/lesson/revert", { method:"POST", body: { topicId: state.topic.id, expectedVersion: state.lesson ? state.lesson.version : null, note: $("fNote").value || "Reverted to draft" } });
+      state.lesson = data.lesson;
+      setSaveOk("Reverted to draft. Students will no longer see this as an approved DB lesson.");
+      await loadDashboard();
+      await loadLesson(state.topic.id);
+    } catch (e) { setSaveErr(((e && e.message) || "Revert failed") + (e && e.data && e.data.detail ? "\n" + e.data.detail : "")); }
+  }
+
+  async function approveAll() {
+    const subject = $("tSubject").value;
+    const form = $("tForm").value;
+    if (!subject || !form) { setErr("Choose one subject and one form before approve-all."); return; }
+    // count drafts in current loaded list matching filter
+    const draftCount = state.items.filter(function(it){ return it.status === "draft" && !it.excluded; }).length;
+    const msg = "Approve all VALID drafts for " + subject + " Form " + form + "?\n\nDrafts in current view: " + draftCount + ".\nOnly drafts that pass validation will be approved. Each approval is recorded (reviewed_by/reviewed_at) and can be reverted per lesson.\n\nType OK to continue.";
+    if (!window.confirm(msg)) return;
+    setErr(""); setSaveErr(""); setSaveOk("");
+    try {
+      const data = await api("/api/teacher/lessons/approve-all", { method:"POST", body: { subject, form: Number(form), note: "bulk approve" } });
+      setSaveOk("Approve-all done. Approved: " + (data.approved||[]).length + ", skipped invalid: " + (data.skippedInvalid||[]).length + ", skipped not-draft: " + (data.skippedNotDraft||[]).length + ", missing: " + (data.missing||[]).length + ".");
+      await loadDashboard();
+      if (state.current) await loadLesson(state.current);
+    } catch (e) { setErr((e && e.message) || "Approve-all failed"); }
+  }
+
+  async function boot() {
+    try {
+      const me = await api("/api/me");
+      state.me = me && me.user;
+      if (!state.me) { setErr("Login required."); return; }
+      // teacher check happens on API too; this is just UI hint
+      if (!state.me.teacher) { setErr("Teacher access required."); return; }
+      await loadAllSubjectsOnce();
+      await loadDashboard();
+    } catch (e) {
+      setErr((e && e.message) || "Could not load teacher view.");
+    }
+  }
+
+  $("tRefresh").onclick = function(){ loadDashboard().catch(e=>setErr(e.message)); };
+  $("tSubject").onchange = function(){ loadDashboard().catch(e=>setErr(e.message)); };
+  $("tForm").onchange = function(){ loadDashboard().catch(e=>setErr(e.message)); };
+  $("tStatus").onchange = function(){ loadDashboard().catch(e=>setErr(e.message)); };
+  $("tSearch").oninput = function(){ clearTimeout(window.__tSrch); window.__tSrch = setTimeout(function(){ loadDashboard().catch(e=>setErr(e.message)); }, 250); };
+  $("btnSaveDraft").onclick = function(){ saveDraft(); };
+  $("btnApprove").onclick = function(){ approve(); };
+  $("btnReject").onclick = function(){ reject(); };
+  $("btnRevert").onclick = function(){ revert(); };
+  $("tApproveAll").onclick = function(){ approveAll(); };
+  ["fIntro","fPoints","fExQ","fExSteps","fExA","fMistakes","fPractice","fKw"].forEach(function(id){ $(id).addEventListener("input", renderPreview); });
+
+  boot();
+})();

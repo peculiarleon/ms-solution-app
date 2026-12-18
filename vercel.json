@@ -10,7 +10,11 @@
   },
   "rewrites": [
     {
-      "source": "/((?!api/|css/|js/|data/|vendor/|og-image\\.png|robots\\.txt|favicon\\.ico|\\.well-known/).*)",
+      "source": "/api/teacher/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/((?!api/|css/|js/|data/|vendor/|og-image\\.png|robots\\.txt|favicon\\.ico|\\.well-known/|teacher\\.html).*)",
       "destination": "/index.html"
     }
   ],
