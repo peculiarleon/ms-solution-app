@@ -40,7 +40,7 @@ test("frontend serving order: fetchApprovedLesson is called before lessons.js fa
   const src = fs.readFileSync(require.resolve("../public/js/app.js"), "utf8");
   const openIdx = src.indexOf("async function openLesson");
   assert.ok(openIdx > -1);
-  const block = src.slice(openIdx, openIdx + 1500);
+  const block = src.slice(openIdx, openIdx + 800);
   const fetchIdx = block.indexOf("fetchApprovedLesson");
   const localIdx = block.indexOf("lessonFor(x)");
   assert.ok(fetchIdx > -1, "fetchApprovedLesson used");
