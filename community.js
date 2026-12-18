@@ -15,6 +15,15 @@ const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)&&e.length<=120;
 const POINTS=SITE.points,PRIZE=SITE.prize.amount,CURRENCY=SITE.prize.currency,PRIZE_LABEL=SITE.prize.label,SITE_NAME=SITE.brand+" - "+SITE.tag;
 const LEVELS=(SITE.levels||[]).slice().sort((a,b)=>b.min-a.min);
 function levelFor(points){const n=Number(points)||0;return LEVELS.find(l=>n>=Number(l.min))||{id:"rising",name:"Rising",min:0};}
+function isAdminUser(u){
+ if(typeof auth.isAdmin==="function")return auth.isAdmin(u);
+ const email=String((u&&u.email)||"").trim().toLowerCase();
+ return email===String(process.env.ADMIN_EMAIL||process.env.TEACHER_EMAIL||"peculiarleonard@gmail.com").trim().toLowerCase();
+}
+function isNonStudent(u){
+ if(typeof auth.isStudent==="function")return !auth.isStudent(u);
+ return isAdminUser(u)||!!(auth.isTeacher&&auth.isTeacher(u));
+}
 const WEEK_MS=7*864e5;
 
 function lusakaWeekKey(at=Date.now()){
@@ -42,7 +51,7 @@ function canSee(me,post){
 }
 
 async function students(){
- return (await auth.getUsers()).filter(u=>!auth.isTeacher(u))
+  return (await auth.getUsers()).filter(u=>!isNonStudent(u))
   .map(u=>{const points=u.points|0,l=levelFor(points);return{id:u.id,name:u.name,form:Number(u.form)||0,points,level:{id:l.id,name:l.name,min:l.min}};})
   .sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
 }
@@ -55,7 +64,7 @@ async function resolveRecipients(me,b){
  let wanted=[];
  let invalid=0;
  if(emailAll){
-  wanted=users.filter(u=>!auth.isTeacher(u)).map(u=>u&&u.email).filter(Boolean);
+   wanted=users.filter(u=>!isNonStudent(u)).map(u=>u&&u.email).filter(Boolean);
  }else if(b.emailRecipients){
   const raw=String(b.emailRecipients).split(/[\s,;]+/).map(e=>e.trim().toLowerCase()).filter(Boolean);
   for(const em of raw){
@@ -167,7 +176,7 @@ async function leaderboard(me){
 }
 
 async function reward(req,res,me,b,m){
- if(!auth.isTeacher(me))return json(res,403,{error:"Only the teacher can award the "+PRIZE+" "+PRIZE_LABEL+" prize."});
+  if(!isAdminUser(me))return json(res,403,{error:"Only the admin can award the "+PRIZE+" "+PRIZE_LABEL+" prize."});
  const data=await getRewards();
  if(m==="GET"){
   const list=(await students()).slice(0,20),quizWeek=await quiz.teacherWeek();

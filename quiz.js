@@ -17,6 +17,10 @@ const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Satu
 const rid = n => crypto.randomBytes(n).toString("hex");
 const json = (res, s, o) => { res.writeHead(s, { "Content-Type": "application/json", "Cache-Control": "no-store" }); res.end(JSON.stringify(o)); };
 const iso = d => d.toISOString().slice(0, 10);
+function isNonStudent(u) {
+  if (typeof auth.isStudent === "function") return !auth.isStudent(u);
+  return auth.isTeacher && auth.isTeacher(u);
+}
 
 function seedFor(uid, date, subjectId, form, attempt) {
   return crypto.createHash("sha256").update([uid, date, subjectId, String(form), String(attempt||0)].join("|")).digest("hex");
@@ -176,7 +180,7 @@ async function teacherWeek() {
   if (!wi.final) key = dateForDay(wi.key, -7);
   const w = weekFromKey(key);
 
-  const students = (await auth.getUsers()).filter(u => !auth.isTeacher(u));
+  const students = (await auth.getUsers()).filter(u => !isNonStudent(u));
   const qualifiers = [];
   for (const u of students) {
     const s = summary(d, u.id, w);
@@ -192,7 +196,7 @@ async function qualifier(studentId, weekKey) {
   if (!w.final && w.key !== weekInfo().key) return null;
   const d = await getData(), s = summary(d, String(studentId), w);
   const u = await auth.userById(String(studentId));
-  if (!u || auth.isTeacher(u) || !s.final || s.completed !== Q.days || s.percent < PASS) return null;
+  if (!u || isNonStudent(u) || !s.final || s.completed !== Q.days || s.percent < PASS) return null;
   return { studentId: u.id, name: u.name, form: u.form || 0, percent: s.percent, score: s.score, total: s.possible, weekKey: w.key };
 }
 

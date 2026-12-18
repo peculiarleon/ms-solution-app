@@ -39,6 +39,7 @@ function loadCommunity() {
     ensureLoaded: async()=>{},
     who: async()=>({id:"teacher1", name:"Teacher", email:"teacher@example.com", form:0, points:0}),
     isTeacher: (u)=>u && u.email==="teacher@example.com",
+    isAdmin: (u)=>u && u.email==="teacher@example.com",
     getUsers: async()=>[
       {id:"teacher1", name:"Teacher", email:"teacher@example.com", form:0, points:0},
       {id:"s1", name:"Student One", email:"s1@example.com", form:2, points:10}

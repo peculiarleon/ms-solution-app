@@ -204,6 +204,43 @@ CREATE TABLE IF NOT EXISTS past_questions (
 CREATE UNIQUE INDEX IF NOT EXISTS past_questions_number_uniq ON past_questions (paper_id, question_number);
 CREATE INDEX IF NOT EXISTS past_questions_topic_idx ON past_questions (topic_id, status);
 CREATE INDEX IF NOT EXISTS past_questions_status_idx ON past_questions (status, paper_id);
+
+CREATE TABLE IF NOT EXISTS teacher_roles (
+  user_id text PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  status text NOT NULL DEFAULT 'pending',
+  full_name text NOT NULL DEFAULT '',
+  school text NOT NULL DEFAULT '',
+  subjects jsonb NOT NULL DEFAULT '[]'::jsonb,
+  forms jsonb NOT NULL DEFAULT '[]'::jsonb,
+  message text NOT NULL DEFAULT '',
+  applied_at timestamptz NOT NULL DEFAULT now(),
+  decided_by text,
+  decided_at timestamptz,
+  note text NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS teacher_roles_status_idx ON teacher_roles (status, applied_at DESC);
+
+CREATE TABLE IF NOT EXISTS role_audit (
+  id bigserial PRIMARY KEY,
+  user_id text NOT NULL,
+  actor_id text NOT NULL DEFAULT '',
+  action text NOT NULL,
+  from_status text NOT NULL DEFAULT '',
+  to_status text NOT NULL DEFAULT '',
+  note text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS role_audit_user_idx ON role_audit (user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS role_audit_actor_idx ON role_audit (actor_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS role_email_codes (
+  email text PRIMARY KEY,
+  code_hash text NOT NULL,
+  attempts integer NOT NULL DEFAULT 0,
+  expires_at timestamptz NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  used_at timestamptz
+);
 `;
 
 let readyPromise = null;

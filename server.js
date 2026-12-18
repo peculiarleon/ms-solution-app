@@ -348,6 +348,11 @@ function handler(req,res){
     return cspReport(req,res).catch(()=>{ if(!res.headersSent){res.writeHead(204);res.end();} });
   }
   if(req.method==="GET"&&(req.url||"").split("?")[0]==="/api/lesson"){ return lesson(req,res); }
+  if((req.url||"").split("?")[0].startsWith("/api/role/")){
+    if(req.method!=="POST"){sendJSON(res,405,{error:"Not allowed"});return;}
+    if(!requireCsrf(req,res))return;
+    return Promise.resolve(auth.who(req).catch(()=>null)).then(me=>require("./roles.js").handle(req,res,req.url,me)).catch(e=>{console.error("role api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})});
+  }
   if((req.url||"").split("?")[0].startsWith("/api/past-paper")){
     return Promise.resolve(auth.who(req).catch(()=>null)).then(async me=>{
       const pp=require("./past-papers.js");

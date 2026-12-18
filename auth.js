@@ -10,6 +10,7 @@ const db = require("./db.js");
 const pdf = require("./pdf.js");
 const { clientIp, isSecure, originOf } = require("./lib_http.js");
 const { limitIp, limitPair, hit } = require("./rate-limit.js");
+const roles = require("./roles-core.js");
 
 const scrypt = promisify(crypto.scrypt);
 const DAY = 864e5, SAVE_DAYS = 7, SESSION_DAYS = 30;
@@ -211,14 +212,15 @@ function rowToUser(row) {
     created: row.created_at ? new Date(row.created_at).getTime() : 0
   };
 }
-const pub = user => ({
+const pub = user => Object.assign({
   id: user.id,
   name: user.name,
   email: user.email,
   points: user.points || 0,
   form: user.form || 0,
-  teacher: isTeacher(user)
-});
+  teacher: roles.isTeacher(user),
+  admin: roles.isAdmin(user)
+}, roles.roleHint(user));
 
 async function hashPassword(password) {
   return bcrypt.hash(password, BCRYPT_ROUNDS);
@@ -245,7 +247,7 @@ async function verifyPassword(password, stored) {
 
 async function getUsers() {
   const result = await db.query("SELECT id,name,email,points,form,session_version,created_at FROM users ORDER BY name,email");
-  return result.rows.map(rowToUser);
+  return roles.decorateUsers(result.rows.map(rowToUser));
 }
 
 async function userById(id) {
@@ -253,7 +255,7 @@ async function userById(id) {
     "SELECT id,name,email,points,form,session_version,created_at FROM users WHERE id = $1",
     [String(id)]
   );
-  return row ? rowToUser(row) : null;
+  return row ? roles.decorateUser(rowToUser(row)) : null;
 }
 
 async function setForm(id, form) {
@@ -300,8 +302,18 @@ async function read(name, fallback) {
 }
 
 const teacherEmail = () => normalizeEmail(process.env.TEACHER_EMAIL || "peculiarleonard@gmail.com");
+const adminEmail = () => roles.adminEmail();
 function isTeacher(user) {
-  return Boolean(user && user.email && normalizeEmail(user.email) === teacherEmail());
+  return roles.isTeacher(user);
+}
+function isAdmin(user) {
+  return roles.isAdmin(user);
+}
+function isStudent(user) {
+  return roles.isStudent(user);
+}
+function teacherSubjects(user) {
+  return roles.teacherSubjects(user);
 }
 
 const AUTH_GENERIC_RESET = "If an account matches that email address, password reset instructions are available. Check your email for the next step.";
@@ -366,6 +378,16 @@ async function handleInner(req, res, url) {
     try {
       const existing = await db.one("SELECT 1 FROM users WHERE lower(email) = lower($1)", [email]);
       if (existing) return json(res, 409, { error: "An account with this email already exists. Please log in" }, mergeCookies(csrfSet)), true;
+      if (email === adminEmail()) {
+        const confirmed = await roles.checkCode(email, input.code);
+        if (!confirmed.ok) {
+          const tooMany = confirmed.reason === "attempts";
+          return json(res, tooMany ? 429 : 428, {
+            error: tooMany ? "Too many confirmation attempts. Please request a new code." : "This email needs a confirmation code before an account can be created.",
+            needsCode: true
+          }, mergeCookies(csrfSet)), true;
+        }
+      }
       const password_hash = await hashPassword(password);
       const row = await db.one(
         `INSERT INTO users (id,email,name,password_hash,form,points,session_version)
@@ -660,5 +682,9 @@ module.exports = {
   userById,
   setForm,
   isTeacher,
-  teacherEmail
+  isAdmin,
+  isStudent,
+  teacherSubjects,
+  teacherEmail,
+  adminEmail
 };

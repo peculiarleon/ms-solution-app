@@ -240,6 +240,50 @@
     } catch (e) { setErr((e && e.message) || "Approve-all failed"); }
   }
 
+  function renderRoles(items) {
+    var box = $("roleList");
+    if (!box) return;
+    if (!items.length) { box.innerHTML = '<p class="meta2">No role applications yet.</p>'; return; }
+    box.innerHTML = items.map(function (r) {
+      var status = esc(r.status || "pending");
+      var who = esc(r.name || r.fullName || "Applicant");
+      var meta = esc(r.school || "") + (r.forms && r.forms.length ? " · " + esc(r.forms.map(function (f) { return "Form " + f; }).join(", ")) : "");
+      return '<article class="roleapp" data-user="' + esc(r.userId) + '"><h4>' + who + ' <span class="tstatus ' + status + '">' + status + '</span></h4>'
+        + '<p class="tmeta">' + meta + '</p><p>' + esc(r.message || "") + '</p>'
+        + '<label class="fld">Approved subjects<input class="roleSubjects" value="' + esc((r.subjects || []).join(",")) + '" placeholder="math,eng"></label>'
+        + '<label class="fld">Decision note<input class="roleNote" placeholder="Required to reject"></label>'
+        + '<div class="tactions"><button class="btn sm" type="button" data-role-action="approve">Approve</button>'
+        + '<button class="btn danger sm" type="button" data-role-action="reject">Reject</button>'
+        + '<button class="btn secondary sm" type="button" data-role-action="suspend">Suspend</button>'
+        + '<button class="btn secondary sm" type="button" data-role-action="reinstate">Reinstate</button></div></article>';
+    }).join("");
+  }
+  async function loadRoles() {
+    var panel = $("adminPanel");
+    if (!panel || panel.hidden) return;
+    try {
+      var data = await api("/api/teacher/roles");
+      renderRoles(data.items || []);
+    } catch (e) { $("roleErr").textContent = (e && e.message) || "Could not load role applications."; }
+  }
+  async function decideRole(btn) {
+    var article = btn.closest(".roleapp");
+    if (!article) return;
+    var action = btn.getAttribute("data-role-action");
+    var note = article.querySelector(".roleNote").value.trim();
+    if (action === "reject" && !note) { $("roleErr").textContent = "A note is required to reject an application."; return; }
+    try {
+      $("roleErr").textContent = "";
+      await api("/api/teacher/role/decide", { method: "POST", body: {
+        userId: article.getAttribute("data-user"),
+        action: action,
+        subjects: article.querySelector(".roleSubjects").value,
+        note: note
+      } });
+      await loadRoles();
+    } catch (e) { $("roleErr").textContent = (e && e.message) || "Role decision failed."; }
+  }
+
   async function boot() {
     try {
       const me = await api("/api/me");
@@ -247,8 +291,10 @@
       if (!state.me) { setErr("Login required."); return; }
       // teacher check happens on API too; this is just UI hint
       if (!state.me.teacher) { setErr("Teacher access required."); return; }
+      if ($("adminPanel")) $("adminPanel").hidden = !state.me.admin;
       await loadAllSubjectsOnce();
       await loadDashboard();
+      if (state.me.admin) await loadRoles();
     } catch (e) {
       setErr((e && e.message) || "Could not load teacher view.");
     }
@@ -264,6 +310,10 @@
   $("btnReject").onclick = function(){ reject(); };
   $("btnRevert").onclick = function(){ revert(); };
   $("tApproveAll").onclick = function(){ approveAll(); };
+  if ($("roleList")) $("roleList").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-role-action]");
+    if (btn) decideRole(btn);
+  });
   ["fIntro","fPoints","fExQ","fExSteps","fExA","fMistakes","fPractice","fKw"].forEach(function(id){ $(id).addEventListener("input", renderPreview); });
 
   boot();

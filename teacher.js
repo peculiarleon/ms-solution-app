@@ -53,6 +53,14 @@ async function guard(req, res, me, action) {
   if (lim.limited) { json(res, 429, { error: "Too many requests, please wait a minute" }); return false; }
   return true;
 }
+function canReviewSubject(me, subjectId) {
+  if (typeof auth.isAdmin === "function" && auth.isAdmin(me)) return true;
+  if (typeof auth.teacherSubjects === "function") {
+    const subjects = auth.teacherSubjects(me) || [];
+    return subjects.includes("*") || subjects.includes(String(subjectId || ""));
+  }
+  return typeof auth.isTeacher === "function" ? auth.isTeacher(me) : !!(me && me.teacher);
+}
 
 function topicRowShape(t, sub) {
   return { id: t.id, subjectId: sub.id, subjectName: sub.name, form: t.f, code: t.c, title: t.t, hidden: !!t.hidden, suspect: !!t.suspect, verified: !!t.verified };
@@ -105,7 +113,8 @@ async function handleDashboard(req, res, me, url) {
   const form = safeStr(url.searchParams.get("form") || "", 10);
   const statusFilter = safeStr(url.searchParams.get("status") || "", 20);
   const q = safeStr(url.searchParams.get("q") || "", 120).toLowerCase();
-  const topics = _internal.listTopics(subjectId, form);
+  if (subjectId && !canReviewSubject(me, subjectId)) { json(res, 403, { error: "This subject is not in your review list" }); return; }
+  const topics = _internal.listTopics(subjectId, form).filter(t => canReviewSubject(me, t.subjectId));
   const map = await lessonMapForTopics(topics.map(t => t.id));
   const counts = { approved: 0, draft: 0, rejected: 0, missing: 0, hidden: 0, suspect: 0, total: 0 };
   let items = topics.map(t => {
@@ -138,6 +147,7 @@ async function handleGetLesson(req, res, me, url) {
   if (!topicId) return json(res, 400, { error: "Missing topic id" });
   const topic = _internal.findTopic(topicId);
   if (!topic) return json(res, 404, { error: "Topic not found" });
+  if (!canReviewSubject(me, topic.subjectId)) return json(res, 403, { error: "This subject is not in your review list" });
   const row = await db.one(
     `SELECT id, topic_id, subject_id, form, content, status, version, generated_at, reviewed_by, reviewed_at, review_note
      FROM lessons WHERE topic_id=$1 ORDER BY version DESC LIMIT 1`, [topicId]
@@ -163,6 +173,7 @@ async function handleSave(req, res, me) {
   const topicId = safeStr(body.topicId, 120);
   const topic = _internal.findTopic(topicId);
   if (!topic) return json(res, 404, { error: "Topic not found" });
+  if (!canReviewSubject(me, topic.subjectId)) return json(res, 403, { error: "This subject is not in your review list" });
   const raw = normLessonInput(body.content);
   if (!raw) return json(res, 400, { error: "Invalid lesson content" });
   const clean = sanitizeLesson(raw);
@@ -201,8 +212,9 @@ async function handleApprove(req, res, me) {
   if (!(await guard(req, res, me, "approve"))) return;
   const body = await readJson(req, 120000);
   const topicId = safeStr(body.topicId, 120);
-  const topic = findTopic(topicId);
+  const topic = _internal.findTopic(topicId);
   if (!topic) return json(res, 404, { error: "Topic not found" });
+  if (!canReviewSubject(me, topic.subjectId)) return json(res, 403, { error: "This subject is not in your review list" });
   let content = body.content == null ? null : normLessonInput(body.content);
   const note = safeStr(body.note, 500) || null;
   const out = await db.transaction(async (tx) => {
@@ -243,6 +255,8 @@ async function handleReject(req, res, me) {
   const topicId = safeStr(body.topicId, 120);
   const note = safeStr(body.note, 500);
   if (!note) return json(res, 400, { error: "A review note is required to reject a lesson" });
+  const topic = _internal.findTopic(topicId);
+  if (topic && !canReviewSubject(me, topic.subjectId)) return json(res, 403, { error: "This subject is not in your review list" });
   const out = await db.transaction(async (tx) => {
     const row = await tx.one(`SELECT * FROM lessons WHERE topic_id=$1 ORDER BY version DESC LIMIT 1 FOR UPDATE`, [topicId]);
     const ver = ensureVersionMatch(row, body.expectedVersion);
@@ -267,6 +281,8 @@ async function handleRevert(req, res, me) {
   const body = await readJson(req, 20000);
   const topicId = safeStr(body.topicId, 120);
   const note = safeStr(body.note, 500) || "reverted to draft";
+  const topic = _internal.findTopic(topicId);
+  if (topic && !canReviewSubject(me, topic.subjectId)) return json(res, 403, { error: "This subject is not in your review list" });
   const out = await db.transaction(async (tx) => {
     const row = await tx.one(`SELECT * FROM lessons WHERE topic_id=$1 ORDER BY version DESC LIMIT 1 FOR UPDATE`, [topicId]);
     const ver = ensureVersionMatch(row, body.expectedVersion);
@@ -292,6 +308,7 @@ async function handleApproveAll(req, res, me) {
   const subjectId = safeStr(body.subject, 40);
   const form = Number(body.form);
   if (!subjectId || !isInt(form) || form < 1 || form > 4) return json(res, 400, { error: "subject and form are required" });
+  if (!canReviewSubject(me, subjectId)) return json(res, 403, { error: "This subject is not in your review list" });
   const note = safeStr(body.note, 500) || "bulk approve";
   const topics = _internal.listTopics(subjectId, form).filter(t => !(t.hidden || (t.suspect && !t.verified)));
   if (!topics.length) return json(res, 404, { error: "No topics found for that subject/form" });
@@ -334,6 +351,7 @@ async function handle(req, res) {
   if (!me) return;
   if (!db.configured) return json(res, 503, { error: "Database is not configured" });
 
+  if (p.startsWith("/api/teacher/role")) return require("./roles.js").handleAdmin(req, res, req.url, me);
   if (p.startsWith("/api/teacher/past-paper")) return require("./past-papers.js").handleTeacher(req, res, me, url);
   if (req.method === "GET" && p === "/api/teacher/topics") return handleDashboard(req, res, me, url);
   if (req.method === "GET" && p === "/api/teacher/lesson") return handleGetLesson(req, res, me, url);
