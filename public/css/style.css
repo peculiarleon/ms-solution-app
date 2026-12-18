@@ -255,6 +255,17 @@ body.menu-open{overflow:hidden}
 .aibox .out table,.lesson table,.canswer table,.cpbody table{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
 .aibox .out blockquote,.lesson blockquote,.canswer blockquote,.cpbody blockquote{margin:.7rem 0;padding-left:.9rem;border-left:3px solid var(--line);color:var(--muted-2)}
 .out hr,.lesson hr{border:0;border-top:1px solid var(--line);margin:1.4rem 0}
+.related{margin-top:1.8rem;border-top:1px solid var(--line);padding-top:1.1rem}
+.related .head{margin-bottom:.6rem}
+.rlist{min-width:0;overflow-wrap:anywhere}
+.rpq{border:1px solid var(--line);border-radius:10px;padding:.75rem 1rem;margin:.6rem 0;background:var(--card)}
+.rpq summary{cursor:pointer;font-weight:600}
+.rpq p{margin:.6rem 0 0}
+.ppfilters,.ppcard,.ppdetail,#toast{min-width:0;max-width:100%}
+.ppfilters .fld input,.ppfilters .fld select{min-height:44px}
+.ppcard .btn,.ppdetail .btn,.ppfilters .btn{min-height:44px}
+.ppcard,.ppdetail{overflow-wrap:anywhere}
+.ppq button{min-height:40px}
 
 /* ---------- Community ---------- */
 .ctop{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.55rem}

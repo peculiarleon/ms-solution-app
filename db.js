@@ -170,6 +170,40 @@ CREATE TABLE IF NOT EXISTS ai_cache (
   hit_count integer NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS ai_cache_expires_idx ON ai_cache (expires_at);
+
+CREATE TABLE IF NOT EXISTS past_papers (
+  id bigserial PRIMARY KEY,
+  subject_id text NOT NULL,
+  form integer NOT NULL,
+  year integer NOT NULL,
+  paper_number integer NOT NULL DEFAULT 0,
+  title text NOT NULL DEFAULT '',
+  source_note text NOT NULL DEFAULT '',
+  file_kind text NOT NULL DEFAULT 'none',
+  file_url text NOT NULL DEFAULT '',
+  file_data bytea,
+  file_size integer NOT NULL DEFAULT 0,
+  status text NOT NULL DEFAULT 'draft',
+  created_by text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS past_papers_status_idx ON past_papers (status, year DESC, subject_id, form);
+CREATE INDEX IF NOT EXISTS past_papers_filter_idx ON past_papers (subject_id, form, year, paper_number);
+CREATE INDEX IF NOT EXISTS past_papers_created_idx ON past_papers (created_by, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS past_questions (
+  id bigserial PRIMARY KEY,
+  paper_id bigint NOT NULL REFERENCES past_papers(id) ON DELETE CASCADE,
+  question_number integer NOT NULL,
+  topic_id text,
+  text text NOT NULL DEFAULT '',
+  marks integer NOT NULL DEFAULT 0,
+  marking_scheme text NOT NULL DEFAULT '',
+  status text NOT NULL DEFAULT 'draft'
+);
+CREATE UNIQUE INDEX IF NOT EXISTS past_questions_number_uniq ON past_questions (paper_id, question_number);
+CREATE INDEX IF NOT EXISTS past_questions_topic_idx ON past_questions (topic_id, status);
+CREATE INDEX IF NOT EXISTS past_questions_status_idx ON past_questions (status, paper_id);
 `;
 
 let readyPromise = null;

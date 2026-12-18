@@ -334,6 +334,7 @@ async function handle(req, res) {
   if (!me) return;
   if (!db.configured) return json(res, 503, { error: "Database is not configured" });
 
+  if (p.startsWith("/api/teacher/past-paper")) return require("./past-papers.js").handleTeacher(req, res, me, url);
   if (req.method === "GET" && p === "/api/teacher/topics") return handleDashboard(req, res, me, url);
   if (req.method === "GET" && p === "/api/teacher/lesson") return handleGetLesson(req, res, me, url);
   if (req.method === "POST" && p === "/api/teacher/lesson/save") return handleSave(req, res, me);

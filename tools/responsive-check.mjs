@@ -44,7 +44,7 @@ const browser = await chromium.launch({
 
 let failed = false;
 try {
-  for (const pagePath of ["/index.html", "/teacher.html"]) {
+  for (const pagePath of ["/index.html", "/teacher.html", "/past-papers.html"]) {
   for (const width of widths) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     await page.route("**/api/me", route => route.fulfill({
@@ -87,14 +87,42 @@ try {
       contentType: "application/json",
       body: JSON.stringify({ topic: null, lesson: null, revisions: [] })
     }));
+    await page.route("**/api/past-paper**", route => route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ paper: { id: 900001, subjectId: "math", form: 1, year: 2026, paperNumber: 1, title: "TEST PAPER - NOT REAL", sourceNote: "Responsive test fixture", fileKind: "none", fileUrl: "", hasFile: false, fileSize: 0, status: "published", createdBy: "test", createdAt: null, questionCount: 1 }, questions: [{ id: 900002, questionNumber: 1, topicId: "math:1:1.1", text: "Test question", marks: 1, status: "published" }] })
+    }));
+    await page.route("**/api/past-paper/file**", route => route.fulfill({
+      status: 200,
+      contentType: "application/pdf",
+      body: Buffer.from("%PDF-1.4 test")
+    }));
+    await page.route("**/api/past-paper/marking-scheme**", route => route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ markingScheme: "Test scheme" })
+    }));
+    await page.route("**/api/past-papers**", route => route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ papers: [{ id: 900001, subjectId: "math", form: 1, year: 2026, paperNumber: 1, title: "TEST PAPER - NOT REAL", sourceNote: "Responsive test fixture", fileKind: "none", fileUrl: "", hasFile: false, fileSize: 0, status: "published", createdBy: "test", createdAt: null, questionCount: 1 }] })
+    }));
+    await page.route("**/api/past-papers/related**", route => route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ items: [] })
+    }));
     await page.goto(`http://127.0.0.1:${port}${pagePath}`, { waitUntil: "domcontentloaded" });
-    await page.waitForSelector(pagePath === "/teacher.html" ? "#tList" : ".ctabs [data-ctab]", { timeout: 5000 });
+    const ready = pagePath === "/past-papers.html" ? ".ppcard .btn" : (pagePath === "/teacher.html" ? "#tList" : ".ctabs [data-ctab]");
+    await page.waitForSelector(ready, { timeout: 5000 });
 
     const result = await page.evaluate((pagePath) => {
       const width = document.documentElement.clientWidth;
-      const selectors = pagePath === "/teacher.html"
-        ? ["#tSubject", "#tForm", "#tStatus", "#tSearch", ".tactions .btn", ".tlist button", ".tfield input", ".tfield textarea", ".tfield select"]
-        : ["#theme", "#menu", "#authArea .ddb", "#authArea .btn.sm", ".btn", ".chip", ".sfilterbtn", ".ctabs button", ".sg .card", ".search input", ".search select"];
+      const selectors = pagePath === "/past-papers.html"
+        ? ["#theme", "#ppSubject", "#ppForm", "#ppYear", "#ppSearch", "#ppFind", "#ppClear", ".ppcard .btn"]
+        : (pagePath === "/teacher.html"
+          ? ["#tSubject", "#tForm", "#tStatus", "#tSearch", ".tactions .btn", ".tlist button", ".tfield input", ".tfield textarea", ".tfield select"]
+          : ["#theme", "#menu", "#authArea .ddb", "#authArea .btn.sm", ".btn", ".chip", ".sfilterbtn", ".ctabs button", ".sg .card", ".search input", ".search select"]);
       const controls = [];
       selectors.forEach(selector => {
         document.querySelectorAll(selector).forEach(el => {

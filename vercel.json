@@ -14,7 +14,7 @@
       "destination": "/api/index"
     },
     {
-      "source": "/((?!api/|css/|js/|data/|vendor/|og-image\\.png|robots\\.txt|favicon\\.ico|\\.well-known/|teacher\\.html).*)",
+      "source": "/((?!api/|css/|js/|data/|vendor/|og-image\\.png|robots\\.txt|favicon\\.ico|\\.well-known/|teacher\\.html|past-papers\\.html).*)",
       "destination": "/index.html"
     }
   ],
@@ -49,6 +49,15 @@
         {
           "key": "Content-Security-Policy-Report-Only",
           "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; frame-src 'none'; manifest-src 'self'; worker-src 'self' blob:; report-uri /api/csp-report"
+        }
+      ]
+    },
+    {
+      "source": "/past-papers.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     }

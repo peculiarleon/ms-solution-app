@@ -239,6 +239,7 @@
         "<h3>Try it yourself</h3>" + ((ls.practice||[]).map(function (p) { return "<details><summary>" + esc(p && p.q || "") + "</summary><p>" + esc(p && p.a || "") + "</p></details>"; }).join(""));
     }
     h += '<div class="aibox">' + (ls ? "<h3>Still unclear?</h3>" : "") + '<div class="airow"><button class="btn" id="askt" type="button">' + (ls ? "Explain it differently" : "Explain this topic in detail") + '</button><button class="btn ghost" id="askd" type="button">Explain with diagram</button></div><div class="out" id="aiout" aria-live="polite"></div></div>';
+    h += '<section class="related" id="relatedPast"><div class="head"><p class="eyebrow">Past papers</p><h3>Related past questions</h3><p class="meta" id="relatedMsg">Published questions tagged to this topic.</p></div><div class="rlist" id="relatedList"><span class="meta">Loading…</span></div></section>';
     return h;
   }
   function wireLesson(x, ls, noAuto) {
@@ -250,6 +251,28 @@
       ask("Explain the topic \"" + x.t.t + "\" (" + x.s.name + ", Form " + x.t.f + ", ECZ O-Level syllabus) in detail with a clear labelled diagram. " + (ls ? "Use a different example from the lesson." : "Include the key parts of the diagram."), $("aiout"), x, !!ls);
     };
     if (!ls && !noAuto) $("askt").click();
+  }
+  async function loadRelatedPast(x) {
+    var box = $("relatedList"), msg = $("relatedMsg");
+    if (!box) return;
+    try {
+      var q = new URLSearchParams({ topic: x.k || "", legacy: x.legacy || "" });
+      var data = await api("GET", "/api/past-papers/related?" + q.toString());
+      var items = (data && data.items) || [];
+      if (!items.length) { box.innerHTML = '<p class="meta">No published past questions are tagged to this topic yet.</p>'; return; }
+      box.innerHTML = items.map(function (i) {
+        var label = esc(i.paperTitle || "Past paper") + " · " + esc(i.year) + " · Form " + esc(i.form) + " · Q" + esc(i.questionNumber) + (i.marks ? " · " + esc(i.marks) + " marks" : "");
+        return '<details class="rpq"><summary>' + label + '</summary><p>' + esc(i.text) + '</p><p class="meta"><a class="back" href="/past-papers.html?paper=' + encodeURIComponent(i.paperId) + '">Open paper →</a></p></details>';
+      }).join("");
+      math(box);
+    } catch (e) {
+      if (e && e.status === 401) {
+        if (msg) msg.textContent = "Log in from the main site to see past questions.";
+        box.innerHTML = '<p class="meta">Log in to view published past questions.</p>';
+      } else {
+        box.innerHTML = '<p class="meta">Past questions could not be loaded right now.</p>';
+      }
+    }
   }
   async function fetchApprovedLesson(topicId) {
     var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
@@ -282,6 +305,7 @@
     $("lbody").innerHTML = renderLessonHTML(x, ls, source);
     math($("lbody"));
     wireLesson(x, ls, noAuto);
+    loadRelatedPast(x);
   }
   var cur = null;
   var SAVEBAR = '<div class="savebar"><button class="btn ghost sm" id="savebtn" type="button">☆ Save for later</button><span class="meta">Saved work is kept for 7 days.</span></div>';

@@ -12,7 +12,7 @@ const path = require("node:path");
 function loadServer(opts) {
   opts = opts || {};
   for (const k of Object.keys(require.cache)) {
-    if (k.includes("/server.js") || k.includes("/db.js") || k.includes("/auth.js") || k.includes("/rate-limit.js") || k.includes("/gemini.js") || k.includes("/teacher.js") || k.includes("/community.js")) delete require.cache[k];
+    if (k.includes("/server.js") || k.includes("/db.js") || k.includes("/auth.js") || k.includes("/rate-limit.js") || k.includes("/gemini.js") || k.includes("/teacher.js") || k.includes("/community.js") || k.includes("/past-papers.js")) delete require.cache[k];
   }
   const db = Object.assign({
     configured: true,
@@ -115,7 +115,7 @@ test("vercel config keeps one function and rewrites all API paths before SPA fal
   const spaIdx = rewrites.findIndex(r => r.destination === "/index.html");
   assert.ok(apiIdx > -1 && spaIdx > -1 && apiIdx < spaIdx, "API rewrite must come before SPA fallback");
   const spa = rewrites[spaIdx].source;
-  for (const p of ["api/", "css/", "js/", "data/", "vendor/", "og-image\\.png", "robots\\.txt", "favicon\\.ico", "\\.well-known/", "teacher\\.html"]) {
+  for (const p of ["api/", "css/", "js/", "data/", "vendor/", "og-image\\.png", "robots\\.txt", "favicon\\.ico", "\\.well-known/", "teacher\\.html", "past-papers\\.html"]) {
     assert.ok(spa.includes(p), "SPA fallback must still exclude "+p);
   }
   for (const name of ["ask","community","csp-report","explain","forgot","login","logout","me","register","reset","saved","teacher"]) {

@@ -348,6 +348,14 @@ function handler(req,res){
     return cspReport(req,res).catch(()=>{ if(!res.headersSent){res.writeHead(204);res.end();} });
   }
   if(req.method==="GET"&&(req.url||"").split("?")[0]==="/api/lesson"){ return lesson(req,res); }
+  if((req.url||"").split("?")[0].startsWith("/api/past-paper")){
+    return Promise.resolve(auth.who(req).catch(()=>null)).then(async me=>{
+      const pp=require("./past-papers.js");
+      if(!me) return sendJSON(res,401,{error:"Login required"},Object.assign({},pp.NOINDEX));
+      if(req.method!=="GET") return sendJSON(res,403,{error:"Only teachers can change past papers"},Object.assign({},pp.NOINDEX));
+      return pp.handleStudent(req,res,me,new URL(req.url||"/","http://local"));
+    }).catch(e=>{console.error("past-paper api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."},{ "X-Robots-Tag":"noindex" })});
+  }
   if(req.method==="POST"&&(req.url||"").split("?")[0]==="/api/ask"){ if(!requireCsrf(req,res)) return; return ask(req,res); }
   if(req.method==="POST"&&(req.url||"").split("?")[0]==="/api/explain"){ if(!requireCsrf(req,res)) return; return explain(req,res); }
   if((req.url||"").split("?")[0].startsWith("/api/teacher")){
@@ -370,7 +378,7 @@ function handler(req,res){
   if(top.startsWith(".")){res.writeHead(404);return res.end("Not found")}
   const asset=["css","js","data","vendor"].includes(top)||!!path.extname(rel);
   if(!asset)f=path.join(PUBLIC,"index.html");
-  fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);return res.end("Not found")}const ext=path.extname(f);const h={"Content-Type":TYPES[ext]||"application/octet-stream"}; if(asset){ if([".css",".js",".woff2",".woff",".png",".jpg",".jpeg",".svg",".ico"].includes(ext)) h["Cache-Control"]="public, max-age=31536000, immutable"; else h["Cache-Control"]="public, max-age=3600"; } else { h["Cache-Control"]="no-cache"; } applySecurity(res,req); res.writeHead(200,h);res.end(d)})
+  fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);return res.end("Not found")}const ext=path.extname(f);const h={"Content-Type":TYPES[ext]||"application/octet-stream"}; if(asset){ if([".css",".js",".woff2",".woff",".png",".jpg",".jpeg",".svg",".ico"].includes(ext)) h["Cache-Control"]="public, max-age=31536000, immutable"; else h["Cache-Control"]="public, max-age=3600"; } else { h["Cache-Control"]="no-cache"; } if(rel==="past-papers.html")h["X-Robots-Tag"]="noindex"; applySecurity(res,req); res.writeHead(200,h);res.end(d)})
  }catch(e){console.error("server error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})}
 }
 module.exports=handler;
