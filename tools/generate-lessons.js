@@ -1,6 +1,7 @@
 /* Drafts a detailed lesson for every syllabus topic that does not have one yet.
    Usage:
-     GEMINI_API_KEY=your_key node tools/generate-lessons.js [subjectId] [--subject id] [--form 1-4] [--limit N] [--dry-run] [--force]
+     node tools/generate-lessons.js [subjectId] [--subject id] [--form 1-4] [--limit N] [--dry-run] [--force]
+   Reads GEMINI_API_KEY from the environment or .env (same loader as gemini.js; values are never printed).
    Notes:
    - Uses stable unique topic.id as key for generation/progress/resume/output.
    - Skips topics marked hidden or suspect. Suspect becomes eligible only when verified:true.
@@ -9,6 +10,7 @@
    - Output: tools/generated.json (map keyed by topic.id), public/data/lessons.generated.js (draft),
      tools/generation-progress.log, tools/generation-failures.json
    - Safe to stop and re-run: finished topic ids are skipped.
+   - .env is loaded here the same way as gemini.js so real runs do not require exporting variables.
 */
 "use strict";
 const fs = require("fs");
@@ -17,6 +19,11 @@ const path = require("path");
 
 const root = path.join(__dirname, "..");
 const { sanitizeAiText } = require("../sanitize.js");
+// Load .env the same way gemini.js does (no values printed). Generator can run without exporting vars.
+try{require("fs").readFileSync(require("path").join(__dirname,"..",".env"),"utf8").split(/\r?\n/).forEach(l=>{
+ const m=l.match(/^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*?)\s*$/i);if(!m||l.trim().startsWith("#"))return;
+ const v=m[2].replace(/^(["'])(.*)\1$/,"$2");if(process.env[m[1]]===undefined)process.env[m[1]]=v})}catch{}
+const { validateGeneratedLesson, sanitizeLesson: _sanitizeLesson, balancedLatex } = require("../lesson-shape.js");
 
 const SYS = "You write thorough lessons for Favour Solutions, a tutor for Zambian secondary school students (ECZ O-Level syllabus, Forms 1-4). Reply with JSON only, in exactly this shape: {\"intro\":string,\"points\":[string,...5 to 8 items],\"ex\":{\"q\":string,\"steps\":[string,...],\"a\":string},\"mistakes\":[string,...3 to 5 items],\"practice\":[{\"q\":string,\"a\":string},{\"q\":string,\"a\":string},{\"q\":string,\"a\":string}],\"kw\":string}. 'intro' starts with a clear definition in plain words and says why the topic matters. 'points' are the key concepts, rules or formulas, each explained in a full sentence. 'ex' is one fully worked example showing every step (Zambian context where natural, e.g. kwacha, Lusaka). 'mistakes' are common errors students make and how to avoid them. 'practice' has three questions of increasing difficulty, each with a complete correct answer. 'kw' is 8-15 lowercase search keywords separated by spaces. Write any mathematics in LaTeX with $...$ (for example $\\frac{3}{4}$, $x^{2}$, $\\sqrt{16}$); do not use LaTeX for ordinary words. Use simple clear English suited to the stated Form and stay within what that Form's syllabus topic covers. Be accurate; if unsure of a fact, leave it out.";
 
@@ -87,34 +94,13 @@ function topicEligible(topic, subjectId) {
   return { ok:true, reason:"" };
 }
 
+// Generator uses the strict contract matching its prompt; teacher UI uses the tolerant storage validator.
 function validateLesson(L) {
-  if (!L || typeof L !== "object" || Array.isArray(L)) return "not an object";
-  if (typeof L.intro !== "string" || !L.intro.trim()) return "intro missing";
-  if (!Array.isArray(L.points) || L.points.length < 5 || L.points.length > 8) return "points must be 5-8";
-  if (L.points.some(p => typeof p !== "string" || !p.trim())) return "points must be strings";
-  if (!L.ex || typeof L.ex !== "object" || Array.isArray(L.ex)) return "ex missing";
-  if (typeof L.ex.q !== "string" || !L.ex.q.trim()) return "ex.q missing";
-  if (!Array.isArray(L.ex.steps) || L.ex.steps.length < 1 || L.ex.steps.some(s => typeof s !== "string" || !s.trim())) return "ex.steps missing";
-  if (typeof L.ex.a !== "string" || !L.ex.a.trim()) return "ex.a missing";
-  if (!Array.isArray(L.mistakes) || L.mistakes.length < 3 || L.mistakes.length > 5) return "mistakes must be 3-5";
-  if (L.mistakes.some(m => typeof m !== "string" || !m.trim())) return "mistakes must be strings";
-  if (!Array.isArray(L.practice) || L.practice.length !== 3) return "practice must be 3";
-  for (const p of L.practice) {
-    if (!p || typeof p !== "object" || typeof p.q !== "string" || !p.q.trim() || typeof p.a !== "string" || !p.a.trim()) return "practice item invalid";
-  }
-  if (typeof L.kw !== "string" || !L.kw.trim()) return "kw missing";
-  return "";
+  return validateGeneratedLesson(L);
 }
 
 function sanitizeLesson(L) {
-  const out = {
-    intro: sanitizeAiText(L.intro).trim(),
-    points: L.points.map(p => sanitizeAiText(p).trim()),
-    ex: { q: sanitizeAiText(L.ex.q).trim(), steps: L.ex.steps.map(s => sanitizeAiText(s).trim()), a: sanitizeAiText(L.ex.a).trim() },
-    mistakes: L.mistakes.map(m => sanitizeAiText(m).trim()),
-    practice: L.practice.map(p => ({ q: sanitizeAiText(p.q).trim(), a: sanitizeAiText(p.a).trim() })),
-    kw: sanitizeAiText(L.kw).trim().toLowerCase()
-  };
+  const out = _sanitizeLesson(L);
   out.draft = true;
   return out;
 }
@@ -340,7 +326,7 @@ async function main() {
   }
 
   if (!process.env.GEMINI_API_KEY) {
-    console.error("GEMINI_API_KEY is required for real generation. Use --dry-run to inspect without calling Gemini.");
+    console.error("GEMINI_API_KEY is missing. Set it in .env (loaded the same way as gemini.js) or export it. Use --dry-run to inspect selection without calling Gemini.");
     process.exit(1);
   }
   if (unknownComm.length) {

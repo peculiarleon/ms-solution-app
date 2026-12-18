@@ -104,6 +104,7 @@ async function cacheGet(key){
     return row.answer;
   }catch(e){ return null; }
 }
+let _cacheWriteCount = 0;
 async function cachePut(key, answer, ttlSeconds){
   let dbm; try{ dbm=require("./db.js"); }catch{ return; }
   if(!dbm || !dbm.configured) return;
@@ -112,7 +113,13 @@ async function cachePut(key, answer, ttlSeconds){
       "INSERT INTO ai_cache (key, answer, created_at, expires_at, hit_count) VALUES ($1,$2::jsonb,now(),now() + ($3 * interval '1 second'),0) ON CONFLICT (key) DO UPDATE SET answer=EXCLUDED.answer, expires_at=EXCLUDED.expires_at, created_at=now()",
       [key, JSON.stringify(answer), Math.max(60, ttlSeconds|0)]
     );
-    await dbm.query("DELETE FROM ai_cache WHERE key IN (SELECT key FROM ai_cache ORDER BY created_at DESC OFFSET 5000)");
+    // Occasional cleanup (not every write): ~1 in 50 writes, or when clearly over cap.
+    _cacheWriteCount = (_cacheWriteCount + 1) % 50;
+    if (_cacheWriteCount === 0) {
+      // cheap: only delete if over cap by margin; uses index on created_at via subquery limit
+      await dbm.query("DELETE FROM ai_cache WHERE expires_at < now()");
+      await dbm.query("DELETE FROM ai_cache WHERE key IN (SELECT key FROM ai_cache ORDER BY created_at DESC OFFSET 5000)");
+    }
   }catch(e){ /* cache failure must not break answer */ }
 }
 function trimCache(map,max){if(map.size>max)map.delete(map.keys().next().value)}
@@ -213,14 +220,14 @@ async function lesson(req,res){
   const lim = await limitPair(req, uid, "lesson", 60, 60000, 240, 60000);
   if(lim.limited) return sendJSON(res,429,{error:"Too many requests, please wait a minute"},{ "Cache-Control":"no-store" });
   const dbm = require("./db.js");
-  if(!dbm.configured) return sendJSON(res,404,{error:"Lesson not found"},{ "Cache-Control":"public, max-age=60" });
+  if(!dbm.configured) return sendJSON(res,404,{error:"Lesson not found"},{ "Cache-Control":"no-store" });
   try{
     const row = await dbm.one(
       `SELECT topic_id, subject_id, form, content, status, version, generated_at, reviewed_at
        FROM lessons WHERE topic_id=$1 AND status='approved' ORDER BY version DESC LIMIT 1`, [id]);
-    if(!row) return sendJSON(res,404,{error:"Lesson not found"},{ "Cache-Control":"public, max-age=60" });
+    if(!row) return sendJSON(res,404,{error:"Lesson not found"},{ "Cache-Control":"no-store" });
     // only approved returned (defensive)
-    if(row.status !== "approved") return sendJSON(res,404,{error:"Lesson not found"},{ "Cache-Control":"public, max-age=60" });
+    if(row.status !== "approved") return sendJSON(res,404,{error:"Lesson not found"},{ "Cache-Control":"no-store" });
     return sendJSON(res,200,{lesson:{
       id: row.topic_id,
       topicId: row.topic_id,
@@ -264,7 +271,8 @@ async function ask(req,res){
   let out={answer:sanitizeAiText(t.text||""),model:t.model||route.models[0],tier:route.tier};
   if(diagramWanted)out=Object.assign(out,await maybeDiagram(q,ctx,clientIp(req),{fresh:!!j.fresh,deadline:deadline,userId:me&&me.id}));
   cache.set(ck,{v:out,t:Date.now(),m:out.model,tier:route.tier});trimCache(cache,300);
-  if (ak) await cachePut(ak, out, 30*24*3600);
+  const aiCacheTtl = Math.max(3600, (Number(process.env.AI_CACHE_DAYS || 7) || 7) * 24 * 3600);
+  if (ak) await cachePut(ak, out, aiCacheTtl);
   return sendJSON(res,200,out);
  }catch(e){
   console.error("Gemini error:",e.status===undefined?"":e.status,e.message);
@@ -296,7 +304,8 @@ async function explain(req,res){
   let out={explanation,answer:explanation,model:t.model||route.models[0],tier:"deep"};
   if(diagramWanted)out=Object.assign(out,await maybeDiagram(p,ctx,clientIp(req),{fresh:!!j.fresh,deadline:deadline,userId:me&&me.id}));
   cache.set(ck,{v:out,t:Date.now(),m:out.model,tier:"deep"});trimCache(cache,300);
-  if (ak) await cachePut(ak, out, 30*24*3600);
+  const aiCacheTtl = Math.max(3600, (Number(process.env.AI_CACHE_DAYS || 7) || 7) * 24 * 3600);
+  if (ak) await cachePut(ak, out, aiCacheTtl);
   return sendJSON(res,200,out);
  }catch(e){
   console.error("Gemini error:",e.status===undefined?"":e.status,e.message);

@@ -251,25 +251,35 @@
     if (!ls && !noAuto) $("askt").click();
   }
   async function fetchApprovedLesson(topicId) {
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = setTimeout(function(){ try{ if(ctrl) ctrl.abort(); }catch(e){} }, 4000);
     try {
-      var r = await fetch("/api/lesson?id=" + encodeURIComponent(topicId), { credentials: "same-origin" });
+      var r = await fetch("/api/lesson?id=" + encodeURIComponent(topicId), { credentials: "same-origin", signal: ctrl ? ctrl.signal : undefined });
       if (r.status === 404) return null;
       var data = await readData(r).catch(function(){ return null; });
       if (!r.ok || !data || !data.lesson || data.lesson.status !== "approved" || !data.lesson.content) return null;
       return data.lesson.content;
     } catch (e) { return null; }
+    finally { clearTimeout(timer); }
+  }
+  function renderLessonLoading(x) {
+    return '<button class="back" id="bk" type="button">← Back to results</button><span class="pill">' + esc(x.s.name) + " · Form " + x.t.f + (x.t.g ? " · " + esc(x.t.g) : "") + " · Topic " + esc(x.t.c) + "</span><h2>" + esc(x.t.t) + "</h2>" + SAVEBAR + '<p class="meta" id="lessonLoadMsg">Loading lesson…</p><div class="aibox"><div class="out" id="aiout" aria-live="polite"></div></div>';
   }
   async function openLesson(k, noAuto) {
     var x = findTopicByKey(k);
     if (!x) return;
     cur = { key: x.k, title: x.t.t, meta: x.s.name + " · Form " + x.t.f, answer: "" };
+    // Lightweight loading state; never leave screen blank. Falls back on timeout/error/offline.
+    $("lbody").innerHTML = renderLessonLoading(x);
+    show("results", false); show("lesson", true);
+    $("lbody").focus({ preventScroll: true }); go("lesson");
+    $("bk").onclick = backTo;
     // Serving order: (1) approved lesson in DB, (2) hand-written lessons.js (id or legacy key), (3) live AI fallback.
     var dbLesson = await fetchApprovedLesson(x.t.id || x.k);
     var ls = (dbLesson && typeof dbLesson === "object") ? dbLesson : (lessonFor(x) || L[String(k || "")] || null);
     var source = dbLesson ? "db" : "local";
     $("lbody").innerHTML = renderLessonHTML(x, ls, source);
-    math($("lbody")); show("results", false); show("lesson", true);
-    $("lbody").focus({ preventScroll: true }); go("lesson");
+    math($("lbody"));
     wireLesson(x, ls, noAuto);
   }
   var cur = null;
