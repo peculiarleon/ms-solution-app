@@ -21,7 +21,7 @@ test("teacher route does not weaken Phase 1 security headers", () => {
   for (const required of ["Content-Security-Policy-Report-Only", "X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy", "Permissions-Policy", "Cross-Origin-Opener-Policy", "Cross-Origin-Resource-Policy"]) {
     assert.ok(keys.includes(required), "missing global security header: " + required);
   }
-  const teacherRewrite = (vercel.rewrites || []).find(r => String(r.source || "").startsWith("/api/teacher/"));
-  assert.ok(teacherRewrite, "teacher API rewrite present");
-  assert.equal(teacherRewrite.destination, "/api/index");
+  const apiRewrite = (vercel.rewrites || []).find(r => String(r.source || "") === "/api/(.*)");
+  assert.ok(apiRewrite, "single API rewrite present");
+  assert.equal(apiRewrite.destination, "/api/index");
 });

@@ -24,7 +24,7 @@ gemini.js               the only file that talks to Google Gemini (used by serve
 pdf.js                  builds the PDF downloads for saved work and shared notes (no extra dependency)
 tools/test-gemini.js      checks your key and model and prints the exact problem:  node tools/test-gemini.js
 Maths in AI answers and lessons is typeset with KaTeX, bundled in public/vendor/katex so it works offline.
-The server (server.js) answers the website and /api routes locally; the api/ folder runs the same logic on Vercel.
+The server (server.js) answers the website and /api routes locally; api/index.js runs the same logic on Vercel. Vercel Hobby allows 12 serverless functions: keep ONLY api/index.js as a function and route all /api/* requests to it via vercel.json rewrite. New endpoints go through api/index.js/server.js, never as new files in api/.
 GEMINI_THINKING defaults to high (set low, medium or off in .env if needed). If a model rejects it, the server retries without it automatically.
 
 RELIABILITY
@@ -87,7 +87,7 @@ The site sends emails through the Brevo HTTPS API (Gmail SMTP is often blocked o
 Notes: without email config, local dev prints the reset link and opens the reset screen; production shows a clear setup error. Shared-note emails also need these settings. New-sender emails can land in Spam at first.
 
 DEPLOY ON VERCEL (serverless)
-- The site is ready for Vercel: public/ holds the website, the api/ folder runs the same server code (one function per /api endpoint). npm install installs pg and bcryptjs.
+- The site is ready for Vercel: public/ holds the website and api/index.js runs the same server code as the single serverless function. npm install installs pg and bcryptjs.
 - Vercel has no permanent disk, so PostgreSQL is required. Set these in Vercel: Project > Settings > Environment Variables:
     DATABASE_URL_POOLED (or DATABASE_URL / POSTGRES_URL), JWT_SECRET=any long random string,
     GEMINI_API_KEY, GEMINI_MODEL=gemini-3.5-flash-lite, PUBLIC_URL=https://your-app.vercel.app,
