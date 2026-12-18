@@ -77,3 +77,35 @@ test("hand-written lessons remain renderable (all 17)", () => {
     assert.ok(r[0].length > 0);
   }
 });
+
+test("storage validator accepts all 17 hand-written lessons", () => {
+  const { validateLesson } = require("../lesson-shape.js");
+  const lessons = loadLessons();
+  const keys = Object.keys(lessons);
+  assert.equal(keys.length, 17);
+  for (const k of keys) assert.equal(validateLesson(lessons[k]), "", k + ": " + validateLesson(lessons[k]));
+});
+
+test("storage validator accepts realistic Gemini variations but rejects unsafe/incomplete lessons", () => {
+  const { validateLesson } = require("../lesson-shape.js");
+  const base = {
+    intro: "Intro with $\\frac{1}{2}$ and a long explanation of why it matters.",
+    points: ["P1.","P2.","P3.","P4.","P5."],
+    ex: { q: "Solve $2x=4$", steps: ["Divide both sides by 2.", "$x=2$"], a: "$x=2$" },
+    mistakes: ["M1","M2","M3"],
+    practice: [{q:"Q1",a:"A1"},{q:"Q2",a:"A2"},{q:"Q3",a:"A3"}],
+    kw: "one two three four five six seven eight"
+  };
+  const variants = [
+    base,
+    { ...base, points: ["P1.","P2.","P3.","P4."], mistakes: ["M1","M2","M3","M4"], practice: [...base.practice, {q:"Q4",a:"A4"}] },
+    { ...base, intro: "Longer introduction. ".repeat(20), points: base.points.map(p => p + " ".repeat(80)) },
+    { ...base, ex: { q: "Which option is correct? A) 1 B) 2 C) 3 D) 4", steps: ["Check each option carefully."], a: "B) 2" } },
+    { ...base, practice: [{q:"Which is correct? A) 1 B) 2 C) 3",a:"B) 2"},{q:"Index example",a:"Option 2"},{q:"Find $x$",a:"$x=2$"}] }
+  ];
+  for (const v of variants) assert.equal(validateLesson(v), "", validateLesson(v));
+  assert.match(validateLesson({ ...base, intro: "" }), /intro/);
+  assert.match(validateLesson({ ...base, intro: "$x^2" }), /LaTeX/);
+  assert.match(validateLesson({ ...base, evil: true }), /unexpected field/);
+  assert.match(validateLesson({ ...base, practice: [{q:"q",a:"a",extra:"x"}, ...base.practice.slice(1)] }), /unexpected practice field/);
+});
