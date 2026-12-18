@@ -87,6 +87,20 @@ test("GET /api/lesson never returns draft/rejected (query filters by approved; d
   assert.equal(res.status, 404);
 });
 
+test("GET /api/lesson never returns draft content imported from tools/generated.json", async () => {
+  const marker = "UNREVIEWED-DRAFT-MUST-NOT-LEAK";
+  const { server } = loadServer({
+    async one(){
+      return { topic_id:"math:1:1.1", subject_id:"math", form:1, status:"draft", version:1,
+        content:{ intro:marker, points:["p1","p2","p3","p4","p5"], ex:{q:"q",steps:["s"],a:"a"}, mistakes:["m1","m2","m3"], practice:[{q:"q1",a:"a1"},{q:"q2",a:"a2"},{q:"q3",a:"a3"}], kw:"a b c d e f g h", draft:true } };
+    }
+  });
+  const {req,res} = makeReqRes("/api/lesson?id=math:1:1.1");
+  await server(req,res);
+  assert.equal(res.status, 404);
+  assert.ok(!res.body.includes(marker));
+});
+
 test("GET /api/lesson rejects invalid id", async () => {
   const { server } = loadServer({ async one(){ throw new Error("should not query"); } });
   for (const bad of ["", "math", "math:1", "math:1:1.1:../../etc", "a".repeat(200), "MATH:1:1.1;drop table lessons"]) {

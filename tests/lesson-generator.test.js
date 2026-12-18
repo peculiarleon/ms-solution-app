@@ -174,9 +174,7 @@ test("generateOne retries bad JSON then accepts good JSON; sets draft and uses i
   assert.ok(out["math:1:1.1"]);
   assert.equal(out["math:1:1.1"].draft, true);
   assert.ok(!out["math:1.1"]); // no legacy key
-  const js = fs.readFileSync(path.join(root, "public/data/lessons.generated.js"), "utf8");
-  assert.match(js, /"math:1:1.1"/);
-  assert.match(js, /DRAFT/);
+  assert.ok(!fs.existsSync(path.join(root, "public/data/lessons.generated.js")));
 });
 
 test("generateOne records failure after retries exhausted", async () => {

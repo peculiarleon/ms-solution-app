@@ -3,5 +3,8 @@
 storage/
 _previous-version/
 _original-backup/
+tools/generated.json
+tools/generation-*.json
+tools/generation-*.log
 node_modules/
 *.log

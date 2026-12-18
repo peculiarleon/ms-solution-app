@@ -2,6 +2,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const path = require("node:path");
 const vm = require("node:vm");
 
 function loadAppWith({fetchImpl, lessons, topics}) {
@@ -53,4 +54,20 @@ test("frontend renders approved lesson via /api/lesson endpoint id (not legacy-o
   const src = fs.readFileSync(require.resolve("../public/js/app.js"), "utf8");
   assert.match(src, /\/api\/lesson\?id=/);
   assert.match(src, /lesson\.status !== "approved"/); // defensive
+});
+
+test("generated drafts are never loaded by the frontend or written to public", () => {
+  const root = path.join(__dirname, "..");
+  const html = fs.readFileSync(path.join(root, "public/index.html"), "utf8");
+  assert.doesNotMatch(html, /lessons\.generated\.js/);
+  assert.ok(!fs.existsSync(path.join(root, "public/data/lessons.generated.js")));
+  const genSrc = fs.readFileSync(path.join(root, "tools/generate-lessons.js"), "utf8");
+  assert.doesNotMatch(genSrc, /public\/data\/lessons\.generated\.js/);
+  assert.doesNotMatch(genSrc, /path\.join\(rootDir,\s*"public"/);
+  for (const name of [".gitignore", ".vercelignore"]) {
+    const ignore = fs.readFileSync(path.join(root, name), "utf8");
+    assert.match(ignore, /tools\/generated\.json/);
+    assert.match(ignore, /tools\/generation-\*\.json/);
+    assert.match(ignore, /tools\/generation-\*\.log/);
+  }
 });

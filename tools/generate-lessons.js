@@ -7,8 +7,8 @@
    - Skips topics marked hidden or suspect. Suspect becomes eligible only when verified:true.
    - Does not generate Physics until the Physics topic list is confirmed fixed (hard guard).
    - Comm topics get a strand label in prompt (Commerce / Principles of Accounts) from an explicit id map.
-   - Output: tools/generated.json (map keyed by topic.id), public/data/lessons.generated.js (draft),
-     tools/generation-progress.log, tools/generation-failures.json
+   - Output: tools/generated.json (map keyed by topic.id), tools/generation-progress.log,
+     tools/generation-failures.json. Drafts are never written under public/ or served to students.
    - Safe to stop and re-run: finished topic ids are skipped.
    - .env is loaded here the same way as gemini.js so real runs do not require exporting variables.
 */
@@ -232,8 +232,6 @@ function maxRequestsPerTopic(opts) {
 
 function saveGenerated(rootDir, generated) {
   saveJson(path.join(rootDir, "tools/generated.json"), generated);
-  fs.writeFileSync(path.join(rootDir, "public/data/lessons.generated.js"),
-    "/* DRAFT lessons made by tools/generate-lessons.js. Review before publishing. */\nwindow.MS_LESSONS=Object.assign(window.MS_LESSONS||{}," + JSON.stringify(generated) + ");\n");
 }
 
 function getByPath(obj, path) {

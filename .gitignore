@@ -1,6 +1,8 @@
 .env
 node_modules
 tools/generated.json
+tools/generation-*.json
+tools/generation-*.log
 storage
 .env.*
 !.env.example

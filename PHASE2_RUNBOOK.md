@@ -21,7 +21,7 @@ node tools/generate-lessons.js --subject math --limit 10 --rpm 3
 
 Expect 10 base requests; with one capped field repair per topic, up to 20 requests if every topic needs it. Up to 4 whole-lesson attempts per topic remain for API/JSON errors, so the hard maximum is 50 requests.
 
-Each real run prints `Summary` with `generated`, `rejected` (id and exact reason), and `skipped`. Drafts are in `tools/generated.json` and `public/data/lessons.generated.js`. Rejection details are in `tools/generation-failures.json`; progress lines include `requests=` and `repairs=`.
+Each real run prints `Summary` with `generated`, `rejected` (id and exact reason), and `skipped`. Drafts are only in `tools/generated.json` and, after import, the `lessons` table as drafts; they are never written under `public/` or served to students. Rejection details are in `tools/generation-failures.json`; progress lines include `requests=` and `repairs=`.
 
 Read and review the drafts without printing secrets:
 
