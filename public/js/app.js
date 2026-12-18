@@ -269,12 +269,12 @@
     var x = findTopicByKey(k);
     if (!x) return;
     cur = { key: x.k, title: x.t.t, meta: x.s.name + " · Form " + x.t.f, answer: "" };
-    // Lightweight loading state; never leave screen blank. Falls back on timeout/error/offline.
+    // Loading state; falls back on timeout/error/offline.
     $("lbody").innerHTML = renderLessonLoading(x);
     show("results", false); show("lesson", true);
     $("lbody").focus({ preventScroll: true }); go("lesson");
     $("bk").onclick = backTo;
-    // Serving order: (1) approved lesson in DB, (2) hand-written lessons.js (id or legacy key), (3) live AI fallback.
+    // Serving order: approved DB > lessons.js > live AI.
     var dbLesson = await fetchApprovedLesson(x.t.id || x.k);
     var ls = (dbLesson && typeof dbLesson === "object") ? dbLesson : (lessonFor(x) || L[String(k || "")] || null);
     var source = dbLesson ? "db" : "local";
