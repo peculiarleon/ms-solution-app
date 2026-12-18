@@ -9,8 +9,29 @@
   var root = document.documentElement;
   var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var NAV_BREAK = 1100;
+  function topicId(s, t) { return t.id || (s.id + ":" + t.f + ":" + t.c); }
+  function legacyTopicKey(s, t) { return s.id + ":" + t.c; }
+  function lessonFor(x) {
+    if (!x) return null;
+    return L[x.k] || L[x.legacy] || (x.s && x.t ? L[legacyTopicKey(x.s, x.t)] : null) || null;
+  }
+  function findTopicByKey(key) {
+    var k = String(key || "");
+    var x = all.filter(function (o) { return o.k === k || o.legacy === k; })[0];
+    if (x) return x;
+    // legacy subject:code (ambiguous) -> first match in file order
+    var parts = k.split(":");
+    if (parts.length === 2) {
+      x = all.filter(function (o) { return o.s.id === parts[0] && String(o.t.c) === parts[1]; })[0];
+      if (x) return x;
+    }
+    return null;
+  }
   var all = [];
-  D.forEach(function (s) { s.topics.forEach(function (t) { all.push({ s: s, t: t, k: s.id + ":" + t.c }); }); });
+  D.forEach(function (s) { s.topics.forEach(function (t) {
+    if (t && t.hidden) return; // hidden topics are not shown to students / search / generator
+    all.push({ s: s, t: t, k: topicId(s, t), legacy: legacyTopicKey(s, t) });
+  }); });
 
   var pointsCfg = Object.assign({ question: 1, answer: 2, accepted: 5, note: 3 }, S.points || {});
   var prizeAmount = (S.prize && S.prize.amount) || 50;
@@ -155,11 +176,12 @@
     var found = all.filter(function (x) {
       return (!sub || x.s.id === sub) && (!f || String(x.t.f) === f);
     }).map(function (x) {
-      var hay = (x.t.t + " " + x.s.name + " " + (x.t.k || "") + " " + ((L[x.k] || {}).kw || "")).toLowerCase(), sc = 0;
+      var ls = lessonFor(x);
+      var hay = (x.t.t + " " + x.s.name + " " + (x.t.k || "") + " " + ((ls || {}).kw || "")).toLowerCase(), sc = 0;
       w.forEach(function (k) { if (x.t.t.toLowerCase().indexOf(k) > -1) sc += 3; else if (hay.indexOf(k) > -1) sc += 1; });
-      return { x: x, sc: w.length ? sc : 1 };
+      return { x: x, sc: w.length ? sc : 1, ls: ls };
     }).filter(function (o) { return o.sc > 0; })
-      .sort(function (a, b) { return b.sc - a.sc || (L[b.x.k] ? 1 : 0) - (L[a.x.k] ? 1 : 0) || a.x.t.f - b.x.t.f; });
+      .sort(function (a, b) { return b.sc - a.sc || (b.ls ? 1 : 0) - (a.ls ? 1 : 0) || a.x.t.f - b.x.t.f; });
 
     var total = found.length, r = found.slice(0, 120), g = $("rgrid");
     g.innerHTML = "";
@@ -176,7 +198,8 @@
       }
       var b = document.createElement("button");
       b.className = "card"; b.dataset.k = x.k;
-      b.innerHTML = '<span class="meta">' + esc(x.s.name) + " · Form " + x.t.f + (x.t.g ? " · " + esc(x.t.g) : "") + "</span><h3>" + esc(x.t.t) + '</h3><span class="badge' + (L[x.k] ? "" : " ai") + '">' + (L[x.k] ? (L[x.k].draft ? "Draft lesson" : "Full lesson") : "Explained by Favour Solutions") + "</span>";
+      var ls = lessonFor(x);
+      b.innerHTML = '<span class="meta">' + esc(x.s.name) + " · Form " + x.t.f + (x.t.g ? " · " + esc(x.t.g) : "") + "</span><h3>" + esc(x.t.t) + '</h3><span class="badge' + (ls ? "" : " ai") + '">' + (ls ? (ls.draft ? "Draft lesson" : "Full lesson") : "Explained by Favour Solutions") + "</span>";
       g.appendChild(b);
     });
     $("askbox").innerHTML = q ? '<p class="meta">' + (total ? "Not what you were looking for?" : "No syllabus topic matched.") + ' <button class="back" id="askq" type="button">Ask Favour Solutions about “' + esc($("sq").value.trim()) + '”</button></p>' : "";
@@ -201,29 +224,53 @@
 
   /* ---------- lessons ---------- */
   function list(a, t) { return "<" + t + ">" + a.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</" + t + ">"; }
-  function openLesson(k, noAuto) {
-    var x = all.filter(function (o) { return o.k === k; })[0], ls = L[k];
-    if (!x) return;
-    cur = { key: k, title: x.t.t, meta: x.s.name + " · Form " + x.t.f, answer: "" };
-    var h = '<button class="back" id="bk" type="button">← Back to results</button><span class="pill">' + esc(x.s.name) + " · Form " + x.t.f + (x.t.g ? " · " + esc(x.t.g) : "") + " · Topic " + esc(x.t.c) + "</span><h2>" + esc(x.t.t) + "</h2>" + SAVEBAR + (ls && ls.draft ? '<p class="meta">Draft lesson, awaiting teacher review.</p>' : "");
+  function lessonSourceLabel(src, ls) {
+    if (src === "db") return '<p class="meta">Approved lesson.</p>';
+    if (ls && ls.draft) return '<p class="meta">Draft lesson, awaiting teacher review.</p>';
+    return "";
+  }
+  function renderLessonHTML(x, ls, source) {
+    var h = '<button class="back" id="bk" type="button">← Back to results</button><span class="pill">' + esc(x.s.name) + " · Form " + x.t.f + (x.t.g ? " · " + esc(x.t.g) : "") + " · Topic " + esc(x.t.c) + "</span><h2>" + esc(x.t.t) + "</h2>" + SAVEBAR + lessonSourceLabel(source, ls);
     if (ls) {
-      h += "<p>" + esc(ls.intro) + "</p><h3>Key ideas</h3>" + list(ls.points, "ul") +
-        '<h3>Worked example</h3><div class="ex"><p><strong>' + esc(ls.ex.q) + "</strong></p>" + list(ls.ex.steps, "ol") +
-        '<p class="ans">Answer: ' + esc(ls.ex.a) + "</p></div><h3>Common mistakes</h3>" + list(ls.mistakes, "ul") +
-        "<h3>Try it yourself</h3>" + ls.practice.map(function (p) { return "<details><summary>" + esc(p.q) + "</summary><p>" + esc(p.a) + "</p></details>"; }).join("");
+      h += "<p>" + esc(ls.intro || "") + "</p><h3>Key ideas</h3>" + list((ls.points||[]), "ul") +
+        '<h3>Worked example</h3><div class="ex"><p><strong>' + esc((ls.ex && ls.ex.q) || "") + "</strong></p>" + list(((ls.ex && ls.ex.steps) || []), "ol") +
+        '<p class="ans">Answer: ' + esc((ls.ex && ls.ex.a) || "") + "</p></div><h3>Common mistakes</h3>" + list((ls.mistakes||[]), "ul") +
+        "<h3>Try it yourself</h3>" + ((ls.practice||[]).map(function (p) { return "<details><summary>" + esc(p && p.q || "") + "</summary><p>" + esc(p && p.a || "") + "</p></details>"; }).join(""));
     }
     h += '<div class="aibox">' + (ls ? "<h3>Still unclear?</h3>" : "") + '<div class="airow"><button class="btn" id="askt" type="button">' + (ls ? "Explain it differently" : "Explain this topic in detail") + '</button><button class="btn ghost" id="askd" type="button">Explain with diagram</button></div><div class="out" id="aiout" aria-live="polite"></div></div>';
-    $("lbody").innerHTML = h;
-    math($("lbody")); show("results", false); show("lesson", true);
-    $("lbody").focus({ preventScroll: true }); go("lesson");
+    return h;
+  }
+  function wireLesson(x, ls, noAuto) {
     $("bk").onclick = backTo;
     $("askt").onclick = function () {
-      ask("Explain the topic “" + x.t.t + "” (" + x.s.name + ", Form " + x.t.f + ", ECZ O-Level syllabus) in detail" + (ls ? " in a different way from a standard textbook, using a new example" : ""), $("aiout"), x, !!ls);
+      ask("Explain the topic \"" + x.t.t + "\" (" + x.s.name + ", Form " + x.t.f + ", ECZ O-Level syllabus) in detail" + (ls ? " in a different way from a standard textbook, using a new example" : ""), $("aiout"), x, !!ls);
     };
     if ($("askd")) $("askd").onclick = function () {
-      ask("Explain the topic “" + x.t.t + "” (" + x.s.name + ", Form " + x.t.f + ", ECZ O-Level syllabus) in detail with a clear labelled diagram. " + (ls ? "Use a different example from the lesson." : "Include the key parts of the diagram."), $("aiout"), x, !!ls);
+      ask("Explain the topic \"" + x.t.t + "\" (" + x.s.name + ", Form " + x.t.f + ", ECZ O-Level syllabus) in detail with a clear labelled diagram. " + (ls ? "Use a different example from the lesson." : "Include the key parts of the diagram."), $("aiout"), x, !!ls);
     };
     if (!ls && !noAuto) $("askt").click();
+  }
+  async function fetchApprovedLesson(topicId) {
+    try {
+      var r = await fetch("/api/lesson?id=" + encodeURIComponent(topicId), { credentials: "same-origin" });
+      if (r.status === 404) return null;
+      var data = await readData(r).catch(function(){ return null; });
+      if (!r.ok || !data || !data.lesson || data.lesson.status !== "approved" || !data.lesson.content) return null;
+      return data.lesson.content;
+    } catch (e) { return null; }
+  }
+  async function openLesson(k, noAuto) {
+    var x = findTopicByKey(k);
+    if (!x) return;
+    cur = { key: x.k, title: x.t.t, meta: x.s.name + " · Form " + x.t.f, answer: "" };
+    // Serving order: (1) approved lesson in DB, (2) hand-written lessons.js (id or legacy key), (3) live AI fallback.
+    var dbLesson = await fetchApprovedLesson(x.t.id || x.k);
+    var ls = (dbLesson && typeof dbLesson === "object") ? dbLesson : (lessonFor(x) || L[String(k || "")] || null);
+    var source = dbLesson ? "db" : "local";
+    $("lbody").innerHTML = renderLessonHTML(x, ls, source);
+    math($("lbody")); show("results", false); show("lesson", true);
+    $("lbody").focus({ preventScroll: true }); go("lesson");
+    wireLesson(x, ls, noAuto);
   }
   var cur = null;
   var SAVEBAR = '<div class="savebar"><button class="btn ghost sm" id="savebtn" type="button">☆ Save for later</button><span class="meta">Saved work is kept for 7 days.</span></div>';
@@ -583,9 +630,9 @@
     }).catch(function (x) { toast(x.message); });
   };
   function openSavedItem(it) {
-    var x = all.filter(function (o) { return o.k === it.key; })[0];
+    var x = findTopicByKey(it.key);
     if (x) {
-      openLesson(it.key, true);
+      openLesson(x.k, true);
       if (it.answer) { $("aiout").innerHTML = md(it.answer); math($("aiout")); cur.answer = it.answer; }
       return;
     }

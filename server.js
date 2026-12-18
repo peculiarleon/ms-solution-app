@@ -75,6 +75,46 @@ function pickTextModel(q,forceDeep){
  const alt=deep?(LIGHT||MODEL):(DEEP||MODEL);
  return {tier:deep?"deep":"light",models:[primary,alt]};
 }
+
+function normQuestion(q){
+  return String(q||"").toLowerCase().replace(/\s+/g," ").trim();
+}
+function hasPersonalData(q){
+  const s=String(q||"");
+  if (/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i.test(s)) return true;
+  const digits=s.replace(/\D/g,"");
+  if (digits.length >= 7 && /(?:\+?\d[\d\s().-]{6,}\d)/.test(s)) return true;
+  return false;
+}
+function cacheKeyForAsk(subject,form,q){
+  const payload = JSON.stringify({v:1,kind:"ask",subject:String(subject||"").trim().toLowerCase(),form:String(form||"").trim(),q:normQuestion(q)});
+  return require("crypto").createHash("sha256").update(payload).digest("hex");
+}
+function cacheKeyForExplain(subject,form,q){
+  const payload = JSON.stringify({v:1,kind:"explain",subject:String(subject||"").trim().toLowerCase(),form:String(form||"").trim(),q:normQuestion(q)});
+  return require("crypto").createHash("sha256").update(payload).digest("hex");
+}
+async function cacheGet(key){
+  let dbm; try{ dbm=require("./db.js"); }catch{ return null; }
+  if(!dbm || !dbm.configured) return null;
+  try{
+    const row=await dbm.one("SELECT answer, expires_at FROM ai_cache WHERE key=$1 AND expires_at > now()",[key]);
+    if(!row) return null;
+    dbm.query("UPDATE ai_cache SET hit_count = hit_count + 1 WHERE key=$1",[key]).catch(()=>{});
+    return row.answer;
+  }catch(e){ return null; }
+}
+async function cachePut(key, answer, ttlSeconds){
+  let dbm; try{ dbm=require("./db.js"); }catch{ return; }
+  if(!dbm || !dbm.configured) return;
+  try{
+    await dbm.query(
+      "INSERT INTO ai_cache (key, answer, created_at, expires_at, hit_count) VALUES ($1,$2::jsonb,now(),now() + ($3 * interval '1 second'),0) ON CONFLICT (key) DO UPDATE SET answer=EXCLUDED.answer, expires_at=EXCLUDED.expires_at, created_at=now()",
+      [key, JSON.stringify(answer), Math.max(60, ttlSeconds|0)]
+    );
+    await dbm.query("DELETE FROM ai_cache WHERE key IN (SELECT key FROM ai_cache ORDER BY created_at DESC OFFSET 5000)");
+  }catch(e){ /* cache failure must not break answer */ }
+}
 function trimCache(map,max){if(map.size>max)map.delete(map.keys().next().value)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]))}
 function cleanSvg(raw){
@@ -157,6 +197,47 @@ async function maybeDiagram(q,ctx,ip,opts){
  diagramCache.set(ck,{d:fb,t:Date.now(),exp:Date.now()+((hadQuota||hadTimeout)?5*60000:10*60000),s:"fallback",n:notice}); trimCache(diagramCache,120);
  return {diagram:fb,diagramNotice:notice,diagramSource:"fallback",diagramAttempts:errors};
 }
+function validTopicId(id){
+  // subject:form:code or subject:form:code:slug ; conservative charset/length
+  if(typeof id !== "string") return false;
+  const v=id.trim();
+  if(!v || v.length > 160) return false;
+  if(!/^[a-z0-9]+:\d+:[0-9]+(?:\.[0-9]+)*(?::[a-z0-9-]+)?$/i.test(v)) return false;
+  return true;
+}
+async function lesson(req,res){
+  const url=new URL(req.url||"/","http://local");
+  const id=String(url.searchParams.get("id")||"").trim();
+  if(!validTopicId(id)) return sendJSON(res,400,{error:"Invalid lesson id"},{ "Cache-Control":"no-store" });
+  const uid = (await auth.who(req).catch(()=>null)||{}).id || null;
+  const lim = await limitPair(req, uid, "lesson", 60, 60000, 240, 60000);
+  if(lim.limited) return sendJSON(res,429,{error:"Too many requests, please wait a minute"},{ "Cache-Control":"no-store" });
+  const dbm = require("./db.js");
+  if(!dbm.configured) return sendJSON(res,404,{error:"Lesson not found"},{ "Cache-Control":"public, max-age=60" });
+  try{
+    const row = await dbm.one(
+      `SELECT topic_id, subject_id, form, content, status, version, generated_at, reviewed_at
+       FROM lessons WHERE topic_id=$1 AND status='approved' ORDER BY version DESC LIMIT 1`, [id]);
+    if(!row) return sendJSON(res,404,{error:"Lesson not found"},{ "Cache-Control":"public, max-age=60" });
+    // only approved returned (defensive)
+    if(row.status !== "approved") return sendJSON(res,404,{error:"Lesson not found"},{ "Cache-Control":"public, max-age=60" });
+    return sendJSON(res,200,{lesson:{
+      id: row.topic_id,
+      topicId: row.topic_id,
+      subjectId: row.subject_id,
+      form: row.form,
+      status: row.status,
+      version: row.version,
+      content: row.content,
+      generatedAt: row.generated_at,
+      reviewedAt: row.reviewed_at
+    }}, { "Cache-Control":"public, max-age=300" });
+  }catch(e){
+    console.error("lesson api error:", e && e.message ? e.message : e);
+    return sendJSON(res,500,{error:"Server error. Please try again."},{ "Cache-Control":"no-store" });
+  }
+}
+
 async function ask(req,res){
  const me = await auth.who(req).catch(()=>null);
  if(!(await aiGuard(req,res,me)))return;
@@ -170,12 +251,20 @@ async function ask(req,res){
  const diagramWanted=wantsDiagram(j,q,subject);
  const ck=(deepWanted?"deep:":"light:")+(diagramWanted?"d:":"")+(j.fresh?"f:":"")+ctx+q;
  const hit=cache.get(ck);if(hit&&!j.fresh&&Date.now()-hit.t<864e5)return sendJSON(res,200,Object.assign({cached:true,model:hit.m||route.models[0],tier:hit.tier||route.tier},hit.v));
+ // DB ai_cache (no personal data, <=300 chars, not diagram/fresh/user-specific). Cache hit still counts against rate limit (already checked).
+ const cacheable = !j.fresh && !diagramWanted && q.length <= 300 && !hasPersonalData(q);
+ const ak = cacheable ? cacheKeyForAsk(subject,form,q) : "";
+ if (ak) {
+  const cached = await cacheGet(ak);
+  if (cached && typeof cached === "object") return sendJSON(res,200,Object.assign({cached:true,cache:"db"}, cached));
+ }
  try{
   const deadline=Date.now()+(+process.env.GEMINI_TOTAL_MS||45000);
   const t=await generateContent({system:SYSTEM,user:ctx+q,maxOutputTokens:deepWanted?8192:4096,temperature:0.6,models:route.models,deadline:deadline});
   let out={answer:sanitizeAiText(t.text||""),model:t.model||route.models[0],tier:route.tier};
   if(diagramWanted)out=Object.assign(out,await maybeDiagram(q,ctx,clientIp(req),{fresh:!!j.fresh,deadline:deadline,userId:me&&me.id}));
   cache.set(ck,{v:out,t:Date.now(),m:out.model,tier:route.tier});trimCache(cache,300);
+  if (ak) await cachePut(ak, out, 30*24*3600);
   return sendJSON(res,200,out);
  }catch(e){
   console.error("Gemini error:",e.status===undefined?"":e.status,e.message);
@@ -194,6 +283,12 @@ async function explain(req,res){
  const diagramWanted=wantsDiagram(j,p,subject);
  const ck="explain:"+(diagramWanted?"d:":"")+(j.fresh?"f:":"")+ctx+p;
  const hit=cache.get(ck);if(hit&&!j.fresh&&Date.now()-hit.t<864e5)return sendJSON(res,200,Object.assign({cached:true,model:hit.m||route.models[0],tier:hit.tier||"deep"},hit.v));
+ const cacheable = !j.fresh && !diagramWanted && p.length <= 300 && !hasPersonalData(p);
+ const ak = cacheable ? cacheKeyForExplain(subject,form,p) : "";
+ if (ak) {
+  const cached = await cacheGet(ak);
+  if (cached && typeof cached === "object") return sendJSON(res,200,Object.assign({cached:true,cache:"db"}, cached));
+ }
  try{
   const deadline=Date.now()+(+process.env.GEMINI_TOTAL_MS||45000);
   const t=await generateContent({system:SYSTEM,user:ctx+p,maxOutputTokens:8192,temperature:0.6,models:route.models,deadline:deadline});
@@ -201,6 +296,7 @@ async function explain(req,res){
   let out={explanation,answer:explanation,model:t.model||route.models[0],tier:"deep"};
   if(diagramWanted)out=Object.assign(out,await maybeDiagram(p,ctx,clientIp(req),{fresh:!!j.fresh,deadline:deadline,userId:me&&me.id}));
   cache.set(ck,{v:out,t:Date.now(),m:out.model,tier:"deep"});trimCache(cache,300);
+  if (ak) await cachePut(ak, out, 30*24*3600);
   return sendJSON(res,200,out);
  }catch(e){
   console.error("Gemini error:",e.status===undefined?"":e.status,e.message);
@@ -208,6 +304,7 @@ async function explain(req,res){
  }
 }
 const { SECURITY_HEADERS, CSP_REPORT_ONLY } = require("./security-headers.js");
+const { allowedOrigin, isTrustedOrigin, crossSiteStateChanging } = require("./lib_http.js");
 function applySecurity(res, req){
  const h = Object.assign({}, SECURITY_HEADERS);
  // HSTS only in production/https to avoid breaking local dev
@@ -240,6 +337,7 @@ function handler(req,res){
     if(req.method==="OPTIONS"){res.writeHead(204,{"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type"}); return res.end();}
     return cspReport(req,res).catch(()=>{ if(!res.headersSent){res.writeHead(204);res.end();} });
   }
+  if(req.method==="GET"&&(req.url||"").split("?")[0]==="/api/lesson"){ return lesson(req,res); }
   if(req.method==="POST"&&(req.url||"").split("?")[0]==="/api/ask"){ if(!requireCsrf(req,res)) return; return ask(req,res); }
   if(req.method==="POST"&&(req.url||"").split("?")[0]==="/api/explain"){ if(!requireCsrf(req,res)) return; return explain(req,res); }
   if(/^\/api\/(community|leaderboard|reward)(\?|$)/.test(req.url||""))return Promise.resolve(community.handle(req,res,req.url)).then(h=>{if(!h)return sendJSON(res,404,{error:"Not found"})}).catch(e=>{console.error("community api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})});
@@ -257,6 +355,9 @@ function handler(req,res){
  }catch(e){console.error("server error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})}
 }
 module.exports=handler;
+module.exports.handler=handler;
+module.exports._test={validTopicId,normQuestion,hasPersonalData,cacheKeyForAsk,cacheKeyForExplain,cacheGet,cachePut,lesson,ask,explain,aiGuard};
+
 
 if(require.main===module)http.createServer(handler).listen(PORT,()=>{console.log("Favour Solutions running at http://localhost:"+PORT+(KEY()?"  (models: light="+(LIGHT||MODEL)+", deep="+(DEEP||MODEL)+", diagram="+IMAGE+(IMAGE_FALLBACK&&IMAGE_FALLBACK!==IMAGE?" -> "+IMAGE_FALLBACK:"")+")":"  (AI off: add GEMINI_API_KEY to the .env file)"));
  const em=require("./mail.js").status();console.log("Email for password resets: "+(em.ok?em.reason:"NOT set up. "+em.reason+". Reset links will be printed here instead"))});

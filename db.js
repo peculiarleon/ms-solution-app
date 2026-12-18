@@ -131,6 +131,45 @@ CREATE TABLE IF NOT EXISTS quiz_attempts (
 CREATE UNIQUE INDEX IF NOT EXISTS quiz_attempts_user_date_subject_uniq ON quiz_attempts (user_id, quiz_date, subject_id);
 CREATE INDEX IF NOT EXISTS quiz_attempts_week_idx ON quiz_attempts (week_key, user_id);
 CREATE INDEX IF NOT EXISTS quiz_attempts_user_date_idx ON quiz_attempts (user_id, quiz_date DESC);
+
+CREATE TABLE IF NOT EXISTS lessons (
+  id bigserial PRIMARY KEY,
+  topic_id text NOT NULL,
+  subject_id text NOT NULL,
+  form integer NOT NULL DEFAULT 0,
+  content jsonb NOT NULL,
+  status text NOT NULL DEFAULT 'draft',
+  version integer NOT NULL DEFAULT 1,
+  generated_at timestamptz NOT NULL DEFAULT now(),
+  reviewed_by text,
+  reviewed_at timestamptz,
+  review_note text
+);
+CREATE UNIQUE INDEX IF NOT EXISTS lessons_topic_version_uniq ON lessons (topic_id, version);
+CREATE INDEX IF NOT EXISTS lessons_topic_status_idx ON lessons (topic_id, status, version DESC);
+CREATE INDEX IF NOT EXISTS lessons_status_idx ON lessons (status, generated_at DESC);
+
+CREATE TABLE IF NOT EXISTS lesson_revisions (
+  id bigserial PRIMARY KEY,
+  lesson_id bigint NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
+  topic_id text NOT NULL,
+  version integer NOT NULL DEFAULT 1,
+  content jsonb NOT NULL,
+  edited_by text,
+  edited_at timestamptz NOT NULL DEFAULT now(),
+  note text
+);
+CREATE INDEX IF NOT EXISTS lesson_revisions_lesson_idx ON lesson_revisions (lesson_id, edited_at DESC);
+CREATE INDEX IF NOT EXISTS lesson_revisions_topic_idx ON lesson_revisions (topic_id, edited_at DESC);
+
+CREATE TABLE IF NOT EXISTS ai_cache (
+  key text PRIMARY KEY,
+  answer jsonb NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  expires_at timestamptz NOT NULL,
+  hit_count integer NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS ai_cache_expires_idx ON ai_cache (expires_at);
 `;
 
 let readyPromise = null;

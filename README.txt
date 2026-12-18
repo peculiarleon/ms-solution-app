@@ -99,6 +99,13 @@ DEPLOY ON VERCEL (serverless)
 - The AI request may take a while; vercel.json sets maxDuration 60s for the function (Hobby plan maximum). If your plan caps lower, lower it to match.
 - After deploying, open the site, register an account, redeploy, then log in again to confirm the account persists across serverless instances.
 
+PHASE 2 NOTES (upgrade/phase-2, Part A/B done; Part C teacher review not started)
+- Part A: tools/generate-lessons.js generates draft lessons as structured JSON (current lesson shape), keyed by stable unique topic.id; skips hidden/suspect topics (suspect only when verified). Physics generation blocked until Physics list confirmed; Commerce generation blocked until strand map confirmed. Resume skips legacy subject:code only when it maps to exactly one topic (ambiguous legacy keys use unique id only). Flags: --subject --form --limit --dry-run --force --rpm. Includes request estimate, RPM cap, retry/backoff, sanitizeAiText(), progress/failure logs. Does not load .env itself (checks GEMINI_API_KEY only).
+- Part B DB (additive): lessons(topic_id, subject_id, form, content jsonb, status draft/approved/rejected, version, generated_at, reviewed_by, reviewed_at, review_note; unique topic_id+version); lesson_revisions(lesson_id FK, topic_id, version, content snapshot, edited_by, edited_at, note); ai_cache(key hash of normalised question+subject+form+kind, answer jsonb, created_at, expires_at, hit_count).
+- tools/import-lessons.js imports tools/generated.json (topic-id keyed) as DRAFT v1. Dry-run default; --apply prints DB host (never credentials) and requires interactive YES confirmation before writing. Idempotent; never overwrites existing rows; never touches approved/edited lessons; --force adds a NEW draft version only.
+- Serving order: approved DB lesson via GET /api/lesson?id=<topicId> (approved only, 404 otherwise; id validated; rate-limited; Cache-Control ~5 min) > hand-written public/data/lessons.js (id or legacy key) > live AI fallback. Students never receive draft/rejected lessons. Front end fetches lesson on demand.
+- AI answer cache (/api/ask,/api/explain): normalized question+subject+form key, only <=300 chars, no email/phone/personal data, not user-tied, not fresh/diagram, sanitized before store, ~30 day expiry, max 5000 rows oldest-first cleanup. Cache hit still counts against rate limit. CSRF/origin/rate limits unchanged.
+
 PHASE 1 SECURITY NOTES
 - Rotate exposed secrets by following ROTATE_SECRETS.md before redeploying.
 - A shared PostgreSQL rate limiter (rate_limits table) protects AI, quiz, community and account routes. Per-user limits are strict; per-IP limits are high backstops because schools share IPs.
