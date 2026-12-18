@@ -532,8 +532,9 @@
   function renderAuth() {
     var a = $("authArea");
     if (me) {
-      a.innerHTML = '<div class="dd"><button class="ddb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Your account"><span class="avatar">' + esc(initials(me.name)) + '</span><span class="who">Hi, ' + esc(me.name.split(" ")[0]) + '</span><span class="pts">· ' + levelHTML(me.points || 0) + ' · ' + (me.points || 0) + " pts</span> " + CH + '</button><div class="ddm right"><button type="button" id="myCommunity">Community</button><button type="button" id="mySaved">My saved work</button><button type="button" id="logout">Log out</button></div></div>';
+      a.innerHTML = '<div class="dd"><button class="ddb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Your account"><span class="avatar">' + esc(initials(me.name)) + '</span><span class="who">Hi, ' + esc(me.name.split(" ")[0]) + '</span><span class="pts">· ' + levelHTML(me.points || 0) + ' · ' + (me.points || 0) + " pts</span> " + CH + '</button><div class="ddm right">' + (me.teacher ? '<button type="button" id="teacherReview">Review lessons</button>' : "") + '<button type="button" id="myCommunity">Community</button><button type="button" id="mySaved">My saved work</button><button type="button" id="logout">Log out</button></div></div>';
       bindDD(a.querySelector(".ddb"));
+      if (me.teacher) $("teacherReview").onclick = function () { closeDD(); location.href = "/teacher.html"; };
       $("myCommunity").onclick = function () { closeDD(); go("community"); if (me) loadCommunity(); };
       $("mySaved").onclick = function () { closeDD(); openSaved(); };
       $("logout").onclick = function () { closeDD(); doLogout(); };

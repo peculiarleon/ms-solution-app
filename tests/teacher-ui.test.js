@@ -34,3 +34,9 @@ test("teacher UI has preview beside editor and all review controls", () => {
   assert.match(html, /Edit lesson/);
   assert.match(html, /Revision history/);
 });
+
+test("teacher account menu links to the review screen", () => {
+  const app = fs.readFileSync(require.resolve("../public/js/app.js"), "utf8");
+  assert.match(app, /me\.teacher[\s\S]*teacherReview/);
+  assert.match(app, /teacherReview[\s\S]*location\.href = "\/teacher\.html"/);
+});
