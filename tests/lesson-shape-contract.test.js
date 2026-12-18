@@ -99,6 +99,8 @@ test("storage validator accepts realistic Gemini variations but rejects unsafe/i
   const variants = [
     base,
     { ...base, points: ["P1.","P2.","P3.","P4."], mistakes: ["M1","M2","M3","M4"], practice: [...base.practice, {q:"Q4",a:"A4"}] },
+    { ...base, points: ["P1.","P2.","P3."], practice: base.practice },
+    { ...base, practice: [{q:"Only one practice question",a:"$x=2$"}] },
     { ...base, intro: "Longer introduction. ".repeat(20), points: base.points.map(p => p + " ".repeat(80)) },
     { ...base, ex: { q: "Which option is correct? A) 1 B) 2 C) 3 D) 4", steps: ["Check each option carefully."], a: "B) 2" } },
     { ...base, practice: [{q:"Which is correct? A) 1 B) 2 C) 3",a:"B) 2"},{q:"Index example",a:"Option 2"},{q:"Find $x$",a:"$x=2$"}] }
