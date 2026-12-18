@@ -234,3 +234,91 @@ test("ambiguous legacy key does NOT cause twin to be skipped (resume uses unique
   // alpha is done by its unique id -> skipped. beta must NOT be skipped because legacy key is ambiguous.
   assert.deepEqual(res.jobs.map(j=>j.id), ["bus:1:1.1:beta"]);
 });
+
+test("generator prompt requires doubled backslashes, closed math delimiters and no money dollars", () => {
+  assert.match(gen.SYS, /every backslash inside JSON must be written as two backslashes/);
+  assert.match(gen.SYS, /every opening delimiter must be closed in the same string/);
+  assert.match(gen.SYS, /never use a bare \$ for money/);
+});
+
+test("sanitizeLesson does not silently strip control characters from lesson text", () => {
+  const dirty = goodLesson({ intro: "Broken $\f$ escape." });
+  assert.match(gen.validateLesson(dirty), /intro: contains control character/);
+  const clean = gen.sanitizeLesson(dirty);
+  assert.ok(clean.intro.includes("\f"));
+  assert.match(gen.validateLesson(clean), /intro: contains control character/);
+});
+
+test("single-backslash LaTeX from Gemini survives parse, sanitize and storage exactly", async () => {
+  const root = tmpRoot();
+  writeTopics(root, { math: { name:"Mathematics", topics:[{id:"math:1:1.1", f:1, c:"1.1", t:"Sets"}] } });
+  writeLessons(root, {});
+  const commands = "\\frac \\beta \\theta \\times \\neq \\rightarrow \\nu \\sqrt \\pi \\alpha \\div \\sin";
+  const lesson = goodLesson({
+    intro: "Use $" + commands + "$ throughout.",
+    ex: { q:"Q?", steps:["$\\sqrt{16}=4$", "S2"], a:"A" }
+  });
+  const raw = JSON.stringify(lesson).replace(/\\\\/g, "\\");
+  const result = await gen.run({ rootDir:root, subject:"math", form:null, limit:10, dryRun:false, force:false, rpm:6000, maxAttempts:1 }, { generate: async () => raw });
+  assert.equal(result.written, 1);
+  assert.equal(result.failed, 0);
+  const out = JSON.parse(fs.readFileSync(path.join(root, "tools/generated.json"), "utf8"));
+  const stored = out["math:1:1.1"];
+  assert.equal(stored.intro, "Use $" + commands + "$ throughout.");
+  assert.equal(stored.ex.steps[0], "$\\sqrt{16}=4$");
+  assert.equal(gen.validateLesson(stored), "");
+  assert.ok(!/[\u0000-\u001f]/.test(stored.intro));
+});
+
+test("one targeted field repair fixes LaTeX before whole-lesson regeneration", async () => {
+  const root = tmpRoot();
+  writeTopics(root, { math: { name:"Mathematics", topics:[{id:"math:1:1.1", f:1, c:"1.1", t:"Sets"}] } });
+  writeLessons(root, {});
+  const bad = goodLesson({ ex: { q:"Q?", steps:["Broken $x^2", "S2"], a:"A" } });
+  const repaired = "Substitute $x = 4$, and keep $\\frac{3}{4}$.";
+  const calls = [];
+  const fakeGenerate = async (opts) => {
+    calls.push(opts);
+    if (calls.length === 1) return JSON.stringify(bad);
+    if (calls.length === 2) {
+      assert.equal(opts.temperature, 0);
+      assert.match(opts.user, /ex\.steps\[0\]/);
+      assert.match(opts.user, /unbalanced LaTeX delimiters/);
+      assert.ok(!opts.user.includes("Intro text."));
+      return JSON.stringify({ value: repaired });
+    }
+    throw new Error("whole lesson should not be regenerated after a successful repair");
+  };
+  const result = await gen.run({ rootDir:root, subject:"math", form:null, limit:10, dryRun:false, force:false, rpm:6000, maxAttempts:4 }, { generate:fakeGenerate });
+  assert.equal(result.written, 1);
+  assert.equal(result.failed, 0);
+  assert.equal(calls.length, 2);
+  const out = JSON.parse(fs.readFileSync(path.join(root, "tools/generated.json"), "utf8"));
+  assert.equal(out["math:1:1.1"].ex.steps[0], repaired);
+  const log = fs.readFileSync(path.join(root, "tools/generation-progress.log"), "utf8");
+  assert.match(log, /requests=2 repairs=1/);
+});
+
+test("targeted repair is capped per topic and failures store request counts with exact failing text", async () => {
+  const root = tmpRoot();
+  writeTopics(root, { math: { name:"Mathematics", topics:[{id:"math:1:1.1", f:1, c:"1.1", t:"Sets"}] } });
+  writeLessons(root, {});
+  const bad = goodLesson({ intro:"$x^2" });
+  const calls = [];
+  const fakeGenerate = async (opts) => {
+    calls.push(opts);
+    if (opts.temperature === 0) return JSON.stringify({ value:"$x^2" });
+    return JSON.stringify(bad);
+  };
+  const result = await gen.run({ rootDir:root, subject:"math", form:null, limit:10, dryRun:false, force:false, rpm:6000, maxAttempts:2 }, { generate:fakeGenerate });
+  assert.equal(result.failed, 1);
+  assert.equal(calls.length, 3);
+  assert.equal(calls.filter(c => c.temperature === 0).length, 1);
+  const failures = JSON.parse(fs.readFileSync(path.join(root, "tools/generation-failures.json"), "utf8"));
+  assert.equal(failures[0].requests, 3);
+  assert.equal(failures[0].repairs, 1);
+  assert.equal(failures[0].field, "intro");
+  assert.equal(failures[0].badText, "$x^2");
+  const log = fs.readFileSync(path.join(root, "tools/generation-progress.log"), "utf8");
+  assert.match(log, /requests=3 repairs=1/);
+});

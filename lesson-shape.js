@@ -1,7 +1,11 @@
 "use strict";
-const { sanitizeAiText } = require("./sanitize.js");
+const { sanitizeLessonText } = require("./sanitize.js");
 
-function balancedLatex(s) {
+function _isCurrencyDollar(str, i) {
+  return /^\$\s*\d+(?:[.,]\d+)*(?=\s|$|[,\.;:!\?\]'\"\)])/.test(str.slice(i));
+}
+
+function _latexBalance(s, skipCurrency) {
   const str = String(s || "");
   let display = 0, single = 0, lpar = 0, rpar = 0, lbr = 0, rbr = 0;
   for (let i = 0; i < str.length; i++) {
@@ -17,15 +21,30 @@ function balancedLatex(s) {
     }
     if (ch === "$") {
       if (str[i + 1] === "$") { display++; i++; continue; }
-      if (/^\$\s*\d+(?:[.,]\d+)*(?![\w$^_{}=\\/+*>-])/.test(str.slice(i))) continue;
+      if (skipCurrency && _isCurrencyDollar(str, i)) continue;
       single++;
     }
   }
-  return display % 2 === 0 && single % 2 === 0 && lpar === rpar && lbr === rbr;
+  return { ok: display % 2 === 0 && single % 2 === 0 && lpar === rpar && lbr === rbr, single, display, lpar, rpar, lbr, rbr };
+}
+
+function balancedLatex(s) {
+  return _latexBalance(s, true).ok;
 }
 
 function latexError(value, field) {
+  const cc = controlCharError(value, field);
+  if (cc) return cc;
   return balancedLatex(value) ? "" : field + ": unbalanced LaTeX delimiters";
+}
+
+function controlCharError(value, field) {
+  const s = String(value == null ? "" : value);
+  for (let i = 0; i < s.length; i++) {
+    const code = s.charCodeAt(i);
+    if (code < 32 || code === 127) return field + ": contains control character (possible broken escape)";
+  }
+  return "";
 }
 
 function _validateCommon(L) {
@@ -34,7 +53,9 @@ function _validateCommon(L) {
   for (const k of Object.keys(L)) if (!allowed.has(k)) return "lesson: unexpected field: " + k;
   if (typeof L.intro !== "string" || !L.intro.trim()) return "intro: missing";
   if (L.intro.length > 4000) return "intro: too long";
-  let err = latexError(L.intro, "intro");
+  let err = controlCharError(L.intro, "intro");
+  if (err) return err;
+  err = latexError(L.intro, "intro");
   if (err) return err;
   if (!Array.isArray(L.points)) return "points: must be an array";
   for (let i = 0; i < L.points.length; i++) {
@@ -117,12 +138,12 @@ function validateGeneratedLesson(L) {
 
 function sanitizeLesson(L, draft = true) {
   const out = {
-    intro: sanitizeAiText(L.intro).trim(),
-    points: L.points.map(p => sanitizeAiText(p).trim()),
-    ex: { q: sanitizeAiText(L.ex.q).trim(), steps: L.ex.steps.map(s => sanitizeAiText(s).trim()), a: sanitizeAiText(L.ex.a).trim() },
-    mistakes: L.mistakes.map(m => sanitizeAiText(m).trim()),
-    practice: L.practice.map(p => ({ q: sanitizeAiText(p.q).trim(), a: sanitizeAiText(p.a).trim() })),
-    kw: sanitizeAiText(L.kw).trim().toLowerCase()
+    intro: sanitizeLessonText(L.intro).trim(),
+    points: L.points.map(p => sanitizeLessonText(p).trim()),
+    ex: { q: sanitizeLessonText(L.ex.q).trim(), steps: L.ex.steps.map(s => sanitizeLessonText(s).trim()), a: sanitizeLessonText(L.ex.a).trim() },
+    mistakes: L.mistakes.map(m => sanitizeLessonText(m).trim()),
+    practice: L.practice.map(p => ({ q: sanitizeLessonText(p.q).trim(), a: sanitizeLessonText(p.a).trim() })),
+    kw: sanitizeLessonText(L.kw).trim().toLowerCase()
   };
   out.draft = !!draft;
   return out;

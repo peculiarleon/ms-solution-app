@@ -7,6 +7,7 @@ const crypto = require("crypto"), fs = require("fs"), path = require("path"), vm
 const auth = require("./auth.js"), SITE = require("./public/data/site.js"), { generate } = require("./gemini.js");
 const db = require("./db.js");
 const { limitPair } = require("./rate-limit.js");
+const { parseJsonSafe } = require("./json-safe.js");
 
 const Q = SITE.quiz, DAY = 864e5, TZ = 2 * 60 * 60 * 1000;
 const SUBJECTS = Q.subjects, FORMS = SITE.forms;
@@ -246,7 +247,9 @@ function cleanQuestion(q) {
 
 function parseQuestions(text) {
   let raw = String(text || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
-  const obj = JSON.parse(raw);
+  const parsed = parseJsonSafe(raw);
+  if (!parsed.ok) throw new Error("bad quiz JSON: " + parsed.error);
+  const obj = parsed.value;
   const list = Array.isArray(obj) ? obj : obj.questions;
   if (!Array.isArray(list)) throw new Error("bad quiz JSON");
   return list.map(cleanQuestion).filter(Boolean);
@@ -452,4 +455,4 @@ async function handle(req, res, me, url, b, method) {
   json(res, 405, { error: "Not allowed" }); return true;
 }
 
-module.exports = { handle, teacherWeek, qualifier, weekInfo, summary, schedule, getData };
+module.exports = { handle, teacherWeek, qualifier, weekInfo, summary, schedule, getData, parseQuestions };

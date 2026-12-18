@@ -19,13 +19,14 @@ const path = require("path");
 
 const root = path.join(__dirname, "..");
 const { sanitizeAiText } = require("../sanitize.js");
+const { parseJsonSafe } = require("../json-safe.js");
 // Load .env the same way gemini.js does (no values printed). Generator can run without exporting vars.
 try{require("fs").readFileSync(require("path").join(__dirname,"..",".env"),"utf8").split(/\r?\n/).forEach(l=>{
  const m=l.match(/^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*?)\s*$/i);if(!m||l.trim().startsWith("#"))return;
  const v=m[2].replace(/^(["'])(.*)\1$/,"$2");if(process.env[m[1]]===undefined)process.env[m[1]]=v})}catch{}
 const { validateGeneratedLesson, sanitizeLesson: _sanitizeLesson, balancedLatex } = require("../lesson-shape.js");
 
-const SYS = "You write thorough lessons for Favour Solutions, a tutor for Zambian secondary school students (ECZ O-Level syllabus, Forms 1-4). Reply with JSON only, in exactly this shape: {\"intro\":string,\"points\":[string,...5 to 8 items],\"ex\":{\"q\":string,\"steps\":[string,...],\"a\":string},\"mistakes\":[string,...3 to 5 items],\"practice\":[{\"q\":string,\"a\":string},{\"q\":string,\"a\":string},{\"q\":string,\"a\":string}],\"kw\":string}. 'intro' starts with a clear definition in plain words and says why the topic matters. 'points' are the key concepts, rules or formulas, each explained in a full sentence. 'ex' is one fully worked example showing every step (Zambian context where natural, e.g. kwacha, Lusaka). 'mistakes' are common errors students make and how to avoid them. 'practice' has three questions of increasing difficulty, each with a complete correct answer. 'kw' is 8-15 lowercase search keywords separated by spaces. Write any mathematics in LaTeX with $...$ (for example $\\frac{3}{4}$, $x^{2}$, $\\sqrt{16}$); do not use LaTeX for ordinary words. Use simple clear English suited to the stated Form and stay within what that Form's syllabus topic covers. Be accurate; if unsure of a fact, leave it out.";
+const SYS = "You write thorough lessons for Favour Solutions, a tutor for Zambian secondary school students (ECZ O-Level syllabus, Forms 1-4). Reply with JSON only, in exactly this shape: {\"intro\":string,\"points\":[string,...5 to 8 items],\"ex\":{\"q\":string,\"steps\":[string,...],\"a\":string},\"mistakes\":[string,...3 to 5 items],\"practice\":[{\"q\":string,\"a\":string},{\"q\":string,\"a\":string},{\"q\":string,\"a\":string}],\"kw\":string}. 'intro' starts with a clear definition in plain words and says why the topic matters. 'points' are the key concepts, rules or formulas, each explained in a full sentence. 'ex' is one fully worked example showing every step (Zambian context where natural, e.g. kwacha, Lusaka). 'mistakes' are common errors students make and how to avoid them. 'practice' has three questions of increasing difficulty, each with a complete correct answer. 'kw' is 8-15 lowercase search keywords separated by spaces. Write any mathematics in LaTeX with $...$ or $$...$$ (for example $\\\\frac{3}{4}$, $x^{2}$, $\\\\sqrt{16}$). IMPORTANT JSON/LaTeX rules: every backslash inside JSON must be written as two backslashes (\\\\frac not \\frac, \\\\times not \\times); put maths only inside $...$ or $$...$$; every opening delimiter must be closed in the same string; never use a bare $ for money (write K50 or 50 kwacha). Do not use LaTeX for ordinary words. Use simple clear English suited to the stated Form and stay within what that Form's syllabus topic covers. Be accurate; if unsure of a fact, leave it out.";
 
 const COMM_STRAND_BY_ID = {
   "comm:1:1.1:commerce":"Commerce",
@@ -223,10 +224,55 @@ function isRateLimitErr(e) {
   return (e && e.status === 429) || msg.includes("429") || msg.includes("rate") || msg.includes("quota") || msg.includes("resource_exhausted");
 }
 
+function maxRequestsPerTopic(opts) {
+  const attempts = opts.maxAttempts || 4;
+  const repairs = opts.maxRepairs == null ? 1 : Math.max(0, Number(opts.maxRepairs) || 0);
+  return attempts + repairs;
+}
+
 function saveGenerated(rootDir, generated) {
   saveJson(path.join(rootDir, "tools/generated.json"), generated);
   fs.writeFileSync(path.join(rootDir, "public/data/lessons.generated.js"),
     "/* DRAFT lessons made by tools/generate-lessons.js. Review before publishing. */\nwindow.MS_LESSONS=Object.assign(window.MS_LESSONS||{}," + JSON.stringify(generated) + ");\n");
+}
+
+function getByPath(obj, path) {
+  const parts = String(path || "").replace(/\[(\d+)\]/g, ".$1").split(".").filter(Boolean);
+  let cur = obj;
+  for (const p of parts) {
+    if (cur == null) return undefined;
+    cur = cur[p];
+  }
+  return cur;
+}
+function setByPath(obj, path, value) {
+  const parts = String(path || "").replace(/\[(\d+)\]/g, ".$1").split(".").filter(Boolean);
+  let cur = obj;
+  for (let i = 0; i < parts.length - 1; i++) {
+    const p = parts[i];
+    if (cur[p] == null || typeof cur[p] !== "object") return false;
+    cur = cur[p];
+  }
+  const last = parts[parts.length - 1];
+  if (cur == null || !(last in cur)) return false;
+  cur[last] = value;
+  return true;
+}
+
+async function repairLessonField(job, lesson, field, reason, opts, deps) {
+  const value = getByPath(lesson, field);
+  if (typeof value !== "string") return { ok:false, error:"field not repairable as string" };
+  const limiterState = deps.limiterState;
+  await withRateLimit(limiterState, opts.rpm || 20);
+  const repairSystem = "You repair one lesson field for a Zambian ECZ lesson. Return JSON only: {\"value\": string}. Preserve meaning and difficulty. Use LaTeX only inside $...$ or $$...$$. Every backslash inside JSON must be doubled (\\\\frac, \\\\times). Every opening math delimiter must be closed. Never use a bare $ for money (write K50 or 50 kwacha). Return only the corrected field value.";
+  const repairUser = `Subject: ${job.subjectName}. Form ${job.form}. Topic ${job.code}: ${job.title}.\nField: ${field}\nValidation error: ${reason}\nOriginal value:\n${JSON.stringify(value)}\n\nReturn corrected JSON only.`;
+  const txt = await deps.generate({ system: repairSystem, user: repairUser, json: true, maxOutputTokens: 1200, temperature: 0 });
+  const cleaned = String(txt || "").replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+  const parsed = parseJsonSafe(cleaned);
+  if (!parsed.ok || !parsed.value || typeof parsed.value !== "object" || Array.isArray(parsed.value) || typeof parsed.value.value !== "string") {
+    return { ok:false, error:"repair response invalid JSON/shape" };
+  }
+  return { ok:true, value: parsed.value.value, repairedParse: parsed.repaired };
 }
 
 async function generateOne(job, opts, deps) {
@@ -234,30 +280,56 @@ async function generateOne(job, opts, deps) {
   const limiterState = deps.limiterState;
   let attempt = 0;
   const maxAttempts = opts.maxAttempts || 4;
+  const maxRepairs = opts.maxRepairs == null ? 1 : Math.max(0, Number(opts.maxRepairs) || 0);
+  let requests = 0;
+  let repairs = 0;
+  let lastError = "unknown failure";
+  let lastField = "";
+  let lastBadText = "";
   while (attempt < maxAttempts) {
     attempt++;
     try {
       await withRateLimit(limiterState, opts.rpm || 20);
+      requests++;
       const txt = await gen({ system: SYS, user: promptFor(job), json: true, maxOutputTokens: 8192, temperature: 0.5 });
       const cleaned = String(txt || "").replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
-      let parsed;
-      try { parsed = JSON.parse(cleaned); } catch (e) { throw new Error("invalid JSON: " + e.message); }
-      const norm = normalizeGeneratedLesson(parsed);
+      const parsed = parseJsonSafe(cleaned);
+      if (!parsed.ok) throw new Error("invalid JSON: " + parsed.error);
+      const norm = normalizeGeneratedLesson(parsed.value);
       if (!norm.ok) throw new Error("bad shape: " + norm.error);
-      const err = validateLesson(norm.lesson);
-      if (err) throw new Error("bad shape: " + err);
-      const lesson = sanitizeLesson(norm.lesson);
+      let lessonCandidate = norm.lesson;
+      let err = validateLesson(lessonCandidate);
+      while (err && /unbalanced LaTeX delimiters|contains control character/.test(err) && repairs < maxRepairs) {
+        const field = err.split(": ")[0];
+        const bad = getByPath(lessonCandidate, field);
+        lastError = err; lastField = field; lastBadText = typeof bad === "string" ? bad : "";
+        const rep = await repairLessonField(job, lessonCandidate, field, err, opts, { generate: gen, limiterState });
+        requests++; repairs++;
+        if (!rep.ok) { err = err + " (repair failed: " + rep.error + ")"; break; }
+        const copy = JSON.parse(JSON.stringify(lessonCandidate));
+        if (!setByPath(copy, field, rep.value)) { err = err + " (repair failed: field path missing)"; break; }
+        lessonCandidate = copy;
+        err = validateLesson(lessonCandidate);
+      }
+      if (err) {
+        const field = err.split(": ")[0];
+        const bad = getByPath(lessonCandidate, field);
+        lastField = field; lastBadText = typeof bad === "string" ? bad : lastBadText;
+        throw new Error("bad shape: " + err);
+      }
+      const lesson = sanitizeLesson(lessonCandidate);
       const err2 = validateLesson(lesson);
       if (err2) throw new Error("bad shape after sanitize: " + err2);
-      return { ok: true, lesson, attempts: attempt, normalized: { stripped: norm.stripped, trimmed: norm.trimmed } };
+      return { ok: true, lesson, attempts: attempt, requests, repairs, normalized: { stripped: norm.stripped, trimmed: norm.trimmed } };
     } catch (e) {
+      lastError = String((e && e.message) || e);
       const retryable = attempt < maxAttempts;
       const waitMs = isRateLimitErr(e) ? Math.min(30000, 3000 * attempt) : (1000 * Math.pow(2, attempt - 1));
-      if (!retryable) return { ok: false, error: String((e && e.message) || e), attempts: attempt };
+      if (!retryable) return { ok: false, error: lastError, attempts: attempt, requests, repairs, field: lastField, badText: lastBadText };
       await sleep(waitMs);
     }
   }
-  return { ok: false, error: "unknown failure", attempts: maxAttempts };
+  return { ok: false, error: lastError, attempts: maxAttempts, requests, repairs, field: lastField, badText: lastBadText };
 }
 
 async function run(opts, deps) {
@@ -275,11 +347,11 @@ async function run(opts, deps) {
     totalEligiblePending: jobs.length,
     skippedBySubject: skipped,
     unknownCommStrand: unknownComm,
-    requestsPerTopicMax: opts.maxAttempts || 4,
-    estimatedRequestsMax: selected.length * (opts.maxAttempts || 4),
+    requestsPerTopicMax: maxRequestsPerTopic(opts),
+    estimatedRequestsMax: selected.length * maxRequestsPerTopic(opts),
     estimatedRequestsLikely: selected.length,
     rpm: opts.rpm || 20,
-    note: "Estimate counts 1 request per topic (likely) up to max attempts on retries/bad JSON. No requests made in --dry-run."
+    note: "Estimate counts 1 request per topic (likely), up to max attempts plus one targeted field repair. No requests made in --dry-run."
   };
 
   if (opts.dryRun) {
@@ -308,15 +380,15 @@ async function run(opts, deps) {
       ok++;
       const normalized = res.normalized || { stripped:[], trimmed:{} };
       const tolerated = normalized.stripped.length + Object.keys(normalized.trimmed).reduce((sum, k) => sum + (Number(normalized.trimmed[k]) || 0), 0);
-      appendLog(progressPath, `[${new Date().toISOString()}] OK ${job.id} attempts=${res.attempts} tolerated=${tolerated}`);
+      appendLog(progressPath, `[${new Date().toISOString()}] OK ${job.id} attempts=${res.attempts} requests=${res.requests||res.attempts} repairs=${res.repairs||0} tolerated=${tolerated}`);
       console.log(`OK ${ok}/${selected.length} ${job.subjectName} F${job.form} ${job.code} ${job.title} [${job.id}]${tolerated ? " (tolerated " + tolerated + " extra item" + (tolerated === 1 ? "" : "s") + ")" : ""}`);
     } else {
       fail++;
-      const rec = { id: job.id, subject: job.subjectId, form: job.form, code: job.code, title: job.title, error: res.error, reason: res.error, at: new Date().toISOString() };
+      const rec = { id: job.id, subject: job.subjectId, form: job.form, code: job.code, title: job.title, error: res.error, reason: res.error, at: new Date().toISOString(), attempts: res.attempts, requests: res.requests || res.attempts || 0, repairs: res.repairs || 0, field: res.field || "", badText: res.badText || "" };
       failures.push(rec);
       rejected.push(rec);
       saveJson(failuresPath, failures);
-      appendLog(progressPath, `[${new Date().toISOString()}] FAIL ${job.id} attempts=${res.attempts} error=${res.error}`);
+      appendLog(progressPath, `[${new Date().toISOString()}] FAIL ${job.id} attempts=${res.attempts} requests=${res.requests||res.attempts} repairs=${res.repairs||0} error=${res.error}`);
       console.log(`FAIL ${job.id}: ${res.error}`);
     }
   }
@@ -352,7 +424,7 @@ async function main() {
     console.log(JSON.stringify(unknownComm, null, 2));
   }
   console.log(`Eligible pending topics: ${jobs.length}. Selected: ${selected.length}.`);
-  console.log(`Estimated requests: likely ${selected.length}, max ${selected.length * 4} (retries/bad JSON). RPM cap: ${opts.rpm || 20}.`);
+  console.log(`Estimated requests: likely ${selected.length}, max ${selected.length * maxRequestsPerTopic(opts)} (retries/bad JSON plus one field repair). RPM cap: ${opts.rpm || 20}.`);
 
   if (opts.dryRun) {
     console.log("Dry run - no Gemini requests made.");

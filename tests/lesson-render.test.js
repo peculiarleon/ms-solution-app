@@ -17,6 +17,7 @@ function loadRenderHelpers() {
   const badge = pick("  function lessonBadge(ls) {", "\n  function lessonSourceLabel(");
   const label = pick("  function lessonSourceLabel(src, ls) {", "\n  function renderLessonHTML(");
   const render = pick("  function renderLessonHTML(x, ls, source) {", "\n  function wireLesson(");
+  const math = pick("  function math(el, ignoredClasses) {", "\n  function wantsDiagram(");
   const code = `
     var SAVEBAR = "";
     ${esc}
@@ -24,11 +25,12 @@ function loadRenderHelpers() {
     ${badge}
     ${label}
     ${render}
-    module.exports = { lessonBadge, lessonSourceLabel, renderLessonHTML };
+    ${math}
+    module.exports = { lessonBadge, lessonSourceLabel, renderLessonHTML, math };
   `;
-  const sandbox = { module: { exports: {} }, exports: {}, console, String, Array, Object, Math, JSON };
+  const sandbox = { module: { exports: {} }, exports: {}, window: {}, console, String, Array, Object, Math, JSON };
   vm.runInNewContext(code, sandbox, { filename: "lesson-render.vm.js" });
-  return sandbox.module.exports;
+  return Object.assign(sandbox.module.exports, { sandbox });
 }
 
 function loadLessons() {
@@ -76,4 +78,25 @@ test("real render path shows a hand-written lesson as full with no draft notice"
 test("search result badge uses the shared lessonBadge helper", () => {
   const src = fs.readFileSync(require.resolve("../public/js/app.js"), "utf8");
   assert.match(src, /lessonBadge\(ls\) \+ "<\/span>"/);
+});
+
+test("LaTeX commands reach the real render path unchanged and are handed to KaTeX with dollar delimiters", () => {
+  const commands = "\\frac \\beta \\theta \\times \\neq \\rightarrow \\nu \\sqrt \\pi \\alpha \\div \\sin";
+  const l = lesson({ intro: "Use $" + commands + "$." });
+  const html = R.renderLessonHTML(topic, l, "local");
+  for (const command of commands.split(" ")) assert.ok(html.includes(command), command);
+  assert.ok(html.includes("$\\frac"));
+
+  const calls = [];
+  const fakeRender = (el, opts) => calls.push({ el, opts });
+  R.sandbox.window.renderMathInElement = fakeRender;
+  R.sandbox.renderMathInElement = fakeRender;
+  const el = { textContent: "Use $\\frac$." };
+  R.math(el);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].el, el);
+  const delimiter = calls[0].opts.delimiters.find(d => d.left === "$");
+  assert.equal(delimiter.left, "$");
+  assert.equal(delimiter.right, "$");
+  assert.equal(delimiter.display, false);
 });

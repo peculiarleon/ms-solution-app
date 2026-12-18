@@ -129,3 +129,21 @@ test("LaTeX validation allows escaped and currency dollars, and names the bad fi
   assert.match(validateLesson({ ...base, ex: { ...base.ex, steps: ["$x^2"] } }), /ex\.steps\[0\]: unbalanced LaTeX/);
   assert.match(validateLesson({ ...base, practice: [{q:"$x^2",a:"A1"}, ...base.practice.slice(1)] }), /practice\[0\]\.q: unbalanced LaTeX/);
 });
+
+test("LaTeX validation accepts number-leading math and currency punctuation but rejects broken escapes", () => {
+  const { validateLesson } = require("../lesson-shape.js");
+  const base = {
+    intro: "Intro text.",
+    points: ["P1.","P2.","P3.","P4.","P5."],
+    ex: { q: "Q?", steps: ["S1","S2"], a: "A" },
+    mistakes: ["M1","M2","M3"],
+    practice: [{q:"Q1",a:"A1"},{q:"Q2",a:"A2"},{q:"Q3",a:"A3"}],
+    kw: "one two three four five six seven eight"
+  };
+  const capturedStep = "Calculate $3(4) + 5 = 12 + 5 = 17$, so $f(4) = 17$.";
+  const capturedPractice = "Expand and simplify the expression: $3(2x + 5) - 2(x - 4)$";
+  assert.equal(validateLesson({ ...base, ex: { ...base.ex, steps: [capturedStep, "S2"] } }), "");
+  assert.equal(validateLesson({ ...base, practice: [{ q: capturedPractice, a: "A1" }, ...base.practice.slice(1)] }), "");
+  assert.equal(validateLesson({ ...base, intro: "A price of $5). Another costs $5, and $x=2$." }), "");
+  assert.match(validateLesson({ ...base, intro: "Broken $\f$ escape." }), /intro: contains control character/);
+});

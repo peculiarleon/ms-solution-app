@@ -13,7 +13,15 @@ node tools/generate-lessons.js --subject bio --limit 3 --dry-run
 node tools/generate-lessons.js --subject bio --limit 3 --rpm 3
 ```
 
-Each real run prints `Summary` with `generated`, `rejected` (id and exact reason), and `skipped`. Drafts are in `tools/generated.json` and `public/data/lessons.generated.js`. Rejection details are in `tools/generation-failures.json`.
+For a 10-topic math sample:
+
+```bash
+node tools/generate-lessons.js --subject math --limit 10 --rpm 3
+```
+
+Expect 10 base requests; with one capped field repair per topic, up to 20 requests if every topic needs it. Up to 4 whole-lesson attempts per topic remain for API/JSON errors, so the hard maximum is 50 requests.
+
+Each real run prints `Summary` with `generated`, `rejected` (id and exact reason), and `skipped`. Drafts are in `tools/generated.json` and `public/data/lessons.generated.js`. Rejection details are in `tools/generation-failures.json`; progress lines include `requests=` and `repairs=`.
 
 Read and review the drafts without printing secrets:
 
@@ -82,7 +90,7 @@ node -e "let f=[];try{f=require('./tools/generation-failures.json')}catch{};for(
 node tools/generate-lessons.js --subject math --rpm 3
 ```
 
-Replace `math` with the failed topic's subject. A reason such as `ex.steps[2]: unbalanced LaTeX delimiters` means the AI response had malformed maths; it was not stored.
+Replace `math` with the failed topic's subject. A reason such as `ex.steps[2]: unbalanced LaTeX delimiters` means that field still failed after one targeted field repair; the lesson was not stored. Check `requests`, `repairs`, `field` and `badText` in `tools/generation-failures.json`.
 
 ## 7. Import into production
 
@@ -125,7 +133,7 @@ Check the printed `Database host` before typing `YES`. Use `--older-than 30 --ap
 - `GEMINI_API_KEY is missing`: the key is not loaded; ask an administrator to fix `.env` or the Vercel environment variable. Never print the key.
 - Quota/rate errors in `Summary`: generation shares the live key; stop, wait, and rerun later with a lower `--rpm`.
 - `skipped` counts: hidden/suspect topics are intentionally excluded; Physics and Commerce stay blocked by configuration.
-- `rejected` with a validation reason: the AI response was not stored; rerun that subject to retry.
+- `rejected` with a validation reason: one targeted field repair was attempted, but the lesson was still not stored; check `badText` in the failures file, then rerun that subject to retry.
 - `Database host` looks wrong: stop before typing `YES`; re-enter the correct TEST or PRODUCTION URL.
 - `409` in teacher review: the lesson changed in another tab or session; refresh and repeat.
 - Import says nothing to do: the topic already exists; use the teacher screen to review or revert it, not `--force`.

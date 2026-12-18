@@ -85,10 +85,11 @@ function sanitizeSvg(raw) {
   return s;
 }
 
-function sanitizeAiText(raw) {
-  // Allow plain text; strip control chars and obvious script-y tags if any leak into text.
+function sanitizeAiText(raw, opts) {
+  // Allow plain text; strip obvious script-y tags if any leak into text.
+  const o = opts || {};
   let s = String(raw == null ? "" : raw);
-  s = s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
+  if (o.stripControlChars !== false) s = s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "");
   s = s.replace(/<script[\s\S]*?<\/script>/gi, "");
   s = s.replace(/<\/?iframe[\s\S]*?>/gi, "");
   s = s.replace(/<\/?object[\s\S]*?>/gi, "");
@@ -97,4 +98,8 @@ function sanitizeAiText(raw) {
   return s;
 }
 
-module.exports = { esc, sanitizeSvg, sanitizeAiText };
+function sanitizeLessonText(raw) {
+  return sanitizeAiText(raw, { stripControlChars: false });
+}
+
+module.exports = { esc, sanitizeSvg, sanitizeAiText, sanitizeLessonText };
