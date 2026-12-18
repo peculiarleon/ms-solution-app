@@ -295,3 +295,20 @@ test("GET teacher routes use the shared rate limiter", async () => {
     assert.equal(res.status, 429, url);
   }
 });
+
+test("server returns 401/403 before CSRF on teacher state-changing routes", async () => {
+  for (const k of Object.keys(require.cache)) { if (k.includes('/server.js')||k.includes('/teacher.js')||k.includes('/db.js')||k.includes('/auth.js')||k.includes('/rate-limit.js')||k.includes('/gemini.js')) delete require.cache[k]; }
+  const db = { configured:true, async one(){return null;}, async query(){return {rows:[],rowCount:0};}, async transaction(fn){return fn(this);} };
+  require.cache[require.resolve('../db.js')] = {id:require.resolve('../db.js'),filename:require.resolve('../db.js'),loaded:true,exports:db};
+  const mkAuth = (user) => ({ who: async()=>user, isTeacher:(u)=>!!(u&&u.teacher) });
+  require.cache[require.resolve('../gemini.js')] = {id:require.resolve('../gemini.js'),filename:require.resolve('../gemini.js'),loaded:true,exports:{generateContent:async()=>({text:''}),MODEL:'m',LIGHT:'l',DEEP:'d',IMAGE:'i',IMAGE_FALLBACK:'i2',info:()=>({})}};
+  require.cache[require.resolve('../rate-limit.js')] = {id:require.resolve('../rate-limit.js'),filename:require.resolve('../rate-limit.js'),loaded:true,exports:{async limitPair(){return {limited:false};}, async consume(){return {limited:false};}}};
+  const req = () => ({ method:'POST', url:'/api/teacher/lesson/save', headers:{host:'localhost:3000','content-type':'application/json'}, socket:{remoteAddress:'127.0.0.1'}, [Symbol.asyncIterator]: async function*(){ yield Buffer.from('{}'); } });
+  require.cache[require.resolve('../auth.js')] = {id:require.resolve('../auth.js'),filename:require.resolve('../auth.js'),loaded:true,exports:mkAuth(null)};
+  let server = require('../server.js');
+  let res = makeRes(); await server(req(),res); assert.equal(res.status,401);
+  for (const k of Object.keys(require.cache)) { if (k.includes('/server.js')||k.includes('/auth.js')) delete require.cache[k]; }
+  require.cache[require.resolve('../auth.js')] = {id:require.resolve('../auth.js'),filename:require.resolve('../auth.js'),loaded:true,exports:mkAuth({id:'s1',teacher:false})};
+  server = require('../server.js');
+  res = makeRes(); await server(req(),res); assert.equal(res.status,403);
+});
