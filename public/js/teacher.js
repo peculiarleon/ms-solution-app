@@ -227,12 +227,12 @@
     const subject = $("tSubject").value;
     const form = $("tForm").value;
     if (!subject || !form) { setErr("Choose one subject and one form before approve-all."); return; }
-    // count drafts in current loaded list matching filter
-    const draftCount = state.items.filter(function(it){ return it.status === "draft" && !it.excluded; }).length;
-    const msg = "Approve all VALID drafts for " + subject + " Form " + form + "?\n\nDrafts in current view: " + draftCount + ".\nOnly drafts that pass validation will be approved. Each approval is recorded (reviewed_by/reviewed_at) and can be reverted per lesson.\n\nType OK to continue.";
-    if (!window.confirm(msg)) return;
     setErr(""); setSaveErr(""); setSaveOk("");
     try {
+      const listData = await api("/api/teacher/topics?subject=" + encodeURIComponent(subject) + "&form=" + encodeURIComponent(form) + "&status=draft");
+      const draftCount = (listData.items || []).filter(function(it){ return !it.excluded; }).length;
+      const msg = "Approve all VALID drafts for " + subject + " Form " + form + "?\n\nDrafts in this subject+form: " + draftCount + ".\nOnly drafts that pass validation will be approved. Each approval is recorded (reviewed_by/reviewed_at) and can be reverted per lesson.\n\nType OK to continue.";
+      if (!window.confirm(msg)) return;
       const data = await api("/api/teacher/lessons/approve-all", { method:"POST", body: { subject, form: Number(form), note: "bulk approve" } });
       setSaveOk("Approve-all done. Approved: " + (data.approved||[]).length + ", skipped invalid: " + (data.skippedInvalid||[]).length + ", skipped not-draft: " + (data.skippedNotDraft||[]).length + ", missing: " + (data.missing||[]).length + ".");
       await loadDashboard();
