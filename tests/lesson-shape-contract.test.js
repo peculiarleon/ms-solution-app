@@ -142,12 +142,25 @@ test("LaTeX validation accepts number-leading math and currency punctuation but 
   };
   const capturedStep = "Calculate $3(4) + 5 = 12 + 5 = 17$, so $f(4) = 17$.";
   const capturedPractice = "Expand and simplify the expression: $3(2x + 5) - 2(x - 4)$";
-  const realMath31 = "Divide the coefficients: $25 \\div 5 = 5$."; // real generation false positive
-  const realBio121 = "Calculate: $10 \\times 40 = 400$."; // real generation false positive
+  // real generation false positives (tools/generation-failures.json badText)
+  const realMath31Step1 = "Divide the coefficients: $25 \\div 5 = 5$.";
+  const realBio121 = "Calculate: $10 \\times 40 = 400$.";
+  const realMath31Step4 = "Calculate the final numerical value if required: $3 \\times 3 \\times 3 \\times 3 \\times 3 = 243$.";
+  const realMath36 = "Two similar rectangular vegetable plots in Lusaka have a linear scale factor of $2$. If the smaller plot has an area of $15 \\text{ m}^{2}$, find the area of the larger plot.";
+  const realMath37 = "Find the mean, mode, and range of the following test scores obtained by 10 pupils in a school in Ndola: $45, 60, 50, 45, 70, 80, 60, 45, 55, 90$.";
+  const realMath38 = "A scale drawing reduces or enlarges actual lengths by a specific ratio, such as $1 \\text{ cm} : 50 \\text{ m}$, to fit them onto paper.";
+  const realMath39 = "Substitute the given values $y = 36$ and $x = 3$ into the equation to find $k$: $36 = k(3)^{2}$.";
+  const realMath310 = "Calculate $3 \\begin{pmatrix} 1 & 2 \\\\ 0 & -3 \\end{pmatrix} - \\begin{pmatrix} 2 & -1 \\\\ 4 & 5 \\end{pmatrix}$.";
   assert.equal(validateLesson({ ...base, ex: { ...base.ex, steps: [capturedStep, "S2"] } }), "");
   assert.equal(validateLesson({ ...base, practice: [{ q: capturedPractice, a: "A1" }, ...base.practice.slice(1)] }), "");
-  assert.equal(validateLesson({ ...base, ex: { ...base.ex, steps: ["S1", realMath31] } }), "");
+  assert.equal(validateLesson({ ...base, ex: { ...base.ex, steps: ["S1", realMath31Step1] } }), "");
   assert.equal(validateLesson({ ...base, ex: { ...base.ex, steps: ["S1", "S2", "S3", realBio121] } }), "");
+  assert.equal(validateLesson({ ...base, ex: { ...base.ex, steps: ["S1", "S2", "S3", "S4", realMath31Step4] } }), "");
+  assert.equal(validateLesson({ ...base, practice: [{ q: "Q1", a: "A1" }, { q: realMath36, a: "A2" }, { q: "Q3", a: "A3" }] }), "");
+  assert.equal(validateLesson({ ...base, ex: { ...base.ex, q: realMath37 } }), "");
+  assert.equal(validateLesson({ ...base, points: ["P1.", "P2.", realMath38, "P4.", "P5."] }), "");
+  assert.equal(validateLesson({ ...base, ex: { ...base.ex, steps: ["S1", realMath39] } }), "");
+  assert.equal(validateLesson({ ...base, practice: [{ q: "Q1", a: "A1" }, { q: realMath310, a: "A2" }, { q: "Q3", a: "A3" }] }), "");
   assert.equal(validateLesson({ ...base, intro: "A price of $5). Another costs $5, and $x=2$." }), "");
   assert.match(validateLesson({ ...base, intro: "Broken $\f$ escape." }), /intro: contains control character/);
 });

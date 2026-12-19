@@ -17,7 +17,11 @@ function _isMathDollarNumber(str, i) {
     if (c === "$") {
       if (rest[j + 1] === "$") { j++; continue; } // skip $$, keep looking
       const inner = rest.slice(0, j);
-      return /\\[A-Za-z]|[=^_{}]/.test(inner);
+      // Math commands/operators/braces, or a numeric/data list (commas/spaces between values)
+      // but NOT a single plain currency-like number (which would be ambiguous).
+      if (/\\[A-Za-z]|[=^_{}]/.test(inner)) return true;
+      if (/^[\d\s,.;:+\-*\/()%]+$/.test(inner) && /\d[\s,;]+\d/.test(inner)) return true;
+      return false;
     }
   }
   return false;
