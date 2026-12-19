@@ -7,7 +7,7 @@ const path = require("path");
 const vm = require("vm");
 
 const NOINDEX = { "X-Robots-Tag": "noindex" };
-const MAX_PDF = 4 * 1024 * 1024;
+const MAX_PDF = 3 * 1024 * 1024;
 const MAX_BODY = MAX_PDF + 128 * 1024;
 const TOPIC_RE = /^[a-z0-9]+:\d+:[0-9]+(?:\.[0-9]+)*(?::[a-z0-9-]+)?$/i;
 const LEGACY_RE = /^[a-z0-9]+:[0-9]+(?:\.[0-9]+)*$/i;
@@ -264,7 +264,7 @@ async function fileTeacher(req, res, me, url) {
   let raw;
   try { raw = await readRaw(req, MAX_BODY); } catch (e) { return fail(res, e, "Bad request"); }
   if (!raw.length) return json(res, 400, { error: "Empty file" });
-  if (raw.length > MAX_PDF) return json(res, 413, { error: "PDF must be 4 MB or less" });
+  if (raw.length > MAX_PDF) return json(res, 413, { error: "File too large (maximum 3 MB)" });
   if (raw.subarray(0, 5).toString("latin1") !== "%PDF-") return json(res, 400, { error: "File is not a PDF" });
   const r = await db.query("UPDATE past_papers SET file_kind='pdf', file_data=$2, file_size=$3, file_url='' WHERE id=$1 RETURNING id, file_size", [id, Buffer.from(raw), raw.length]);
   if (!r.rows.length) return json(res, 404, { error: "Past paper not found" });
