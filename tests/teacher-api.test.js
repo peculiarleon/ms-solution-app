@@ -245,34 +245,73 @@ test("CSRF required for teacher POST endpoints (server)", async () => {
   assert.equal(res.status, 403);
 });
 
-test('teacher signup code route is reachable without teacher auth but requires CSRF and rate limits', async () => {
-  const { code } = await runRequest({
-    method: 'POST',
-    url: '/api/teacher/signup/code',
-    headers: { 'content-type': 'application/json', cookie: 'fs_csrf=t', 'x-csrf-token': 't' },
-    remoteAddress: '10.9.0.1',
-    body: JSON.stringify({ email: 'newteacher@example.com' })
-  });
-  assert.notEqual(code, 401);
-  assert.equal(code, 200);
+function loadSignupServer() {
+  for (const k of Object.keys(require.cache)) {
+    if (k.includes('/server.js')||k.includes('/teacher.js')||k.includes('/db.js')||k.includes('/auth.js')||k.includes('/rate-limit.js')||k.includes('/roles-core.js')||k.includes('/roles.js')||k.includes('/gemini.js')||k.includes('/mail.js')) delete require.cache[k];
+  }
+  const db = {
+    configured: true,
+    async query(sql, params=[]) {
+      const s=String(sql);
+      if (s.includes('FROM rate_limits')) return { rows: [], rowCount: 0 }; // in-memory limiter will be used by helper; but we use real rate-limit module with db-backed? simplify by mocking rate-limit
+      if (s.includes('FROM users WHERE email=$1')) return { rows: [], rowCount: 0 };
+      if (s.startsWith('INSERT INTO role_email_codes')) return { rows: [], rowCount: 1 };
+      if (s.startsWith('DELETE FROM role_email_codes')) return { rows: [], rowCount: 1 };
+      if (s.includes('FROM role_email_codes')) return { rows: [], rowCount: 0 };
+      return { rows: [], rowCount: 0 };
+    },
+    async one(sql, params=[]) { const r = await this.query(sql, params); return r.rows[0] || null; },
+    async transaction(fn){ return fn(this); },
+    async ready(){}
+  };
+  const calls = { sent: [] };
+  require.cache[require.resolve('../db.js')] = {id:require.resolve('../db.js'),filename:require.resolve('../db.js'),loaded:true,exports:db};
+  require.cache[require.resolve('../auth.js')] = {id:require.resolve('../auth.js'),filename:require.resolve('../auth.js'),loaded:true,exports:{who:async()=>null,isTeacher:()=>false,isAdmin:()=>false,handle:async()=>false}};
+  require.cache[require.resolve('../mail.js')] = {id:require.resolve('../mail.js'),filename:require.resolve('../mail.js'),loaded:true,exports:{status:()=>({ok:true}),send:async(m)=>{calls.sent.push(m); return true;}}};
+  require.cache[require.resolve('../gemini.js')] = {id:require.resolve('../gemini.js'),filename:require.resolve('../gemini.js'),loaded:true,exports:{generateContent:async()=>({text:''}),MODEL:'m',LIGHT:'l',DEEP:'d',IMAGE:'i',IMAGE_FALLBACK:'i2',info:()=>({})}};
+  // use real rate-limit with injected db by not mocking; but rate-limit imports db - easier mock with stateful limiter
+  const hits = new Map();
+  require.cache[require.resolve('../rate-limit.js')] = {id:require.resolve('../rate-limit.js'),filename:require.resolve('../rate-limit.js'),loaded:true,exports:{async limitPair(req, userKey, action, userLimit, userWindowMs, ipLimit, ipWindowMs){
+    const ip=(req.headers['x-forwarded-for']||req.socket?.remoteAddress||'').split(',')[0].trim()||'unknown';
+    const k=`${action}|${userKey}|${ip}|${userLimit}|${ipLimit}`;
+    const n=(hits.get(k)||0)+1; hits.set(k,n);
+    return { limited: n > userLimit, retryAfterSec: 60 };
+  }}};
+  const server = require('../server.js');
+  return { server, calls, hits };
+}
+async function runReq(server, {method, url, body, headers={}, remoteAddress='127.0.0.1'}) {
+  const raw = body == null ? '' : (typeof body === 'string' ? body : JSON.stringify(body));
+  const req = { method, url, headers: Object.assign({host:'localhost:3000','content-type':'application/json'}, headers), socket:{remoteAddress}, [Symbol.asyncIterator]: async function*(){ if(raw) yield Buffer.from(raw); } };
+  const res = makeRes();
+  await server(req, res);
+  let j=null; try{ j=JSON.parse(res.body||'null'); }catch{}
+  return { code: res.status, body: j, headers: res.headers, raw: res.body };
+}
 
-  const bad = await runRequest({
-    method: 'POST',
-    url: '/api/teacher/signup/code',
-    headers: { 'content-type': 'application/json', cookie: 'fs_csrf=t', 'x-csrf-token': 'WRONG' },
-    remoteAddress: '10.9.0.2',
-    body: JSON.stringify({ email: 'newteacher2@example.com' })
+test('teacher signup code route is reachable without teacher auth but requires CSRF and rate limits', async () => {
+  const { server } = loadSignupServer();
+  const ok = await runReq(server, {
+    method: 'POST', url: '/api/teacher/signup/code',
+    headers: { 'content-type': 'application/json', cookie: 'fs_csrf=t', 'x-csrf-token': 't', origin:'http://localhost:3000' },
+    remoteAddress: '10.9.0.1', body: { email: 'newteacher@example.com' }
+  });
+  assert.notEqual(ok.code, 401);
+  assert.equal(ok.code, 200);
+
+  const bad = await runReq(server, {
+    method: 'POST', url: '/api/teacher/signup/code',
+    headers: { 'content-type': 'application/json', cookie: 'fs_csrf=t', 'x-csrf-token': 'WRONG', origin:'http://localhost:3000' },
+    remoteAddress: '10.9.0.2', body: { email: 'newteacher2@example.com' }
   });
   assert.equal(bad.code, 403);
 
   let limited = 0;
   for (let i = 0; i < 8; i++) {
-    const r = await runRequest({
-      method: 'POST',
-      url: '/api/teacher/signup/code',
-      headers: { 'content-type': 'application/json', cookie: 'fs_csrf=t', 'x-csrf-token': 't' },
-      remoteAddress: '10.9.0.3',
-      body: JSON.stringify({ email: 'ratelimit@example.com' })
+    const r = await runReq(server, {
+      method: 'POST', url: '/api/teacher/signup/code',
+      headers: { 'content-type': 'application/json', cookie: 'fs_csrf=t', 'x-csrf-token': 't', origin:'http://localhost:3000' },
+      remoteAddress: '10.9.0.3', body: { email: 'ratelimit@example.com' }
     });
     if (r.code === 429) limited = r.code;
   }
@@ -280,23 +319,20 @@ test('teacher signup code route is reachable without teacher auth but requires C
 });
 
 test('teacher signup verify requires CSRF and rate limits', async () => {
-  const bad = await runRequest({
-    method: 'POST',
-    url: '/api/teacher/signup/verify',
-    headers: { 'content-type': 'application/json', cookie: 'fs_csrf=t', 'x-csrf-token': 'WRONG' },
-    remoteAddress: '10.9.0.20',
-    body: JSON.stringify({ email: 'x@example.com', code: '123456', name: 'X', password: 'password123' })
+  const { server } = loadSignupServer();
+  const bad = await runReq(server, {
+    method: 'POST', url: '/api/teacher/signup/verify',
+    headers: { 'content-type': 'application/json', cookie: 'fs_csrf=t', 'x-csrf-token': 'WRONG', origin:'http://localhost:3000' },
+    remoteAddress: '10.9.0.20', body: { email: 'x@example.com', code: '123456', name: 'X', password: 'password123' }
   });
   assert.equal(bad.code, 403);
 
   let limited = 0;
   for (let i = 0; i < 8; i++) {
-    const r = await runRequest({
-      method: 'POST',
-      url: '/api/teacher/signup/verify',
-      headers: { 'content-type': 'application/json', cookie: 'fs_csrf=t', 'x-csrf-token': 't' },
-      remoteAddress: '10.9.0.21',
-      body: JSON.stringify({ email: 'v@example.com', code: '000000', name: 'V', password: 'password123' })
+    const r = await runReq(server, {
+      method: 'POST', url: '/api/teacher/signup/verify',
+      headers: { 'content-type': 'application/json', cookie: 'fs_csrf=t', 'x-csrf-token': 't', origin:'http://localhost:3000' },
+      remoteAddress: '10.9.0.21', body: { email: 'v@example.com', code: '000000', name: 'V', password: 'password123' }
     });
     if (r.code === 429) limited = r.code;
   }
@@ -406,4 +442,27 @@ test("server returns 401/403 before CSRF on teacher state-changing routes", asyn
   require.cache[require.resolve('../auth.js')] = {id:require.resolve('../auth.js'),filename:require.resolve('../auth.js'),loaded:true,exports:mkAuth({id:'s1',teacher:false})};
   server = require('../server.js');
   res = makeRes(); await server(req(),res); assert.equal(res.status,403);
+});
+
+test('teacher account cannot start or submit quiz; admin may open quiz view', async () => {
+  for (const k of Object.keys(require.cache)) { if (k.includes('/server.js')||k.includes('/teacher.js')||k.includes('/db.js')||k.includes('/auth.js')||k.includes('/rate-limit.js')||k.includes('/gemini.js')||k.includes('/quiz.js')||k.includes('/community.js')||k.includes('/roles-core.js')||k.includes('/roles.js')) delete require.cache[k]; }
+  const db = { configured:true, async one(){return null;}, async query(sql){ if(String(sql).includes('FROM quiz_attempts')) return {rows:[],rowCount:0}; if(String(sql).includes('FROM users')) return {rows:[],rowCount:0}; return {rows:[],rowCount:0}; }, async ready(){}, async transaction(fn){return fn(this);} };
+  const teacherUser = { id:'t1', name:'Teacher', email:'teacher@example.com', points:0, form:2, teacher:true, admin:false, account_type:'teacher', role_status:'approved' };
+  require.cache[require.resolve('../db.js')] = {id:require.resolve('../db.js'),filename:require.resolve('../db.js'),loaded:true,exports:db};
+  require.cache[require.resolve('../auth.js')] = {id:require.resolve('../auth.js'),filename:require.resolve('../auth.js'),loaded:true,exports:{who:async()=>teacherUser,isTeacher:(u)=>!!u&&u.teacher,isAdmin:(u)=>!!u&&u.admin,ensureLoaded:async()=>{},getUsers:async()=>[],userById:async()=>teacherUser,award:async()=>0,setForm:async()=>{},handle:async()=>false}};
+  require.cache[require.resolve('../rate-limit.js')] = {id:require.resolve('../rate-limit.js'),filename:require.resolve('../rate-limit.js'),loaded:true,exports:{async limitPair(){return {limited:false};}, async consume(){return {limited:false};}}};
+  require.cache[require.resolve('../gemini.js')] = {id:require.resolve('../gemini.js'),filename:require.resolve('../gemini.js'),loaded:true,exports:{generateContent:async()=>({text:''}),generateText:async()=>({text:''}),MODEL:'m',LIGHT:'l',DEEP:'d',IMAGE:'i',IMAGE_FALLBACK:'i2',info:()=>({})}};
+  const server = require('../server.js');
+  const start = await runReq(server, { method:'POST', url:'/api/community?view=quiz', headers:{'content-type':'application/json', cookie:'fs_csrf=t', 'x-csrf-token':'t', origin:'http://localhost:3000'}, remoteAddress:'10.9.1.1', body: { action:'startQuiz', form:2 } });
+  assert.equal(start.code, 403);
+  assert.match(String(start.body.error||''), /cannot take student quizzes/i);
+
+  // admin can open quiz view (GET)
+  for (const k of Object.keys(require.cache)) { if (k.includes('/server.js')||k.includes('/quiz.js')||k.includes('/community.js')) delete require.cache[k]; }
+  const adminUser = { id:'admin', name:'Admin', email:'peculiarleonard@gmail.com', points:0, form:0, teacher:true, admin:true, account_type:'student', role_status:'' };
+  require.cache[require.resolve('../auth.js')] = {id:require.resolve('../auth.js'),filename:require.resolve('../auth.js'),loaded:true,exports:{who:async()=>adminUser,isTeacher:(u)=>!!u&&u.teacher,isAdmin:(u)=>!!u&&u.admin,ensureLoaded:async()=>{},getUsers:async()=>[],userById:async()=>adminUser,award:async()=>0,setForm:async()=>{},handle:async()=>false}};
+  const server2 = require('../server.js');
+  const view = await runReq(server2, { method:'GET', url:'/api/community?view=quiz', headers:{ cookie:'fs_csrf=t', origin:'http://localhost:3000' }, remoteAddress:'10.9.1.3' });
+  assert.equal(view.code, 200);
+  assert.equal(view.body.teacher, true);
 });
