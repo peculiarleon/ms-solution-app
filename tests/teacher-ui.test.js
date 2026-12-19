@@ -2,9 +2,76 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const vm = require("node:vm");
 
 const html = fs.readFileSync(require.resolve("../public/teacher.html"), "utf8");
 const js = fs.readFileSync(require.resolve("../public/js/teacher.js"), "utf8");
+
+function loadTeacherPortal() {
+  const pick = (start, end) => {
+    const a = js.indexOf(start);
+    const b = js.indexOf(end, a);
+    if (a < 0 || b < 0) throw new Error("missing teacher.js block: " + start);
+    return js.slice(a, b).trimEnd();
+  };
+  const helpers = pick("  var $ = function (id)", "\n  function getCookie(");
+  const portal = pick("  // --- Part 2: login/apply portal (teacher account only) ---", "\n  function bindPortal() {");
+  const htmlEls = {};
+  function el(id) {
+    if (!htmlEls[id]) {
+      const classes = new Set();
+      htmlEls[id] = {
+        id,
+        hidden: false,
+        textContent: "",
+        innerHTML: "",
+        value: "",
+        onclick: null,
+        classList: {
+          add(c) { classes.add(c); },
+          remove(c) { classes.delete(c); },
+          toggle(c, on) { if (on) classes.add(c); else classes.delete(c); },
+          contains(c) { return classes.has(c); }
+        },
+        focus() {},
+        querySelector() { return null; },
+        querySelectorAll() { return []; },
+        addEventListener() {},
+        appendChild() {}
+      };
+    }
+    return htmlEls[id];
+  }
+  const tabs = {
+    '#tTabs button[data-tab="review"]': el("tabReview"),
+    '#tTabs button[data-tab="login"]': el("tabLogin"),
+    '#tTabs button[data-tab="apply"]': el("tabApply")
+  };
+  const sandbox = {
+    module: { exports: {} },
+    exports: {},
+    console,
+    document: {
+      getElementById: el,
+      querySelector: selector => tabs[selector] || null
+    },
+    window: {}
+  };
+  const code = `
+    ${helpers}
+    var state = { me: null };
+    var calls = { loadDashboard: 0, loadAllSubjectsOnce: 0, loadRoles: 0 };
+    function setErr(msg) { $("tErr").textContent = msg || ""; }
+    var api = async function () { return {}; };
+    var loadDashboard = async function () { calls.loadDashboard++; };
+    var loadAllSubjectsOnce = async function () { calls.loadAllSubjectsOnce++; };
+    var loadRoles = async function () { calls.loadRoles++; };
+    ${portal}
+    module.exports = { state, calls, showPortalTab, showStatus, afterLogin };
+  `;
+  vm.runInNewContext(code, sandbox, { filename: "teacher-portal.vm.js" });
+  return Object.assign(sandbox.module.exports, { el, tab: selector => tabs[selector] });
+}
 
 test("teacher.html has no inline scripts and no innerHTML assignment", () => {
   assert.ok(!/<script(?![^>]*\bsrc=)/i.test(html), "no inline script in teacher.html");
@@ -39,4 +106,96 @@ test("teacher account menu links to the review screen", () => {
   const app = fs.readFileSync(require.resolve("../public/js/app.js"), "utf8");
   assert.match(app, /me\.teacher[\s\S]*teacherReview/);
   assert.match(app, /teacherReview[\s\S]*location\.href = "\/teacher\.html"/);
+});
+
+test("teacher portal showPortalTab handles logged out state", async () => {
+  const portal = loadTeacherPortal();
+  portal.showPortalTab("login");
+  assert.equal(portal.el("tReviewContent").hidden, true);
+  assert.equal(portal.el("tTeacherContent").hidden, false);
+  assert.equal(portal.el("tpLoginBox").hidden, false);
+  assert.equal(portal.el("tpApplyBox").hidden, true);
+  assert.equal(portal.el("tpStatusBox").hidden, true);
+  assert.equal(portal.el("tpTitle").textContent, "Teacher login");
+  assert.equal(portal.tab('#tTabs button[data-tab="apply"]').classList.contains("active"), false);
+});
+
+test("teacher portal afterLogin handles pending state", async () => {
+  const portal = loadTeacherPortal();
+  await portal.afterLogin({ name: "Pending", account_type: "teacher", role: "pending", status: "pending" });
+  assert.equal(portal.state.me.role, "pending");
+  assert.equal(portal.el("tpLoginBox").hidden, true);
+  assert.equal(portal.el("tpApplyBox").hidden, true);
+  assert.equal(portal.el("tpStatusBox").hidden, false);
+  assert.match(portal.el("tpStatusMsg").textContent, /awaiting approval/i);
+  assert.equal(portal.el("tpApprovedLinks").hidden, true);
+  assert.equal(portal.calls.loadDashboard, 0);
+});
+
+test("teacher portal afterLogin handles rejected state with admin note", async () => {
+  const portal = loadTeacherPortal();
+  await portal.afterLogin({ name: "Rejected", account_type: "teacher", role: "rejected", status: "rejected", note: "Add proof" });
+  assert.equal(portal.el("tpStatusBox").hidden, false);
+  assert.match(portal.el("tpStatusMsg").textContent, /not approved/i);
+  assert.match(portal.el("tpStatusMsg").textContent, /Add proof/);
+  assert.equal(portal.el("tpApprovedLinks").hidden, true);
+  assert.equal(portal.calls.loadDashboard, 0);
+});
+
+test("teacher portal afterLogin handles suspended state", async () => {
+  const portal = loadTeacherPortal();
+  await portal.afterLogin({ name: "Suspended", account_type: "teacher", role: "suspended", status: "suspended" });
+  assert.equal(portal.el("tpStatusBox").hidden, false);
+  assert.match(portal.el("tpStatusMsg").textContent, /suspended/i);
+  assert.equal(portal.el("tpApprovedLinks").hidden, true);
+  assert.equal(portal.calls.loadDashboard, 0);
+});
+
+test("teacher portal afterLogin handles student account state", async () => {
+  const portal = loadTeacherPortal();
+  await portal.afterLogin({ name: "Student", account_type: "student", teacher: false, role: "student", status: "student" });
+  assert.equal(portal.el("tpStatusBox").hidden, false);
+  assert.match(portal.el("tpStatusMsg").innerHTML, /student account/i);
+  assert.match(portal.el("tpStatusMsg").innerHTML, /href="\/#login"/);
+  assert.equal(portal.el("tpApprovedLinks").hidden, true);
+  assert.equal(portal.calls.loadDashboard, 0);
+});
+
+test("teacher portal afterLogin handles approved teacher state and review tab", async () => {
+  const portal = loadTeacherPortal();
+  await portal.afterLogin({ name: "Approved", account_type: "teacher", teacher: true, admin: false, role: "teacher", status: "approved" });
+  assert.equal(portal.el("tpStatusBox").hidden, false);
+  assert.match(portal.el("tpStatusMsg").innerHTML, /teacher portal/i);
+  assert.equal(portal.el("tpApprovedLinks").hidden, false);
+  for (const id of ["tpGoReview", "tpMySubjects"]) assert.ok(portal.el(id).innerHTML || portal.el(id).onclick);
+  assert.equal(portal.el("adminPanel").hidden, true);
+  assert.equal(portal.el("tpLoginBox").hidden, true);
+  assert.equal(portal.el("tpApplyBox").hidden, true);
+  assert.equal(portal.calls.loadAllSubjectsOnce, 1);
+  assert.equal(portal.calls.loadDashboard, 1);
+  assert.equal(portal.calls.loadRoles, 0);
+
+  portal.el("tpGoReview").onclick({ preventDefault() {} });
+  assert.equal(portal.el("tReviewContent").hidden, false);
+  assert.equal(portal.el("tTeacherContent").hidden, true);
+  assert.equal(portal.tab('#tTabs button[data-tab="review"]').classList.contains("active"), true);
+  assert.equal(portal.tab('#tTabs button[data-tab="login"]').classList.contains("active"), false);
+  assert.equal(portal.calls.loadDashboard, 2);
+});
+
+test("teacher portal afterLogin handles admin state and review tab", async () => {
+  const portal = loadTeacherPortal();
+  await portal.afterLogin({ name: "Admin", account_type: "student", teacher: true, admin: true, role: "admin", status: "approved" });
+  assert.equal(portal.el("tpStatusBox").hidden, false);
+  assert.match(portal.el("tpStatusMsg").innerHTML, /teacher portal/i);
+  assert.equal(portal.el("tpApprovedLinks").hidden, false);
+  assert.equal(portal.el("adminPanel").hidden, false);
+  assert.equal(portal.calls.loadAllSubjectsOnce, 1);
+  assert.equal(portal.calls.loadDashboard, 1);
+  assert.equal(portal.calls.loadRoles, 1);
+
+  portal.el("tpGoReview").onclick({ preventDefault() {} });
+  assert.equal(portal.el("tReviewContent").hidden, false);
+  assert.equal(portal.el("tTeacherContent").hidden, true);
+  assert.equal(portal.tab('#tTabs button[data-tab="review"]').classList.contains("active"), true);
 });
