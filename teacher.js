@@ -360,8 +360,80 @@ async function handle(req, res) {
   if (req.method === "POST" && p === "/api/teacher/lesson/reject") return handleReject(req, res, me);
   if (req.method === "POST" && p === "/api/teacher/lesson/revert") return handleRevert(req, res, me);
   if (req.method === "POST" && p === "/api/teacher/lessons/approve-all") return handleApproveAll(req, res, me);
+  if (req.method === "POST" && p === "/api/teacher/signup/code") return handleTeacherSignupCode(req, res, me, url);
+  if (req.method === "POST" && p === "/api/teacher/signup/verify") return handleTeacherSignupVerify(req, res, me, url);
 
   return json(res, 404, { error: "Not found" });
 }
 
 module.exports = { handle, _test: { get listTopics(){return _internal.listTopics;}, set listTopics(fn){_internal.listTopics=fn;}, get findTopic(){return _internal.findTopic;}, set findTopic(fn){_internal.findTopic=fn;}, normLessonInput } };
+
+async function handleTeacherSignupCode(req, res, me, url) {
+  const { body } = await (async () => { const chunks = []; for await (const chunk of req) chunks.push(chunk); return { body: Buffer.concat(chunks).toString("utf8") } })();
+  const raw = body;
+  const email = String(raw.email || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 120) {
+    return json(res, 400, { error: "Please enter a valid email address" });
+  }
+  const db = require("./db");
+  const user = await db.one("SELECT id, account_type FROM users WHERE lower(email) = lower($1)", [email]);
+  if (user && user.account_type === "student") {
+    return json(res, 409, { error: "This email is already registered as a student account. Use the student login." });
+  }
+  const { limitPair } = require("./rate-limit");
+  const lim = await limitPair(req, email, "teacher-code", 5, 3600000, 10, 3600000, { failClosed: true });
+  if (lim.limited) return json(res, 429, { error: "Too many code requests. Please try again later." });
+  try {
+    await require("./roles-core").issueCode(email);
+  } catch (e) {
+    return json(res, 503, { error: "Email is not set up on this server yet." });
+  }
+  json(res, 200, { ok: true, message: "If that email can be used, a confirmation code has been sent." });
+}
+
+async function handleTeacherSignupVerify(req, res, me, url) {
+  const { body } = await (async () => { const chunks = []; for await (const chunk of req) chunks.push(chunk); return { body: Buffer.concat(chunks).toString("utf8") } })();
+  const raw = body;
+  const email = String(raw.email || "").trim().toLowerCase();
+  const code = String(raw.code || "").trim();
+  if (!/^\d{6}$/.test(code)) return json(res, 400, { error: "Please enter a valid 6-digit code" });
+  const confirmed = await require("./roles-core").checkCode(email, code);
+  if (!confirmed.ok) {
+    const status = confirmed.reason === "attempts" ? 429 : 400;
+    return json(res, status, { error: confirmed.reason === "attempts" ? "Too many code attempts. Please request a new code." : "Check the 6-digit confirmation code and try again." });
+  }
+  const db = require("./db");
+  const user = await db.one("SELECT id, account_type FROM users WHERE lower(email) = lower($1)", [email]);
+  if (user && user.account_type === "teacher") {
+    return json(res, 409, { error: "This email is already registered as a teacher account." });
+  }
+  if (user && user.account_type === "student") {
+    return json(res, 409, { error: "This email is already registered as a student account." });
+  }
+  const fullName = String(raw.fullName || "").trim();
+  const school = String(raw.school || "").trim();
+  const subjects = require("./roles-core").parseList(raw.subjects || "");
+  const forms = require("./roles-core").parseList(raw.forms || "");
+  const message = String(raw.message || "").trim();
+  if (fullName.length < 2 || !school || !subjects.length || !forms.length) {
+    return json(res, 400, { error: "Please complete all required fields: full name, school, subjects and forms." });
+  }
+  const bcrypt = require("bcryptjs");
+  const BCRYPT_ROUNDS = Math.max(10, Math.min(14, Number(process.env.BCRYPT_ROUNDS) || 12));
+  const password = String(raw.password || "");
+  if (password.length < 8 || password.length > 200) {
+    return json(res, 400, { error: "Password must be between 8 and 200 characters" });
+  }
+  const password_hash = await bcrypt.hash(password, BCRYPT_ROUNDS);
+  const formed = forms.length > 0 ? forms[0] : 1;
+  const id = require("crypto").randomBytes(12).toString("hex");
+  try {
+    await db.query("INSERT INTO users (id, email, name, password_hash, form, account_type) VALUES ($1, $2, $3, $4, $5, 'teacher') RETURNING id, email, name, form, account_type", [id, email, fullName, password_hash, formed]);
+    await db.query("INSERT INTO teacher_roles (user_id, status, full_name, school, subjects, forms, message, applied_at) VALUES ($1, 'pending', $2, $3, $4::jsonb, $5::jsonb, $6, now())", [id, fullName, school, JSON.stringify(subjects), JSON.stringify(forms), message]);
+  } catch (e) {
+    if (e && e.code === "23505") return json(res, 409, { error: "An account with this email already exists." });
+    console.error("Teacher sign-up failed:", e && e.message);
+    return json(res, 500, { error: "Could not create your account right now. Please try again." });
+  }
+  json(res, 200, { ok: true, message: "Your teacher application has been submitted and is awaiting approval." });
+}

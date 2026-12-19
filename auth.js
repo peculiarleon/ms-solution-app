@@ -207,6 +207,7 @@ function rowToUser(row) {
     name: row.name,
     email: row.email,
     points: Number(row.points) || 0,
+    account_type: row.account_type || "student",
     form: Number(row.form) || 0,
     session_version: Number(row.session_version) || 0,
     created: row.created_at ? new Date(row.created_at).getTime() : 0
@@ -304,7 +305,9 @@ async function read(name, fallback) {
 const teacherEmail = () => normalizeEmail(process.env.TEACHER_EMAIL || "peculiarleonard@gmail.com");
 const adminEmail = () => roles.adminEmail();
 function isTeacher(user) {
-  return roles.isTeacher(user);
+  if (roles.isAdmin(user)) return true;
+  if (user && user.account_type === "teacher" && user.role_status === "approved") return true;
+  return false;
 }
 function isAdmin(user) {
   return roles.isAdmin(user);
