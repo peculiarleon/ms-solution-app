@@ -15,6 +15,8 @@
 .pphead{margin-bottom:18px}
 .ppfilters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:18px}
 .ppfilters .fld{margin:0;min-width:0}
+.ppmanagegrid{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px}
+.ppmanagefiles{grid-template-columns:1fr auto;align-items:end;margin-bottom:12px}
 .ppactions{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}
 .pplist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ppcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
@@ -28,8 +30,8 @@
 .ppscheme{margin-top:.6rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .pperr{color:var(--danger);margin:.75rem 0}
 .ppnote{color:var(--muted-2);font-size:.9rem}
-@media(max-width:900px){.ppfilters{grid-template-columns:1fr 1fr}.pplist{grid-template-columns:1fr}}
-@media(max-width:560px){.ppfilters{grid-template-columns:1fr}.ppactions .btn{flex:1}}
+@media(max-width:900px){.ppfilters,.ppmanagegrid{grid-template-columns:1fr 1fr}.pplist{grid-template-columns:1fr}}
+@media(max-width:560px){.ppfilters,.ppmanagegrid,.ppmanagefiles{grid-template-columns:1fr}.ppactions .btn{flex:1}}
 </style>
 </head>
 <body>
@@ -56,7 +58,7 @@
   <div class="head"><p class="eyebrow">Teacher</p><h2>Manage past papers</h2><p class="ppnote">Add a paper, attach questions, upload a PDF or link, then publish it.</p></div>
   <p class="pperr" id="ppMErr" role="alert" hidden></p>
   <p class="ppnote" id="ppMOk" hidden></p>
-  <div class="ppfilters" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px">
+  <div class="ppfilters ppmanagegrid">
     <label class="fld">Subject<select id="mSubject"></select></label>
     <label class="fld">Form<select id="mForm"><option value="1">Form 1</option><option value="2">Form 2</option><option value="3">Form 3</option><option value="4">Form 4</option></select></label>
     <label class="fld">Year<input id="mYear" type="number" min="1900" max="2100" value="2024"></label>
@@ -73,7 +75,7 @@
     <button class="btn ghost" id="mUnpublish" type="button">Unpublish</button>
     <button class="btn danger" id="mDelete" type="button">Delete</button>
   </div>
-  <div class="ppfilters" style="grid-template-columns:1fr auto;align-items:end;margin-bottom:12px">
+  <div class="ppfilters ppmanagefiles">
     <label class="fld">Upload PDF (max 3 MB)<input id="mPdf" type="file" accept="application/pdf,.pdf"></label>
     <div class="ppactions"><button class="btn" id="mUpload" type="button">Upload PDF</button></div>
   </div>

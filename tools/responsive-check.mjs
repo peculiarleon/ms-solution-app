@@ -50,7 +50,9 @@ try {
     await page.route("**/api/me", route => route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: pagePath === "/teacher.html" ? JSON.stringify({ user: null }) : JSON.stringify({ user: { id: 1, name: "Test", form: 1, points: 0, teacher: false, admin: false } })
+      body: pagePath === "/teacher.html"
+        ? JSON.stringify({ user: null })
+        : JSON.stringify({ user: { id: 1, name: "Test", form: 1, points: 0, teacher: pagePath === "/past-papers.html", admin: pagePath === "/past-papers.html", account_type: pagePath === "/past-papers.html" ? "teacher" : "student" } })
     }));
     await page.route("**/api/community", route => route.fulfill({
       status: 200,
@@ -112,14 +114,21 @@ try {
       contentType: "application/json",
       body: JSON.stringify({ items: [] })
     }));
+    await page.route("**/api/teacher/past-paper**", route => route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: new URL(route.request().url()).pathname === "/api/teacher/past-papers"
+        ? JSON.stringify({ papers: [{ id: 900001, subjectId: "math", form: 1, year: 2026, paperNumber: 1, title: "TEST PAPER - NOT REAL", sourceNote: "Responsive test fixture", fileKind: "none", fileUrl: "", hasFile: false, fileSize: 0, status: "published", createdBy: "test", createdAt: null, questionCount: 1 }] })
+        : JSON.stringify({ paper: { id: 900001, subjectId: "math", form: 1, year: 2026, paperNumber: 1, title: "TEST PAPER - NOT REAL", sourceNote: "Responsive test fixture", fileKind: "none", fileUrl: "", hasFile: false, fileSize: 0, status: "published", createdBy: "test", createdAt: null, questionCount: 1 }, questions: [{ id: 900002, questionNumber: 1, topicId: "math:1:1.1", text: "Test question", marks: 1, status: "published" }] })
+    }));
     await page.goto(`http://127.0.0.1:${port}${pagePath}`, { waitUntil: "domcontentloaded" });
-    const ready = pagePath === "/past-papers.html" ? ".ppcard .btn" : (pagePath === "/teacher.html" ? "#tTabs" : ".ctabs [data-ctab]");
+    const ready = pagePath === "/past-papers.html" ? "#ppManage:not([hidden]) #mList .ppcard .btn" : (pagePath === "/teacher.html" ? "#tTabs" : ".ctabs [data-ctab]");
     await page.waitForSelector(ready, { timeout: 5000 });
 
     const result = await page.evaluate((pagePath) => {
       const width = document.documentElement.clientWidth;
       const selectors = pagePath === "/past-papers.html"
-        ? ["#theme", "#ppSubject", "#ppForm", "#ppYear", "#ppSearch", "#ppFind", "#ppClear", ".ppcard .btn"]
+        ? ["#theme", "#ppSubject", "#ppForm", "#ppYear", "#ppSearch", "#ppFind", "#ppClear", ".ppcard .btn", "#mSubject", "#mForm", "#mYear", "#mPaperNo", "#mTitle", "#mSource", "#mFileKind", "#mFileUrl", "#mNew", "#mSave", "#mPublish", "#mUnpublish", "#mDelete", "#mPdf", "#mUpload", "#mAddQ"]
         : (pagePath === "/teacher.html"
           ? ["#tTabs button", "#tpLoginBtn", "#taCodeBtn", "#tpEmail", "#taEmail", "#tpPass", "#taPass"]
           : ["#theme", "#menu", "#authArea .ddb", "#authArea .btn.sm", ".btn", ".chip", ".sfilterbtn", ".ctabs button", ".sg .card", ".search input", ".search select"]);
