@@ -120,18 +120,18 @@ function makeDb(store) {
       store.audit.push(row);
       return { rows: [row], rowCount: 1 };
     }
-    if (s.startsWith("SELECT id,name,email,points,form,session_version,created_at FROM users WHERE id = $1")) {
+    if (s.startsWith("SELECT id,name,email,points,form,session_version,account_type,created_at FROM users WHERE id = $1") || s.startsWith("SELECT id,name,email,points,form,session_version,created_at FROM users WHERE id = $1")) {
       const user = store.users.find(u => String(u.id) === String(params[0]));
       return { rows: user ? [user] : [], rowCount: user ? 1 : 0 };
     }
-    if (s.startsWith("SELECT id,name,email,points,form,session_version,created_at FROM users ORDER BY")) {
+    if (s.startsWith("SELECT id,name,email,points,form,session_version,account_type,created_at FROM users ORDER BY") || s.startsWith("SELECT id,name,email,points,form,session_version,created_at FROM users ORDER BY")) {
       return { rows: store.users, rowCount: store.users.length };
     }
     if (s.startsWith("SELECT 1 FROM users WHERE lower(email)")) {
       const user = store.users.find(u => String(u.email).toLowerCase() === String(params[0]).toLowerCase());
       return { rows: user ? [{ x: 1 }] : [], rowCount: user ? 1 : 0 };
     }
-    if (s.startsWith("SELECT id,name,email,points,form,session_version,created_at FROM users WHERE lower(email)")) {
+    if (s.startsWith("SELECT id,name,email,points,form,session_version,account_type,created_at FROM users WHERE lower(email)") || s.startsWith("SELECT id,name,email,points,form,session_version,created_at FROM users WHERE lower(email)")) {
       const user = store.users.find(u => String(u.email).toLowerCase() === String(params[0]).toLowerCase());
       return { rows: user ? [user] : [], rowCount: user ? 1 : 0 };
     }
