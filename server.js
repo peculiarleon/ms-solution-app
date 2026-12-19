@@ -365,6 +365,13 @@ function handler(req,res){
   if(req.method==="POST"&&(req.url||"").split("?")[0]==="/api/explain"){ if(!requireCsrf(req,res)) return; return explain(req,res); }
   if((req.url||"").split("?")[0].startsWith("/api/teacher")){
     return Promise.resolve(auth.who(req).catch(()=>null)).then(me=>{
+      const p=(req.url||"").split("?")[0];
+      const isSignup = p==="/api/teacher/signup/code" || p==="/api/teacher/signup/verify";
+      if (isSignup) {
+        if(req.method==="POST"||req.method==="PUT"||req.method==="DELETE"||req.method==="PATCH"){ if(!requireCsrf(req,res)) return; }
+        const teacher=require("./teacher.js");
+        return teacher.handle(req,res);
+      }
       if(!me){ sendJSON(res,401,{error:"Login required"}); return; }
       if(!auth.isTeacher(me)){ sendJSON(res,403,{error:"Teacher access required"}); return; }
       if(req.method==="POST"||req.method==="PUT"||req.method==="DELETE"||req.method==="PATCH"){ if(!requireCsrf(req,res)) return; }

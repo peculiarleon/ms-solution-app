@@ -482,6 +482,51 @@ test("fresh admin email registration needs a code; existing admin account is una
   });
 });
 
+test("auth.isTeacher requires approved teacher_roles status (loaded from DB via decorateUser)", async () => {
+  for (const k of Object.keys(require.cache)) { if (k.includes('/auth.js') || k.includes('/roles-core.js') || k.includes('/db.js')) delete require.cache[k]; }
+  const db = {
+    configured: true,
+    async query(sql, params=[]) {
+      const s=String(sql);
+      if (s.includes('FROM teacher_roles WHERE user_id=$1')) {
+        const id=params[0];
+        const map={ 't-approved':{status:'approved', subjects:['math'], school:'Test', full_name:'T', forms:[1], note:''},
+                    't-pending':{status:'pending', subjects:['math'], school:'Test', full_name:'T', forms:[1], note:''},
+                    't-rejected':{status:'rejected', subjects:['math'], school:'Test', full_name:'T', forms:[1], note:'No docs'},
+                    't-suspended':{status:'suspended', subjects:['math'], school:'Test', full_name:'T', forms:[1], note:''} };
+        const row = map[id]; return { rows: row?[row]:[], rowCount: row?1:0 };
+      }
+      if (s.includes('FROM users WHERE id = $1')) {
+        const id=params[0];
+        const map={ 't-approved':{id:'t-approved',name:'A',email:'a@x.com',points:0,form:0,session_version:1,created_at:null,account_type:'teacher'},
+                    't-pending':{id:'t-pending',name:'P',email:'p@x.com',points:0,form:0,session_version:1,created_at:null,account_type:'teacher'},
+                    't-rejected':{id:'t-rejected',name:'R',email:'r@x.com',points:0,form:0,session_version:1,created_at:null,account_type:'teacher'},
+                    't-suspended':{id:'t-suspended',name:'S',email:'s@x.com',points:0,form:0,session_version:1,created_at:null,account_type:'teacher'},
+                    'student1':{id:'student1',name:'Stu',email:'s1@x.com',points:0,form:2,session_version:1,created_at:null,account_type:'student'} };
+        const row = map[id]; return { rows: row?[row]:[], rowCount: row?1:0 };
+      }
+      if (s.includes('FROM teacher_roles')) return { rows:[], rowCount:0 };
+      return { rows:[], rowCount:0 };
+    },
+    async one(sql, params=[]) { const r=await this.query(sql,params); return r.rows[0]||null; },
+    async ready(){}
+  };
+  require.cache[require.resolve("../db.js")] = { id: require.resolve("../db.js"), filename: require.resolve("../db.js"), loaded: true, exports: db };
+  const auth = require("../auth.js");
+  const approved = await auth.userById('t-approved');
+  const pending = await auth.userById('t-pending');
+  const rejected = await auth.userById('t-rejected');
+  const suspended = await auth.userById('t-suspended');
+  const student = await auth.userById('student1');
+  assert.equal(auth.isTeacher(approved), true);
+  assert.equal(auth.isTeacher(pending), false);
+  assert.equal(auth.isTeacher(rejected), false);
+  assert.equal(auth.isTeacher(suspended), false);
+  assert.equal(auth.isTeacher(student), false);
+  assert.equal(approved.role_status, 'approved');
+  assert.equal(pending.role_status, 'pending');
+});
+
 test("/api/me returns role as a hint only", async () => {
   await withAdminEmail(ADMIN, async () => {
     clearRoleModules();

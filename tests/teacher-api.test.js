@@ -306,6 +306,33 @@ test("GET teacher routes use the shared rate limiter", async () => {
   }
 });
 
+test("teacher signup code/verify routes are reachable without teacher auth but require CSRF and rate limits", async () => {
+  for (const k of Object.keys(require.cache)) { if (k.includes('/server.js')||k.includes('/teacher.js')||k.includes('/db.js')||k.includes('/auth.js')||k.includes('/rate-limit.js')||k.includes('/gemini.js')||k.includes('/roles-core.js')||k.includes('/roles.js')) delete require.cache[k]; }
+  const calls = [];
+  const db = { configured:true,
+    async one(sql, params){ calls.push({sql:String(sql),params}); if(String(sql).includes('FROM users WHERE email')) return null; return null; },
+    async query(sql, params){ calls.push({sql:String(sql),params}); return {rows:[],rowCount:0}; },
+    async transaction(fn){ return fn(this); }
+  };
+  require.cache[require.resolve('../db.js')] = {id:require.resolve('../db.js'),filename:require.resolve('../db.js'),loaded:true,exports:db};
+  require.cache[require.resolve('../auth.js')] = {id:require.resolve('../auth.js'),filename:require.resolve('../auth.js'),loaded:true,exports:{ who: async()=>null, isTeacher:()=>false }};
+  require.cache[require.resolve('../rate-limit.js')] = {id:require.resolve('../rate-limit.js'),filename:require.resolve('../rate-limit.js'),loaded:true,exports:{async limitPair(){return {limited:false};}, async consume(){return {limited:false};}}};
+  require.cache[require.resolve('../gemini.js')] = {id:require.resolve('../gemini.js'),filename:require.resolve('../gemini.js'),loaded:true,exports:{generateContent:async()=>({text:''}),MODEL:'m',LIGHT:'l',DEEP:'d',IMAGE:'i',IMAGE_FALLBACK:'i2',info:()=>({})}};
+  require.cache[require.resolve('../roles-core.js')] = {id:require.resolve('../roles-core.js'),filename:require.resolve('../roles-core.js'),loaded:true,exports:{ issueCode: async()=>true, checkCode: async()=>({ok:true}) }};
+  const server = require('../server.js');
+
+  // missing CSRF -> 403
+  const reqBad = () => ({ method:'POST', url:'/api/teacher/signup/code', headers:{host:'localhost:3000','content-type':'application/json', origin:'http://localhost:3000'}, socket:{remoteAddress:'127.0.0.1'}, [Symbol.asyncIterator]: async function*(){ yield Buffer.from(JSON.stringify({email:'t@example.com'})); } });
+  let res = makeRes(); await server(reqBad(), res); assert.equal(res.status, 403);
+
+  // valid CSRF -> reaches handler (no teacher auth required)
+  const reqOk = () => ({ method:'POST', url:'/api/teacher/signup/code', headers:{host:'localhost:3000','content-type':'application/json', origin:'http://localhost:3000', cookie:'fs_csrf=t', 'x-csrf-token':'t'}, socket:{remoteAddress:'127.0.0.1'}, [Symbol.asyncIterator]: async function*(){ yield Buffer.from(JSON.stringify({email:'newteacher@example.com'})); } });
+  res = makeRes(); await server(reqOk(), res);
+  assert.equal(res.status, 200);
+  const body = JSON.parse(res.body);
+  assert.equal(body.ok, true);
+});
+
 test("server returns 401/403 before CSRF on teacher state-changing routes", async () => {
   for (const k of Object.keys(require.cache)) { if (k.includes('/server.js')||k.includes('/teacher.js')||k.includes('/db.js')||k.includes('/auth.js')||k.includes('/rate-limit.js')||k.includes('/gemini.js')) delete require.cache[k]; }
   const db = { configured:true, async one(){return null;}, async query(){return {rows:[],rowCount:0};}, async transaction(fn){return fn(this);} };

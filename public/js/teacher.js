@@ -247,9 +247,9 @@
     box.innerHTML = items.map(function (r) {
       var status = esc(r.status || "pending");
       var who = esc(r.name || r.fullName || "Applicant");
-      var meta = esc(r.school || "") + (r.forms && r.forms.length ? " · " + esc(r.forms.map(function (f) { return "Form " + f; }).join(", ")) : "");
+      var meta = esc(r.school || "") + (r.forms && r.forms.length ? " · " + esc(r.forms.map(function (f) { return "Form " + f; }).join(", ")) : "") + (r.subjects && r.subjects.length ? " · requested: " + esc((r.subjects||[]).join(", ")) : "");
       return '<article class="roleapp" data-user="' + esc(r.userId) + '"><h4>' + who + ' <span class="tstatus ' + status + '">' + status + '</span></h4>'
-        + '<p class="tmeta">' + meta + '</p><p>' + esc(r.message || "") + '</p>'
+        + '<p class="tmeta">' + meta + '</p><p>' + esc(r.message || r.note || "") + '</p>'
         + '<label class="fld">Approved subjects<input class="roleSubjects" value="' + esc((r.subjects || []).join(",")) + '" placeholder="math,eng"></label>'
         + '<label class="fld">Decision note<input class="roleNote" placeholder="Required to reject"></label>'
         + '<div class="tactions"><button class="btn sm" type="button" data-role-action="approve">Approve</button>'
@@ -284,20 +284,139 @@
     } catch (e) { $("roleErr").textContent = (e && e.message) || "Role decision failed."; }
   }
 
+  // --- Part 2: login/apply portal (teacher account only) ---
+  function setAuthMsg(err, ok) {
+    var e=$("tAuthErr"), o=$("tAuthOk");
+    if(e) e.textContent = err || "";
+    if(o) o.textContent = ok || "";
+  }
+  function showPortalTab(which) {
+    var review = $("tReviewContent"), portal = $("tTeacherContent");
+    var loginBox=$("tpLoginBox"), applyBox=$("tpApplyBox"), statusBox=$("tpStatusBox");
+    var t0 = document.querySelector('#tTabs button[data-tab="review"]');
+    var t1 = document.querySelector('#tTabs button[data-tab="apply"]');
+    if (which === "review") {
+      if (review) review.hidden = false;
+      if (portal) portal.hidden = true;
+      if (t0) t0.classList.add("active");
+      if (t1) t1.classList.remove("active");
+      return;
+    }
+    if (review) review.hidden = true;
+    if (portal) portal.hidden = false;
+    if (statusBox) statusBox.hidden = true;
+    if (loginBox) loginBox.hidden = (which !== "login");
+    if (applyBox) applyBox.hidden = (which !== "apply");
+    var title = $("tpTitle");
+    if (title) title.textContent = (which === "apply") ? "Apply as a teacher" : "Teacher login";
+    if (t0) t0.classList.toggle("active", which === "login");
+    if (t1) t1.classList.toggle("active", which === "apply");
+  }
+  function showStatus(msg, asHtml) {
+    var review=$("tReviewContent"), portal=$("tTeacherContent");
+    if (review) review.hidden = true;
+    if (portal) portal.hidden = false;
+    $("tpLoginBox").hidden = true; $("tpApplyBox").hidden = true; $("tpStatusBox").hidden = false;
+    var el=$("tpStatusMsg"); if (!el) return;
+    if (asHtml) el.innerHTML = msg; else el.textContent = msg;
+    var links=$("tpApprovedLinks"); if (links) links.hidden = !(state.me && (state.me.teacher || state.me.admin));
+  }
+  async function doTeacherLogin() {
+    setAuthMsg("", "");
+    var email = (($("tpEmail")||{}).value||"").trim();
+    var password = (($("tpPass")||{}).value||"");
+    if (!email || !password) { setAuthMsg("Enter your email and password."); return; }
+    try {
+      var data = await api("/api/login", { method:"POST", body:{ email: email, password: password } });
+      var user = data && data.user;
+      if (!user) { setAuthMsg("Login failed."); return; }
+      state.me = user;
+      await afterLogin(user);
+    } catch (e) { setAuthMsg((e && e.message) || "Login failed."); }
+  }
+  async function doApplyCode() {
+    setAuthMsg("", "");
+    var email = (($("taEmail")||{}).value||"").trim();
+    if (!email) { setAuthMsg("Enter your email first."); return; }
+    try {
+      var data = await api("/api/teacher/signup/code", { method:"POST", body:{ email: email } });
+      setAuthMsg("", (data && data.message) || "If that email can be used, a confirmation code has been sent.");
+    } catch (e) { setAuthMsg((e && e.message) || "Could not send code."); }
+  }
+  async function doApply() {
+    setAuthMsg("", "");
+    var name = (($("taName")||{}).value||"").trim();
+    var email = (($("taEmail")||{}).value||"").trim();
+    var school = (($("taSchool")||{}).value||"").trim();
+    var subjectsRaw = (($("taSubjects")||{}).value||"");
+    var password = (($("taPass")||{}).value||"");
+    var code = (($("taCode")||{}).value||"").trim();
+    var subjects = subjectsRaw.split(",").map(function(s){ return s.trim(); }).filter(Boolean);
+    if (!name || !email || !password || !code) { setAuthMsg("Fill in name, email, password and the confirmation code."); return; }
+    try {
+      var data = await api("/api/teacher/signup/verify", { method:"POST", body:{ name:name, email:email, school:school, subjects:subjects, password:password, code:code } });
+      setAuthMsg("", (data && data.message) || "Application submitted. Wait for admin approval.");
+      showStatus("Your application is awaiting approval.");
+    } catch (e) { setAuthMsg((e && e.message) || "Could not submit application."); }
+  }
+  async function doLogout() {
+    try { await api("/api/logout", { method:"POST", body:{} }); } catch(e) {}
+    state.me = null;
+    showPortalTab("login");
+    setAuthMsg("", "Logged out.");
+  }
+  async function afterLogin(user) {
+    state.me = user;
+    var role = user.role || "";
+    var status = user.status || "";
+    var accountType = user.account_type || (user.teacher ? "teacher" : "student");
+    var blocked = (status === "pending" || status === "rejected" || status === "suspended" || role === "pending" || role === "rejected" || role === "suspended");
+    var approvedTeacher = !!(user.admin || user.teacher || role === "teacher" || role === "admin" || status === "approved");
+    if (approvedTeacher && !blocked) {
+      var reviewTab = document.querySelector('#tTabs button[data-tab="review"]');
+      if (reviewTab) reviewTab.hidden = false;
+      var tLogin = document.querySelector('#tTabs button[data-tab="login"]');
+      var tApply = document.querySelector('#tTabs button[data-tab="apply"]');
+      if (tLogin) tLogin.hidden = true;
+      if (tApply) tApply.hidden = true;
+      $("tTeacherContent").hidden = true;
+      $("tReviewContent").hidden = false;
+      setAuthMsg("", "");
+      setErr("");
+      if ($("adminPanel")) $("adminPanel").hidden = !user.admin;
+      await loadAllSubjectsOnce();
+      await loadDashboard();
+      if (user.admin) await loadRoles();
+      return;
+    }
+    if (accountType === "teacher" && (status === "pending" || role === "pending")) { showStatus("Your application is awaiting approval."); return; }
+    if (accountType === "teacher" && (status === "rejected" || role === "rejected")) { showStatus("Your teacher application was not approved." + (user.note ? " Reason: " + user.note : "")); return; }
+    if (accountType === "teacher" && (status === "suspended" || role === "suspended")) { showStatus("Your teacher account has been suspended. Please contact the admin."); return; }
+    if (accountType !== "teacher" && !user.teacher) {
+      showStatus("This is a student account. <a href=\"/#login\">Go to student login</a>.", true);
+      return;
+    }
+    showStatus("Your teacher account is not approved yet.");
+  }
+  function bindPortal() {
+    var t0 = document.querySelector('#tTabs button[data-tab="review"]');
+    var t1 = document.querySelector('#tTabs button[data-tab="apply"]');
+    if (t0) t0.onclick = function(){ if (state.me && (state.me.teacher || state.me.admin)) { showPortalTab('review'); } else { showPortalTab('login'); } };
+    if (t1) t1.onclick = function(){ showPortalTab('apply'); };
+    var lb=$("tpLoginBtn"); if(lb) lb.onclick = function(){ doTeacherLogin(); };
+    var cb=$("taCodeBtn"); if(cb) cb.onclick = function(){ doApplyCode(); };
+    var ab=$("taApplyBtn"); if(ab) ab.onclick = function(){ doApply(); };
+    var lo=$("tpLogoutBtn"); if(lo) lo.onclick = function(){ doLogout(); };
+  }
+
   async function boot() {
+    bindPortal();
     try {
       const me = await api("/api/me");
       state.me = me && me.user;
-      if (!state.me) { setErr("Login required."); return; }
-      // teacher check happens on API too; this is just UI hint
-      if (!state.me.teacher) { setErr("Teacher access required."); return; }
-      if ($("adminPanel")) $("adminPanel").hidden = !state.me.admin;
-      await loadAllSubjectsOnce();
-      await loadDashboard();
-      if (state.me.admin) await loadRoles();
-    } catch (e) {
-      setErr((e && e.message) || "Could not load teacher view.");
-    }
+    } catch (e) { state.me = null; }
+    if (!state.me) { showPortalTab("login"); return; }
+    await afterLogin(state.me);
   }
 
   $("tRefresh").onclick = function(){ loadDashboard().catch(e=>setErr(e.message)); };
