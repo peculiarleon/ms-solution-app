@@ -379,8 +379,16 @@
       var tApply = document.querySelector('#tTabs button[data-tab="apply"]');
       if (tLogin) tLogin.hidden = true;
       if (tApply) tApply.hidden = true;
-      $("tTeacherContent").hidden = true;
-      $("tReviewContent").hidden = false;
+      showStatus("", false);
+      var el=$("tpStatusMsg");
+      if (el) el.innerHTML = '<strong>Teacher portal</strong><br>Welcome, ' + esc(user.name||'teacher') + '. Choose where to go.';
+      var links=$("tpApprovedLinks");
+      if (links) {
+        links.hidden = false;
+        links.innerHTML = '<a class="btn sm" href="#" id="tpGoReview">Lesson review</a><a class="btn ghost sm" href="/past-papers.html">Past papers</a><a class="btn ghost sm" href="#" id="tpMySubjects">My subjects</a>';
+        var gr=$("tpGoReview"); if(gr) gr.onclick=function(e){ e.preventDefault(); showPortalTab("review"); loadDashboard().catch(function(err){ setErr(err.message); }); };
+        var ms=$("tpMySubjects"); if(ms) ms.onclick=function(e){ e.preventDefault(); showPortalTab("review"); var sf=$("tSubject"); if(sf) sf.focus(); };
+      }
       setAuthMsg("", "");
       setErr("");
       if ($("adminPanel")) $("adminPanel").hidden = !user.admin;

@@ -582,6 +582,9 @@
     $("aPass").setAttribute("autocomplete", (m === "in") ? "current-password" : "new-password");
     $("aForgot").hidden = m !== "in"; $("aSwitch").hidden = m === "reset";
     $("aSwitch").textContent = m === "in" ? "Create an account" : m === "up" ? "I already have an account" : "Back to log in";
+    var tl = $("aTeacherLink");
+    if (!tl) { tl = document.createElement("a"); tl.id="aTeacherLink"; tl.className="back"; tl.href="/teacher.html"; tl.style.marginLeft="auto"; tl.textContent="Teacher login"; $("aSwitch").parentNode.appendChild(tl); }
+    tl.hidden = m !== "in";
     if (!adlg.open) adlg.showModal();
     setTimeout(function () {
       var f = m === "up" ? $("aName") : m === "reset" ? $("aPass") : $("aEmail");
