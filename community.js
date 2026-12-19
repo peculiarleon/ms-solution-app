@@ -106,6 +106,7 @@ async function sendNoteEmails(me,item,recipients){
 }
 
 async function create(req,res,me,b){
+ if (isNonStudent(me)) return json(res,403,{error:"Teacher and admin accounts cannot post in the student community."});
  const type=b.type==="note"?"note":"question";
  const subject=String(b.subject||"").trim().slice(0,80);
  const title=String(b.title||"").trim().slice(0,160);
@@ -142,6 +143,7 @@ async function create(req,res,me,b){
 }
 
 async function answer(req,res,me,b){
+ if (isNonStudent(me)) return json(res,403,{error:"Teacher and admin accounts cannot post in the student community."});
  const postId=String(b.postId||""),text=String(b.body||"").trim().slice(0,12000);
  if(!postId||!text)return json(res,400,{error:"Please write your answer."});
  const lim = await limitPair(req, me.id, "community-answer", 30, 36e5, 150, 36e5);
@@ -158,6 +160,7 @@ async function answer(req,res,me,b){
 }
 
 async function accept(req,res,me,b){
+ if (isNonStudent(me)) return json(res,403,{error:"Teacher and admin accounts cannot manage student answers."});
  const postId=String(b.postId||""),answerId=String(b.answerId||"");
  const data=await getPosts(),post=data.items.find(p=>p.id===postId);
  if(!post)return json(res,404,{error:"Question not found."});
