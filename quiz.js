@@ -327,7 +327,7 @@ async function generateQuiz(subject, form, list, seedHex, avoidSets) {
 }
 
 async function start(req, res, me, b) {
-  if (auth.isTeacher(me) && !auth.isAdmin(me)) return json(res, 403, { error: "Teacher accounts cannot take student quizzes." });
+  if (auth.isTeacher && auth.isTeacher(me) && !(auth.isAdmin && auth.isAdmin(me))) return json(res, 403, { error: "Teacher accounts cannot take student quizzes." });
   const wi = weekInfo();
   if (!wi.isQuizDay) return json(res, 400, { error: "There is no new quiz today. " + (wi.dayIndex === 4 ? "Friday is consolidation day." : "The next quiz is on Monday."), week: summary(await getData(), me.id, wi) });
   if (!wi.subject) return json(res, 500, { error: "The quiz schedule is not available." });
@@ -389,7 +389,7 @@ async function start(req, res, me, b) {
 }
 
 async function submit(req, res, me, b) {
-  if (auth.isTeacher(me) && !auth.isAdmin(me)) return json(res, 403, { error: "Teacher accounts cannot take student quizzes." });
+  if (auth.isTeacher && auth.isTeacher(me) && !(auth.isAdmin && auth.isAdmin(me))) return json(res, 403, { error: "Teacher accounts cannot take student quizzes." });
   const lim = await limitPair(req, me.id, "quiz-submit", 10, 36e5, 60, 36e5);
   if (lim.limited) return json(res, 429, { error: "Too many attempts. Please try again later." });
   const id = String(b.quizId || "").slice(0, 80);

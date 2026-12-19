@@ -50,7 +50,7 @@ try {
     await page.route("**/api/me", route => route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify({ user: { id: 1, name: "Test", form: 1, points: 0, teacher: pagePath === "/teacher.html" } })
+      body: pagePath === "/teacher.html" ? JSON.stringify({ user: null }) : JSON.stringify({ user: { id: 1, name: "Test", form: 1, points: 0, teacher: false, admin: false } })
     }));
     await page.route("**/api/community", route => route.fulfill({
       status: 200,
@@ -113,7 +113,7 @@ try {
       body: JSON.stringify({ items: [] })
     }));
     await page.goto(`http://127.0.0.1:${port}${pagePath}`, { waitUntil: "domcontentloaded" });
-    const ready = pagePath === "/past-papers.html" ? ".ppcard .btn" : (pagePath === "/teacher.html" ? "#tList" : ".ctabs [data-ctab]");
+    const ready = pagePath === "/past-papers.html" ? ".ppcard .btn" : (pagePath === "/teacher.html" ? "#tTabs" : ".ctabs [data-ctab]");
     await page.waitForSelector(ready, { timeout: 5000 });
 
     const result = await page.evaluate((pagePath) => {
@@ -121,7 +121,7 @@ try {
       const selectors = pagePath === "/past-papers.html"
         ? ["#theme", "#ppSubject", "#ppForm", "#ppYear", "#ppSearch", "#ppFind", "#ppClear", ".ppcard .btn"]
         : (pagePath === "/teacher.html"
-          ? ["#tSubject", "#tForm", "#tStatus", "#tSearch", ".tactions .btn", ".tlist button", ".tfield input", ".tfield textarea", ".tfield select"]
+          ? ["#tTabs button", "#tpLoginBtn", "#taCodeBtn", "#tpEmail", "#taEmail", "#tpPass", "#taPass"]
           : ["#theme", "#menu", "#authArea .ddb", "#authArea .btn.sm", ".btn", ".chip", ".sfilterbtn", ".ctabs button", ".sg .card", ".search input", ".search select"]);
       const controls = [];
       selectors.forEach(selector => {

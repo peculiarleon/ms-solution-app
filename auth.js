@@ -398,7 +398,7 @@ async function handleInner(req, res, url) {
          RETURNING id,name,email,points,form,session_version,created_at`,
         [rid(12), email, name, password_hash, safeForm]
       );
-      const user = rowToUser(row);
+      const user = await userById(row.id) || rowToUser(row);
       const csrf = crypto.randomBytes(32).toString("hex");
       json(res, 200, { user: pub(user), csrf }, mergeCookies(csrfSet, csrfCookie(req, csrf), sessionCookie(req, await makeToken(user))));
       return true;
@@ -440,7 +440,7 @@ async function handleInner(req, res, url) {
         const upgraded = await hashPassword(password);
         await db.query("UPDATE users SET password_hash = $2 WHERE id = $1", [row.id, upgraded]);
       }
-      const user = rowToUser(row);
+      const user = await userById(row.id) || rowToUser(row);
       const csrf = crypto.randomBytes(32).toString("hex");
       json(res, 200, { user: pub(user), csrf }, mergeCookies(csrfSet, csrfCookie(req, csrf), sessionCookie(req, await makeToken(user))));
       return true;

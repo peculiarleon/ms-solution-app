@@ -618,6 +618,8 @@
       }
       if (mode === "reset") { resetTok = ""; history.replaceState(null, "", location.pathname); return openAuth("in", "Your password has been changed. Please log in with your new password."); }
       me = j.user; savedItems = []; savedPickerLoaded = false; commTab = "quiz"; commLoaded = false; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; adlg.close(); renderAuth(); renderCommunity();
+      // Teacher (non-admin) using student login is redirected to teacher portal.
+      if (me && me.teacher && !me.admin) { location.href = "/teacher.html"; return; }
       toast("Welcome, " + me.name.split(" ")[0] + ".");
       if (pendingSave) { pendingSave = false; saveCur(); }
       if ($("commBody")) loadCommunity();

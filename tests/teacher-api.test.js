@@ -245,6 +245,64 @@ test("CSRF required for teacher POST endpoints (server)", async () => {
   assert.equal(res.status, 403);
 });
 
+test('teacher signup code route is reachable without teacher auth but requires CSRF and rate limits', async () => {
+  const { code } = await runRequest({
+    method: 'POST',
+    url: '/api/teacher/signup/code',
+    headers: { 'content-type': 'application/json', cookie: 'fs_csrf=t', 'x-csrf-token': 't' },
+    remoteAddress: '10.9.0.1',
+    body: JSON.stringify({ email: 'newteacher@example.com' })
+  });
+  assert.notEqual(code, 401);
+  assert.equal(code, 200);
+
+  const bad = await runRequest({
+    method: 'POST',
+    url: '/api/teacher/signup/code',
+    headers: { 'content-type': 'application/json', cookie: 'fs_csrf=t', 'x-csrf-token': 'WRONG' },
+    remoteAddress: '10.9.0.2',
+    body: JSON.stringify({ email: 'newteacher2@example.com' })
+  });
+  assert.equal(bad.code, 403);
+
+  let limited = 0;
+  for (let i = 0; i < 8; i++) {
+    const r = await runRequest({
+      method: 'POST',
+      url: '/api/teacher/signup/code',
+      headers: { 'content-type': 'application/json', cookie: 'fs_csrf=t', 'x-csrf-token': 't' },
+      remoteAddress: '10.9.0.3',
+      body: JSON.stringify({ email: 'ratelimit@example.com' })
+    });
+    if (r.code === 429) limited = r.code;
+  }
+  assert.equal(limited, 429);
+});
+
+test('teacher signup verify requires CSRF and rate limits', async () => {
+  const bad = await runRequest({
+    method: 'POST',
+    url: '/api/teacher/signup/verify',
+    headers: { 'content-type': 'application/json', cookie: 'fs_csrf=t', 'x-csrf-token': 'WRONG' },
+    remoteAddress: '10.9.0.20',
+    body: JSON.stringify({ email: 'x@example.com', code: '123456', name: 'X', password: 'password123' })
+  });
+  assert.equal(bad.code, 403);
+
+  let limited = 0;
+  for (let i = 0; i < 8; i++) {
+    const r = await runRequest({
+      method: 'POST',
+      url: '/api/teacher/signup/verify',
+      headers: { 'content-type': 'application/json', cookie: 'fs_csrf=t', 'x-csrf-token': 't' },
+      remoteAddress: '10.9.0.21',
+      body: JSON.stringify({ email: 'v@example.com', code: '000000', name: 'V', password: 'password123' })
+    });
+    if (r.code === 429) limited = r.code;
+  }
+  assert.equal(limited, 429);
+});
+
 test("every teacher route returns 401 logged out and 403 for students", async () => {
   const routes = [
     ["GET", "/api/teacher/topics"],

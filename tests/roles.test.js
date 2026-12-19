@@ -564,3 +564,48 @@ test("role endpoints route through the single Vercel function", async () => {
   assert.equal(fs.existsSync(path.join(__dirname, "..", "api", "index.js")), true);
   assert.equal(fs.existsSync(path.join(__dirname, "..", "api", "role.js")), false);
 });
+
+test('roles-core.checkCode enforces expiry and max attempts (mocked DB)', async () => {
+  const fs = require('fs');
+  const vm = require('vm');
+  const code = fs.readFileSync(require('path').join(__dirname, '..', 'roles-core.js'), 'utf8');
+  function load(row, queries) {
+    const sandbox = {
+      module: { exports: {} }, exports: {},
+      require: (spec) => {
+        if (spec === './db.js') return { one: async () => row, query: async (sql, params) => { queries.push({sql, params}); return { rows: [] }; } };
+        if (spec === './mail.js') return { status: () => ({ ok: true }), send: async () => true };
+        if (spec === 'crypto') return require('crypto');
+        return require(spec);
+      },
+      process: { env: { NODE_ENV: 'test' } },
+      Buffer, console, setTimeout, clearTimeout, Date,
+    };
+    vm.runInNewContext(code, sandbox, { filename: 'roles-core.js' });
+    return sandbox.module.exports;
+  }
+  const crypto = require('crypto');
+  const sha = v => crypto.createHash('sha256').update(String(v)).digest('hex');
+  {
+    const q=[]; const rc = load({ code_hash: sha('123456'), attempts: 0, expires_at: new Date(Date.now()-1000).toISOString() }, q);
+    const r = await rc.checkCode('a@b.com','123456');
+    assert.equal(r.ok, false); assert.equal(r.reason, 'expired');
+  }
+  {
+    const q=[]; const rc = load({ code_hash: sha('123456'), attempts: 5, expires_at: new Date(Date.now()+60000).toISOString() }, q);
+    const r = await rc.checkCode('a@b.com','123456');
+    assert.equal(r.ok, false); assert.equal(r.reason, 'attempts');
+  }
+  {
+    const q=[]; const rc = load({ code_hash: sha('123456'), attempts: 1, expires_at: new Date(Date.now()+60000).toISOString() }, q);
+    const r = await rc.checkCode('a@b.com','000000');
+    assert.equal(r.ok, false); assert.equal(r.reason, 'bad');
+    assert.ok(q.some(x => /attempts=attempts\+1/.test(x.sql)));
+  }
+  {
+    const q=[]; const rc = load({ code_hash: sha('123456'), attempts: 1, expires_at: new Date(Date.now()+60000).toISOString() }, q);
+    const r = await rc.checkCode('a@b.com','123456');
+    assert.equal(r.ok, true);
+    assert.ok(q.some(x => /used_at=now\(\)/.test(x.sql)));
+  }
+});
