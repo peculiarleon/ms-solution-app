@@ -8,7 +8,9 @@ const vm = require("vm");
 
 const NOINDEX = { "X-Robots-Tag": "noindex" };
 const MAX_PDF = 3 * 1024 * 1024;
-const MAX_BODY = MAX_PDF + 128 * 1024;
+// Own body limit: raw upload is MAX_PDF bytes; allow headroom for a 3 MB PDF
+// sent as base64 inside JSON (~4.2 MB payload) plus metadata.
+const MAX_BODY = Math.ceil(MAX_PDF * 4 / 3) + 256 * 1024;
 const TOPIC_RE = /^[a-z0-9]+:\d+:[0-9]+(?:\.[0-9]+)*(?::[a-z0-9-]+)?$/i;
 const LEGACY_RE = /^[a-z0-9]+:[0-9]+(?:\.[0-9]+)*$/i;
 let topicDataOverride = null;
@@ -259,10 +261,20 @@ async function fileTeacher(req, res, me, url) {
   if (!(await guard(req, res, me, "teacher-file", 20, 80))) return;
   const id = intField(url.searchParams.get("id") || "", 1, Number.MAX_SAFE_INTEGER);
   if (id == null) return json(res, 400, { error: "Missing paper id" });
-  const type = String((req.headers && req.headers["content-type"]) || "");
-  if (type && !/^(application\/pdf|application\/octet-stream)(;|$)/i.test(type.trim())) return json(res, 415, { error: "Only PDF files are accepted" });
+  const type = String((req.headers && req.headers["content-type"]) || "").toLowerCase();
   let raw;
-  try { raw = await readRaw(req, MAX_BODY); } catch (e) { return fail(res, e, "Bad request"); }
+  try {
+    if (type.includes("application/json")) {
+      const body = await readJson(req, MAX_BODY);
+      const data = String(body && (body.data || body.file || body.base64) || "");
+      const b64 = data.replace(/^data:[^;]+;base64,/, "").replace(/\s+/g, "");
+      if (!b64) return json(res, 400, { error: "No PDF data received" });
+      raw = Buffer.from(b64, "base64");
+    } else {
+      if (type && !/^(application\/pdf|application\/octet-stream)(;|$)/i.test(type.trim())) return json(res, 415, { error: "Only PDF files are accepted" });
+      raw = await readRaw(req, MAX_BODY);
+    }
+  } catch (e) { return fail(res, e, "Bad request"); }
   if (!raw.length) return json(res, 400, { error: "Empty file" });
   if (raw.length > MAX_PDF) return json(res, 413, { error: "File too large (maximum 3 MB)" });
   if (raw.subarray(0, 5).toString("latin1") !== "%PDF-") return json(res, 400, { error: "File is not a PDF" });

@@ -82,6 +82,9 @@
     });
     return out;
   }
+  var ME = null;
+  var MANAGE_ID = null;
+
   async function loadList() {
     clearError();
     $("ppDetail").hidden = true;
@@ -102,6 +105,140 @@
       $("ppList").innerHTML = "";
       showError(e);
     }
+  }
+
+  function mErr(msg) { var e=$("ppMErr"); if(!e) return; if(msg){e.textContent=msg;e.hidden=false;} else {e.textContent="";e.hidden=true;} var ok=$("ppMOk"); if(ok){ok.hidden=true;ok.textContent="";} }
+  function mOk(msg) { var e=$("ppMOk"); if(!e) return; if(msg){e.textContent=msg;e.hidden=false;} else {e.textContent="";e.hidden=true;} var er=$("ppMErr"); if(er){er.hidden=true;er.textContent="";} }
+  function mFillSubjects() {
+    var sel=$("mSubject"); if(!sel || sel.options.length) return;
+    D.forEach(function(s){ var o=document.createElement("option"); o.value=s.id; o.textContent=s.name; sel.appendChild(o); });
+  }
+  function mQuestionRows(items) {
+    var box=$("mQuestions"); if(!box) return;
+    box.innerHTML = (items||[]).map(function(q, i){
+      return '<div class="ppcard" data-qrow="'+i+'" style="margin-bottom:8px"><div class="ppfilters" style="grid-template-columns:80px 1fr 90px 1fr;margin:0">'
+        + '<label class="fld">No.<input data-f="questionNumber" type="number" min="1" max="300" value="'+esc(q.questionNumber||i+1)+'"></label>'
+        + '<label class="fld">Topic ID<input data-f="topicId" type="text" maxlength="180" value="'+esc(q.topicId||"")+'" placeholder="math:1:1.1"></label>'
+        + '<label class="fld">Marks<input data-f="marks" type="number" min="0" max="100" value="'+esc(q.marks||0)+'"></label>'
+        + '<label class="fld">Status<select data-f="status"><option value="draft"'+(q.status==="published"?"":" selected")+'>draft</option><option value="published"'+(q.status==="published"?" selected":"")+'>published</option></select></label>'
+        + '</div>'
+        + '<label class="fld">Question text<textarea data-f="text" rows="2" maxlength="6000">'+esc(q.text||"")+'</textarea></label>'
+        + '<label class="fld">Marking scheme<textarea data-f="markingScheme" rows="2" maxlength="6000">'+esc(q.markingScheme||"")+'</textarea></label>'
+        + '<div class="ppactions"><button class="btn ghost sm" type="button" data-remove-q="'+i+'">Remove</button></div></div>';
+    }).join("") || '<p class="ppnote">No questions yet.</p>';
+    box.querySelectorAll("[data-remove-q]").forEach(function(btn){ btn.onclick=function(){ var arr=mCollectQuestions(); arr.splice(Number(btn.getAttribute("data-remove-q")),1); mQuestionRows(arr); }; });
+  }
+  function mCollectQuestions() {
+    var out=[]; var box=$("mQuestions"); if(!box) return out;
+    Array.prototype.forEach.call(box.querySelectorAll("[data-qrow]"), function(row){
+      function v(name){ var el=row.querySelector('[data-f="'+name+'"]'); return el?el.value:""; }
+      out.push({ questionNumber:Number(v("questionNumber"))||0, topicId:v("topicId"), marks:v("marks")===""?0:Number(v("marks")), status:v("status")||"draft", text:v("text"), markingScheme:v("markingScheme") });
+    });
+    return out;
+  }
+  function mCurrentPayload() {
+    return {
+      id: MANAGE_ID || undefined,
+      subjectId: ($("mSubject")||{}).value || "",
+      form: Number(($("mForm")||{}).value || 1),
+      year: Number(($("mYear")||{}).value || 0),
+      paperNumber: Number(($("mPaperNo")||{}).value || 0),
+      title: ($("mTitle")||{}).value || "",
+      sourceNote: ($("mSource")||{}).value || "",
+      fileKind: ($("mFileKind")||{}).value || "none",
+      fileUrl: ($("mFileUrl")||{}).value || "",
+      questions: mCollectQuestions()
+    };
+  }
+  async function mLoadList() {
+    if(!ME || !(ME.teacher||ME.admin)) return;
+    try {
+      var data = await api("GET", "/api/teacher/past-papers");
+      var papers = (data && data.papers) || [];
+      $("mList").innerHTML = papers.map(function(p){
+        return '<article class="ppcard"><p class="eyebrow">'+esc(p.status)+' · '+esc(p.year)+'</p><h3>'+esc(p.title)+'</h3><p class="ppmeta">'+meta(p)+'</p><div class="pprow"><button class="btn ghost sm" type="button" data-edit="'+esc(p.id)+'">Edit</button></div></article>';
+      }).join("") || '<p class="ppnote">No papers yet.</p>';
+      $("mList").querySelectorAll("[data-edit]").forEach(function(btn){ btn.onclick=function(){ mEdit(Number(btn.getAttribute("data-edit"))); }; });
+    } catch(e) { mErr((e && e.message) || "Could not load papers."); }
+  }
+  async function mEdit(id) {
+    mErr("");
+    try {
+      var data = await api("GET", "/api/teacher/past-paper?id=" + encodeURIComponent(id));
+      var p = data.paper || {};
+      MANAGE_ID = p.id;
+      $("mSubject").value = p.subjectId || "";
+      $("mForm").value = String(p.form || 1);
+      $("mYear").value = String(p.year || "");
+      $("mPaperNo").value = String(p.paperNumber || 1);
+      $("mTitle").value = p.title || "";
+      $("mSource").value = p.sourceNote || "";
+      $("mFileKind").value = p.fileKind || "none";
+      $("mFileUrl").value = p.fileUrl || "";
+      mQuestionRows(data.questions || []);
+      mOk("Editing paper #" + id + ".");
+    } catch(e) { mErr((e && e.message) || "Could not load paper."); }
+  }
+  function mNew() {
+    MANAGE_ID = null;
+    $("mTitle").value = ""; $("mSource").value = ""; $("mFileUrl").value = ""; $("mFileKind").value = "link"; $("mPaperNo").value = "1";
+    mQuestionRows([]);
+    mOk("New paper form ready.");
+  }
+  async function mSave() {
+    mErr("");
+    try {
+      var payload = mCurrentPayload();
+      var data = await api("POST", "/api/teacher/past-paper/save", payload);
+      MANAGE_ID = data.id || MANAGE_ID;
+      mOk("Saved paper #" + MANAGE_ID + ".");
+      await mLoadList();
+    } catch(e) { mErr((e && e.message) || "Could not save paper."); }
+  }
+  async function mSetStatus(status) {
+    if (!MANAGE_ID) { mErr("Save the paper first."); return; }
+    mErr("");
+    try { await api("POST", "/api/teacher/past-paper/status", { id: MANAGE_ID, status: status }); mOk(status === "published" ? "Paper published." : "Paper unpublished."); await mLoadList(); }
+    catch(e){ mErr((e && e.message) || "Could not update paper."); }
+  }
+  async function mDelete() {
+    if (!MANAGE_ID) { mErr("Select a paper first."); return; }
+    if (!confirm("Delete this paper?")) return;
+    mErr("");
+    try { await api("POST", "/api/teacher/past-paper/delete", { id: MANAGE_ID }); mOk("Paper deleted."); mNew(); await mLoadList(); await loadList(); }
+    catch(e){ mErr((e && e.message) || "Could not delete paper."); }
+  }
+  async function mUpload() {
+    if (!MANAGE_ID) { mErr("Save the paper first, then upload the PDF."); return; }
+    var inp = $("mPdf"); var file = inp && inp.files && inp.files[0];
+    if (!file) { mErr("Choose a PDF file first."); return; }
+    mErr("");
+    try {
+      var buf = await file.arrayBuffer();
+      var headers = { "Content-Type": "application/pdf" };
+      var t = csrfToken(); if (t) headers["X-CSRF-Token"] = t;
+      var res = await fetch("/api/teacher/past-paper/file?id=" + encodeURIComponent(MANAGE_ID), { method:"POST", headers: headers, body: buf, credentials:"same-origin" });
+      var txt = await res.text(); var j={}; try{ j=JSON.parse(txt);}catch(e){}
+      if (!res.ok) throw new Error(j.error || ("Upload failed ("+res.status+")"));
+      mOk("PDF uploaded (" + Math.round((j.fileSize||file.size)/1024) + " KB).");
+      await mLoadList();
+    } catch(e) { mErr((e && e.message) || "Could not upload PDF."); }
+  }
+  async function initManage() {
+    try { var me = await api("GET", "/api/me"); ME = me && me.user; } catch(e) { ME = null; }
+    var sec = $("ppManage"); if (!sec) return;
+    if (!(ME && (ME.teacher || ME.admin))) { sec.hidden = true; return; }
+    sec.hidden = false;
+    mFillSubjects();
+    $("mNew").onclick = mNew;
+    $("mSave").onclick = mSave;
+    $("mPublish").onclick = function(){ mSetStatus("published"); };
+    $("mUnpublish").onclick = function(){ mSetStatus("draft"); };
+    $("mDelete").onclick = mDelete;
+    $("mUpload").onclick = mUpload;
+    $("mAddQ").onclick = function(){ var arr=mCollectQuestions(); arr.push({questionNumber:arr.length+1, topicId:"", marks:0, status:"draft", text:"", markingScheme:""}); mQuestionRows(arr); };
+    mQuestionRows([]);
+    await mLoadList();
   }
   function paperHeader(p) {
     return '<p class="pill">' + esc(p.year) + " · Form " + esc(p.form) + (p.paperNumber ? " · Paper " + esc(p.paperNumber) : "") + '</p><h2>' + esc(p.title) + '</h2><p class="ppmeta">' + meta(p) + '</p>' + (p.sourceNote ? '<p>' + esc(p.sourceNote) + '</p>' : "");
@@ -171,5 +308,6 @@
   };
   fillFilters();
   var initial = new URLSearchParams(window.location.search).get("paper");
+  initManage().catch(function(){});
   if (initial) openPaper(initial); else loadList();
 })();

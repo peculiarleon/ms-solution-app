@@ -261,6 +261,186 @@ test("related questions resolve legacy topic keys and stay published-only", asyn
   assert.deepEqual(relatedCall.params[0], ["math:1:1.1"]);
 });
 
+test("real dispatcher path (api/index.js -> server.js) admin+CSRF can create link-only, upload small PDF, add question, publish", async () => {
+  const store = makeStore();
+  store.papers = [];
+  store.questions = [];
+  store.nextPaper = 1;
+  store.nextQuestion = 1;
+  // load through real api entry
+  for (const k of Object.keys(require.cache)) {
+    if (k.includes("/server.js") || k.includes("/db.js") || k.includes("/auth.js") || k.includes("/rate-limit.js") || k.includes("/gemini.js") || k.includes("/teacher.js") || k.includes("/community.js") || k.includes("/past-papers.js") || k.includes("/roles-core.js") || k.includes("/roles.js") || k.includes("/api/index.js")) delete require.cache[k];
+  }
+  const db = makeDb(store);
+  require.cache[require.resolve("../db.js")] = { id: require.resolve("../db.js"), filename: require.resolve("../db.js"), loaded: true, exports: db };
+  const admin = { id: 99, email: "peculiarleonard@gmail.com", teacher: true, admin: true, account_type: "student", role_status: "" };
+  require.cache[require.resolve("../auth.js")] = { id: require.resolve("../auth.js"), filename: require.resolve("../auth.js"), loaded: true, exports: { who: async () => admin, isTeacher: (u) => !!(u && (u.teacher || u.admin)), handle: async () => false } };
+  require.cache[require.resolve("../rate-limit.js")] = { id: require.resolve("../rate-limit.js"), filename: require.resolve("../rate-limit.js"), loaded: true, exports: { async limitPair() { return { limited: false }; } } };
+  require.cache[require.resolve("../gemini.js")] = { id: require.resolve("../gemini.js"), filename: require.resolve("../gemini.js"), loaded: true, exports: { generateText: async () => ({ text: "ok" }), generateContent: async () => ({ text: "ok" }), MODEL: "m", LIGHT: "l", DEEP: "d", IMAGE: "", IMAGE_FALLBACK: "" } };
+  require.cache[require.resolve("../community.js")] = { id: require.resolve("../community.js"), filename: require.resolve("../community.js"), loaded: true, exports: { handle: async () => false } };
+  const handler = require("../api/index.js");
+  const call = async (url, opts) => { const r = makeReqRes(url, opts); await handler(r.req, r.res); return r; };
+
+  // (a) link-only paper
+  let r = await call("/api/teacher/past-paper/save", { method: "POST", headers: csrf(), body: JSON.stringify({ subjectId:"math", form:1, year:2024, paperNumber:1, title:"Math 2024 P1", sourceNote:"link only", fileKind:"link", fileUrl:"https://example.com/paper.pdf", questions:[] }) });
+  assert.equal(r.res.status, 200);
+  assert.equal(json(r.res).ok, true);
+  const paperId = json(r.res).id;
+
+  // (b) small PDF
+  r = await call("/api/teacher/past-paper/save", { method: "POST", headers: csrf(), body: JSON.stringify({ subjectId:"math", form:1, year:2024, paperNumber:2, title:"Math 2024 P2", sourceNote:"", fileKind:"pdf", fileUrl:"", questions:[] }) });
+  assert.equal(r.res.status, 200);
+  const pid2 = json(r.res).id;
+  const pdf = Buffer.concat([Buffer.from("%PDF-1.4\n"), Buffer.alloc(100, 0x20), Buffer.from("\n%%EOF")]);
+  r = await call("/api/teacher/past-paper/file?id=" + pid2, { method: "POST", headers: Object.assign(csrf(), { "content-type": "application/pdf" }), body: pdf });
+  assert.equal(r.res.status, 200);
+  assert.equal(json(r.res).ok, true);
+
+  // (c) question with topic+marks
+  r = await call("/api/teacher/past-paper/save", { method: "POST", headers: csrf(), body: JSON.stringify({ id: paperId, subjectId:"math", form:1, year:2024, paperNumber:1, title:"Math 2024 P1", sourceNote:"link only", fileKind:"link", fileUrl:"https://example.com/paper.pdf", questions:[{questionNumber:1, topicId:"math:1:1.1", text:"What is 2+2?", marks:2, markingScheme:"Answer is 4", status:"published"}] }) });
+  assert.equal(r.res.status, 200);
+  assert.equal(json(r.res).ok, true);
+
+  // (d) publish
+  r = await call("/api/teacher/past-paper/status", { method: "POST", headers: csrf(), body: JSON.stringify({ id: paperId, status:"published" }) });
+  assert.equal(r.res.status, 200);
+  assert.equal(json(r.res).status, "published");
+});
+
+test("past-paper student routes: 401 logged out, 403 on write", async () => {
+  {
+    const { server } = loadServer({ user: null });
+    const { req, res } = makeReqRes("/api/past-papers");
+    await server(req, res);
+    assert.equal(res.status, 401);
+  }
+  {
+    const { server } = loadServer({ user: student });
+    const { req, res } = makeReqRes("/api/past-papers", { method:"POST", headers: csrf(), body: JSON.stringify({}) });
+    await server(req, res);
+    assert.equal(res.status, 403);
+  }
+});
+
+test("past-paper PDF upload accepts JSON base64 body (Vercel/proxy-safe path) and rejects oversized PDF", async () => {
+  const store = makeStore();
+  store.papers = [paperRow(1, "draft", { file_kind: "pdf", file_data: null, file_size: 0 })];
+  const { server } = loadServer({ user: teacher, store });
+  const pdf = Buffer.concat([Buffer.from("%PDF-1.4\n"), Buffer.alloc(100, 0x20), Buffer.from("\n%%EOF")]);
+  const b64 = pdf.toString("base64");
+  const { req, res } = makeReqRes("/api/teacher/past-paper/file?id=1", {
+    method: "POST",
+    headers: Object.assign(csrf(), { "content-type": "application/json" }),
+    body: JSON.stringify({ data: "data:application/pdf;base64," + b64 })
+  });
+  await server(req, res);
+  assert.equal(res.status, 200);
+  assert.equal(json(res).ok, true);
+  assert.equal(store.papers[0].file_size, pdf.length);
+
+  // too large
+  const big = Buffer.concat([Buffer.from("%PDF-1.4\n"), Buffer.alloc(3 * 1024 * 1024 + 10, 0x20)]);
+  const { req: req2, res: res2 } = makeReqRes("/api/teacher/past-paper/file?id=1", {
+    method: "POST",
+    headers: Object.assign(csrf(), { "content-type": "application/pdf" }),
+    body: big
+  });
+  await server(req2, res2);
+  assert.equal(res2.status, 413);
+  assert.match(json(res2).error, /maximum 3 MB/);
+});
+
+
+test("real dispatcher path (api/index.js -> server.js) admin+CSRF can create link-only, upload small PDF, add question, publish", async () => {
+  const store = makeStore();
+  store.papers = [];
+  store.questions = [];
+  store.nextPaper = 1;
+  store.nextQuestion = 1;
+  // load through real api entry
+  for (const k of Object.keys(require.cache)) {
+    if (k.includes("/server.js") || k.includes("/db.js") || k.includes("/auth.js") || k.includes("/rate-limit.js") || k.includes("/gemini.js") || k.includes("/teacher.js") || k.includes("/community.js") || k.includes("/past-papers.js") || k.includes("/roles-core.js") || k.includes("/roles.js") || k.includes("/api/index.js")) delete require.cache[k];
+  }
+  const db = makeDb(store);
+  require.cache[require.resolve("../db.js")] = { id: require.resolve("../db.js"), filename: require.resolve("../db.js"), loaded: true, exports: db };
+  const admin = { id: 99, email: "peculiarleonard@gmail.com", teacher: true, admin: true, account_type: "student", role_status: "" };
+  require.cache[require.resolve("../auth.js")] = { id: require.resolve("../auth.js"), filename: require.resolve("../auth.js"), loaded: true, exports: { who: async () => admin, isTeacher: (u) => !!(u && (u.teacher || u.admin)), handle: async () => false } };
+  require.cache[require.resolve("../rate-limit.js")] = { id: require.resolve("../rate-limit.js"), filename: require.resolve("../rate-limit.js"), loaded: true, exports: { async limitPair() { return { limited: false }; } } };
+  require.cache[require.resolve("../gemini.js")] = { id: require.resolve("../gemini.js"), filename: require.resolve("../gemini.js"), loaded: true, exports: { generateText: async () => ({ text: "ok" }), generateContent: async () => ({ text: "ok" }), MODEL: "m", LIGHT: "l", DEEP: "d", IMAGE: "", IMAGE_FALLBACK: "" } };
+  require.cache[require.resolve("../community.js")] = { id: require.resolve("../community.js"), filename: require.resolve("../community.js"), loaded: true, exports: { handle: async () => false } };
+  const handler = require("../api/index.js");
+  const call = async (url, opts) => { const r = makeReqRes(url, opts); await handler(r.req, r.res); return r; };
+
+  // (a) link-only paper
+  let r = await call("/api/teacher/past-paper/save", { method: "POST", headers: csrf(), body: JSON.stringify({ subjectId:"math", form:1, year:2024, paperNumber:1, title:"Math 2024 P1", sourceNote:"link only", fileKind:"link", fileUrl:"https://example.com/paper.pdf", questions:[] }) });
+  assert.equal(r.res.status, 200);
+  assert.equal(json(r.res).ok, true);
+  const paperId = json(r.res).id;
+
+  // (b) small PDF
+  r = await call("/api/teacher/past-paper/save", { method: "POST", headers: csrf(), body: JSON.stringify({ subjectId:"math", form:1, year:2024, paperNumber:2, title:"Math 2024 P2", sourceNote:"", fileKind:"pdf", fileUrl:"", questions:[] }) });
+  assert.equal(r.res.status, 200);
+  const pid2 = json(r.res).id;
+  const pdf = Buffer.concat([Buffer.from("%PDF-1.4\n"), Buffer.alloc(100, 0x20), Buffer.from("\n%%EOF")]);
+  r = await call("/api/teacher/past-paper/file?id=" + pid2, { method: "POST", headers: Object.assign(csrf(), { "content-type": "application/pdf" }), body: pdf });
+  assert.equal(r.res.status, 200);
+  assert.equal(json(r.res).ok, true);
+
+  // (c) question with topic+marks
+  r = await call("/api/teacher/past-paper/save", { method: "POST", headers: csrf(), body: JSON.stringify({ id: paperId, subjectId:"math", form:1, year:2024, paperNumber:1, title:"Math 2024 P1", sourceNote:"link only", fileKind:"link", fileUrl:"https://example.com/paper.pdf", questions:[{questionNumber:1, topicId:"math:1:1.1", text:"What is 2+2?", marks:2, markingScheme:"Answer is 4", status:"published"}] }) });
+  assert.equal(r.res.status, 200);
+  assert.equal(json(r.res).ok, true);
+
+  // (d) publish
+  r = await call("/api/teacher/past-paper/status", { method: "POST", headers: csrf(), body: JSON.stringify({ id: paperId, status:"published" }) });
+  assert.equal(r.res.status, 200);
+  assert.equal(json(r.res).status, "published");
+});
+
+test("past-paper student routes: 401 logged out, 403 on write", async () => {
+  {
+    const { server } = loadServer({ user: null });
+    const { req, res } = makeReqRes("/api/past-papers");
+    await server(req, res);
+    assert.equal(res.status, 401);
+  }
+  {
+    const { server } = loadServer({ user: student });
+    const { req, res } = makeReqRes("/api/past-papers", { method:"POST", headers: csrf(), body: JSON.stringify({}) });
+    await server(req, res);
+    assert.equal(res.status, 403);
+  }
+});
+
+test("past-paper PDF upload accepts JSON base64 body (Vercel/proxy-safe path) and rejects oversized PDF", async () => {
+  const store = makeStore();
+  store.papers = [paperRow(1, "draft", { file_kind: "pdf", file_data: null, file_size: 0 })];
+  const { server } = loadServer({ user: teacher, store });
+  const pdf = Buffer.concat([Buffer.from("%PDF-1.4\n"), Buffer.alloc(100, 0x20), Buffer.from("\n%%EOF")]);
+  const b64 = pdf.toString("base64");
+  const { req, res } = makeReqRes("/api/teacher/past-paper/file?id=1", {
+    method: "POST",
+    headers: Object.assign(csrf(), { "content-type": "application/json" }),
+    body: JSON.stringify({ data: "data:application/pdf;base64," + b64 })
+  });
+  await server(req, res);
+  assert.equal(res.status, 200);
+  assert.equal(json(res).ok, true);
+  assert.equal(store.papers[0].file_size, pdf.length);
+
+  // too large
+  const big = Buffer.concat([Buffer.from("%PDF-1.4\n"), Buffer.alloc(3 * 1024 * 1024 + 10, 0x20)]);
+  const { req: req2, res: res2 } = makeReqRes("/api/teacher/past-paper/file?id=1", {
+    method: "POST",
+    headers: Object.assign(csrf(), { "content-type": "application/pdf" }),
+    body: big
+  });
+  await server(req2, res2);
+  assert.equal(res2.status, 413);
+  assert.match(json(res2).error, /maximum 3 MB/);
+});
+
+
 test("teacher save enforces CSRF, canonical topic ids and safe links", async () => {
   {
     const { server } = loadServer({ user: teacher });

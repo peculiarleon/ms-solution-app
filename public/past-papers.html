@@ -51,6 +51,39 @@
 </form>
 <section id="ppBrowse"><div class="head"><p class="eyebrow">Library</p><h2>Available papers</h2><p id="ppCount" class="ppnote">Loading…</p></div><div class="pplist" id="ppList"></div></section>
 <section class="ppdetail" id="ppDetail" hidden><p><button class="back" id="ppBack" type="button">← Back to papers</button></p><div id="ppDetailBody"></div></section>
+
+<section class="ppdetail" id="ppManage" hidden>
+  <div class="head"><p class="eyebrow">Teacher</p><h2>Manage past papers</h2><p class="ppnote">Add a paper, attach questions, upload a PDF or link, then publish it.</p></div>
+  <p class="pperr" id="ppMErr" role="alert" hidden></p>
+  <p class="ppnote" id="ppMOk" hidden></p>
+  <div class="ppfilters" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px">
+    <label class="fld">Subject<select id="mSubject"></select></label>
+    <label class="fld">Form<select id="mForm"><option value="1">Form 1</option><option value="2">Form 2</option><option value="3">Form 3</option><option value="4">Form 4</option></select></label>
+    <label class="fld">Year<input id="mYear" type="number" min="1900" max="2100" value="2024"></label>
+    <label class="fld">Paper number<input id="mPaperNo" type="number" min="0" max="50" value="1"></label>
+    <label class="fld" style="grid-column:span 2">Title<input id="mTitle" type="text" maxlength="200" placeholder="e.g. Mathematics Paper 1"></label>
+    <label class="fld" style="grid-column:span 2">Source note<input id="mSource" type="text" maxlength="500" placeholder="Optional source note"></label>
+    <label class="fld">File type<select id="mFileKind"><option value="link">External link</option><option value="pdf">PDF upload</option><option value="none">No file</option></select></label>
+    <label class="fld" style="grid-column:span 3">File URL (for link)<input id="mFileUrl" type="url" maxlength="2000" placeholder="https://..."></label>
+  </div>
+  <div class="ppactions" style="margin-bottom:12px">
+    <button class="btn" id="mNew" type="button">New paper</button>
+    <button class="btn" id="mSave" type="button">Save paper</button>
+    <button class="btn ghost" id="mPublish" type="button">Publish</button>
+    <button class="btn ghost" id="mUnpublish" type="button">Unpublish</button>
+    <button class="btn danger" id="mDelete" type="button">Delete</button>
+  </div>
+  <div class="ppfilters" style="grid-template-columns:1fr auto;align-items:end;margin-bottom:12px">
+    <label class="fld">Upload PDF (max 3 MB)<input id="mPdf" type="file" accept="application/pdf,.pdf"></label>
+    <div class="ppactions"><button class="btn" id="mUpload" type="button">Upload PDF</button></div>
+  </div>
+  <h3>Questions</h3>
+  <p class="ppnote">One question per row. Topic ID uses the syllabus topic id (e.g. <code>math:1:1.1</code>). Marking scheme is stored but only shown to students per-question.</p>
+  <div id="mQuestions"></div>
+  <div class="ppactions" style="margin:10px 0"><button class="btn ghost" id="mAddQ" type="button">+ Add question</button></div>
+  <h3>Existing papers (including drafts)</h3>
+  <div class="pplist" id="mList"></div>
+</section>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="/data/topics.js"></script>
