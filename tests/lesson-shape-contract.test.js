@@ -142,8 +142,12 @@ test("LaTeX validation accepts number-leading math and currency punctuation but 
   };
   const capturedStep = "Calculate $3(4) + 5 = 12 + 5 = 17$, so $f(4) = 17$.";
   const capturedPractice = "Expand and simplify the expression: $3(2x + 5) - 2(x - 4)$";
+  const realMath31 = "Divide the coefficients: $25 \\div 5 = 5$."; // real generation false positive
+  const realBio121 = "Calculate: $10 \\times 40 = 400$."; // real generation false positive
   assert.equal(validateLesson({ ...base, ex: { ...base.ex, steps: [capturedStep, "S2"] } }), "");
   assert.equal(validateLesson({ ...base, practice: [{ q: capturedPractice, a: "A1" }, ...base.practice.slice(1)] }), "");
+  assert.equal(validateLesson({ ...base, ex: { ...base.ex, steps: ["S1", realMath31] } }), "");
+  assert.equal(validateLesson({ ...base, ex: { ...base.ex, steps: ["S1", "S2", "S3", realBio121] } }), "");
   assert.equal(validateLesson({ ...base, intro: "A price of $5). Another costs $5, and $x=2$." }), "");
   assert.match(validateLesson({ ...base, intro: "Broken $\f$ escape." }), /intro: contains control character/);
 });

@@ -100,7 +100,7 @@ function fakeGemini() {
 
 function makeRes(){ return {status:0,headers:{},body:"",writeHead(s,h){this.status=s;this.headers=h;},end(b){this.body=String(b||"");}}; }
 
-test("quiz: same user reload returns identical set; different students get different sets; no answers before submit; resubmission 409 and no double award", async () => {
+test("quiz: same user reload returns identical set; different students get different sets; no answers before submit; resubmission returns already:true (200) and no double award", async () => {
   loadFresh();
   const db = fakeDb();
   const gem = fakeGemini();

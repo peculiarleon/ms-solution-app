@@ -5,6 +5,24 @@ function _isCurrencyDollar(str, i) {
   return /^\$\s*\d+(?:[.,]\d+)*(?=\s|$|[,\.;:!\?\]'\"\)])/.test(str.slice(i));
 }
 
+// $<number> that starts a math expression (e.g. $25 \div 5 = 5$) looks like currency
+// but is actually a LaTeX delimiter. Treat as currency only when there is no closing
+// $ ahead with math signals between them, so real money like "$50." stays skipped.
+function _isMathDollarNumber(str, i) {
+  const rest = str.slice(i + 1); // after opening $
+  // Find next unescaped single $ (not $$)
+  for (let j = 0; j < rest.length; j++) {
+    const c = rest[j];
+    if (c === "\\") { j++; continue; }
+    if (c === "$") {
+      if (rest[j + 1] === "$") { j++; continue; } // skip $$, keep looking
+      const inner = rest.slice(0, j);
+      return /\\[A-Za-z]|[=^_{}]/.test(inner);
+    }
+  }
+  return false;
+}
+
 function _latexBalance(s, skipCurrency) {
   const str = String(s || "");
   let display = 0, single = 0, lpar = 0, rpar = 0, lbr = 0, rbr = 0;
@@ -21,7 +39,7 @@ function _latexBalance(s, skipCurrency) {
     }
     if (ch === "$") {
       if (str[i + 1] === "$") { display++; i++; continue; }
-      if (skipCurrency && _isCurrencyDollar(str, i)) continue;
+      if (skipCurrency && _isCurrencyDollar(str, i) && !_isMathDollarNumber(str, i)) continue;
       single++;
     }
   }
