@@ -2,6 +2,7 @@
 const db = require("./db.js");
 const auth = require("./auth.js");
 const rolesCore = require("./roles-core.js");
+const mail = require("./mail.js");
 const { limitPair } = require("./rate-limit.js");
 const fs = require("fs");
 const path = require("path");
@@ -257,6 +258,20 @@ async function handleAdmin(req, res, url, me) {
     updateParams,
     [userId, String(me.id), action, fromStatus, toStatus, note]
   );
+  // Optional decision email (skip silently if mail not configured).
+  try {
+    const target = typeof auth.userById === "function" ? await auth.userById(userId).catch(() => null) : null;
+    const to = target && target.email ? String(target.email) : "";
+    if (to && mail.status().ok) {
+      const subject = "Favour Solutions teacher account update";
+      const statusLine = toStatus === "approved" ? "Your teacher account has been approved."
+        : toStatus === "rejected" ? "Your teacher application was not approved."
+        : toStatus === "suspended" ? "Your teacher account has been suspended."
+        : "Your teacher account status has been updated.";
+      const bodyText = statusLine + (note ? "\n\nNote: " + note : "") + (toStatus === "approved" ? "\n\nYou can now log in at the teacher portal." : "");
+      await mail.send({ to, subject, text: bodyText, html: "<p>" + bodyText.replace(/\n/g,"<br>") + "</p>" });
+    }
+  } catch (e) { console.error("Role decision email failed:", e && e.message); }
   json(res, 200, { ok: true, userId, status: toStatus, subjects: subjects || rolesCore.parseList(row.subjects) });
   return true;
 }

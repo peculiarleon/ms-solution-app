@@ -374,19 +374,14 @@ async function handleTeacherSignupCode(req, res) {
   let body;
   try { body = await readJson(req, 8000); } catch (e) { return json(res, e.status || 400, { error: e.message || "Bad request" }); }
   const email = String(body.email || "").trim().toLowerCase();
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return json(res, 400, { error: "Enter a valid email address" });
-  const rl = await limitPair(req, email, "teacher-signup-code", 5, 15 * 60000, 20, 15 * 60000);
+  const generic = { ok: true, message: "If that email can be used, a confirmation code has been sent." };
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return json(res, 200, generic);
+  // Strict per-email and per-IP limits.
+  const rl = await limitPair(req, email, "teacher-signup-code", 3, 60 * 60000, 10, 60 * 60000);
   if (rl.limited) return json(res, 429, { error: "Too many requests. Please wait before trying again." });
-  const u = await db.one("SELECT id, account_type FROM users WHERE email=$1", [email]);
-  if (u && u.account_type === "student") return json(res, 409, { error: "This email is already used by a student account. Use a different email for a teacher account." });
-  if (u && u.account_type === "teacher") {
-    const role = await db.one("SELECT status FROM teacher_roles WHERE user_id=$1", [u.id]);
-    if (role && role.status !== "pending") return json(res, 409, { error: "This email is already registered as a teacher account." });
-  }
-  const roles = require("./roles-core.js");
-  const sent = await roles.issueCode(email);
-  if (!sent) return json(res, 400, { error: "Could not send code. Please check the email and try again." });
-  return json(res, 200, { ok: true, message: "If the email can receive messages, a code was sent." });
+  // Never reveal whether an email exists or is already a student/teacher account.
+  try { await rolesCore.issueCode(email); } catch (e) { console.error("Teacher signup code failed:", e && e.message); }
+  return json(res, 200, generic);
 }
 
 async function handleTeacherSignupVerify(req, res) {
@@ -402,14 +397,14 @@ async function handleTeacherSignupVerify(req, res) {
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return json(res, 400, { error: "Enter a valid email address" });
   if (!code || !name || !password) return json(res, 400, { error: "Name, email, code and password are required" });
   if (password.length < 8) return json(res, 400, { error: "Password must be at least 8 characters" });
-  const rl = await limitPair(req, email, "teacher-signup-verify", 10, 15 * 60000, 30, 15 * 60000);
+  const rl = await limitPair(req, email, "teacher-signup-verify", 5, 15 * 60000, 20, 15 * 60000);
   if (rl.limited) return json(res, 429, { error: "Too many requests. Please wait before trying again." });
-  const roles = require("./roles-core.js");
-  const check = await roles.checkCode(email, code);
+  const check = await rolesCore.checkCode(email, code);
   if (!check.ok) return json(res, 400, { error: "Invalid or expired code" });
+  // Only after code verification: reveal student-account conflict.
   const u = await db.one("SELECT id, account_type FROM users WHERE email=$1", [email]);
-  if (u && u.account_type === "student") return json(res, 409, { error: "This email is already used by a student account. Use a different email for a teacher account." });
-  if (u && u.account_type === "teacher") return json(res, 409, { error: "This email is already registered as a teacher account. Please log in." });
+  if (u && String(u.account_type) !== "teacher") return json(res, 409, { error: "This email is already used by a student account. Use a different email for a teacher account." });
+  if (u && String(u.account_type) === "teacher") return json(res, 409, { error: "This email is already registered as a teacher account. Please log in." });
   const bcrypt = require("bcryptjs");
   const passwordHash = await bcrypt.hash(password, 10);
   const id = require("crypto").randomBytes(8).toString("hex");
@@ -418,10 +413,10 @@ async function handleTeacherSignupVerify(req, res) {
     [id, name, email, passwordHash]
   );
   await db.query(
-    "INSERT INTO teacher_roles (user_id, status, subjects, school, full_name, forms, note, applied_at, updated_at) VALUES ($1,'pending',$2,$3,$4,$5::jsonb,'',now(),now()) ON CONFLICT (user_id) DO UPDATE SET status='pending', subjects=EXCLUDED.subjects, school=EXCLUDED.school, full_name=EXCLUDED.full_name, forms=EXCLUDED.forms, updated_at=now()",
+    "INSERT INTO teacher_roles (user_id, status, subjects, school, full_name, forms, note, applied_at, updated_at) VALUES ($1,'pending',$2::jsonb,$3,$4,$5::jsonb,'',now(),now()) ON CONFLICT (user_id) DO UPDATE SET status='pending', subjects=EXCLUDED.subjects, school=EXCLUDED.school, full_name=EXCLUDED.full_name, forms=EXCLUDED.forms, updated_at=now()",
     [id, JSON.stringify(subjects), school, name, JSON.stringify(forms)]
   );
-  await db.query("INSERT INTO role_audit (user_id, action, actor_id, note, at) VALUES ($1,'teacher_apply',$1,$2,now())", [id, "self-applied"]);
+  await db.query("INSERT INTO role_audit (user_id, actor_id, action, from_status, to_status, note, created_at) VALUES ($1,$1,'teacher_apply','','pending',$2,now())", [id, "self-applied"]);
   return json(res, 200, { ok: true, status: "pending", message: "Application submitted. Wait for admin approval." });
 }
 
