@@ -1,0 +1,1534 @@
+{
+  "/index.html 375 light": {
+    "elapsed": 2743,
+    "dom": {
+      "docWidth": 375,
+      "viewport": 375,
+      "bodyFont": "Inter, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, system-ui, sans-serif",
+      "bodySize": "16px",
+      "bodyLine": "26.4px",
+      "theme": "system",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Learn any topic, one clear step at a time",
+          "size": "33px"
+        },
+        {
+          "tag": "H2",
+          "text": "Learn together, earn points",
+          "size": "24.875px"
+        },
+        {
+          "tag": "H3",
+          "text": "Join your classmates",
+          "size": "17.6px"
+        },
+        {
+          "tag": "H2",
+          "text": "Browse by subject",
+          "size": "24.875px"
+        },
+        {
+          "tag": "H2",
+          "text": "How it works",
+          "size": "24.875px"
+        },
+        {
+          "tag": "H3",
+          "text": "Search or browse",
+          "size": "17.6px"
+        },
+        {
+          "tag": "H3",
+          "text": "Read the explanation",
+          "size": "17.6px"
+        },
+        {
+          "tag": "H3",
+          "text": "Practise and ask",
+          "size": "17.6px"
+        }
+      ],
+      "live": [
+        {
+          "tag": "DIV",
+          "id": "toast",
+          "value": "polite"
+        }
+      ],
+      "unlabelled": [],
+      "badAnchors": [],
+      "smallTargets": [
+        {
+          "tag": "button",
+          "id": "liBtn",
+          "cls": "btn ghost sm",
+          "text": "Log in",
+          "w": 61,
+          "h": 40,
+          "fs": "13.12px"
+        },
+        {
+          "tag": "button",
+          "id": "theme",
+          "cls": "icon tgl",
+          "text": "Switch to dark mode",
+          "w": 40,
+          "h": 40,
+          "fs": "16px"
+        },
+        {
+          "tag": "button",
+          "id": "menu",
+          "cls": "icon",
+          "text": "Open menu",
+          "w": 40,
+          "h": 40,
+          "fs": "16px"
+        },
+        {
+          "tag": "button",
+          "id": "sfilterToggle",
+          "cls": "sfilterbtn",
+          "text": "Filters",
+          "w": 333,
+          "h": 42,
+          "fs": "14.08px"
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "chip",
+          "text": "Integers",
+          "w": 81,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "chip",
+          "text": "Sets",
+          "w": 58,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "chip",
+          "text": "Angles",
+          "w": 73,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "chip",
+          "text": "Statistics",
+          "w": 87,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "logo",
+          "text": "FSFavour SolutionsATGSS2026",
+          "w": 32,
+          "h": 32,
+          "fs": "15.2px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "Browse subjects",
+          "w": 107,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "Past papers",
+          "w": 79,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "Community",
+          "w": 74,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "How it works",
+          "w": 83,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "footSaved",
+          "cls": "",
+          "text": "My saved work",
+          "w": 98,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "footLogin",
+          "cls": "",
+          "text": "Log in",
+          "w": 40,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "footSignup",
+          "cls": "",
+          "text": "Create account",
+          "w": 100,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "back",
+          "text": "Back to top ↑",
+          "w": 100,
+          "h": 36,
+          "fs": "16px"
+        }
+      ],
+      "paint": [
+        {
+          "name": "first-paint",
+          "start": 1984
+        },
+        {
+          "name": "first-contentful-paint",
+          "start": 1984
+        }
+      ],
+      "domNodes": 380,
+      "cssRules": 680
+    },
+    "totals": {
+      "document html": 12329,
+      "stylesheet css": 71082,
+      "script js": 427503,
+      "stylesheet /css2": 12355,
+      "fetch /api/me": 11
+    },
+    "external": [
+      {
+        "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+        "status": 200,
+        "size": 12355
+      }
+    ],
+    "networkCount": 11
+  },
+  "/index.html 375 dark": {
+    "elapsed": 2314,
+    "dom": {
+      "docWidth": 375,
+      "viewport": 375,
+      "bodyFont": "Inter, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, system-ui, sans-serif",
+      "bodySize": "16px",
+      "bodyLine": "26.4px",
+      "theme": "system",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Learn any topic, one clear step at a time",
+          "size": "33px"
+        },
+        {
+          "tag": "H2",
+          "text": "Learn together, earn points",
+          "size": "24.875px"
+        },
+        {
+          "tag": "H3",
+          "text": "Join your classmates",
+          "size": "17.6px"
+        },
+        {
+          "tag": "H2",
+          "text": "Browse by subject",
+          "size": "24.875px"
+        },
+        {
+          "tag": "H2",
+          "text": "How it works",
+          "size": "24.875px"
+        },
+        {
+          "tag": "H3",
+          "text": "Search or browse",
+          "size": "17.6px"
+        },
+        {
+          "tag": "H3",
+          "text": "Read the explanation",
+          "size": "17.6px"
+        },
+        {
+          "tag": "H3",
+          "text": "Practise and ask",
+          "size": "17.6px"
+        }
+      ],
+      "live": [
+        {
+          "tag": "DIV",
+          "id": "toast",
+          "value": "polite"
+        }
+      ],
+      "unlabelled": [],
+      "badAnchors": [],
+      "smallTargets": [
+        {
+          "tag": "button",
+          "id": "liBtn",
+          "cls": "btn ghost sm",
+          "text": "Log in",
+          "w": 61,
+          "h": 40,
+          "fs": "13.12px"
+        },
+        {
+          "tag": "button",
+          "id": "theme",
+          "cls": "icon tgl",
+          "text": "Switch to light mode",
+          "w": 40,
+          "h": 40,
+          "fs": "16px"
+        },
+        {
+          "tag": "button",
+          "id": "menu",
+          "cls": "icon",
+          "text": "Open menu",
+          "w": 40,
+          "h": 40,
+          "fs": "16px"
+        },
+        {
+          "tag": "button",
+          "id": "sfilterToggle",
+          "cls": "sfilterbtn",
+          "text": "Filters",
+          "w": 333,
+          "h": 42,
+          "fs": "14.08px"
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "chip",
+          "text": "Integers",
+          "w": 81,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "chip",
+          "text": "Sets",
+          "w": 58,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "chip",
+          "text": "Angles",
+          "w": 73,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "chip",
+          "text": "Statistics",
+          "w": 87,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "logo",
+          "text": "FSFavour SolutionsATGSS2026",
+          "w": 32,
+          "h": 32,
+          "fs": "15.2px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "Browse subjects",
+          "w": 107,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "Past papers",
+          "w": 79,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "Community",
+          "w": 74,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "How it works",
+          "w": 83,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "footSaved",
+          "cls": "",
+          "text": "My saved work",
+          "w": 98,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "footLogin",
+          "cls": "",
+          "text": "Log in",
+          "w": 40,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "footSignup",
+          "cls": "",
+          "text": "Create account",
+          "w": 100,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "back",
+          "text": "Back to top ↑",
+          "w": 100,
+          "h": 36,
+          "fs": "16px"
+        }
+      ],
+      "paint": [
+        {
+          "name": "first-paint",
+          "start": 1576
+        },
+        {
+          "name": "first-contentful-paint",
+          "start": 1576
+        }
+      ],
+      "domNodes": 380,
+      "cssRules": 680
+    },
+    "totals": {
+      "document html": 12329,
+      "stylesheet css": 71082,
+      "script js": 427503,
+      "stylesheet /css2": 12355,
+      "fetch /api/me": 11
+    },
+    "external": [
+      {
+        "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+        "status": 200,
+        "size": 12355
+      }
+    ],
+    "networkCount": 11
+  },
+  "/index.html 1280 light": {
+    "elapsed": 2678,
+    "dom": {
+      "docWidth": 1280,
+      "viewport": 1280,
+      "bodyFont": "Inter, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, system-ui, sans-serif",
+      "bodySize": "16px",
+      "bodyLine": "26.4px",
+      "theme": "system",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Learn any topic, one clear step at a time",
+          "size": "53.6px"
+        },
+        {
+          "tag": "H2",
+          "text": "Learn together, earn points",
+          "size": "35.2px"
+        },
+        {
+          "tag": "H3",
+          "text": "Join your classmates",
+          "size": "17.6px"
+        },
+        {
+          "tag": "H2",
+          "text": "Browse by subject",
+          "size": "35.2px"
+        },
+        {
+          "tag": "H2",
+          "text": "How it works",
+          "size": "35.2px"
+        },
+        {
+          "tag": "H3",
+          "text": "Search or browse",
+          "size": "17.6px"
+        },
+        {
+          "tag": "H3",
+          "text": "Read the explanation",
+          "size": "17.6px"
+        },
+        {
+          "tag": "H3",
+          "text": "Practise and ask",
+          "size": "17.6px"
+        }
+      ],
+      "live": [
+        {
+          "tag": "DIV",
+          "id": "toast",
+          "value": "polite"
+        }
+      ],
+      "unlabelled": [],
+      "badAnchors": [],
+      "smallTargets": [
+        {
+          "tag": "button",
+          "id": "liBtn",
+          "cls": "btn ghost sm",
+          "text": "Log in",
+          "w": 74,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "button",
+          "id": "suBtn",
+          "cls": "btn sm",
+          "text": "Sign up",
+          "w": 84,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "chip",
+          "text": "Integers",
+          "w": 81,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "chip",
+          "text": "Sets",
+          "w": 58,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "chip",
+          "text": "Angles",
+          "w": 73,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "chip",
+          "text": "Statistics",
+          "w": 87,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "logo",
+          "text": "FSFavour SolutionsATGSS2026",
+          "w": 180,
+          "h": 36,
+          "fs": "16.8px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "Browse subjects",
+          "w": 107,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "Past papers",
+          "w": 79,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "Community",
+          "w": 74,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "How it works",
+          "w": 83,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "footSaved",
+          "cls": "",
+          "text": "My saved work",
+          "w": 98,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "footLogin",
+          "cls": "",
+          "text": "Log in",
+          "w": 40,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "footSignup",
+          "cls": "",
+          "text": "Create account",
+          "w": 100,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "back",
+          "text": "Back to top ↑",
+          "w": 100,
+          "h": 36,
+          "fs": "16px"
+        }
+      ],
+      "paint": [
+        {
+          "name": "first-paint",
+          "start": 2216
+        },
+        {
+          "name": "first-contentful-paint",
+          "start": 2216
+        }
+      ],
+      "domNodes": 380,
+      "cssRules": 680
+    },
+    "totals": {
+      "document html": 12329,
+      "stylesheet css": 71082,
+      "script js": 427503,
+      "stylesheet /css2": 12355,
+      "fetch /api/me": 11
+    },
+    "external": [
+      {
+        "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+        "status": 200,
+        "size": 12355
+      }
+    ],
+    "networkCount": 11
+  },
+  "/index.html 1280 dark": {
+    "elapsed": 2853,
+    "dom": {
+      "docWidth": 1280,
+      "viewport": 1280,
+      "bodyFont": "Inter, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, system-ui, sans-serif",
+      "bodySize": "16px",
+      "bodyLine": "26.4px",
+      "theme": "system",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Learn any topic, one clear step at a time",
+          "size": "53.6px"
+        },
+        {
+          "tag": "H2",
+          "text": "Learn together, earn points",
+          "size": "35.2px"
+        },
+        {
+          "tag": "H3",
+          "text": "Join your classmates",
+          "size": "17.6px"
+        },
+        {
+          "tag": "H2",
+          "text": "Browse by subject",
+          "size": "35.2px"
+        },
+        {
+          "tag": "H2",
+          "text": "How it works",
+          "size": "35.2px"
+        },
+        {
+          "tag": "H3",
+          "text": "Search or browse",
+          "size": "17.6px"
+        },
+        {
+          "tag": "H3",
+          "text": "Read the explanation",
+          "size": "17.6px"
+        },
+        {
+          "tag": "H3",
+          "text": "Practise and ask",
+          "size": "17.6px"
+        }
+      ],
+      "live": [
+        {
+          "tag": "DIV",
+          "id": "toast",
+          "value": "polite"
+        }
+      ],
+      "unlabelled": [],
+      "badAnchors": [],
+      "smallTargets": [
+        {
+          "tag": "button",
+          "id": "liBtn",
+          "cls": "btn ghost sm",
+          "text": "Log in",
+          "w": 74,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "button",
+          "id": "suBtn",
+          "cls": "btn sm",
+          "text": "Sign up",
+          "w": 84,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "chip",
+          "text": "Integers",
+          "w": 81,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "chip",
+          "text": "Sets",
+          "w": 58,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "chip",
+          "text": "Angles",
+          "w": 73,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "chip",
+          "text": "Statistics",
+          "w": 87,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "logo",
+          "text": "FSFavour SolutionsATGSS2026",
+          "w": 180,
+          "h": 36,
+          "fs": "16.8px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "Browse subjects",
+          "w": 107,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "Past papers",
+          "w": 79,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "Community",
+          "w": 74,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "How it works",
+          "w": 83,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "footSaved",
+          "cls": "",
+          "text": "My saved work",
+          "w": 98,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "footLogin",
+          "cls": "",
+          "text": "Log in",
+          "w": 40,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "footSignup",
+          "cls": "",
+          "text": "Create account",
+          "w": 100,
+          "h": 37,
+          "fs": "14.72px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "back",
+          "text": "Back to top ↑",
+          "w": 100,
+          "h": 36,
+          "fs": "16px"
+        }
+      ],
+      "paint": [
+        {
+          "name": "first-paint",
+          "start": 2212
+        },
+        {
+          "name": "first-contentful-paint",
+          "start": 2212
+        }
+      ],
+      "domNodes": 380,
+      "cssRules": 680
+    },
+    "totals": {
+      "document html": 12329,
+      "stylesheet css": 71082,
+      "script js": 427503,
+      "stylesheet /css2": 12355,
+      "fetch /api/me": 11
+    },
+    "external": [
+      {
+        "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+        "status": 200,
+        "size": 12355
+      }
+    ],
+    "networkCount": 11
+  },
+  "/teacher.html 375 light": {
+    "elapsed": 1472,
+    "dom": {
+      "docWidth": 375,
+      "viewport": 375,
+      "bodyFont": "Inter, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, system-ui, sans-serif",
+      "bodySize": "16px",
+      "bodyLine": "26.4px",
+      "theme": "system",
+      "headings": [
+        {
+          "tag": "H2",
+          "text": "Lesson drafts",
+          "size": "24.875px"
+        },
+        {
+          "tag": "H2",
+          "text": "Teacher login",
+          "size": "24.875px"
+        }
+      ],
+      "live": [],
+      "unlabelled": [],
+      "badAnchors": [],
+      "smallTargets": [
+        {
+          "tag": "button",
+          "id": "tpLoginBtn",
+          "cls": "btn sm",
+          "text": "Log in as teacher",
+          "w": 137,
+          "h": 40,
+          "fs": "13.76px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "back",
+          "text": "← Back to site",
+          "w": 110,
+          "h": 36,
+          "fs": "16px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "btn ghost sm",
+          "text": "Student login",
+          "w": 112,
+          "h": 40,
+          "fs": "13.76px"
+        }
+      ],
+      "paint": [
+        {
+          "name": "first-paint",
+          "start": 720
+        },
+        {
+          "name": "first-contentful-paint",
+          "start": 720
+        }
+      ],
+      "domNodes": 150,
+      "cssRules": 691
+    },
+    "totals": {
+      "document html": 8399,
+      "stylesheet css": 71082,
+      "script js": 304006,
+      "fetch /api/me": 11
+    },
+    "external": [],
+    "networkCount": 7
+  },
+  "/teacher.html 375 dark": {
+    "elapsed": 1138,
+    "dom": {
+      "docWidth": 375,
+      "viewport": 375,
+      "bodyFont": "Inter, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, system-ui, sans-serif",
+      "bodySize": "16px",
+      "bodyLine": "26.4px",
+      "theme": "system",
+      "headings": [
+        {
+          "tag": "H2",
+          "text": "Lesson drafts",
+          "size": "24.875px"
+        },
+        {
+          "tag": "H2",
+          "text": "Teacher login",
+          "size": "24.875px"
+        }
+      ],
+      "live": [],
+      "unlabelled": [],
+      "badAnchors": [],
+      "smallTargets": [
+        {
+          "tag": "button",
+          "id": "tpLoginBtn",
+          "cls": "btn sm",
+          "text": "Log in as teacher",
+          "w": 137,
+          "h": 40,
+          "fs": "13.76px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "back",
+          "text": "← Back to site",
+          "w": 110,
+          "h": 36,
+          "fs": "16px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "btn ghost sm",
+          "text": "Student login",
+          "w": 112,
+          "h": 40,
+          "fs": "13.76px"
+        }
+      ],
+      "paint": [
+        {
+          "name": "first-paint",
+          "start": 484
+        },
+        {
+          "name": "first-contentful-paint",
+          "start": 484
+        }
+      ],
+      "domNodes": 150,
+      "cssRules": 691
+    },
+    "totals": {
+      "document html": 8399,
+      "stylesheet css": 71082,
+      "script js": 304006,
+      "fetch /api/me": 11
+    },
+    "external": [],
+    "networkCount": 7
+  },
+  "/teacher.html 1280 light": {
+    "elapsed": 1316,
+    "dom": {
+      "docWidth": 1280,
+      "viewport": 1280,
+      "bodyFont": "Inter, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, system-ui, sans-serif",
+      "bodySize": "16px",
+      "bodyLine": "26.4px",
+      "theme": "system",
+      "headings": [
+        {
+          "tag": "H2",
+          "text": "Lesson drafts",
+          "size": "35.2px"
+        },
+        {
+          "tag": "H2",
+          "text": "Teacher login",
+          "size": "35.2px"
+        }
+      ],
+      "live": [],
+      "unlabelled": [],
+      "badAnchors": [],
+      "smallTargets": [
+        {
+          "tag": "button",
+          "id": "tpLoginBtn",
+          "cls": "btn sm",
+          "text": "Log in as teacher",
+          "w": 149,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "back",
+          "text": "← Back to site",
+          "w": 110,
+          "h": 36,
+          "fs": "16px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "btn ghost sm",
+          "text": "Student login",
+          "w": 123,
+          "h": 40,
+          "fs": "14.4px"
+        }
+      ],
+      "paint": [
+        {
+          "name": "first-paint",
+          "start": 624
+        },
+        {
+          "name": "first-contentful-paint",
+          "start": 624
+        }
+      ],
+      "domNodes": 150,
+      "cssRules": 691
+    },
+    "totals": {
+      "document html": 8399,
+      "stylesheet css": 71082,
+      "script js": 304006,
+      "fetch /api/me": 11
+    },
+    "external": [],
+    "networkCount": 7
+  },
+  "/teacher.html 1280 dark": {
+    "elapsed": 1240,
+    "dom": {
+      "docWidth": 1280,
+      "viewport": 1280,
+      "bodyFont": "Inter, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, system-ui, sans-serif",
+      "bodySize": "16px",
+      "bodyLine": "26.4px",
+      "theme": "system",
+      "headings": [
+        {
+          "tag": "H2",
+          "text": "Lesson drafts",
+          "size": "35.2px"
+        },
+        {
+          "tag": "H2",
+          "text": "Teacher login",
+          "size": "35.2px"
+        }
+      ],
+      "live": [],
+      "unlabelled": [],
+      "badAnchors": [],
+      "smallTargets": [
+        {
+          "tag": "button",
+          "id": "tpLoginBtn",
+          "cls": "btn sm",
+          "text": "Log in as teacher",
+          "w": 149,
+          "h": 40,
+          "fs": "14.4px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "back",
+          "text": "← Back to site",
+          "w": 110,
+          "h": 36,
+          "fs": "16px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "btn ghost sm",
+          "text": "Student login",
+          "w": 123,
+          "h": 40,
+          "fs": "14.4px"
+        }
+      ],
+      "paint": [
+        {
+          "name": "first-paint",
+          "start": 572
+        },
+        {
+          "name": "first-contentful-paint",
+          "start": 572
+        }
+      ],
+      "domNodes": 150,
+      "cssRules": 691
+    },
+    "totals": {
+      "document html": 8399,
+      "stylesheet css": 71082,
+      "script js": 304006,
+      "fetch /api/me": 11
+    },
+    "external": [],
+    "networkCount": 7
+  },
+  "/past-papers.html 375 light": {
+    "elapsed": 1480,
+    "dom": {
+      "docWidth": 375,
+      "viewport": 375,
+      "bodyFont": "Inter, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, system-ui, sans-serif",
+      "bodySize": "16px",
+      "bodyLine": "26.4px",
+      "theme": "system",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Past Papers",
+          "size": "33px"
+        },
+        {
+          "tag": "H2",
+          "text": "Available papers",
+          "size": "24.875px"
+        }
+      ],
+      "live": [
+        {
+          "tag": "DIV",
+          "id": "toast",
+          "value": "polite"
+        }
+      ],
+      "unlabelled": [],
+      "badAnchors": [],
+      "smallTargets": [
+        {
+          "tag": "button",
+          "id": "theme",
+          "cls": "icon tgl",
+          "text": "Switch light or dark mode",
+          "w": 40,
+          "h": 40,
+          "fs": "16px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "logo",
+          "text": "FSFavour SolutionsATGSS2026",
+          "w": 32,
+          "h": 32,
+          "fs": "15.2px"
+        }
+      ],
+      "paint": [
+        {
+          "name": "first-paint",
+          "start": 740
+        },
+        {
+          "name": "first-contentful-paint",
+          "start": 740
+        }
+      ],
+      "domNodes": 160,
+      "cssRules": 701
+    },
+    "totals": {
+      "document html": 7946,
+      "stylesheet css": 71082,
+      "script js": 338791,
+      "fetch /api/me": 11,
+      "fetch /api/past-papers": 11
+    },
+    "external": [],
+    "networkCount": 9
+  },
+  "/past-papers.html 375 dark": {
+    "elapsed": 1279,
+    "dom": {
+      "docWidth": 375,
+      "viewport": 375,
+      "bodyFont": "Inter, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, system-ui, sans-serif",
+      "bodySize": "16px",
+      "bodyLine": "26.4px",
+      "theme": "system",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Past Papers",
+          "size": "33px"
+        },
+        {
+          "tag": "H2",
+          "text": "Available papers",
+          "size": "24.875px"
+        }
+      ],
+      "live": [
+        {
+          "tag": "DIV",
+          "id": "toast",
+          "value": "polite"
+        }
+      ],
+      "unlabelled": [],
+      "badAnchors": [],
+      "smallTargets": [
+        {
+          "tag": "button",
+          "id": "theme",
+          "cls": "icon tgl",
+          "text": "Switch light or dark mode",
+          "w": 40,
+          "h": 40,
+          "fs": "16px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "logo",
+          "text": "FSFavour SolutionsATGSS2026",
+          "w": 32,
+          "h": 32,
+          "fs": "15.2px"
+        }
+      ],
+      "paint": [
+        {
+          "name": "first-paint",
+          "start": 556
+        },
+        {
+          "name": "first-contentful-paint",
+          "start": 556
+        }
+      ],
+      "domNodes": 160,
+      "cssRules": 701
+    },
+    "totals": {
+      "document html": 7946,
+      "stylesheet css": 71082,
+      "script js": 338791,
+      "fetch /api/me": 11,
+      "fetch /api/past-papers": 11
+    },
+    "external": [],
+    "networkCount": 9
+  },
+  "/past-papers.html 1280 light": {
+    "elapsed": 1236,
+    "dom": {
+      "docWidth": 1280,
+      "viewport": 1280,
+      "bodyFont": "Inter, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, system-ui, sans-serif",
+      "bodySize": "16px",
+      "bodyLine": "26.4px",
+      "theme": "system",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Past Papers",
+          "size": "53.6px"
+        },
+        {
+          "tag": "H2",
+          "text": "Available papers",
+          "size": "35.2px"
+        }
+      ],
+      "live": [
+        {
+          "tag": "DIV",
+          "id": "toast",
+          "value": "polite"
+        }
+      ],
+      "unlabelled": [],
+      "badAnchors": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "logo",
+          "text": "FSFavour SolutionsATGSS2026",
+          "w": 180,
+          "h": 36,
+          "fs": "16.8px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "Home",
+          "w": 41,
+          "h": 44,
+          "fs": "15.2px"
+        }
+      ],
+      "paint": [
+        {
+          "name": "first-paint",
+          "start": 552
+        },
+        {
+          "name": "first-contentful-paint",
+          "start": 552
+        }
+      ],
+      "domNodes": 160,
+      "cssRules": 701
+    },
+    "totals": {
+      "document html": 7946,
+      "stylesheet css": 71082,
+      "script js": 338791,
+      "fetch /api/me": 11,
+      "fetch /api/past-papers": 11
+    },
+    "external": [],
+    "networkCount": 9
+  },
+  "/past-papers.html 1280 dark": {
+    "elapsed": 1222,
+    "dom": {
+      "docWidth": 1280,
+      "viewport": 1280,
+      "bodyFont": "Inter, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, system-ui, sans-serif",
+      "bodySize": "16px",
+      "bodyLine": "26.4px",
+      "theme": "system",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Past Papers",
+          "size": "53.6px"
+        },
+        {
+          "tag": "H2",
+          "text": "Available papers",
+          "size": "35.2px"
+        }
+      ],
+      "live": [
+        {
+          "tag": "DIV",
+          "id": "toast",
+          "value": "polite"
+        }
+      ],
+      "unlabelled": [],
+      "badAnchors": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "logo",
+          "text": "FSFavour SolutionsATGSS2026",
+          "w": 180,
+          "h": 36,
+          "fs": "16.8px"
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "Home",
+          "w": 41,
+          "h": 44,
+          "fs": "15.2px"
+        }
+      ],
+      "paint": [
+        {
+          "name": "first-paint",
+          "start": 556
+        },
+        {
+          "name": "first-contentful-paint",
+          "start": 556
+        }
+      ],
+      "domNodes": 160,
+      "cssRules": 701
+    },
+    "totals": {
+      "document html": 7946,
+      "stylesheet css": 71082,
+      "script js": 338791,
+      "fetch /api/me": 11,
+      "fetch /api/past-papers": 11
+    },
+    "external": [],
+    "networkCount": 9
+  }
+}
