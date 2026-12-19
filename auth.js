@@ -247,13 +247,13 @@ async function verifyPassword(password, stored) {
 }
 
 async function getUsers() {
-  const result = await db.query("SELECT id,name,email,points,form,session_version,created_at FROM users ORDER BY name,email");
+  const result = await db.query("SELECT id,name,email,points,form,session_version,account_type,created_at FROM users ORDER BY name,email");
   return roles.decorateUsers(result.rows.map(rowToUser));
 }
 
 async function userById(id) {
   const row = await db.one(
-    "SELECT id,name,email,points,form,session_version,created_at FROM users WHERE id = $1",
+    "SELECT id,name,email,points,form,session_version,account_type,created_at FROM users WHERE id = $1",
     [String(id)]
   );
   return row ? roles.decorateUser(rowToUser(row)) : null;
@@ -427,7 +427,7 @@ async function handleInner(req, res, url) {
     }
     try {
       const row = await db.one(
-        "SELECT id,name,email,password_hash,points,form,session_version,created_at FROM users WHERE lower(email) = lower($1)",
+        "SELECT id,name,email,password_hash,points,form,session_version,account_type,created_at FROM users WHERE lower(email) = lower($1)",
         [email]
       );
       if (!row) {
