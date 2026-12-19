@@ -290,7 +290,7 @@ async function runReq(server, {method, url, body, headers={}, remoteAddress='127
 }
 
 test('teacher signup code route is reachable without teacher auth but requires CSRF and rate limits', async () => {
-  const { server } = loadSignupServer();
+  const { server, calls } = loadSignupServer();
   const ok = await runReq(server, {
     method: 'POST', url: '/api/teacher/signup/code',
     headers: { 'content-type': 'application/json', cookie: 'fs_csrf=t', 'x-csrf-token': 't', origin:'http://localhost:3000' },
@@ -298,6 +298,8 @@ test('teacher signup code route is reachable without teacher auth but requires C
   });
   assert.notEqual(ok.code, 401);
   assert.equal(ok.code, 200);
+  assert.equal(calls.sent.length, 1);
+  assert.equal(calls.sent[0].to, 'newteacher@example.com');
 
   const bad = await runReq(server, {
     method: 'POST', url: '/api/teacher/signup/code',
@@ -316,6 +318,52 @@ test('teacher signup code route is reachable without teacher auth but requires C
     if (r.code === 429) limited = r.code;
   }
   assert.equal(limited, 429);
+});
+
+test('teacher signup code response is generic for invalid and valid emails', async () => {
+  const { server } = loadSignupServer();
+  const headers = { cookie:'fs_csrf=t', 'x-csrf-token':'t', origin:'http://localhost:3000' };
+  const invalid = await runReq(server, { method:'POST', url:'/api/teacher/signup/code', headers, remoteAddress:'10.9.0.40', body:{ email:'not-an-email' } });
+  const valid = await runReq(server, { method:'POST', url:'/api/teacher/signup/code', headers, remoteAddress:'10.9.0.41', body:{ email:'someone@example.com' } });
+  assert.equal(invalid.code, 200);
+  assert.equal(valid.code, 200);
+  assert.equal(invalid.body.message, valid.body.message);
+  assert.match(valid.body.message, /If that email can be used/i);
+  assert.ok(!("exists" in valid.body));
+});
+
+test('teacher signup verify creates a pending teacher account without updated_at SQL', async () => {
+  for (const k of Object.keys(require.cache)) { if (k.includes('/server.js')||k.includes('/teacher.js')||k.includes('/db.js')||k.includes('/auth.js')||k.includes('/rate-limit.js')||k.includes('/gemini.js')||k.includes('/roles-core.js')||k.includes('/roles.js')||k.includes('/mail.js')) delete require.cache[k]; }
+  const store = { users:[], roles:[], audit:[], sql:[] };
+  const db = {
+    configured:true,
+    async one(sql){ store.sql.push(String(sql)); return String(sql).includes('FROM users WHERE email=$1') ? null : null; },
+    async query(sql, params=[]){
+      const s = String(sql); store.sql.push(s);
+      if (s.startsWith('INSERT INTO users')) { store.users.push({ id:params[0], name:params[1], email:params[2], account_type:'teacher' }); return {rows:[],rowCount:1}; }
+      if (s.startsWith('INSERT INTO teacher_roles')) { store.roles.push({ user_id:params[0], subjects:JSON.parse(params[1]), school:params[2], full_name:params[3], forms:JSON.parse(params[4]) }); return {rows:[],rowCount:1}; }
+      if (s.startsWith('INSERT INTO role_audit')) { store.audit.push({ user_id:params[0], note:params[1] }); return {rows:[],rowCount:1}; }
+      return {rows:[],rowCount:0};
+    },
+    async transaction(fn){ return fn(this); }
+  };
+  require.cache[require.resolve('../db.js')] = {id:require.resolve('../db.js'),filename:require.resolve('../db.js'),loaded:true,exports:db};
+  require.cache[require.resolve('../auth.js')] = {id:require.resolve('../auth.js'),filename:require.resolve('../auth.js'),loaded:true,exports:{who:async()=>null,isTeacher:()=>false,isAdmin:()=>false,handle:async()=>false}};
+  require.cache[require.resolve('../mail.js')] = {id:require.resolve('../mail.js'),filename:require.resolve('../mail.js'),loaded:true,exports:{status:()=>({ok:false,reason:'mock'}),send:async()=>false}};
+  require.cache[require.resolve('../gemini.js')] = {id:require.resolve('../gemini.js'),filename:require.resolve('../gemini.js'),loaded:true,exports:{generateContent:async()=>({text:''}),MODEL:'m',LIGHT:'l',DEEP:'d',IMAGE:'i',IMAGE_FALLBACK:'i2',info:()=>({})}};
+  require.cache[require.resolve('../rate-limit.js')] = {id:require.resolve('../rate-limit.js'),filename:require.resolve('../rate-limit.js'),loaded:true,exports:{async limitPair(){return {limited:false};}, async consume(){return {limited:false};}}};
+  require.cache[require.resolve('../roles-core.js')] = {id:require.resolve('../roles-core.js'),filename:require.resolve('../roles-core.js'),loaded:true,exports:{issueCode:async()=>true,checkCode:async()=>({ok:true})}};
+  const server = require('../server.js');
+  const res = await runReq(server, { method:'POST', url:'/api/teacher/signup/verify', headers:{cookie:'fs_csrf=t','x-csrf-token':'t',origin:'http://localhost:3000'}, remoteAddress:'10.9.0.60', body:{ email:'verifyteacher@example.com', code:'123456', name:'Verify Teacher', password:'password123', school:'School', subjects:['math','eng'] } });
+  assert.equal(res.code, 200);
+  assert.equal(store.users.length, 1);
+  assert.equal(store.users[0].account_type, 'teacher');
+  assert.equal(store.roles.length, 1);
+  assert.equal(store.roles[0].status, undefined);
+  assert.deepEqual(store.roles[0].subjects, ['math','eng']);
+  assert.equal(store.audit.length, 1);
+  assert.equal(store.audit[0].note, 'self-applied');
+  assert.ok(store.sql.some(s => s.includes('INSERT INTO teacher_roles') && !s.includes('updated_at')));
 });
 
 test('teacher signup verify requires CSRF and rate limits', async () => {
@@ -444,24 +492,29 @@ test("server returns 401/403 before CSRF on teacher state-changing routes", asyn
   res = makeRes(); await server(req(),res); assert.equal(res.status,403);
 });
 
-test('teacher account cannot start or submit quiz; admin may open quiz view', async () => {
+test('non-student accounts cannot start or submit quiz; admin may open quiz view', async () => {
   for (const k of Object.keys(require.cache)) { if (k.includes('/server.js')||k.includes('/teacher.js')||k.includes('/db.js')||k.includes('/auth.js')||k.includes('/rate-limit.js')||k.includes('/gemini.js')||k.includes('/quiz.js')||k.includes('/community.js')||k.includes('/roles-core.js')||k.includes('/roles.js')) delete require.cache[k]; }
   const db = { configured:true, async one(){return null;}, async query(sql){ if(String(sql).includes('FROM quiz_attempts')) return {rows:[],rowCount:0}; if(String(sql).includes('FROM users')) return {rows:[],rowCount:0}; return {rows:[],rowCount:0}; }, async ready(){}, async transaction(fn){return fn(this);} };
   const teacherUser = { id:'t1', name:'Teacher', email:'teacher@example.com', points:0, form:2, teacher:true, admin:false, account_type:'teacher', role_status:'approved' };
+  const authFor = user => ({who:async()=>user,isTeacher:(u)=>!!u&&u.teacher,isAdmin:(u)=>!!u&&u.admin,isStudent:(u)=>!!u&&!u.teacher,ensureLoaded:async()=>{},getUsers:async()=>[],userById:async()=>user,award:async()=>0,setForm:async()=>{},handle:async()=>false});
+  const postHeaders = { 'content-type':'application/json', cookie:'fs_csrf=t', 'x-csrf-token':'t', origin:'http://localhost:3000' };
   require.cache[require.resolve('../db.js')] = {id:require.resolve('../db.js'),filename:require.resolve('../db.js'),loaded:true,exports:db};
-  require.cache[require.resolve('../auth.js')] = {id:require.resolve('../auth.js'),filename:require.resolve('../auth.js'),loaded:true,exports:{who:async()=>teacherUser,isTeacher:(u)=>!!u&&u.teacher,isAdmin:(u)=>!!u&&u.admin,ensureLoaded:async()=>{},getUsers:async()=>[],userById:async()=>teacherUser,award:async()=>0,setForm:async()=>{},handle:async()=>false}};
+  require.cache[require.resolve('../auth.js')] = {id:require.resolve('../auth.js'),filename:require.resolve('../auth.js'),loaded:true,exports:authFor(teacherUser)};
   require.cache[require.resolve('../rate-limit.js')] = {id:require.resolve('../rate-limit.js'),filename:require.resolve('../rate-limit.js'),loaded:true,exports:{async limitPair(){return {limited:false};}, async consume(){return {limited:false};}}};
   require.cache[require.resolve('../gemini.js')] = {id:require.resolve('../gemini.js'),filename:require.resolve('../gemini.js'),loaded:true,exports:{generateContent:async()=>({text:''}),generateText:async()=>({text:''}),MODEL:'m',LIGHT:'l',DEEP:'d',IMAGE:'i',IMAGE_FALLBACK:'i2',info:()=>({})}};
   const server = require('../server.js');
-  const start = await runReq(server, { method:'POST', url:'/api/community?view=quiz', headers:{'content-type':'application/json', cookie:'fs_csrf=t', 'x-csrf-token':'t', origin:'http://localhost:3000'}, remoteAddress:'10.9.1.1', body: { action:'startQuiz', form:2 } });
+  const start = await runReq(server, { method:'POST', url:'/api/community?view=quiz', headers:postHeaders, remoteAddress:'10.9.1.1', body: { action:'startQuiz', form:2 } });
   assert.equal(start.code, 403);
   assert.match(String(start.body.error||''), /cannot take student quizzes/i);
+  const submit = await runReq(server, { method:'POST', url:'/api/community?view=quiz', headers:postHeaders, remoteAddress:'10.9.1.2', body: { action:'submitQuiz', quizId:'x', answers:[] } });
+  assert.equal(submit.code, 403);
 
-  // admin can open quiz view (GET)
-  for (const k of Object.keys(require.cache)) { if (k.includes('/server.js')||k.includes('/quiz.js')||k.includes('/community.js')) delete require.cache[k]; }
+  for (const k of Object.keys(require.cache)) { if (k.includes('/server.js')||k.includes('/quiz.js')||k.includes('/community.js')||k.includes('/auth.js')) delete require.cache[k]; }
   const adminUser = { id:'admin', name:'Admin', email:'peculiarleonard@gmail.com', points:0, form:0, teacher:true, admin:true, account_type:'student', role_status:'' };
-  require.cache[require.resolve('../auth.js')] = {id:require.resolve('../auth.js'),filename:require.resolve('../auth.js'),loaded:true,exports:{who:async()=>adminUser,isTeacher:(u)=>!!u&&u.teacher,isAdmin:(u)=>!!u&&u.admin,ensureLoaded:async()=>{},getUsers:async()=>[],userById:async()=>adminUser,award:async()=>0,setForm:async()=>{},handle:async()=>false}};
+  require.cache[require.resolve('../auth.js')] = {id:require.resolve('../auth.js'),filename:require.resolve('../auth.js'),loaded:true,exports:authFor(adminUser)};
   const server2 = require('../server.js');
+  const adminStart = await runReq(server2, { method:'POST', url:'/api/community?view=quiz', headers:postHeaders, remoteAddress:'10.9.1.4', body: { action:'startQuiz', form:2 } });
+  assert.equal(adminStart.code, 403);
   const view = await runReq(server2, { method:'GET', url:'/api/community?view=quiz', headers:{ cookie:'fs_csrf=t', origin:'http://localhost:3000' }, remoteAddress:'10.9.1.3' });
   assert.equal(view.code, 200);
   assert.equal(view.body.teacher, true);

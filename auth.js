@@ -219,6 +219,7 @@ const pub = user => Object.assign({
   email: user.email,
   points: user.points || 0,
   form: user.form || 0,
+  account_type: user.account_type || "student",
   teacher: roles.isTeacher(user),
   admin: roles.isAdmin(user)
 }, roles.roleHint(user));

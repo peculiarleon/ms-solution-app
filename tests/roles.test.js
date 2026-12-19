@@ -534,16 +534,32 @@ test("/api/me returns role as a hint only", async () => {
     const db = makeDb(store);
     inject(db, makeMail(store), makeRate(false));
     const auth = require("../auth.js");
-    const user = { id: "u1", email: "student@example.com", name: "Student", form: 2, points: 0, session_version: 0, created_at: new Date() };
+    const user = { id: "u1", email: "teacher@example.com", name: "Teacher", form: 2, points: 0, account_type: "teacher", session_version: 0, created_at: new Date() };
     store.users.push(user);
-    store.roles.push({ user_id: user.id, status: "pending", subjects: ["math"], school: "School", full_name: "", forms: [], message: "", applied_at: new Date(), decided_by: null, decided_at: null, note: "" });
+    store.roles.push({ user_id: user.id, status: "rejected", subjects: ["math"], school: "School", full_name: "", forms: [], message: "", applied_at: new Date(), decided_by: "admin", decided_at: new Date(), note: "Proof required" });
     const res = makeRes();
     await auth.handle(req("GET", "/api/me", null, { headers: { cookie: sessionCookie(user) } }), res, "http://x/api/me");
     assert.equal(res.status, 200);
-    assert.equal(json(res).user.role, "pending");
+    assert.equal(json(res).user.role, "rejected");
+    assert.equal(json(res).user.status, "rejected");
+    assert.equal(json(res).user.account_type, "teacher");
+    assert.equal(json(res).user.note, "Proof required");
     assert.deepEqual(json(res).user.subjects, []);
-    assert.ok(typeof db.configured === "boolean");
+    assert.ok(!("password_hash" in json(res).user));
   });
+});
+
+test("GET /api/me gives a visitor a CSRF cookie before the first POST", async () => {
+  clearRoleModules();
+  const db = makeDb(makeStore());
+  inject(db, makeMail(makeStore()), makeRate(false));
+  const auth = require("../auth.js");
+  const res = makeRes();
+  await auth.handle(req("GET", "/api/me", null, { headers: { cookie: "" } }), res, "http://x/api/me");
+  const setCookie = [].concat(res.headers["Set-Cookie"] || []).join(" ");
+  assert.equal(res.status, 200);
+  assert.match(setCookie, /fs_csrf=/);
+  assert.match(json(res).csrf || "", /^[a-f0-9]{32,128}$/i);
 });
 
 test("role endpoints route through the single Vercel function", async () => {

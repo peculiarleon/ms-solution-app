@@ -3,6 +3,7 @@
 "use strict";
 const db = require("./db.js");
 const auth = require("./auth.js");
+const rolesCore = require("./roles-core.js");
 const { limitPair } = require("./rate-limit.js");
 const { validateLesson, sanitizeLesson, setDraftFlag } = require("./lesson-shape.js");
 
@@ -413,7 +414,7 @@ async function handleTeacherSignupVerify(req, res) {
     [id, name, email, passwordHash]
   );
   await db.query(
-    "INSERT INTO teacher_roles (user_id, status, subjects, school, full_name, forms, note, applied_at, updated_at) VALUES ($1,'pending',$2::jsonb,$3,$4,$5::jsonb,'',now(),now()) ON CONFLICT (user_id) DO UPDATE SET status='pending', subjects=EXCLUDED.subjects, school=EXCLUDED.school, full_name=EXCLUDED.full_name, forms=EXCLUDED.forms, updated_at=now()",
+    "INSERT INTO teacher_roles (user_id, status, subjects, school, full_name, forms, note, applied_at) VALUES ($1,'pending',$2::jsonb,$3,$4,$5::jsonb,'',now()) ON CONFLICT (user_id) DO UPDATE SET status='pending', subjects=EXCLUDED.subjects, school=EXCLUDED.school, full_name=EXCLUDED.full_name, forms=EXCLUDED.forms, applied_at=now(), decided_by=NULL, decided_at=NULL, note=''",
     [id, JSON.stringify(subjects), school, name, JSON.stringify(forms)]
   );
   await db.query("INSERT INTO role_audit (user_id, actor_id, action, from_status, to_status, note, created_at) VALUES ($1,$1,'teacher_apply','','pending',$2,now())", [id, "self-applied"]);

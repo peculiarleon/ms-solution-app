@@ -35,6 +35,7 @@ function decorate(user, row) {
     out.role_school = String(row.school || "");
     out.role_full_name = String(row.full_name || "");
     out.role_forms = parseList(row.forms).map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 4);
+    out.role_note = String(row.note || "");
   }
   return out;
 }
@@ -82,7 +83,8 @@ function roleHint(user) {
     role: roleLabel(user),
     status: String((user && user.role_status) || "student"),
     subjects: isTeacher(user) ? teacherSubjects(user) : [],
-    school: isTeacher(user) ? String((user && user.role_school) || "") : ""
+    school: isTeacher(user) ? String((user && user.role_school) || "") : "",
+    note: ["rejected", "suspended"].includes(String((user && user.role_status) || "")) ? String((user && user.role_note) || "") : ""
   };
 }
 function canReviewSubject(user, subjectId) {
