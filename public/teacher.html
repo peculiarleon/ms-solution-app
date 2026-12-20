@@ -16,6 +16,12 @@
     .tfield input,.tfield select,.tfield textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid #d1d5db;border-radius:10px;font:inherit;box-sizing:border-box}
     .tfield textarea{min-height:96px}
     .tactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .roleapp{border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin:10px 0;background:#fff}
+    .roleapp h4{margin:0 0 6px}.tstatus{display:inline-block;padding:2px 8px;border-radius:999px;background:#e5e7eb;font-size:12px;font-weight:700;text-transform:capitalize}
+    .tstatus.approved{background:#dcfce7;color:#166534}.tstatus.pending{background:#fef3c7;color:#92400e}.tstatus.rejected,.tstatus.suspended{background:#fee2e2;color:#991b1b}
+    .tmeta{color:#4b5563;font-size:13px}
+    @media(max-width:768px){.twrap{padding-top:12px}.ttabs{padding:8px}.tcontent{padding:12px}.tactions{gap:8px}.roleapp{padding:10px}}
+    @media(prefers-color-scheme:dark){body{background:#0e131a;color:#e5e7eb}.ttabs{background:#151b24;border-color:#2b3544}.ttabs button{background:#151b24;color:#9ca3af}.ttabs button.active{background:#3b4dbb;color:#fff}.tcontent,.roleapp{background:#151b24;border-color:#2b3544}.tfield input,.tfield select,.tfield textarea{background:#0f1620;border-color:#2b3544;color:#e5e7eb}.tmeta,.meta2{color:#9ca3af}.tstatus{background:#2b3544;color:#e5e7eb}.tstatus.approved{background:#166534;color:#dcfce7}.tstatus.pending{background:#92400e;color:#fef3c7}.tstatus.rejected,.tstatus.suspended{background:#991b1b;color:#fee2e2}}
   </style>
 </head>
 <body>
@@ -88,6 +94,11 @@
         </div>
       </div>
     </div>
+    <section class="tcontent" id="adminPanel" hidden aria-label="Admin teacher approvals">
+      <div class="head"><p class="eyebrow">Admin</p><h2>Teacher applications</h2><p class="meta">Review teacher role applications. Decisions are recorded in the role audit.</p></div>
+      <p class="err" id="roleErr"></p>
+      <div id="roleList"><p class="meta2">No role applications yet.</p></div>
+    </section>
     <div class="tcontent" id="tTeacherContent" hidden>
       <div class="head"><p class="eyebrow">Teacher portal</p><h2 id="tpTitle">Teacher login</h2></div>
       <p class="err" id="tAuthErr"></p>

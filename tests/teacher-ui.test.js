@@ -102,6 +102,77 @@ test("teacher UI has preview beside editor and all review controls", () => {
   assert.match(html, /Revision history/);
 });
 
+test("teacher.html has an admin panel with role controls for admins", () => {
+  for (const id of ["adminPanel", "roleErr", "roleList"]) assert.ok(html.includes('id="' + id + '"'), "missing admin control: " + id);
+  assert.match(html, /Teacher applications/);
+  assert.match(html, /id="adminPanel" hidden/);
+  assert.match(html, /prefers-color-scheme:dark/);
+  assert.match(html, /@media\(max-width:768px\)/);
+  assert.match(js, /function renderRoles\(items\)/);
+  for (const action of ["approve", "reject", "suspend", "reinstate"]) assert.match(js, new RegExp('data-role-action="' + action + '"'));
+  assert.match(js, /api\("\/api\/teacher\/roles"\)/);
+  assert.match(js, /api\("\/api\/teacher\/role\/decide"/);
+  assert.match(js, /A note is required to reject an application/);
+});
+
+test("admin panel renders and decides role applications through the real teacher.js helpers", async () => {
+  const pick = (start, end) => {
+    const a = js.indexOf(start);
+    const b = js.indexOf(end, a);
+    if (a < 0 || b < 0) throw new Error("missing teacher.js block: " + start);
+    return js.slice(a, b).trimEnd();
+  };
+  const helpers = pick("  var $ = function (id)", "\n  function getCookie(");
+  const roles = pick("  function renderRoles(items)", "\n  // --- Part 2: login/apply portal");
+  const htmlEls = {};
+  function el(id) {
+    if (!htmlEls[id]) htmlEls[id] = { id, hidden: false, textContent: "", innerHTML: "", value: "", onclick: null, classList:{ add(){}, remove(){}, toggle(){}, contains(){ return false; } }, focus(){}, querySelector(){ return null; }, querySelectorAll(){ return []; }, addEventListener(){}, appendChild(){} };
+    return htmlEls[id];
+  }
+  const calls = [];
+  const sandbox = {
+    console, module:{exports:{}}, exports:{}, window:{},
+    document:{ getElementById: el, querySelector(){ return null; } },
+    api: async (url, opts) => {
+      calls.push({ url, opts });
+      if (url === "/api/teacher/roles") return { items: [{ userId:"u1", status:"pending", name:"Applicant", school:"School", subjects:["math"], forms:[1,2], message:"<img src=x onerror=alert(1)>" }] };
+      return { ok:true };
+    },
+    esc: s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]))
+  };
+  const code = `
+    ${helpers}
+    ${roles}
+    module.exports = { renderRoles, loadRoles, decideRole };
+  `;
+  vm.runInNewContext(code, sandbox, { filename: "teacher-admin.vm.js" });
+  const api = sandbox.module.exports;
+  await api.loadRoles();
+  assert.equal(calls[0].url, "/api/teacher/roles");
+  const card = el("roleList").innerHTML;
+  assert.match(card, /data-user="u1"/);
+  assert.match(card, /Applicant/);
+  assert.match(card, /School/);
+  assert.match(card, /math/);
+  assert.match(card, /Form 1, Form 2/);
+  assert.ok(!card.includes("<img"), "role message must be escaped");
+  assert.match(card, /&lt;img src=x onerror=alert\(1\)&gt;/);
+
+  el("roleErr").textContent = "";
+  await api.decideRole({ getAttribute(){ return "reject"; }, closest(){ return { getAttribute(){ return "u1"; }, querySelector(sel){ return { value: sel === ".roleNote" ? "" : "math" }; } }; } });
+  assert.equal(el("roleErr").textContent, "A note is required to reject an application.");
+  assert.equal(calls.length, 1);
+
+  await api.decideRole({ getAttribute(){ return "approve"; }, closest(){ return { getAttribute(){ return "u1"; }, querySelector(sel){ return { value: sel === ".roleNote" ? "ok" : "math,eng" }; } }; } });
+  assert.equal(calls.length, 3);
+  assert.equal(calls[1].url, "/api/teacher/role/decide");
+  assert.deepEqual(calls[1].opts.method, "POST");
+  assert.equal(calls[1].opts.body.userId, "u1");
+  assert.equal(calls[1].opts.body.action, "approve");
+  assert.equal(calls[1].opts.body.subjects, "math,eng");
+  assert.equal(calls[1].opts.body.note, "ok");
+});
+
 test("teacher account menu links to the review screen", () => {
   const app = fs.readFileSync(require.resolve("../public/js/app.js"), "utf8");
   assert.match(app, /me\.teacher[\s\S]*teacherReview/);

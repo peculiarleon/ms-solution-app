@@ -413,7 +413,7 @@
     var ref = cur;
     var diagram = wantsDiagram(q, x && x.s && x.s.name);
     out.innerHTML = '<p class="load">' + (diagram ? "Favour Solutions is writing your explanation and diagram…" : "Favour Solutions is writing your explanation…") + '</p>';
-    fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json", "X-CSRF-Token": getCookie("fs_csrf") }, body: JSON.stringify({ question: q, subject: x ? x.s.name : "", form: x ? x.t.f : "", fresh: !!fresh, diagram: diagram }), credentials: "same-origin" })
+    fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken() }, body: JSON.stringify({ question: q, subject: x ? x.s.name : "", form: x ? x.t.f : "", fresh: !!fresh, diagram: diagram }), credentials: "same-origin" })
       .then(function (r) {
         return r.text().then(function (t) {
           var j;
@@ -507,6 +507,14 @@
     var m = document.cookie.match(/(?:^|;\s*)fs_csrf=([^;]+)/);
     if (!m) return "";
     try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
+  }
+  function readData(res) {
+    if (res && typeof res.json === "function" && typeof res.text !== "function") {
+      return Promise.resolve(res.json()).catch(function () { return null; });
+    }
+    return Promise.resolve(res && res.text ? res.text() : "").then(function (t) {
+      try { return JSON.parse(t); } catch (e) { return null; }
+    }).catch(function () { return null; });
   }
   function api(m, u, b) {
     var headers = {};

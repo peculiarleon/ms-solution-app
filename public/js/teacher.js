@@ -293,13 +293,15 @@
   function showPortalTab(which) {
     var review = $("tReviewContent"), portal = $("tTeacherContent");
     var loginBox=$("tpLoginBox"), applyBox=$("tpApplyBox"), statusBox=$("tpStatusBox");
-    var t0 = document.querySelector('#tTabs button[data-tab="review"]');
-    var t1 = document.querySelector('#tTabs button[data-tab="apply"]');
+    var loginTab = document.querySelector('#tTabs button[data-tab="login"]');
+    var reviewTab = document.querySelector('#tTabs button[data-tab="review"]');
+    var applyTab = document.querySelector('#tTabs button[data-tab="apply"]');
     if (which === "review") {
       if (review) review.hidden = false;
       if (portal) portal.hidden = true;
-      if (t0) t0.classList.add("active");
-      if (t1) t1.classList.remove("active");
+      if (loginTab) loginTab.classList.remove("active");
+      if (reviewTab) reviewTab.classList.add("active");
+      if (applyTab) applyTab.classList.remove("active");
       return;
     }
     if (review) review.hidden = true;
@@ -309,8 +311,9 @@
     if (applyBox) applyBox.hidden = (which !== "apply");
     var title = $("tpTitle");
     if (title) title.textContent = (which === "apply") ? "Apply as a teacher" : "Teacher login";
-    if (t0) t0.classList.toggle("active", which === "login");
-    if (t1) t1.classList.toggle("active", which === "apply");
+    if (loginTab) loginTab.classList.toggle("active", which === "login");
+    if (reviewTab) reviewTab.classList.remove("active");
+    if (applyTab) applyTab.classList.toggle("active", which === "apply");
   }
   function showStatus(msg, asHtml) {
     var review=$("tReviewContent"), portal=$("tTeacherContent");
@@ -407,10 +410,12 @@
     showStatus("Your teacher account is not approved yet.");
   }
   function bindPortal() {
-    var t0 = document.querySelector('#tTabs button[data-tab="review"]');
-    var t1 = document.querySelector('#tTabs button[data-tab="apply"]');
-    if (t0) t0.onclick = function(){ if (state.me && (state.me.teacher || state.me.admin)) { showPortalTab('review'); } else { showPortalTab('login'); } };
-    if (t1) t1.onclick = function(){ showPortalTab('apply'); };
+    var loginTab = document.querySelector('#tTabs button[data-tab="login"]');
+    var reviewTab = document.querySelector('#tTabs button[data-tab="review"]');
+    var applyTab = document.querySelector('#tTabs button[data-tab="apply"]');
+    if (loginTab) loginTab.onclick = function(){ if (state.me && (state.me.teacher || state.me.admin)) { showPortalTab('review'); } else { showPortalTab('login'); } };
+    if (reviewTab) reviewTab.onclick = function(){ if (state.me && (state.me.teacher || state.me.admin)) { showPortalTab('review'); } else { showPortalTab('login'); } };
+    if (applyTab) applyTab.onclick = function(){ showPortalTab('apply'); };
     var lb=$("tpLoginBtn"); if(lb) lb.onclick = function(){ doTeacherLogin(); };
     var cb=$("taCodeBtn"); if(cb) cb.onclick = function(){ doApplyCode(); };
     var ab=$("taApplyBtn"); if(ab) ab.onclick = function(){ doApply(); };
