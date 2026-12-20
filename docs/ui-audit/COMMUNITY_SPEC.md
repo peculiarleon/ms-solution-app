@@ -234,10 +234,10 @@ Migration:
 - Strip or reject phone numbers, email addresses, WhatsApp handles, and external URLs from user text with the same spirit as the existing personal-data guard.
 - Never render user HTML. Continue using `esc`/`md` before the limited markup transform.
 - No DMs, no image uploads, no location fields, no follower graph, no public profile pages.
-- Initial display names should use first name plus initial where possible; owner must confirm the display-name policy.
+- Proposed display-name format: `First name + last initial` (for example, `Chanda M.`), falling back to stored name only when a safe split is unavailable. Never show email, phone, or school.
 - Add a short community rule panel to the gate and composer.
 - Moderation queue is teacher/admin-only and is not indexed by search engines.
-- Audit rows are retained for the school's required period; owner must confirm retention duration.
+- Proposed audit retention: keep unresolved reports/moderation rows until resolved; retain resolved rows for 12 months (minimum 90 days) for safeguarding review. Owner/legal confirms final policy.
 
 ## 11. Performance constraints for implementation
 
@@ -259,16 +259,18 @@ Migration:
 - `npm test`, `npm run check:responsive`, and `npm run check:function-count` pass.
 - Screenshots at 375 and 1280 in light and dark are re-captured after implementation.
 
-## 13. Questions for the owner
+## 13. Proposed decisions (owner confirmation)
 
-1. Should reactions be single-choice or allow both `Helpful` and `Thanks` on one post?
-2. What is the approved display-name format for students?
-3. Should teacher verification be shown as a public badge on posts and answers?
-4. What retention period applies to reports and moderation audit rows?
-5. Which safeguarding escalation path should be used for self-harm, threats, or personal-danger content?
-6. Should note sharing by email remain at all, and if so, who may use it?
-7. Should comments be flat only, or is one level of reply needed later?
-8. Should hiding a post also hide its replies immediately?
+| # | Question | Proposed default | Rationale / confirmation needed |
+|---|---|---|---|
+| 1 | Single reaction or both Helpful and Thanks? | Allow both toggles per user per post (`helpful`, `thanks`), each on/off. | Different meanings; counts only, no ranking. Confirm. |
+| 2 | Approved student display-name format? | `First name + last initial` (e.g. `Chanda M.`); fallback to stored name when safe split unavailable. | Minimizes exposure for minors. Owner must confirm exact format. |
+| 3 | Public teacher-verified badge? | Yes. Show `Teacher` badge only for approved teacher/admin accounts; no badge for pending/suspended. | Builds trust without exposing personal details. Confirm label. |
+| 4 | Retention period for reports/moderation logs? | Keep unresolved rows until resolved; retain resolved rows 12 months (minimum 90 days). | Supports safeguarding review; owner/legal confirms final policy. |
+| 5 | Safeguarding escalation route for self-harm/threats/personal danger? | Auto-hide item, lock replies, queue for admin/teacher review, notify configured safeguarding contact (school admin role inbox/email). No automated diagnosis/public label. | Immediate harm reduction; owner must name contact and SLA. |
+| 6 | Keep or restrict note email sharing? | Restrict to approved teachers/admins only; default off; explicit confirmation + audit row per send. Remove from student form. | Prevents spam/abuse and protects student data. Confirm if feature remains. |
+| 7 | Flat comments or one nested level? | Flat comments only in v1. | Simpler moderation, pagination, mobile UI. Revisit after usage data. |
+| 8 | Should hiding a post hide replies immediately? | Yes. Hide post and replies from students immediately; keep data for audit/restore. | Prevents exposure through replies; moderators can unhide after review. |
 
 ## 14. Wireframes
 
