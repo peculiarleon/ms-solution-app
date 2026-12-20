@@ -9,7 +9,8 @@
   "scripts": {
     "check:function-count": "node tools/check-function-count.js",
     "check:responsive": "node tools/responsive-check.mjs",
-    "test": "node tools/check-function-count.js && node --test --test-concurrency=1 tests/*.test.js"
+    "test": "node tools/check-function-count.js && node --test --test-concurrency=1 tests/*.test.js",
+    "test:integration": "node --test --test-concurrency=1 tests/integration/pg.test.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
