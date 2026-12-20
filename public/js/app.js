@@ -660,7 +660,8 @@
     return '<details class="ccompose"><summary><span>' + esc(title) + '</span><small>' + esc(hint) + '</small></summary>' + form + '</details>';
   }
   function cformNote() {
-    return '<form class="cform" id="nForm"><label class="fld">Start from My saved work<select id="nSaved">' + savedOptions() + '</select></label><div class="crow"><label class="fld">Subject<select id="nSub">' + subjOpts() + '</select></label><label class="fld">Title<input id="nTitle" maxlength="160" placeholder="e.g. Photosynthesis summary"></label></div><label class="fld">Your notes<textarea id="nBody" rows="8" maxlength="25000" placeholder="Write the notes you want to share with your classmates."></textarea></label><label class="fld">Email classmates (optional)<input id="nRecip" placeholder="Their registered email addresses, separated by commas"></label><label class="chk2"><input type="checkbox" id="nAll"> Email every registered student</label><p class="meta2" id="nFrom"></p><p class="meta2">Notes are emailed as a document and can be downloaded as a PDF. Only students in your form see notes posted here.</p><p class="err" id="nErr"></p><button class="btn" type="submit">Share note · ' + pstr(pointsCfg.note) + "</button></form>";
+    var email = me && me.teacher ? '<label class="fld">Email classmates (optional, teacher/admin only)<input id="nRecip" placeholder="Registered email addresses, separated by commas"></label><label class="chk2"><input type="checkbox" id="nAll"> Email every registered student</label><p class="meta2">Email is limited and logged. Notes are still shared on the site.</p>' : '';
+    return '<form class="cform" id="nForm"><label class="fld">Start from My saved work<select id="nSaved">' + savedOptions() + '</select></label><div class="crow"><label class="fld">Subject<select id="nSub">' + subjOpts() + '</select></label><label class="fld">Title<input id="nTitle" maxlength="160" placeholder="e.g. Photosynthesis summary"></label></div><label class="fld">Your notes<textarea id="nBody" rows="8" maxlength="25000" placeholder="Write the notes you want to share with your classmates."></textarea></label>' + email + '<p class="meta2" id="nFrom"></p><p class="meta2">Notes can be downloaded as a PDF. Only students in your form see notes posted here.</p><p class="err" id="nErr"></p><button class="btn" type="submit">Share note · ' + pstr(pointsCfg.note) + "</button></form>";
   }
   function filterHTML() {
     var o = '<option value="">All subjects</option>';
@@ -981,7 +982,10 @@
     var nform = $("nForm");
     if (nform) nform.onsubmit = function (e) {
       e.preventDefault();
-      sendCommunity({ type: "note", subject: $("nSub").value, title: $("nTitle").value, body: $("nBody").value, emailRecipients: $("nRecip").value, emailAll: $("nAll").checked }, $("nErr"), nform.querySelector('button[type="submit"]'));
+      var p = { type: "note", subject: $("nSub").value, title: $("nTitle").value, body: $("nBody").value };
+      if (me && me.teacher && $("nRecip")) p.emailRecipients = $("nRecip").value;
+      if (me && me.teacher && $("nAll")) p.emailAll = $("nAll").checked;
+      sendCommunity(p, $("nErr"), nform.querySelector('button[type="submit"]'));
     };
     [].forEach.call(box.querySelectorAll("[data-answer]"), function (f) {
       f.onsubmit = function (e) {
@@ -1015,7 +1019,7 @@
     errEl.textContent = ""; if (btn) btn.disabled = true;
     api("POST", "/api/community", p).then(function (j) {
       if (btn) btn.disabled = false;
-      var msg = p.type === "note" ? (j.emailed ? "Note shared and emailed to " + j.emailed + (j.emailed === 1 ? " classmate" : " classmates") : "Note shared") : "Question posted";
+      var msg = p.type === "note" ? (j.emailed ? "Note shared and emailed to " + j.emailed + (j.emailed === 1 ? " classmate" : " classmates") : "Note shared on the site") : "Question posted";
       if (j.emailError) msg = "Note shared, but email was not sent: " + j.emailError;
       toast(msg);
       if (typeof j.points === "number") { me.points = j.points; renderAuth(); }

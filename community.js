@@ -12,6 +12,10 @@ const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)&&e.length<=120;
 const POINTS=SITE.points,PRIZE=SITE.prize.amount,CURRENCY=SITE.prize.currency,PRIZE_LABEL=SITE.prize.label,SITE_NAME=SITE.brand+" - "+SITE.tag;
 const LEVELS=(SITE.levels||[]).slice().sort((a,b)=>b.min-a.min);
 function levelFor(points){const n=Number(points)||0;return LEVELS.find(l=>n>=Number(l.min))||{id:"rising",name:"Rising",min:0};}
+const NOTE_EMAIL_MAX_RECIPIENTS=50;
+const NOTE_EMAIL_MAX_PER_DAY=5;
+const NOTE_EMAIL_DAY_MS=24*60*60*1000;
+function canEmailNotes(me){ return !!(me && (auth.isTeacher(me) || me.admin===true || me.account_type==="admin")); }
 
 const RL=new Map();
 function limited(k,max,ms){const n=Date.now(),a=(RL.get(k)||[]).filter(t=>n-t<ms);a.push(n);RL.set(k,a);return a.length>max}
@@ -39,16 +43,22 @@ async function students(){
 }
 
 async function resolveRecipients(me,b){
+ const requestedAll=b&& (b.emailAll===true||b.emailAll==="true"||b.emailAll==="all");
+ const requestedList=String((b&&b.emailRecipients)||"").trim();
+ const entered=!!(requestedAll || requestedList);
+ if(!canEmailNotes(me)){
+  return {recipients:[], invalid:0, skippedUnregistered:0, emailAll:false, entered, blocked:true, requestedCount: requestedAll ? "all" : (requestedList?requestedList.split(/[\s,;]+/).filter(Boolean).length:0)};
+ }
  const users=await auth.getUsers(),byEmail={};
  for(const u of users)if(u&&u.email)byEmail[String(u.email).toLowerCase()]=u;
  const mine=String(me&&me.email||"").toLowerCase();
- const emailAll=b.emailAll===true||b.emailAll==="true"||b.emailAll==="all";
+ const emailAll=requestedAll;
  let wanted=[];
  let invalid=0;
  if(emailAll){
   wanted=users.filter(u=>!auth.isTeacher(u)).map(u=>u&&u.email).filter(Boolean);
- }else if(b.emailRecipients){
-  const raw=String(b.emailRecipients).split(/[\s,;]+/).map(e=>e.trim().toLowerCase()).filter(Boolean);
+ }else if(requestedList){
+  const raw=requestedList.split(/[\s,;]+/).map(e=>e.trim().toLowerCase()).filter(Boolean);
   for(const em of raw){
    if(!okEmail(em)) { invalid++; continue; }
    wanted.push(em);
@@ -64,9 +74,9 @@ async function resolveRecipients(me,b){
   // Manual recipients may be any valid email address.
   if(emailAll && !byEmail[em]) { skippedUnregistered++; continue; }
   out.push(em);
-  if(out.length>=60)break;
+  if(out.length>=NOTE_EMAIL_MAX_RECIPIENTS)break;
  }
- return {recipients:out, invalid, skippedUnregistered, emailAll, entered:!!(emailAll || String(b.emailRecipients||"").trim())};
+ return {recipients:out, invalid, skippedUnregistered, emailAll, entered, blocked:false, requestedCount:out.length+invalid+skippedUnregistered};
 }
 
 async function sendNoteEmails(me,item,recipients){
@@ -84,6 +94,7 @@ async function sendNoteEmails(me,item,recipients){
   attachments:[{name:filename,content:buffer.toString("base64")}]
  });
  if(!sent) throw new Error("Email is not set up on this server yet. Ask the administrator to set BREVO_API_KEY and MAIL_FROM.");
+ console.info("[community] note email sent",{actorId:String(me&&me.id||""),actorRole:canEmailNotes(me)?"teacher":"student",noteId:item.id,recipientCount:recipients.length,emailAll:!!item._emailAll});
  return sent;
 }
 
@@ -103,13 +114,21 @@ async function create(req,res,me,b){
   const resolved=await resolveRecipients(me,b);
   const recipients=resolved.recipients||[];
   if(recipients.length){
-   if(limited("note"+me.id,10,36e5))return json(res,429,{error:"You can email notes to classmates up to 10 times an hour."});
-   try{
-    await sendNoteEmails(me,item,recipients);
-    item.emailed=recipients.length;
-    if(resolved.invalid) emailError=resolved.invalid+" email address"+(resolved.invalid===1?" was":"es were")+" invalid and skipped.";
-   }catch(e){emailError=String(e.message||e).slice(0,160);console.error("Note email failed:",emailError)}
-  } else if(resolved.entered){
+   if(limited("noteEmail"+me.id,NOTE_EMAIL_MAX_PER_DAY,NOTE_EMAIL_DAY_MS)){
+    emailError="Email limit reached ("+NOTE_EMAIL_MAX_PER_DAY+" emailed notes per day). Your note was still shared on the site.";
+    console.warn("[community] note email cap reached",{actorId:String(me&&me.id||""),actorRole:canEmailNotes(me)?"teacher":"student",recipientCount:recipients.length});
+   } else {
+    try{
+     item._emailAll=!!resolved.emailAll;
+     await sendNoteEmails(me,item,recipients);
+     item.emailed=recipients.length;
+     if(resolved.invalid) emailError=resolved.invalid+" email address"+(resolved.invalid===1?" was":"es were")+" invalid and skipped.";
+    }catch(e){emailError=String(e.message||e).slice(0,160);console.error("Note email failed:",emailError)}
+    delete item._emailAll;
+   }
+  } else if(resolved.blocked && resolved.entered){
+   console.warn("[community] blocked note email request",{actorId:String(me&&me.id||""),actorRole:canEmailNotes(me)?"teacher":"student",requestedCount:resolved.requestedCount,emailAll:!!(b&& (b.emailAll===true||b.emailAll==="true"||b.emailAll==="all"))});
+  } else if(resolved.entered && !resolved.blocked){
    if(resolved.invalid) emailError="No valid email address was found. Check the addresses and try again.";
    else if(resolved.emailAll) emailError="No registered student accounts were found to email.";
    else emailError="No valid email address was found. Check the addresses and try again.";
