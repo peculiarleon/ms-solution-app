@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe · Community feed</title>
+<style>
+  :root{--paper:#fffdf9;--ink:#17251f;--muted:#5f6d65;--green:#0f6b4f;--green2:#e7f4ec;--yellow:#f6c445;--line:#d8e2da;--radius:14px}
+  *{box-sizing:border-box}body{margin:0;background:#e7ece8;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+  .shell{max-width:1180px;margin:20px auto;display:grid;grid-template-columns:220px minmax(0,1fr) 280px;gap:18px}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .brand{font-weight:800;font-size:18px;margin-bottom:16px}.brand span{color:var(--green)}
+  .nav a{display:block;padding:10px;border-radius:10px;color:var(--muted);text-decoration:none;margin-bottom:4px}.nav a.on{background:var(--green2);color:var(--green);font-weight:700}
+  h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:18px 0 8px}.sub{color:var(--muted);font-size:13px}
+  .tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:12px 0}.tabs b{padding:10px 14px;border-bottom:3px solid var(--green);color:var(--green)}
+  .tabs span{padding:10px 14px;color:var(--muted)}
+  .composer{display:flex;gap:8px;margin:12px 0}.composer input{height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 12px;flex:1;min-width:0}
+  .btn{height:44px;border:0;border-radius:12px;padding:0 14px;background:var(--green);color:#fff;font-weight:700}.btn.ghost{background:#fff;color:var(--green);border:1px solid var(--green)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.filters select,.filters button{height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 10px;color:var(--ink)}
+  .post{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:14px;margin:12px 0}
+  .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:12px}
+  .pill{display:inline-block;border-radius:99px;padding:3px 9px;background:var(--green2);color:var(--green);font-size:11px;font-weight:700}.pill.y{background:#fff2cf;color:#6b4d00}
+  .avatar{width:34px;height:34px;border-radius:10px;background:#dcecff;color:#174a80;display:grid;place-items:center;font-weight:800;flex:none}
+  .post h3{margin:10px 0 4px;font-size:17px}.post p{margin:5px 0;color:#3f4c45}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{height:38px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 10px;color:var(--muted)}
+  .comments{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.comment{display:flex;gap:8px;padding:6px 0;font-size:13px}
+  .comment .avatar{width:26px;height:26px;border-radius:8px;background:#f6c445;color:#3d2d00}
+  .side h2{margin-top:0}.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+  .notice{border-left:4px solid var(--yellow);background:#fff8e6;padding:10px;border-radius:8px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="panel">
+    <div class="brand"><span>Favour</span> Solutions</div>
+    <nav class="nav"><a href="home.html">Home</a><a href="#">Subjects</a><a href="community-feed.html" class="on">Community</a><a href="#">Quiz</a><a href="teacher.html">Teacher</a></nav>
+    <h2>Feed scope</h2>
+    <p class="sub">Form 2 only. Teachers can switch to All forms.</p>
+    <div class="notice">No DMs. No images. No personal contact details.</div>
+  </aside>
+  <main class="panel">
+    <h1>Learn with your form</h1>
+    <p class="sub">Chronological feed. Newest first. No popularity ranking.</p>
+    <div class="tabs"><b>Feed</b><span>Quiz</span><span>Leaderboard</span></div>
+    <div class="composer"><input aria-label="Write a post" placeholder="Ask a question or share a note"><button class="btn">Post</button><button class="btn ghost">Note</button></div>
+    <div class="filters"><select aria-label="Subject"><option>All subjects</option><option>Mathematics</option><option>Biology</option></select><select aria-label="Type"><option>All</option><option>Questions</option><option>Notes</option></select><button>Form 2</button></div>
+    <article class="post">
+      <div class="meta"><span class="avatar">MN</span><strong>Mutale N.</strong><span class="pill">Question</span><span class="pill">Mathematics</span><span>12 min ago</span><span>Form 2</span></div>
+      <h3>How do I factorise x² + 5x + 6?</h3>
+      <p>I tried 2 and 3 but I do not understand why the signs change.</p>
+      <div class="actions"><button>Helpful · 3</button><button>Thanks · 1</button><button>Report</button><button>2 comments</button></div>
+      <div class="comments">
+        <div class="comment"><span class="avatar">LC</span><span><strong>Lusungu C.</strong> · Teacher<br>Look for two numbers that multiply to 6 and add to 5.</span></div>
+        <div class="comment"><span class="avatar">JN</span><span><strong>Juma N.</strong><br>So it becomes (x+2)(x+3)?</span></div>
+        <div class="composer"><input aria-label="Write a reply" placeholder="Write a helpful answer"><button class="btn">Reply</button></div>
+      </div>
+    </article>
+    <article class="post">
+      <div class="meta"><span class="avatar">LM</span><strong>Lusungu M.</strong><span class="pill y">Note</span><span class="pill">Biology</span><span>1 h ago</span><span>Form 2</span></div>
+      <h3>My photosynthesis summary</h3>
+      <p>Light + water + carbon dioxide → glucose + oxygen. I drew a simple flowchart.</p>
+      <div class="actions"><button>Helpful · 6</button><button>Thanks · 2</button><button>Report</button><button>Comments</button></div>
+    </article>
+  </main>
+  <aside class="panel">
+    <h2>Your week</h2>
+    <div class="stat"><span>Quizzes</span><strong>2 / 4</strong></div>
+    <div class="stat"><span>Average</span><strong>50%</strong></div>
+    <div class="stat"><span>Points</span><strong>15</strong></div>
+    <h2>Saved</h2>
+    <p class="sub">Saved work, quiz notes, and teacher notices stay here. Feed reactions do not change points.</p>
+    <h2>Moderation</h2>
+    <p class="sub">Report controls are available to students. Hide, lock, delete, and resolve are teacher/admin only.</p>
+  </aside>
+</div>
+</body>
+</html>

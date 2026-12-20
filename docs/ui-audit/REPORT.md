@@ -1,6 +1,6 @@
 # Favour Solutions UI audit and proposal
 
-Status: audit-and-proposal only. No application source was changed for this step. This report, the screenshots, and `measurement.json` are the deliverables. Work is on `upgrade/ui`; the notes directory is excluded from deployment by `.vercelignore`.
+Status: audit-and-proposal only. No application source was changed for this step. This report, `COMMUNITY_SPEC.md`, the wireframes, screenshots, and `measurement.json` are the deliverables. Work is on `upgrade/ui`; the notes directory is excluded from deployment by `.vercelignore`.
 
 ## Scope and method
 
@@ -12,11 +12,12 @@ The screenshots are visual artifacts for review. Pixel-level visual judgement wa
 
 ## Deliverables
 
-- 68 PNG files: 17 states x 2 widths x 2 colour schemes, all with distinct SHA-256 hashes.
-- States: `home`, `search-results`, `login-dialog`, `signup-dialog`, `lesson-handwritten`, `lesson-approved`, `quiz-start`, `quiz-question`, `quiz-result`, `community`, `account-menu`, `teacher-login`, `teacher-apply`, `teacher-review`, `teacher-admin`, `past-papers-library`, `past-papers-manage`.
+- 80 PNG files in `docs/ui-audit/screens/`: 20 states x 2 widths x 2 colour schemes.
+- States: `home-loggedin`, `home-loggedout`, `search-results`, `login-dialog`, `signup-dialog`, `account-menu`, `account-dialog`, `lesson-handwritten`, `lesson-approved-db`, `quiz-start`, `quiz-question`, `quiz-result`, `community`, `teacher-login`, `teacher-apply`, `teacher-review`, `teacher-admin`, `past-papers-library`, `past-papers-detail`, `past-papers-manage`.
 - Naming: `STATE-WIDTH-light.png` and `STATE-WIDTH-dark.png`.
 - `measurement.json`: 12 measured page/width/scheme combinations.
-- Text-only wireframes for the proposed feed are included in the community feed specification section below.
+- Static HTML/CSS wireframes are in `docs/ui-audit/wireframes/`: `home.html`, `community-feed.html`, `lesson.html`, `teacher.html`, `past-papers.html`.
+- The full feed/data/moderation specification is `docs/ui-audit/COMMUNITY_SPEC.md`; the section below is the summary.
 
 ## Audit evidence
 
@@ -66,7 +67,7 @@ Problems:
 - `public/index.html:109` loads data, KaTeX, and app scripts synchronously. Measured home JavaScript is 427,503 bytes raw / about 118,776 gzip. KaTeX JS alone is 275,414 raw / 75,999 gzip; `topics.js` is 42,842, `lessons.js` 21,699, and `app.js` 82,740.
 - Teacher measured 304,006 bytes of JS; past papers 338,791. KaTeX and topic data are loaded even where math is unused or minimal.
 - There are no content images in the audited pages. The only repository image is `public/og-image.png` (29,872 bytes). Do not introduce images into the feed v1.
-- Screenshot directory size is about 5.26 MB and is excluded from deployment.
+- Screenshot directory size is about 6.3 MB and is excluded from deployment.
 
 ### Empty, loading, and error states
 

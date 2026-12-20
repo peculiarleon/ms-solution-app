@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe · Past papers</title>
+<style>
+  :root{--paper:#fffdf9;--ink:#17251f;--muted:#5f6d65;--green:#0f6b4f;--green2:#e7f4ec;--line:#d8e2da;--yellow:#f6c445}
+  *{box-sizing:border-box}body{margin:0;background:#e7ece8;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+  .phone{width:390px;min-height:844px;margin:24px auto;background:var(--paper);border:12px solid #26342d;border-radius:34px;overflow:hidden;padding-bottom:20px}
+  .top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:700}.top span:last-child{color:var(--muted);font-size:12px;font-weight:500}
+  main{padding:16px}h1{font-size:27px;margin:0 0 6px}.sub{color:var(--muted);font-size:13px;margin:4px 0}
+  .search{display:flex;gap:8px;margin:12px 0}.search input{height:46px;flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff}.btn{height:46px;border:0;border-radius:12px;background:var(--green);color:#fff;font-weight:700;padding:0 14px}.btn.ghost{background:#fff;color:var(--green);border:1px solid var(--green)}
+  .filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.filters button,.filters select{height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 10px;color:var(--ink);white-space:nowrap}
+  .card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px;margin-top:12px}.card h2{font-size:17px;margin:0 0 4px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.pill{display:inline-block;border-radius:99px;padding:3px 9px;background:var(--green2);color:var(--green);font-size:11px;font-weight:700}.pill.y{background:#fff2cf;color:#6b4d00}
+  .detail{border-left:4px solid var(--yellow);background:#fff8e6;border-radius:8px;padding:10px;margin:10px 0;font-size:13px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row button{height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 12px}.row button.primary{background:var(--green);color:#fff;border-color:var(--green)}
+  table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top"><span><a href="home.html" style="color:inherit;text-decoration:none">← Home</a></span><span>Theme · Teacher</span></div>
+  <main>
+    <h1>Past Papers</h1>
+    <p class="sub">Teacher-managed files. Students see published papers only.</p>
+    <div class="search"><input aria-label="Search papers" placeholder="Search subject, form, or year"><button class="btn">Search</button></div>
+    <div class="filters"><select aria-label="Subject"><option>All subjects</option><option>Mathematics</option><option>Biology</option></select><button>Form 1</button><button>Form 2</button><button>Form 3</button><button>Form 4</button></div>
+    <section class="card"><div class="meta"><span class="pill">Mathematics</span><span class="pill y">Form 2</span><span>2025</span></div><h2>Mathematics Form 2 Paper 1</h2><p class="sub">PDF · 1.2 MB · Published</p><div class="row"><button class="primary">Open</button><button>Download</button><button>Manage</button></div></section>
+    <section class="card"><h2>Paper detail</h2><div class="meta"><span>Uploaded by: Teacher</span><span>Updated 2 days ago</span></div><div class="detail">Status is explicit. No hidden “visible to everyone” option; student view is published only.</div><button class="btn ghost">Back to library</button></section>
+    <section class="card"><h2>Manage papers</h2><table><thead><tr><th>Paper</th><th>Status</th><th>Action</th></tr></thead><tbody><tr><td>Math F2 P1</td><td>Published</td><td>Edit</td></tr><tr><td>Bio F2 P2</td><td>Draft</td><td>Publish</td></tr></tbody></table></section>
+  </main>
+</div>
+</body>
+</html>

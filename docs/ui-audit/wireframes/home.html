@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe · Home</title>
+<style>
+  :root{--paper:#fffdf9;--ink:#17251f;--muted:#5f6d65;--green:#0f6b4f;--green2:#e7f4ec;--yellow:#f6c445;--line:#d8e2da;--radius:16px}
+  *{box-sizing:border-box}body{margin:0;background:#e7ece8;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+  .phone{width:390px;min-height:844px;margin:24px auto;background:var(--paper);border:12px solid #26342d;border-radius:34px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.25);padding-bottom:74px}
+  .top{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;font-weight:700}
+  .logo{display:flex;align-items:center;gap:8px}.logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--green);color:#fff;font-style:normal}
+  .hero{padding:20px 16px 8px;background:linear-gradient(160deg,var(--green2),transparent 70%)}
+  h1{font-size:25px;line-height:1.18;margin:6px 0 8px}p{color:var(--muted);margin:6px 0}
+  .search{display:flex;gap:8px;margin-top:12px}.search input{flex:1;min-width:0;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff}
+  .btn{height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--green);color:#fff;font-weight:700}
+  .section{padding:18px 16px;border-top:1px solid var(--line)}.section h2{font-size:19px;margin:0 0 4px}.sub{font-size:13px}
+  .card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:14px;margin-top:12px}
+  .row{display:flex;align-items:center;gap:12px}.pill{display:inline-block;border-radius:99px;padding:4px 10px;background:var(--green2);color:var(--green);font-size:12px;font-weight:700}
+  .dot{width:38px;height:38px;border-radius:11px;background:#f6c445;display:grid;place-items:center;font-weight:800;color:#3d2d00;flex:none}
+  .dot.blue{background:#dcecff;color:#174a80}.dot.red{background:#ffe3dc;color:#8a2c18}.dot.purple{background:#eee3ff;color:#4b2f80}.dot.green{background:#dcf4e4;color:#0f6b4f}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid2 .card{margin:0}
+  .quiz{border-left:5px solid var(--yellow)}.post{border-left:5px solid var(--green)}
+  .tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:390px;height:70px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:3;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .tabbar div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:11px}.tabbar div:first-child{color:var(--green);font-weight:700}.tabbar b{font-size:18px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top"><span class="logo"><i>FS</i> Favour Solutions</span><span>☾</span></div>
+  <div class="hero">
+    <span class="pill">ECZ O-Level · Forms 1–4</span>
+    <h1>What do you want to understand today?</h1>
+    <p>Search a syllabus topic and get a clear explanation.</p>
+    <form class="search" onsubmit="return false"><input aria-label="Search a topic" placeholder="e.g. angles, sets, photosynthesis"><button class="btn" type="button">Search</button></form>
+  </div>
+  <section class="section">
+    <h2>Continue learning</h2><p class="sub">Logged-in students only.</p>
+    <div class="card row"><span class="dot green">M</span><span><strong>Sets</strong><br><span class="sub">Mathematics · Form 2 · 60% read</span></span></div>
+  </section>
+  <section class="section">
+    <h2>Browse by subject</h2><p class="sub">Colour and icon carry meaning; no repeated blue letter badges.</p>
+    <div class="grid2">
+      <div class="card row"><span class="dot">∑</span><strong>Mathematics</strong></div>
+      <div class="card row"><span class="dot green">✦</span><strong>Biology</strong></div>
+      <div class="card row"><span class="dot blue">⚗</span><strong>Chemistry</strong></div>
+      <div class="card row"><span class="dot purple">A</span><strong>English</strong></div>
+    </div>
+  </section>
+  <section class="section">
+    <h2>From your community</h2><p class="sub">Short preview, then “Open feed”.</p>
+    <div class="card post"><span class="pill">Question · Math</span><p><strong>Mutale N.</strong> · 12 min ago</p><strong>How do I solve $3x+5=20$?</strong><p class="sub">3 replies · 2 helpful</p></div>
+    <div class="card post"><span class="pill">Tip · Biology</span><p><strong>Lusungu M.</strong> · 1 h ago</p><strong>My photosynthesis summary</strong><p class="sub">6 helpful · Teacher-verified</p></div>
+  </section>
+  <section class="section">
+    <h2>Today's quiz</h2>
+    <div class="card quiz"><span class="pill">10 questions · 25%</span><p><strong>Mathematics · Form 2</strong></p><p class="sub">One tap starts. Layout and flow stay unchanged in step 2.</p><button class="btn" type="button">Start quiz</button></div>
+  </section>
+  <section class="section"><h2>How it works</h2><p class="sub">Collapsed for logged-in learners.</p></section>
+</div>
+<div class="tabbar"><div><b>⌂</b>Home</div><div><b>▦</b>Subjects</div><div><b>☰</b>Community</div><div><b>✓</b>Quiz</div><div><b>◎</b>Account</div></div>
+</body>
+</html>

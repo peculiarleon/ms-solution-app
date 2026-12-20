@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe · Teacher portal</title>
+<style>
+  :root{--paper:#fffdf9;--ink:#17251f;--muted:#5f6d65;--green:#0f6b4f;--green2:#e7f4ec;--blue:#dcecff;--line:#d8e2da;--yellow:#f6c445;--red:#ffe3dc}
+  *{box-sizing:border-box}body{margin:0;background:#e7ece8;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+  .shell{max-width:1180px;margin:20px auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .brand{font-weight:800;font-size:18px;margin-bottom:14px}.brand span{color:var(--green)}
+  .nav a{display:block;padding:10px;border-radius:10px;color:var(--muted);text-decoration:none;margin-bottom:4px}.nav a.on{background:var(--green2);color:var(--green);font-weight:700}
+  h1{font-size:22px;margin:0 0 6px}h2{font-size:18px;margin:18px 0 8px}.sub{color:var(--muted);font-size:13px}
+  .tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:12px 0}.tabs b,.tabs span{padding:10px 14px}.tabs b{border-bottom:3px solid var(--green);color:var(--green)}.tabs span{color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px}.stat strong{display:block;font-size:21px}.stat span{color:var(--muted);font-size:12px}
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px}
+  .pill{display:inline-block;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:700}.draft{background:#fff2cf;color:#6b4d00}.review{background:var(--blue);color:#174a80}.ok{background:var(--green2);color:var(--green)}.bad{background:var(--red);color:#8a2c18}
+  .btn{height:40px;border:0;border-radius:10px;background:var(--green);color:#fff;font-weight:700;padding:0 12px}.btn.ghost{background:#fff;color:var(--green);border:1px solid var(--green)}
+  .editor{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px;margin-top:12px}.editor .row{display:flex;gap:10px;flex-wrap:wrap}.editor input,.editor textarea{border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}.editor textarea{width:100%;min-height:90px}
+  .notice{border-left:4px solid var(--yellow);background:#fff8e6;border-radius:8px;padding:10px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="panel">
+    <div class="brand"><span>Favour</span> Solutions</div>
+    <nav class="nav"><a href="home.html">Student site</a><a href="#" class="on">Dashboard</a><a href="#">Lesson drafts</a><a href="#">Review queue</a><a href="#">Past papers</a><a href="#">Community reports</a><a href="community-feed.html">Teacher feed view</a></nav>
+    <h2>Role</h2><p class="sub">Approved teacher. Form scope: all forms. Dark mode uses the same tokens as student pages.</p>
+  </aside>
+  <main class="panel">
+    <h1>Teacher workspace</h1>
+    <p class="sub">One shared token system. Dense controls are limited to this workspace.</p>
+    <div class="tabs"><b>Dashboard</b><span>Drafts</span><span>Review</span><span>Past papers</span><span>Reports</span><span>Admin</span></div>
+    <div class="stats"><div class="stat"><strong>4</strong><span>Drafts</span></div><div class="stat"><strong>3</strong><span>In review</span></div><div class="stat"><strong>12</strong><span>Approved</span></div><div class="stat"><strong>2</strong><span>Reports</span></div></div>
+    <h2>Lesson drafts</h2>
+    <table><thead><tr><th>Title</th><th>Subject</th><th>Form</th><th>Status</th><th>Action</th></tr></thead><tbody>
+      <tr><td>Sets and notation</td><td>Mathematics</td><td>2</td><td><span class="pill ok">Approved</span></td><td><button class="btn ghost">View</button></td></tr>
+      <tr><td>Photosynthesis</td><td>Biology</td><td>2</td><td><span class="pill review">In review</span></td><td><button class="btn">Review</button></td></tr>
+      <tr><td>Commerce notes</td><td>Commerce</td><td>4</td><td><span class="pill draft">Draft</span></td><td><button class="btn ghost">Edit</button></td></tr>
+    </tbody></table>
+    <div class="notice">Admin panel is clearly separated. Suspended teachers lose teacher-only controls immediately.</div>
+    <section class="editor"><h2>Review editor</h2><div class="row"><input aria-label="Title" value="Photosynthesis"><input aria-label="Subject" value="Biology"><input aria-label="Form" value="Form 2"></div><textarea aria-label="Lesson body">Step 1: light and water…</textarea><div class="actions"><button class="btn">Approve</button><button class="btn ghost">Request changes</button><button class="btn ghost">Reject</button></div></section>
+  </main>
+</div>
+</body>
+</html>
