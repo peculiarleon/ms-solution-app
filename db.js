@@ -18,6 +18,7 @@ const production =
   /^https:/i.test(process.env.PUBLIC_URL || "");
 const useSsl = production || /sslmode=require/i.test(URL);
 
+const PG_SCHEMA = String(process.env.PG_SCHEMA || "").trim();
 const globalKey = "__favour_solutions_pg_pool";
 let pool = globalThis[globalKey];
 if (!pool) {
@@ -27,9 +28,13 @@ if (!pool) {
     max: Number(process.env.PG_POOL_MAX || (process.env.VERCEL ? 3 : 10)),
     idleTimeoutMillis: 10000,
     connectionTimeoutMillis: 10000,
-    allowExitOnIdle: true
+    allowExitOnIdle: true,
+    options: PG_SCHEMA ? `-c search_path=${PG_SCHEMA}` : undefined
   });
   pool.on("error", error => console.error("PostgreSQL pool error:", error.message));
+  if (PG_SCHEMA) {
+    if (!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(PG_SCHEMA)) throw new Error("Invalid PG_SCHEMA");
+  }
   globalThis[globalKey] = pool;
 }
 
@@ -257,14 +262,20 @@ function ready() {
 }
 
 async function initialize() {
-  await pool.query(SCHEMA);
-  await ensureQuizSeedColumn();
+  await applySchema(pool);
   await importLegacyData();
 }
 
-async function ensureQuizSeedColumn() {
+async function ensureQuizSeedColumn(executor) {
   // additive only; safe if table already existed without seed
-  await pool.query("ALTER TABLE quiz_attempts ADD COLUMN IF NOT EXISTS seed text NOT NULL DEFAULT ''");
+  const exec = executor || pool;
+  await exec.query("ALTER TABLE quiz_attempts ADD COLUMN IF NOT EXISTS seed text NOT NULL DEFAULT ''");
+}
+
+async function applySchema(executor) {
+  const exec = executor || pool;
+  await exec.query(SCHEMA);
+  await ensureQuizSeedColumn(exec);
 }
 
 async function query(text, params) {
@@ -280,6 +291,8 @@ async function one(text, params) {
 async function transaction(fn) {
   await ready();
   const client = await pool.connect();
+  // Provide the same convenience helper shape as the module-level API.
+  if (!client.one) client.one = async (text, params) => { const r = await client.query(text, params); return r.rows[0] || null; };
   try {
     await client.query("BEGIN");
     const result = await fn(client);
@@ -425,4 +438,4 @@ async function importLegacyData() {
   }
 }
 
-module.exports = { pool, configured, query, one, transaction, ready };
+module.exports = { pool, configured, query, one, transaction, ready, SCHEMA, ensureQuizSeedColumn, _private: { initialize, importLegacyData } };
