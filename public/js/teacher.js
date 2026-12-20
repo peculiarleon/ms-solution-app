@@ -413,8 +413,9 @@
     var loginTab = document.querySelector('#tTabs button[data-tab="login"]');
     var reviewTab = document.querySelector('#tTabs button[data-tab="review"]');
     var applyTab = document.querySelector('#tTabs button[data-tab="apply"]');
-    if (loginTab) loginTab.onclick = function(){ if (state.me && (state.me.teacher || state.me.admin)) { showPortalTab('review'); } else { showPortalTab('login'); } };
-    if (reviewTab) reviewTab.onclick = function(){ if (state.me && (state.me.teacher || state.me.admin)) { showPortalTab('review'); } else { showPortalTab('login'); } };
+    function goLoginOrReview(){ showPortalTab(state.me && (state.me.teacher || state.me.admin) ? 'review' : 'login'); }
+    if (loginTab) loginTab.onclick = goLoginOrReview;
+    if (reviewTab) reviewTab.onclick = goLoginOrReview;
     if (applyTab) applyTab.onclick = function(){ showPortalTab('apply'); };
     var lb=$("tpLoginBtn"); if(lb) lb.onclick = function(){ doTeacherLogin(); };
     var cb=$("taCodeBtn"); if(cb) cb.onclick = function(){ doApplyCode(); };
