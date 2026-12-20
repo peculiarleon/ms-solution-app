@@ -474,6 +474,10 @@ body:has(dialog[open]){overflow:hidden}
 .err{color:var(--danger);font-weight:500;min-height:1.4em;font-size:.9rem}
 #toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:.7rem 1.2rem;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:95;font-weight:600;font-size:.92rem;max-width:calc(100% - 2rem);text-align:center;box-shadow:var(--shadow)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+#versionBanner{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:96;display:flex;align-items:center;gap:.7rem;width:max-content;max-width:calc(100% - 1.5rem);padding:.55rem .65rem .55rem .95rem;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);font-size:.9rem;line-height:1.35}
+#versionBanner span{min-width:0;overflow-wrap:anywhere}
+#versionBanner .btn{flex:none}
+@media(max-width:420px){#versionBanner{left:.75rem;right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom,0px));transform:none;width:auto;max-width:none;flex-wrap:wrap;padding:.7rem}#versionBanner span{flex:1 1 100%}#versionBanner .btn{width:100%}}
 #totop{position:fixed;right:max(1rem,env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:50;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
 #totop.show{opacity:1;transform:none;pointer-events:auto}
 #totop:hover{background:var(--brand);color:var(--on-brand)}

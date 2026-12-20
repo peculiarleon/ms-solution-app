@@ -7,6 +7,7 @@ process.env.GEMINI_API_KEY = "";
 process.env.ADMIN_EMAIL = "admin@example.com";
 process.env.TEACHER_EMAIL = "admin@example.com";
 process.env.BCRYPT_ROUNDS = "4";
+process.env.VERCEL_GIT_COMMIT_SHA = "browser-smoke-v1";
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -25,6 +26,8 @@ const FALLBACK_ID = "math:1:1.2";
 const PASSWORD = "smoke-password-123";
 const CSRF = "b".repeat(64);
 const QUIZ_NOW = Date.parse("2026-12-21T10:00:00Z");
+const BUILD_V1 = "browser-smoke-v1";
+const BUILD_V2 = "browser-smoke-v2";
 
 let handler;
 let browser;
@@ -392,8 +395,8 @@ function loadServer() {
   return require("../server.js");
 }
 
-async function withPage(sessionUserId, fn) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+async function withPage(sessionUserId, fn, options = {}) {
+  const context = await browser.newContext({ viewport: options.viewport || { width: 1280, height: 900 }, colorScheme: options.colorScheme || "light" });
   if (sessionUserId) {
     await context.addCookies([
       { name: "fs_session", value: sessionToken(sessionUserId), url: origin, httpOnly: true, sameSite: "Lax" },
@@ -716,4 +719,79 @@ test("browser smoke: admin session shows and operates the teacher application pa
     assert.ok(state.auditQueries.some(entry => entry.sql.includes("INSERT INTO role_audit") && String(entry.params[0]) === APPLICANT_ID && String(entry.params[2]) === "approve"));
     assertCsrf(posts, 1);
   });
+});
+
+test("browser smoke: build banner tracks versions and stays safe during quiz or unsaved text", async () => {
+  const realNow = Date.now;
+  const realBuild = process.env.VERCEL_GIT_COMMIT_SHA;
+  Date.now = () => QUIZ_NOW;
+  process.env.VERCEL_GIT_COMMIT_SHA = BUILD_V1;
+  state.attempts.length = 0;
+  try {
+    await withPage(STUDENT_ID, async page => {
+      let navigations = 0;
+      page.on("framenavigated", frame => { if (frame === page.mainFrame()) navigations++; });
+      const initial = page.waitForResponse(response => response.url().includes("/api/version"));
+      await page.goto(origin + "/#community", { waitUntil: "domcontentloaded" });
+      await initial;
+      await page.waitForFunction(expected => {
+        const meta = document.querySelector('meta[name="build"]');
+        return meta && meta.getAttribute("content") === expected;
+      }, BUILD_V1);
+      assert.equal(await page.locator("#versionBanner").isHidden(), true);
+
+      await page.waitForSelector("#commBody [data-ctab='quiz']");
+      await page.waitForSelector("#quizStart", { timeout: 10000 });
+      if (await page.locator("#quizForm").count()) await page.selectOption("#quizForm", "1");
+      await page.click("#quizStart");
+      await page.waitForSelector("#quizAttemptForm");
+      const before = navigations;
+
+      process.env.VERCEL_GIT_COMMIT_SHA = BUILD_V2;
+      const changed = page.waitForResponse(response => response.url().includes("/api/version"));
+      await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+      await changed;
+      await page.waitForSelector("#versionBanner:not([hidden])");
+      assert.match(await page.locator("#versionBanner").innerText(), /A new version is available\. Tap to refresh/);
+      assert.equal(await page.locator("#versionRefresh").isDisabled(), true);
+      await page.locator("#versionRefresh").evaluate(element => element.click());
+      assert.equal(navigations, before);
+      assert.ok(await page.locator("#quizAttemptForm").count());
+
+      const box = await page.locator("#versionBanner").boundingBox();
+      assert.ok(box && box.x >= 0 && box.x + box.width <= 320);
+      const colors = await page.locator("#versionBanner").evaluate(element => ({
+        bg: getComputedStyle(element).backgroundColor,
+        color: getComputedStyle(element).color
+      }));
+      assert.notEqual(colors.bg, "rgba(0, 0, 0, 0)");
+      assert.notEqual(colors.bg, "rgb(255, 255, 255)");
+      assert.notEqual(colors.color, colors.bg);
+    }, { viewport: { width: 320, height: 640 }, colorScheme: "dark" });
+
+    process.env.VERCEL_GIT_COMMIT_SHA = BUILD_V2;
+    await withPage(null, async page => {
+      const initial = page.waitForResponse(response => response.url().includes("/api/version"));
+      await page.goto(origin + "/teacher.html", { waitUntil: "domcontentloaded" });
+      await initial;
+      await page.waitForFunction(expected => {
+        const meta = document.querySelector('meta[name="build"]');
+        return meta && meta.getAttribute("content") === expected;
+      }, BUILD_V2);
+      assert.equal(await page.locator("#versionBanner").isHidden(), true);
+
+      await page.click("#tabApply");
+      await page.fill("#taEmail", "draft@example.com");
+      process.env.VERCEL_GIT_COMMIT_SHA = "browser-smoke-v3";
+      const changed = page.waitForResponse(response => response.url().includes("/api/version"));
+      await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+      await changed;
+      await page.waitForSelector("#versionBanner:not([hidden])");
+      assert.equal(await page.locator("#versionRefresh").isDisabled(), true);
+    }, { viewport: { width: 320, height: 640 }, colorScheme: "dark" });
+  } finally {
+    Date.now = realNow;
+    if (realBuild === undefined) delete process.env.VERCEL_GIT_COMMIT_SHA;
+    else process.env.VERCEL_GIT_COMMIT_SHA = realBuild;
+  }
 });

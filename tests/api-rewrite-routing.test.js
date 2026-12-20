@@ -102,6 +102,37 @@ test("single api entry routes original paths (rewrite simulation) with query pre
   }
 });
 
+test("version route returns the build id through the single dispatcher", async () => {
+  const previous = process.env.VERCEL_GIT_COMMIT_SHA;
+  try {
+    process.env.VERCEL_GIT_COMMIT_SHA = "smoke-build-123";
+    const { server } = loadServer();
+    delete require.cache[require.resolve("../api/index.js")];
+    assert.equal(require("../api/index.js"), server, "api/index.js delegates to the same handler");
+
+    const { req, res } = makeReqRes("/api/version", { method:"GET" });
+    await server(req, res);
+    assert.equal(res.status, 200);
+    assert.deepEqual(json(res), { version:"smoke-build-123" });
+    assert.equal(res.headers["Cache-Control"], "no-store");
+
+    delete process.env.VERCEL_GIT_COMMIT_SHA;
+    const fallback = loadServer();
+    const fallbackPair = makeReqRes("/api/version", { method:"GET" });
+    await fallback.server(fallbackPair.req, fallbackPair.res);
+    assert.deepEqual(json(fallbackPair.res), { version:"dev" });
+
+    const limited = loadServer({ rateLimit: { async limitPair(){ return {limited:true}; }, async consume(){ return {limited:true}; } } });
+    const limitedPair = makeReqRes("/api/version", { method:"GET" });
+    await limited.server(limitedPair.req, limitedPair.res);
+    assert.equal(limitedPair.res.status, 429);
+    assert.equal(limitedPair.res.headers["Cache-Control"], "no-store");
+  } finally {
+    if (previous === undefined) delete process.env.VERCEL_GIT_COMMIT_SHA;
+    else process.env.VERCEL_GIT_COMMIT_SHA = previous;
+  }
+});
+
 test("vercel config keeps one function and rewrites all API paths before SPA fallback", () => {
   const root = path.join(__dirname, "..");
   const cfg = JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8"));

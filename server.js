@@ -21,6 +21,7 @@ function loadEnv(file){
 loadEnv(path.join(__dirname,".env"));
 const {generateText,generateContent,MODEL,LIGHT,DEEP,IMAGE,IMAGE_FALLBACK}=require("./gemini.js"),auth=require("./auth.js"),community=require("./community.js");
 const PUBLIC=path.join(__dirname,"public");
+const STATIC_CACHE="no-cache";
 const PORT=process.env.PORT||3000,KEY=()=>process.env.GEMINI_API_KEY;
 const TYPES={".html":"text/html",".css":"text/css",".js":"text/javascript",".json":"application/json",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".ico":"image/x-icon",".txt":"text/plain",".woff2":"font/woff2",".woff":"font/woff"};
 const SYSTEM="You are Favour Solutions (ATGSS2026), a patient, kind and thorough tutor for Zambian secondary school students (ECZ O-Level syllabus, Forms 1-4). Write for a teenager in clear, simple English that suits the stated Form. Give a comprehensive, step-by-step explanation using these headings (## style) in this order: Definition (what it is, in plain words); Key Concepts (the main ideas, rules or formulas, each explained and why it matters); Step-by-Step Explanation (build understanding gradually, one idea at a time); Worked Examples (at least two, fully solved, showing every step, with familiar Zambian contexts such as kwacha, Lusaka, local markets or farming where natural); Common Mistakes to Avoid (and how to avoid each); Practice Questions (three questions of increasing difficulty, each followed by a complete worked answer); Quick Summary (3-5 bullet points). Stay within the school syllabus for the subject and form given. Be accurate: if you are unsure of a fact, say so instead of guessing. If the question is off-topic or unsafe, politely steer back to school topics. Write ALL mathematics in LaTeX: use $...$ for inline maths and $$...$$ on its own lines for displayed formulas, with \\frac{a}{b} for fractions, \\times, \\div, \\sqrt{}, x^{2} and so on, so it can be typeset properly. Never write a fraction like 1/2 as plain text inside a formula. Do not use LaTeX for ordinary words or for subjects without maths. Use short paragraphs, **bold** for key terms, and simple lists. Do not use horizontal rules.";
@@ -205,6 +206,11 @@ async function maybeDiagram(q,ctx,ip,opts){
  diagramCache.set(ck,{d:fb,t:Date.now(),exp:Date.now()+((hadQuota||hadTimeout)?5*60000:10*60000),s:"fallback",n:notice}); trimCache(diagramCache,120);
  return {diagram:fb,diagramNotice:notice,diagramSource:"fallback",diagramAttempts:errors};
 }
+async function versionInfo(req,res){
+  const lim = await limitPair(req, null, "version", 60, 60000, 240, 60000);
+  if(lim.limited) return sendJSON(res,429,{error:"Too many requests, please wait a minute"});
+  return sendJSON(res,200,{version:String(process.env.VERCEL_GIT_COMMIT_SHA || "dev")});
+}
 function validTopicId(id){
   // subject:form:code or subject:form:code:slug ; conservative charset/length
   if(typeof id !== "string") return false;
@@ -347,6 +353,7 @@ function handler(req,res){
     if(req.method==="OPTIONS"){res.writeHead(204,{"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type"}); return res.end();}
     return cspReport(req,res).catch(()=>{ if(!res.headersSent){res.writeHead(204);res.end();} });
   }
+  if(req.method==="GET"&&(req.url||"").split("?")[0]==="/api/version"){ return versionInfo(req,res).catch(e=>{console.error("version api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})}); }
   if(req.method==="GET"&&(req.url||"").split("?")[0]==="/api/lesson"){ return lesson(req,res); }
   if((req.url||"").split("?")[0].startsWith("/api/role/")){
     if(req.method!=="POST"){sendJSON(res,405,{error:"Not allowed"});return;}
@@ -390,12 +397,21 @@ function handler(req,res){
   if(top.startsWith(".")){res.writeHead(404);return res.end("Not found")}
   const asset=["css","js","data","vendor"].includes(top)||!!path.extname(rel);
   if(!asset)f=path.join(PUBLIC,"index.html");
-  fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);return res.end("Not found")}const ext=path.extname(f);const h={"Content-Type":TYPES[ext]||"application/octet-stream"}; if(asset){ if([".css",".js",".woff2",".woff",".png",".jpg",".jpeg",".svg",".ico"].includes(ext)) h["Cache-Control"]="public, max-age=31536000, immutable"; else h["Cache-Control"]="public, max-age=3600"; } else { h["Cache-Control"]="no-cache"; } if(rel==="past-papers.html")h["X-Robots-Tag"]="noindex"; applySecurity(res,req); res.writeHead(200,h);res.end(d)})
+  fs.readFile(f,(e,d)=>{
+    if(e){res.writeHead(404);return res.end("Not found")}
+    const ext=path.extname(f);
+    const etag='"'+require("crypto").createHash("sha256").update(d).digest("hex")+'"';
+    const h={"Content-Type":TYPES[ext]||"application/octet-stream","Cache-Control":STATIC_CACHE,"ETag":etag};
+    if(rel==="past-papers.html")h["X-Robots-Tag"]="noindex";
+    applySecurity(res,req);
+    if(String((req.headers&&req.headers["if-none-match"])||"")===etag){res.writeHead(304,{"Cache-Control":STATIC_CACHE,"ETag":etag});return res.end()}
+    res.writeHead(200,h);res.end(d)
+  })
  }catch(e){console.error("server error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})}
 }
 module.exports=handler;
 module.exports.handler=handler;
-module.exports._test={validTopicId,normQuestion,hasPersonalData,cacheKeyForAsk,cacheKeyForExplain,cacheGet,cachePut,lesson,ask,explain,aiGuard};
+module.exports._test={validTopicId,normQuestion,hasPersonalData,cacheKeyForAsk,cacheKeyForExplain,cacheGet,cachePut,lesson,ask,explain,aiGuard,STATIC_CACHE,versionInfo};
 
 
 if(require.main===module)http.createServer(handler).listen(PORT,()=>{console.log("Favour Solutions running at http://localhost:"+PORT+(KEY()?"  (models: light="+(LIGHT||MODEL)+", deep="+(DEEP||MODEL)+", diagram="+IMAGE+(IMAGE_FALLBACK&&IMAGE_FALLBACK!==IMAGE?" -> "+IMAGE_FALLBACK:"")+")":"  (AI off: add GEMINI_API_KEY to the .env file)"));
