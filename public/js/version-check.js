@@ -5,16 +5,6 @@
   var refresh = document.getElementById("versionRefresh");
   var known = meta ? String(meta.getAttribute("content") || "") : "";
   var checking = false;
-  var store = (function(){
-    try {
-      var k = "__fs_test__";
-      window.localStorage.setItem(k, "1");
-      window.localStorage.removeItem(k);
-      return window.localStorage;
-    } catch (e) {
-      return { getItem: function(){ return null; }, setItem: function(){}, removeItem: function(){} };
-    }
-  })();
 
   function hidden(){ return document.hidden || document.visibilityState === "hidden"; }
   function quizInProgress(){
