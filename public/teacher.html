@@ -106,19 +106,19 @@
       <p class="ok" id="tAuthOk"></p>
       <div id="tpLoginBox">
         <p class="meta2">Teachers use a separate teacher account. Students should use the normal login on the main site.</p>
-        <div class="tfield"><label for="tpEmail">Email</label><input id="tpEmail" type="email" autocomplete="username"></div>
+        <div class="tfield"><label for="tpEmail">Email</label><input id="tpEmail" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></div>
         <div class="tfield"><label for="tpPass">Password</label><input id="tpPass" type="password" autocomplete="current-password"></div>
         <div class="tactions"><button class="btn sm" id="tpLoginBtn" type="button">Log in as teacher</button><a class="btn ghost sm" href="/#login">Student login</a></div>
       </div>
       <div id="tpApplyBox" hidden>
         <p class="meta2">Apply for a teacher account. After approval by the admin, you can log in here.</p>
-        <div class="tfield"><label for="taName">Full name</label><input id="taName" type="text" maxlength="120"></div>
-        <div class="tfield"><label for="taEmail">Email</label><input id="taEmail" type="email" maxlength="254"></div>
-        <div class="tfield"><label for="taSchool">School (optional)</label><input id="taSchool" type="text" maxlength="200"></div>
-        <div class="tfield"><label for="taSubjects">Subjects (comma separated IDs/names)</label><input id="taSubjects" type="text" placeholder="math, english"></div>
+        <div class="tfield"><label for="taName">Full name</label><input id="taName" type="text" autocomplete="name" maxlength="120"></div>
+        <div class="tfield"><label for="taEmail">Email</label><input id="taEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254"></div>
+        <div class="tfield"><label for="taSchool">School (optional)</label><input id="taSchool" type="text" autocomplete="organization" maxlength="200"></div>
+        <div class="tfield"><label for="taSubjects">Subjects (comma separated IDs/names)</label><input id="taSubjects" type="text" autocomplete="off" placeholder="math, english"></div>
         <div class="tfield"><label for="taPass">Password (min 8 chars)</label><input id="taPass" type="password" autocomplete="new-password"></div>
         <div class="tactions"><button class="btn sm" id="taCodeBtn" type="button">Send confirmation code</button></div>
-        <div class="tfield"><label for="taCode">6-digit code</label><input id="taCode" type="text" inputmode="numeric" maxlength="6"></div>
+        <div class="tfield"><label for="taCode">6-digit code</label><input id="taCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6"></div>
         <div class="tactions"><button class="btn sm" id="taApplyBtn" type="button">Submit application</button></div>
       </div>
       <div id="tpStatusBox" hidden>
