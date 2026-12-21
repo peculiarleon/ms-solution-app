@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Favour Solutions - ATGSS2026 | ECZ O-Level Study Companion</title>
 <meta name="theme-color" content="#f4f6fb">
+<meta name="build" content="">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232557d6'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='13' text-anchor='middle' fill='white'%3EFS%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("ms_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}try{if((document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark")document.querySelector('meta[name="theme-color"]').content="#0e131a"}catch(e){}</script>
 <link rel="stylesheet" href="/vendor/katex/katex.min.css">
@@ -26,7 +27,7 @@
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a><div id="prog" aria-hidden="true"></div>
-<noscript><p class="noscript">Please turn on JavaScript to search topics, read lessons and use the community.</p></noscript>
+<noscript><div class="noscript"><p><strong>JavaScript is needed for search, lessons and the community.</strong> You can still open <a href="/past-papers.html">Past Papers</a> and browse the syllabus subjects below when JavaScript is on.</p><p><small>Subjects: Mathematics, Additional Mathematics, Biology, Chemistry, Physics, English, Civic Education, Commerce, Principles of Accounts, Computer Studies, ICT, Geography, History, Religious Education. (Static subject pages are planned for the SEO phase.)</small></p></div></noscript>
 <header><div class="wrap"><nav aria-label="Main">
 <a class="logo" href="#top"><i>FS</i><span>Favour Solutions<small>ATGSS2026</small></span></a>
 <div class="links" id="links">
@@ -35,6 +36,7 @@
 <div class="dd"><button class="ddb" type="button" aria-haspopup="true" aria-expanded="false">Subjects <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddm" id="subjMenu"></div></div>
 <div class="dd"><button class="ddb" type="button" aria-haspopup="true" aria-expanded="false">Form <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddm" id="formMenu"></div></div>
 <p class="mlabel">Learn</p>
+<a href="/past-papers.html" id="navPastPapers">Past Papers</a>
 <a href="#community" id="navCommunity">Community</a>
 <a href="#how" id="navHow">How it works</a>
 </div>
@@ -80,7 +82,7 @@
 <a class="logo" href="#top"><i>FS</i><span>Favour Solutions<small>ATGSS2026</small></span></a>
 <p>A free ECZ O-Level study companion for Zambian learners. Clear explanations, worked examples and a community of classmates.</p>
 </div>
-<div><h3>Explore</h3><a href="#subjects">Browse subjects</a><a href="#community">Community</a><a href="#how">How it works</a></div>
+<div><h3>Explore</h3><a href="#subjects">Browse subjects</a><a href="/past-papers.html">Past papers</a><a href="#community">Community</a><a href="#how">How it works</a></div>
 <div><h3>Account</h3><a href="#" id="footSaved">My saved work</a><a href="#" id="footLogin">Log in</a><a href="#" id="footSignup">Create account</a></div>
 <div><h3>About</h3><p class="fnote">Built for Forms 1–4. Explanations are study aids; always follow your teacher and the official syllabus.</p></div>
 </div>
@@ -92,7 +94,7 @@
 <p id="anote" class="meta"></p>
 <label id="lName" hidden>Full name<input id="aName" autocomplete="name" maxlength="60"></label>
 <label id="lForm" hidden>Form<select id="aForm"><option value="">Choose your form</option><option value="1">Form 1</option><option value="2">Form 2</option><option value="3">Form 3</option><option value="4">Form 4</option></select></label>
-<label id="lEmail">Email address<input id="aEmail" type="email" autocomplete="email" maxlength="120"></label>
+<label id="lEmail">Email address<input id="aEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="120"></label>
 <label id="lPass">Password<input id="aPass" type="password" autocomplete="current-password" maxlength="100"></label>
 <label id="lPass2" hidden>Confirm password<input id="aPass2" type="password" autocomplete="new-password" maxlength="100"></label>
 <label class="chk" id="lShow"><input type="checkbox" id="showpw"> Show password</label>
@@ -103,7 +105,8 @@
 <dialog id="sdlg" class="dlg" aria-labelledby="stitle"><div class="box">
 <div class="top"><h2 id="stitle">My saved work</h2><button type="button" class="icon" id="sclose" aria-label="Close">✕</button></div>
 <div id="slist"></div></div></dialog>
+<div id="versionBanner" role="status" aria-live="polite" hidden><span>A new version is available. Tap to refresh</span><button type="button" class="btn sm" id="versionRefresh">Refresh</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <button id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button>
-<script src="/data/topics.js"></script><script src="/data/lessons.js"></script><script src="/data/lessons.generated.js"></script><script src="/data/site.js"></script><script src="/vendor/katex/katex.min.js"></script><script src="/vendor/katex/auto-render.min.js"></script><script src="/js/app.js"></script>
+<script src="/data/topics.js"></script><script src="/data/lessons.js"></script><script src="/data/site.js"></script><script src="/vendor/katex/katex.min.js"></script><script src="/vendor/katex/auto-render.min.js"></script><script src="/js/app.js"></script><script src="/js/version-check.js"></script>
 </body></html>

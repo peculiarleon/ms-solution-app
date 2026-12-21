@@ -7,7 +7,10 @@
     "node": ">=20"
   },
   "scripts": {
-    "check:responsive": "node tools/responsive-check.mjs"
+    "check:function-count": "node tools/check-function-count.js",
+    "check:responsive": "node tools/responsive-check.mjs",
+    "test": "node tools/check-function-count.js && node --test --test-concurrency=1 tests/*.test.js",
+    "test:integration": "node --test --test-concurrency=1 tests/integration/schema.test.js tests/integration/migration.test.js tests/integration/concurrency.test.js tests/integration/content.test.js tests/integration/roles.test.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

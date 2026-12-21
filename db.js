@@ -18,6 +18,7 @@ const production =
   /^https:/i.test(process.env.PUBLIC_URL || "");
 const useSsl = production || /sslmode=require/i.test(URL);
 
+const PG_SCHEMA = String(process.env.PG_SCHEMA || "").trim();
 const globalKey = "__favour_solutions_pg_pool";
 let pool = globalThis[globalKey];
 if (!pool) {
@@ -27,9 +28,13 @@ if (!pool) {
     max: Number(process.env.PG_POOL_MAX || (process.env.VERCEL ? 3 : 10)),
     idleTimeoutMillis: 10000,
     connectionTimeoutMillis: 10000,
-    allowExitOnIdle: true
+    allowExitOnIdle: true,
+    options: PG_SCHEMA ? `-c search_path=${PG_SCHEMA}` : undefined
   });
   pool.on("error", error => console.error("PostgreSQL pool error:", error.message));
+  if (PG_SCHEMA) {
+    if (!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(PG_SCHEMA)) throw new Error("Invalid PG_SCHEMA");
+  }
   globalThis[globalKey] = pool;
 }
 
@@ -79,6 +84,169 @@ CREATE TABLE IF NOT EXISTS app_meta (
   value jsonb NOT NULL,
   updated_at timestamptz NOT NULL DEFAULT now()
 );
+
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key text NOT NULL,
+  bucket timestamptz NOT NULL,
+  count integer NOT NULL DEFAULT 0,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (key, bucket)
+);
+CREATE INDEX IF NOT EXISTS rate_limits_updated_idx ON rate_limits (updated_at);
+
+CREATE TABLE IF NOT EXISTS prize_audit (
+  id text PRIMARY KEY,
+  kind text NOT NULL DEFAULT 'quiz',
+  week_key text NOT NULL,
+  student_id text NOT NULL,
+  student_name text NOT NULL DEFAULT '',
+  amount numeric NOT NULL DEFAULT 0,
+  currency text NOT NULL DEFAULT '',
+  percent integer NOT NULL DEFAULT 0,
+  marked_by text NOT NULL DEFAULT '',
+  marked_by_name text NOT NULL DEFAULT '',
+  note text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+-- One prize per student per week (any kind). kind kept for audit detail.
+CREATE UNIQUE INDEX IF NOT EXISTS prize_audit_week_student_uniq ON prize_audit (week_key, student_id);
+CREATE INDEX IF NOT EXISTS prize_audit_week_idx ON prize_audit (week_key, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS quiz_attempts (
+  id text PRIMARY KEY,
+  user_id text NOT NULL,
+  user_name text NOT NULL DEFAULT '',
+  form integer NOT NULL DEFAULT 0,
+  quiz_date date NOT NULL,
+  week_key text NOT NULL,
+  day_index integer NOT NULL DEFAULT 0,
+  subject_id text NOT NULL,
+  subject_name text NOT NULL DEFAULT '',
+  status text NOT NULL DEFAULT 'draft',
+  questions jsonb NOT NULL DEFAULT '[]'::jsonb,
+  answers jsonb NOT NULL DEFAULT '[]'::jsonb,
+  score integer NOT NULL DEFAULT 0,
+  total integer NOT NULL DEFAULT 0,
+  percent integer NOT NULL DEFAULT 0,
+  points integer NOT NULL DEFAULT 0,
+  seed text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now(),
+  submitted_at timestamptz
+);
+CREATE UNIQUE INDEX IF NOT EXISTS quiz_attempts_user_date_subject_uniq ON quiz_attempts (user_id, quiz_date, subject_id);
+CREATE INDEX IF NOT EXISTS quiz_attempts_week_idx ON quiz_attempts (week_key, user_id);
+CREATE INDEX IF NOT EXISTS quiz_attempts_user_date_idx ON quiz_attempts (user_id, quiz_date DESC);
+
+CREATE TABLE IF NOT EXISTS lessons (
+  id bigserial PRIMARY KEY,
+  topic_id text NOT NULL,
+  subject_id text NOT NULL,
+  form integer NOT NULL DEFAULT 0,
+  content jsonb NOT NULL,
+  status text NOT NULL DEFAULT 'draft',
+  version integer NOT NULL DEFAULT 1,
+  generated_at timestamptz NOT NULL DEFAULT now(),
+  reviewed_by text,
+  reviewed_at timestamptz,
+  review_note text
+);
+CREATE UNIQUE INDEX IF NOT EXISTS lessons_topic_version_uniq ON lessons (topic_id, version);
+CREATE INDEX IF NOT EXISTS lessons_topic_status_idx ON lessons (topic_id, status, version DESC);
+CREATE INDEX IF NOT EXISTS lessons_status_idx ON lessons (status, generated_at DESC);
+
+CREATE TABLE IF NOT EXISTS lesson_revisions (
+  id bigserial PRIMARY KEY,
+  lesson_id bigint NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
+  topic_id text NOT NULL,
+  version integer NOT NULL DEFAULT 1,
+  content jsonb NOT NULL,
+  edited_by text,
+  edited_at timestamptz NOT NULL DEFAULT now(),
+  note text
+);
+CREATE INDEX IF NOT EXISTS lesson_revisions_lesson_idx ON lesson_revisions (lesson_id, edited_at DESC);
+CREATE INDEX IF NOT EXISTS lesson_revisions_topic_idx ON lesson_revisions (topic_id, edited_at DESC);
+
+CREATE TABLE IF NOT EXISTS ai_cache (
+  key text PRIMARY KEY,
+  answer jsonb NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  expires_at timestamptz NOT NULL,
+  hit_count integer NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS ai_cache_expires_idx ON ai_cache (expires_at);
+
+CREATE TABLE IF NOT EXISTS past_papers (
+  id bigserial PRIMARY KEY,
+  subject_id text NOT NULL,
+  form integer NOT NULL,
+  year integer NOT NULL,
+  paper_number integer NOT NULL DEFAULT 0,
+  title text NOT NULL DEFAULT '',
+  source_note text NOT NULL DEFAULT '',
+  file_kind text NOT NULL DEFAULT 'none',
+  file_url text NOT NULL DEFAULT '',
+  file_data bytea,
+  file_size integer NOT NULL DEFAULT 0,
+  status text NOT NULL DEFAULT 'draft',
+  created_by text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS past_papers_status_idx ON past_papers (status, year DESC, subject_id, form);
+CREATE INDEX IF NOT EXISTS past_papers_filter_idx ON past_papers (subject_id, form, year, paper_number);
+CREATE INDEX IF NOT EXISTS past_papers_created_idx ON past_papers (created_by, created_at DESC);
+
+ALTER TABLE users ADD COLUMN IF NOT EXISTS account_type text DEFAULT 'student';
+CREATE TABLE IF NOT EXISTS past_questions (
+  id bigserial PRIMARY KEY,
+  paper_id bigint NOT NULL REFERENCES past_papers(id) ON DELETE CASCADE,
+  question_number integer NOT NULL,
+  topic_id text,
+  text text NOT NULL DEFAULT '',
+  marks integer NOT NULL DEFAULT 0,
+  marking_scheme text NOT NULL DEFAULT '',
+  status text NOT NULL DEFAULT 'draft'
+);
+CREATE UNIQUE INDEX IF NOT EXISTS past_questions_number_uniq ON past_questions (paper_id, question_number);
+CREATE INDEX IF NOT EXISTS past_questions_topic_idx ON past_questions (topic_id, status);
+CREATE INDEX IF NOT EXISTS past_questions_status_idx ON past_questions (status, paper_id);
+
+CREATE TABLE IF NOT EXISTS teacher_roles (
+  user_id text PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  status text NOT NULL DEFAULT 'pending',
+  full_name text NOT NULL DEFAULT '',
+  school text NOT NULL DEFAULT '',
+  subjects jsonb NOT NULL DEFAULT '[]'::jsonb,
+  forms jsonb NOT NULL DEFAULT '[]'::jsonb,
+  message text NOT NULL DEFAULT '',
+  applied_at timestamptz NOT NULL DEFAULT now(),
+  decided_by text,
+  decided_at timestamptz,
+  note text NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS teacher_roles_status_idx ON teacher_roles (status, applied_at DESC);
+
+CREATE TABLE IF NOT EXISTS role_audit (
+  id bigserial PRIMARY KEY,
+  user_id text NOT NULL,
+  actor_id text NOT NULL DEFAULT '',
+  action text NOT NULL,
+  from_status text NOT NULL DEFAULT '',
+  to_status text NOT NULL DEFAULT '',
+  note text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS role_audit_user_idx ON role_audit (user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS role_audit_actor_idx ON role_audit (actor_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS role_email_codes (
+  email text PRIMARY KEY,
+  code_hash text NOT NULL,
+  attempts integer NOT NULL DEFAULT 0,
+  expires_at timestamptz NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  used_at timestamptz
+);
 `;
 
 let readyPromise = null;
@@ -94,8 +262,20 @@ function ready() {
 }
 
 async function initialize() {
-  await pool.query(SCHEMA);
+  await applySchema(pool);
   await importLegacyData();
+}
+
+async function ensureQuizSeedColumn(executor) {
+  // additive only; safe if table already existed without seed
+  const exec = executor || pool;
+  await exec.query("ALTER TABLE quiz_attempts ADD COLUMN IF NOT EXISTS seed text NOT NULL DEFAULT ''");
+}
+
+async function applySchema(executor) {
+  const exec = executor || pool;
+  await exec.query(SCHEMA);
+  await ensureQuizSeedColumn(exec);
 }
 
 async function query(text, params) {
@@ -111,6 +291,8 @@ async function one(text, params) {
 async function transaction(fn) {
   await ready();
   const client = await pool.connect();
+  // Provide the same convenience helper shape as the module-level API.
+  if (!client.one) client.one = async (text, params) => { const r = await client.query(text, params); return r.rows[0] || null; };
   try {
     await client.query("BEGIN");
     const result = await fn(client);
@@ -256,4 +438,4 @@ async function importLegacyData() {
   }
 }
 
-module.exports = { pool, configured, query, one, transaction, ready };
+module.exports = { pool, configured, query, one, transaction, ready, SCHEMA, ensureQuizSeedColumn, _private: { initialize, importLegacyData } };

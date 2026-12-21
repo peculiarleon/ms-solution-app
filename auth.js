@@ -8,6 +8,9 @@ const bcrypt = require("bcryptjs");
 const mail = require("./mail.js");
 const db = require("./db.js");
 const pdf = require("./pdf.js");
+const { clientIp, isSecure, originOf } = require("./lib_http.js");
+const { limitIp, limitPair, hit } = require("./rate-limit.js");
+const roles = require("./roles-core.js");
 
 const scrypt = promisify(crypto.scrypt);
 const DAY = 864e5, SAVE_DAYS = 7, SESSION_DAYS = 30;
@@ -92,50 +95,110 @@ async function makeToken(user) {
   });
 }
 
-const cookie = req => {
-  const raw = ((req.headers.cookie || "").match(/(?:^|;\s*)fs_session=([^;]+)/) || [])[1];
-  if (!raw) return "";
-  try { return decodeURIComponent(raw); } catch { return raw; }
+const parseCookies = req => {
+  const out = {};
+  String((req.headers && req.headers.cookie) || "").split(/;\s*/).forEach(p => {
+    const i = p.indexOf("=");
+    if (i < 1) return;
+    const k = p.slice(0, i).trim();
+    const v = p.slice(i + 1);
+    if (!k) return;
+    try { out[k] = decodeURIComponent(v); } catch { out[k] = v; }
+  });
+  return out;
 };
+const cookie = req => parseCookies(req).fs_session || "";
 
-function isSecure(req) {
-  const proto = String((req.headers && req.headers["x-forwarded-proto"]) || "").split(",")[0].trim().toLowerCase();
-  return proto === "https" || Boolean(req.socket && req.socket.encrypted) ||
-    Boolean(process.env.VERCEL) || /^https:/i.test(process.env.PUBLIC_URL || "");
-}
-
-function cookieHeader(req, token) {
-  const maxAge = token ? SESSION_DAYS * 86400 : 0;
-  const expires = token
-    ? new Date(Date.now() + maxAge * 1000).toUTCString()
-    : "Thu, 01 Jan 1970 00:00:00 GMT";
+function cookieAttrs(req, maxAge) {
   const parts = [
-    "fs_session=" + encodeURIComponent(token || ""),
     "Path=/",
     "HttpOnly",
     "SameSite=Lax",
-    "Max-Age=" + maxAge,
-    "Expires=" + expires
+    "Max-Age=" + maxAge
   ];
   if (isSecure(req)) parts.push("Secure");
-  return { "Set-Cookie": parts.join("; ") };
+  return parts.join("; ");
+}
+
+function sessionCookie(req, token) {
+  const maxAge = token ? SESSION_DAYS * 86400 : 0;
+  const expires = token ? new Date(Date.now() + maxAge * 1000).toUTCString() : "Thu, 01 Jan 1970 00:00:00 GMT";
+  return "fs_session=" + encodeURIComponent(token || "") + "; " + cookieAttrs(req, maxAge) + "; Expires=" + expires;
+}
+
+function csrfCookie(req, value) {
+  const maxAge = SESSION_DAYS * 86400;
+  // Not HttpOnly: JS must read and echo it in a header (double-submit CSRF defense)
+  const parts = ["fs_csrf=" + encodeURIComponent(value || ""), "Path=/", "SameSite=Lax", "Max-Age=" + maxAge];
+  if (isSecure(req)) parts.push("Secure");
+  return parts.join("; ");
+}
+
+function ensureCsrf(req, res) {
+  const cookies = parseCookies(req);
+  let token = String(cookies.fs_csrf || "");
+  if (!/^[a-f0-9]{32,128}$/i.test(token)) {
+    token = crypto.randomBytes(32).toString("hex");
+    // set cookie (may be overwritten later when also setting session)
+    res.__csrfSet = csrfCookie(req, token);
+  }
+  return token;
+}
+
+function sameOrigin(req) {
+  const h = req.headers || {};
+  const origin = String(h.origin || "").trim();
+  const referer = String(h.referer || "").trim();
+  const expected = originOf(req);
+  if (origin) {
+    try { return new URL(origin).origin === expected; } catch { return false; }
+  }
+  if (referer) {
+    try { return new URL(referer).origin === expected; } catch { return false; }
+  }
+  // Non-browser/server-to-server calls without origin: allow only when no cookies present.
+  return !String(h.cookie || "");
+}
+
+function csrfOk(req) {
+  const cookies = parseCookies(req);
+  const cookieToken = String(cookies.fs_csrf || "");
+  const header = String((req.headers && (req.headers["x-csrf-token"] || req.headers["x-xsrf-token"])) || "");
+  if (!cookieToken || !header) return false;
+  if (cookieToken.length !== header.length) return false;
+  try { return crypto.timingSafeEqual(Buffer.from(cookieToken), Buffer.from(header)); } catch { return false; }
+}
+
+function securityOk(req, res) {
+  // CSRF protection for state-changing requests (double-submit cookie + same-origin)
+  if (!sameOrigin(req)) { json(res, 403, { error: "Invalid request origin" }); return false; }
+  if (!csrfOk(req)) { json(res, 403, { error: "Security check failed. Please refresh and try again." }); return false; }
+  return true;
+}
+
+function mergeCookies(...values) {
+  const out = [];
+  values.forEach(v => { if (!v) return; if (Array.isArray(v)) v.forEach(x=>x&&out.push(x)); else out.push(v); });
+  return out.length ? { "Set-Cookie": out } : {};
 }
 
 const json = (res, status, object, headers) => {
-  res.writeHead(status, Object.assign({ "Content-Type": "application/json", "Cache-Control": "no-store" }, headers || {}));
+  const h = Object.assign({ "Content-Type": "application/json", "Cache-Control": "no-store" }, headers || {});
+  res.writeHead(status, h);
   res.end(JSON.stringify(object));
 };
 
 async function body(req) {
   const pre = req.body;
   if (pre && typeof pre === "object") return pre;
-  if (typeof pre === "string" && pre.trim()) return JSON.parse(pre);
+  if (typeof pre === "string" && pre.trim()) { try { return JSON.parse(pre); } catch { const e=new Error("Bad request"); e.status=400; throw e; } }
   let text = "";
   for await (const chunk of req) {
     text += chunk;
-    if (text.length > 60000) throw new Error("Request too large");
+    if (text.length > 60000) { const e=new Error("Request too large"); e.status=413; throw e; }
   }
-  return JSON.parse(text || "{}");
+  if (!text.trim()) return {};
+  try { return JSON.parse(text); } catch { const e=new Error("Bad request"); e.status=400; throw e; }
 }
 
 function rowToUser(row) {
@@ -144,19 +207,22 @@ function rowToUser(row) {
     name: row.name,
     email: row.email,
     points: Number(row.points) || 0,
+    account_type: row.account_type || "student",
     form: Number(row.form) || 0,
     session_version: Number(row.session_version) || 0,
     created: row.created_at ? new Date(row.created_at).getTime() : 0
   };
 }
-const pub = user => ({
+const pub = user => Object.assign({
   id: user.id,
   name: user.name,
   email: user.email,
   points: user.points || 0,
   form: user.form || 0,
-  teacher: isTeacher(user)
-});
+  account_type: user.account_type || "student",
+  teacher: roles.isTeacher(user),
+  admin: roles.isAdmin(user)
+}, roles.roleHint(user));
 
 async function hashPassword(password) {
   return bcrypt.hash(password, BCRYPT_ROUNDS);
@@ -182,16 +248,16 @@ async function verifyPassword(password, stored) {
 }
 
 async function getUsers() {
-  const result = await db.query("SELECT id,name,email,points,form,session_version,created_at FROM users ORDER BY name,email");
-  return result.rows.map(rowToUser);
+  const result = await db.query("SELECT id,name,email,points,form,session_version,account_type,created_at FROM users ORDER BY name,email");
+  return roles.decorateUsers(result.rows.map(rowToUser));
 }
 
 async function userById(id) {
   const row = await db.one(
-    "SELECT id,name,email,points,form,session_version,created_at FROM users WHERE id = $1",
+    "SELECT id,name,email,points,form,session_version,account_type,created_at FROM users WHERE id = $1",
     [String(id)]
   );
-  return row ? rowToUser(row) : null;
+  return row ? roles.decorateUser(rowToUser(row)) : null;
 }
 
 async function setForm(id, form) {
@@ -238,19 +304,23 @@ async function read(name, fallback) {
 }
 
 const teacherEmail = () => normalizeEmail(process.env.TEACHER_EMAIL || "peculiarleonard@gmail.com");
+const adminEmail = () => roles.adminEmail();
 function isTeacher(user) {
-  return Boolean(user && user.email && normalizeEmail(user.email) === teacherEmail());
+  if (roles.isAdmin(user)) return true;
+  if (user && user.account_type === "teacher" && user.role_status === "approved") return true;
+  return false;
+}
+function isAdmin(user) {
+  return roles.isAdmin(user);
+}
+function isStudent(user) {
+  return roles.isStudent(user);
+}
+function teacherSubjects(user) {
+  return roles.teacherSubjects(user);
 }
 
-const hits = new Map();
-function limit(key, max, ms) {
-  const now = Date.now();
-  const list = (hits.get(key) || []).filter(at => now - at < ms);
-  list.push(now);
-  hits.set(key, list);
-  return list.length > max;
-}
-
+const AUTH_GENERIC_RESET = "If an account matches that email address, password reset instructions are available. Check your email for the next step.";
 function baseUrl(req) {
   const configured = String(process.env.PUBLIC_URL || "").trim().replace(/\/$/, "");
   if (configured) return configured;
@@ -260,30 +330,39 @@ function baseUrl(req) {
   return proto + "://" + host;
 }
 
-function clientIp(req) {
-  const forwarded = String((req.headers && req.headers["x-forwarded-for"]) || "").split(",")[0].trim();
-  const real = String((req.headers && req.headers["x-real-ip"]) || "").trim();
-  return forwarded || real || (req.socket && req.socket.remoteAddress) || "";
-}
-
 async function handleInner(req, res, url) {
   const parsed = new URL(url, "http://x"), pathname = parsed.pathname, method = req.method;
-  const ip = clientIp(req);
+  const ip = clientIp(req) || "unknown";
   if (!/^\/api\/(register|login|logout|me|forgot|reset|saved)$/.test(pathname)) return false;
 
-  if (method === "POST" && !/application\/json/.test(req.headers["content-type"] || "")) {
-    json(res, 415, { error: "Bad request" });
-    return true;
+  // basic method guards
+  if (pathname === "/api/me" && method !== "GET") { json(res, 405, { error: "Not allowed" }); return true; }
+  if (pathname === "/api/saved" && !["GET","POST","DELETE"].includes(method)) { json(res, 405, { error: "Not allowed" }); return true; }
+  if (["/api/register","/api/login","/api/logout","/api/forgot","/api/reset"].includes(pathname) && method !== "POST") {
+    json(res, 405, { error: "Not allowed" }); return true;
   }
+
+  const csrfToken = ensureCsrf(req, res);
+  const csrfSet = res.__csrfSet;
+
+  if (method === "POST" && !/application\/json/i.test(req.headers["content-type"] || "")) {
+    // allow empty logout body from same-origin clients; others must be json
+    if (!(pathname === "/api/logout" && !String(req.headers["content-type"]||"").trim())) {
+      json(res, 415, { error: "Bad request" }, mergeCookies(csrfSet));
+      return true;
+    }
+  }
+
   let input = {};
   if (method === "POST") {
     try { input = await body(req); }
-    catch { json(res, 400, { error: "Bad request" }); return true; }
+    catch (e) { json(res, e && e.status === 413 ? 413 : 400, { error: e && e.status === 413 ? "Request too large" : "Bad request" }, mergeCookies(csrfSet)); return true; }
+    if (!securityOk(req, res)) return true;
   }
 
   if (pathname === "/api/me" && method === "GET") {
     const user = await who(req);
-    json(res, 200, { user: user ? pub(user) : null });
+    json(res, 200, { user: user ? pub(user) : null, csrf: csrfToken }, mergeCookies(csrfSet));
     return true;
   }
 
@@ -291,16 +370,28 @@ async function handleInner(req, res, url) {
     const name = String(input.name || "").trim().slice(0, 60);
     const email = normalizeEmail(input.email);
     const password = String(input.password || "");
-    const form = Number(input.form), safeForm = form >= 1 && form <= 4 ? form : 0;
-    if (!name) return json(res, 400, { error: "Please enter your name" }), true;
-    if (!okEmail(email)) return json(res, 400, { error: "Please enter a valid email address" }), true;
-    if (password.length < 8) return json(res, 400, { error: "Your password must have at least 8 characters" }), true;
-    if (password.length > 200) return json(res, 400, { error: "Your password is too long" }), true;
-    if (limit("reg" + ip, 10, 36e5)) return json(res, 429, { error: "Too many attempts. Please try again later" }), true;
+    const form = Number(input.form);
+    const safeForm = Number.isInteger(form) && form >= 1 && form <= 4 ? form : 0;
+    if (!name || name.length < 2) return json(res, 400, { error: "Please enter your name" }, mergeCookies(csrfSet)), true;
+    if (!okEmail(email)) return json(res, 400, { error: "Please enter a valid email address" }, mergeCookies(csrfSet)), true;
+    if (password.length < 8) return json(res, 400, { error: "Your password must have at least 8 characters" }, mergeCookies(csrfSet)), true;
+    if (password.length > 200) return json(res, 400, { error: "Your password is too long" }, mergeCookies(csrfSet)), true;
+    const rl = await limitPair(req, null, "register", 5, 36e5, 30, 36e5, { failClosed: true });
+    if (rl.limited) return json(res, 429, { error: "Too many attempts. Please try again later" }, mergeCookies(csrfSet)), true;
 
     try {
       const existing = await db.one("SELECT 1 FROM users WHERE lower(email) = lower($1)", [email]);
-      if (existing) return json(res, 409, { error: "An account with this email already exists. Please log in" }), true;
+      if (existing) return json(res, 409, { error: "An account with this email already exists. Please log in" }, mergeCookies(csrfSet)), true;
+      if (email === adminEmail()) {
+        const confirmed = await roles.checkCode(email, input.code);
+        if (!confirmed.ok) {
+          const tooMany = confirmed.reason === "attempts";
+          return json(res, tooMany ? 429 : 428, {
+            error: tooMany ? "Too many confirmation attempts. Please request a new code." : "This email needs a confirmation code before an account can be created.",
+            needsCode: true
+          }, mergeCookies(csrfSet)), true;
+        }
+      }
       const password_hash = await hashPassword(password);
       const row = await db.one(
         `INSERT INTO users (id,email,name,password_hash,form,points,session_version)
@@ -308,64 +399,74 @@ async function handleInner(req, res, url) {
          RETURNING id,name,email,points,form,session_version,created_at`,
         [rid(12), email, name, password_hash, safeForm]
       );
-      const user = rowToUser(row);
-      json(res, 200, { user: pub(user) }, cookieHeader(req, await makeToken(user)));
+      const user = await userById(row.id) || rowToUser(row);
+      const csrf = crypto.randomBytes(32).toString("hex");
+      json(res, 200, { user: pub(user), csrf }, mergeCookies(csrfSet, csrfCookie(req, csrf), sessionCookie(req, await makeToken(user))));
       return true;
     } catch (error) {
       if (error && error.code === "23505") {
-        json(res, 409, { error: "An account with this email already exists. Please log in" });
+        json(res, 409, { error: "An account with this email already exists. Please log in" }, mergeCookies(csrfSet));
         return true;
       }
       console.error("Registration failed:", error && (error.stack || error));
-      json(res, 500, { error: "Could not create your account right now. Please try again." });
+      json(res, 500, { error: "Could not create your account right now. Please try again." }, mergeCookies(csrfSet));
       return true;
     }
   }
 
   if (pathname === "/api/login" && method === "POST") {
-    if (limit("login" + ip, 10, 6e4)) return json(res, 429, { error: "Too many attempts. Please wait a minute and try again" }), true;
     const email = normalizeEmail(input.email);
+    // per-user strict limit keyed by normalized email (no account enumeration in response); high per-IP backstop
+    const emailKey = okEmail(email) ? email : "invalid";
+    const ul = await hit("login:user:" + emailKey, 15 * 60000, 10, { failClosed: true });
+    const il = await limitIp(req, "login:ip", 120, 15 * 60000, { failClosed: true });
+    if (ul.limited || il.limited) return json(res, 429, { error: "Too many attempts. Please wait a minute and try again" }, mergeCookies(csrfSet)), true;
     const password = String(input.password || "");
     if (!okEmail(email) || !password || password.length > 200) {
-      return json(res, 401, { error: "Incorrect email or password" }), true;
+      await bcrypt.compare(password || "x", DUMMY_HASH);
+      return json(res, 401, { error: "Incorrect email or password" }, mergeCookies(csrfSet)), true;
     }
     try {
       const row = await db.one(
-        "SELECT id,name,email,password_hash,points,form,session_version,created_at FROM users WHERE lower(email) = lower($1)",
+        "SELECT id,name,email,password_hash,points,form,session_version,account_type,created_at FROM users WHERE lower(email) = lower($1)",
         [email]
       );
       if (!row) {
         await bcrypt.compare(password, DUMMY_HASH);
-        return json(res, 401, { error: "Incorrect email or password" }), true;
+        return json(res, 401, { error: "Incorrect email or password" }, mergeCookies(csrfSet)), true;
       }
       const verified = await verifyPassword(password, row.password_hash);
-      if (!verified.ok) return json(res, 401, { error: "Incorrect email or password" }), true;
+      if (!verified.ok) return json(res, 401, { error: "Incorrect email or password" }, mergeCookies(csrfSet)), true;
       if (verified.needsRehash) {
         const upgraded = await hashPassword(password);
         await db.query("UPDATE users SET password_hash = $2 WHERE id = $1", [row.id, upgraded]);
       }
-      const user = rowToUser(row);
-      json(res, 200, { user: pub(user) }, cookieHeader(req, await makeToken(user)));
+      const user = await userById(row.id) || rowToUser(row);
+      const csrf = crypto.randomBytes(32).toString("hex");
+      json(res, 200, { user: pub(user), csrf }, mergeCookies(csrfSet, csrfCookie(req, csrf), sessionCookie(req, await makeToken(user))));
       return true;
     } catch (error) {
       console.error("Login failed:", error && (error.stack || error));
-      json(res, 500, { error: "Could not sign you in right now. Please try again." });
+      json(res, 500, { error: "Could not sign you in right now. Please try again." }, mergeCookies(csrfSet));
       return true;
     }
   }
 
   if (pathname === "/api/logout" && method === "POST") {
-    json(res, 200, { ok: true }, cookieHeader(req, ""));
+    const csrf = crypto.randomBytes(32).toString("hex");
+    json(res, 200, { ok: true }, mergeCookies(csrfSet, csrfCookie(req, csrf), sessionCookie(req, "")));
     return true;
   }
 
   if (pathname === "/api/forgot" && method === "POST") {
-    if (limit("forgot" + ip, 5, 6e5)) return json(res, 429, { error: "Too many requests. Please try again in a few minutes" }), true;
     const email = normalizeEmail(input.email);
-    let later = null;
+    const ul = await hit("forgot:user:" + (okEmail(email) ? email : "invalid"), 10 * 60000, 5, { failClosed: true });
+    const il = await limitIp(req, "forgot:ip", 60, 10 * 60000, { failClosed: true });
+    if (ul.limited || il.limited) return json(res, 429, { error: "Too many requests. Please try again in a few minutes" }, mergeCookies(csrfSet)), true;
+    const started = Date.now();
     try {
       if (okEmail(email)) {
-        const user = await db.one("SELECT id,name FROM users WHERE lower(email) = lower($1)", [email]);
+        const user = await db.one("SELECT id,name,email FROM users WHERE lower(email) = lower($1)", [email]);
         if (user) {
           await db.query("DELETE FROM password_resets WHERE user_id = $1 OR expires_at <= now()", [user.id]);
           const token = rid(32);
@@ -374,67 +475,83 @@ async function handleInner(req, res, url) {
             [sha(token), user.id, new Date(Date.now() + 36e5)]
           );
           const link = baseUrl(req) + "/?reset=" + token;
-          const esc = value => String(value).replace(/[&<>"]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
+          const esc = value => String(value).replace(/[&<>\"]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
           const mailStatus = mail.status();
-          if (!mailStatus.ok) {
-            console.log("\n[PASSWORD RESET LINK] " + email + "\n" + link + "\n");
-            if (process.env.NODE_ENV !== "production" && !process.env.VERCEL) {
-              later = { devLink: link };
-            } else {
-              return json(res, 503, { error: "Password reset email is not set up on this server yet. Please contact the teacher or administrator." }), true;
-            }
-          } else {
-            later = () => mail.send({
-              to: email,
+          if (mailStatus.ok) {
+            // send in background; do not reveal outcome
+            mail.send({
+              to: user.email,
               subject: "Reset your Favour Solutions password",
               text: "Hello " + user.name + ",\nOpen this link to choose a new password (valid for 1 hour):\n" + link + "\nIf you did not ask for this, you can ignore this email.",
               html: '<div style="font-family:Arial,sans-serif;max-width:520px"><h2>Favour Solutions - ATGSS2026</h2><p>Hello ' + esc(user.name) + ',</p><p>We received a request to reset your password. Click the button below to choose a new one. The link works for 1 hour.</p><p><a href="' + link + '" style="background:#2b59d9;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;display:inline-block">Reset my password</a></p><p>If the button does not work, copy this link into your browser:<br>' + link + '</p><p>If you did not ask for this, you can safely ignore this email.</p></div>'
             }).catch(error => console.error("Could not send reset email:", error.message));
+          } else {
+            // no mail configured: do not reveal account existence. log locally only in non-production.
+            if (!process.env.VERCEL && process.env.NODE_ENV !== "production") {
+              console.log("\n[PASSWORD RESET LINK] " + email + "\n" + link + "\n");
+            }
           }
+        } else {
+          // equalize work to reduce timing side-channel
+          await bcrypt.compare(String(input.password || "dummy"), DUMMY_HASH);
         }
+      } else {
+        await bcrypt.compare("dummy", DUMMY_HASH);
       }
     } catch (error) {
       console.error("Password reset request failed:", error && (error.stack || error));
-      json(res, 500, { error: "Could not send a reset email right now. Please try again." });
-      return true;
+      // still return generic response to avoid enumeration; log only
     }
-    const devLink = later && later.devLink;
-    json(res, 200, { ok: true, ...(devLink ? { devLink } : {}) });
-    if (typeof later === "function") later();
+    const elapsed = Date.now() - started;
+    if (elapsed < 400) await new Promise(r => setTimeout(r, 400 - elapsed));
+    json(res, 200, { ok: true, message: AUTH_GENERIC_RESET }, mergeCookies(csrfSet));
     return true;
   }
 
   if (pathname === "/api/reset" && method === "POST") {
-    if (limit("reset" + ip, 10, 6e5)) return json(res, 429, { error: "Too many attempts. Please try again later" }), true;
-    const token = String(input.token || ""), password = String(input.password || "");
+    const ul = await hit("reset:ip:" + ip, 10 * 60000, 10, { failClosed: true }); // per-IP backstop; token/email based below
+    const il = await limitIp(req, "reset:ipback", 60, 10 * 60000, { failClosed: true });
+    if (ul.limited || il.limited) return json(res, 429, { error: "Too many attempts. Please try again later" }, mergeCookies(csrfSet)), true;
+    const token = String(input.token || "");
+    const password = String(input.password || "");
     const email = normalizeEmail(input.email);
-    if (password.length < 8) return json(res, 400, { error: "Your password must have at least 8 characters" }), true;
-    if (password.length > 200) return json(res, 400, { error: "Your password is too long" }), true;
+    if (password.length < 8) return json(res, 400, { error: "Your password must have at least 8 characters" }, mergeCookies(csrfSet)), true;
+    if (password.length > 200) return json(res, 400, { error: "Your password is too long" }, mergeCookies(csrfSet)), true;
 
-    // Direct reset by registered email (simple flow requested for students).
+    // Direct reset by registered email (legacy/simple flow) - make non-enumerating.
     if (!token && email) {
-      if (!okEmail(email)) return json(res, 400, { error: "Please enter a valid email address" }), true;
-      try {
-        const user = await db.one("SELECT id FROM users WHERE lower(email) = lower($1)", [email]);
-        if (!user) return json(res, 404, { error: "No account was found with that email address. Please check the email or create an account." }), true;
-        const password_hash = await hashPassword(password);
-        await db.transaction(async client => {
-          await client.query(
-            "UPDATE users SET password_hash = $2, session_version = session_version + 1 WHERE id = $1",
-            [user.id, password_hash]
-          );
-          await client.query("DELETE FROM password_resets WHERE user_id = $1", [user.id]);
-        });
-        json(res, 200, { ok: true, direct: true });
-        return true;
-      } catch (error) {
-        console.error("Password reset failed:", error && (error.stack || error));
-        json(res, 500, { error: "Could not reset your password right now. Please try again." });
-        return true;
+      const started = Date.now();
+      if (!okEmail(email)) {
+        await bcrypt.compare("dummy", DUMMY_HASH);
+      } else {
+        const rl = await hit("reset:user:" + email, 30 * 60000, 5, { failClosed: true });
+        if (rl.limited) return json(res, 429, { error: "Too many attempts. Please try again later" }, mergeCookies(csrfSet)), true;
+        try {
+          const user = await db.one("SELECT id FROM users WHERE lower(email) = lower($1)", [email]);
+          if (user) {
+            const password_hash = await hashPassword(password);
+            await db.transaction(async client => {
+              await client.query(
+                "UPDATE users SET password_hash = $2, session_version = session_version + 1 WHERE id = $1",
+                [user.id, password_hash]
+              );
+              await client.query("DELETE FROM password_resets WHERE user_id = $1", [user.id]);
+            });
+          } else {
+            await bcrypt.compare("dummy", DUMMY_HASH);
+          }
+        } catch (error) {
+          console.error("Password reset failed:", error && (error.stack || error));
+        }
       }
+      const elapsed = Date.now() - started;
+      if (elapsed < 400) await new Promise(r => setTimeout(r, 400 - elapsed));
+      // generic response (does not reveal existence). Client will show login.
+      json(res, 200, { ok: true, message: "If the account exists, the password has been reset. Please log in." }, mergeCookies(csrfSet));
+      return true;
     }
 
-    if (!/^[a-f0-9]{20,}$/i.test(token)) return json(res, 400, { error: "This reset link has expired or was already used. Please request a new one" }), true;
+    if (!/^[a-f0-9]{20,}$/i.test(token)) return json(res, 400, { error: "This reset link is invalid or has expired. Please request a new one." }, mergeCookies(csrfSet)), true;
     try {
       const password_hash = await hashPassword(password);
       const userId = await db.transaction(async client => {
@@ -451,38 +568,43 @@ async function handleInner(req, res, url) {
         await client.query("DELETE FROM password_resets WHERE user_id = $1", [id]);
         return id;
       });
-      if (!userId) return json(res, 400, { error: "This reset link has expired or was already used. Please request a new one" }), true;
-      json(res, 200, { ok: true });
+      if (!userId) return json(res, 400, { error: "This reset link is invalid or has expired. Please request a new one." }, mergeCookies(csrfSet)), true;
+      json(res, 200, { ok: true }, mergeCookies(csrfSet));
       return true;
     } catch (error) {
       console.error("Password reset failed:", error && (error.stack || error));
-      json(res, 500, { error: "Could not reset your password right now. Please try again." });
+      json(res, 500, { error: "Could not reset your password right now. Please try again." }, mergeCookies(csrfSet));
       return true;
     }
   }
 
   if (pathname === "/api/saved") {
     const user = await who(req);
-    if (!user) return json(res, 401, { error: "Please log in first" }), true;
+    if (!user) return json(res, 401, { error: "Please log in first" }, mergeCookies(csrfSet)), true;
+    // per-user strict limits on saved-work actions
+    const lim = await limitPair(req, user.id, "saved", 60, 60000, 200, 60000);
+    if (lim.limited) return json(res, 429, { error: "Too many requests. Please wait a moment." }, mergeCookies(csrfSet)), true;
 
     if (method === "GET" && parsed.searchParams.get("format") === "pdf") {
       const row = await db.one(
         "SELECT id,title,meta,answer,saved_at FROM saved_work WHERE id = $1 AND user_id = $2 AND expires_at > now()",
-        [String(parsed.searchParams.get("id") || ""), user.id]
+        [String(parsed.searchParams.get("id") || "").slice(0, 80), user.id]
       );
-      if (!row) return json(res, 404, { error: "Saved work not found" }), true;
+      if (!row) return json(res, 404, { error: "Saved work not found" }, mergeCookies(csrfSet)), true;
       const buffer = pdf.create({
-        title: row.title,
-        subject: row.meta,
+        title: String(row.title || "").slice(0, 200),
+        subject: String(row.meta || "").slice(0, 200),
         author: user.name,
-        body: row.answer,
+        body: String(row.answer || ""),
         created: new Date(row.saved_at).getTime()
       });
+      const safeName = pdf.filename(String(row.title || "saved-work"));
       res.writeHead(200, {
         "Content-Type": "application/pdf",
-        "Content-Disposition": 'attachment; filename="' + pdf.filename(row.title) + '"',
+        "Content-Disposition": 'attachment; filename="' + safeName.replace(/[^A-Za-z0-9._-]/g, "_") + '"',
         "Content-Length": buffer.length,
-        "Cache-Control": "no-store"
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff"
       });
       res.end(buffer);
       return true;
@@ -491,7 +613,7 @@ async function handleInner(req, res, url) {
     if (method === "GET") {
       await db.query("DELETE FROM saved_work WHERE expires_at <= now()");
       const rows = await db.query(
-        "SELECT id,lesson_key,title,meta,answer,saved_at,expires_at FROM saved_work WHERE user_id = $1 AND expires_at > now() ORDER BY saved_at DESC",
+        "SELECT id,lesson_key,title,meta,answer,saved_at,expires_at FROM saved_work WHERE user_id = $1 AND expires_at > now() ORDER BY saved_at DESC LIMIT 30",
         [user.id]
       );
       json(res, 200, {
@@ -500,7 +622,7 @@ async function handleInner(req, res, url) {
           savedAt: new Date(row.saved_at).getTime(), expires: new Date(row.expires_at).getTime()
         })),
         days: SAVE_DAYS
-      });
+      }, mergeCookies(csrfSet));
       return true;
     }
 
@@ -509,7 +631,7 @@ async function handleInner(req, res, url) {
       const title = String(input.title || "").slice(0, 160);
       const meta = String(input.meta || "").slice(0, 160);
       const answer = input.answer ? String(input.answer).slice(0, 24000) : "";
-      if (!key || !title) return json(res, 400, { error: "Nothing to save" }), true;
+      if (!key || !title) return json(res, 400, { error: "Nothing to save" }, mergeCookies(csrfSet)), true;
       const now = new Date(), expires = new Date(now.getTime() + SAVE_DAYS * DAY);
       const row = await db.one(
         `INSERT INTO saved_work (id,user_id,lesson_key,title,meta,answer,saved_at,expires_at)
@@ -528,18 +650,18 @@ async function handleInner(req, res, url) {
           id: row.id, key: row.lesson_key, title: row.title, meta: row.meta, answer: row.answer,
           savedAt: new Date(row.saved_at).getTime(), expires: new Date(row.expires_at).getTime()
         }
-      });
+      }, mergeCookies(csrfSet));
       return true;
     }
 
     if (method === "DELETE") {
-      await db.query("DELETE FROM saved_work WHERE id = $1 AND user_id = $2", [String(parsed.searchParams.get("id") || ""), user.id]);
-      json(res, 200, { ok: true });
+      await db.query("DELETE FROM saved_work WHERE id = $1 AND user_id = $2", [String(parsed.searchParams.get("id") || "").slice(0, 80), user.id]);
+      json(res, 200, { ok: true }, mergeCookies(csrfSet));
       return true;
     }
   }
 
-  json(res, 405, { error: "Not allowed" });
+  json(res, 405, { error: "Not allowed" }, mergeCookies(csrfSet));
   return true;
 }
 
@@ -564,5 +686,9 @@ module.exports = {
   userById,
   setForm,
   isTeacher,
-  teacherEmail
+  isAdmin,
+  isStudent,
+  teacherSubjects,
+  teacherEmail,
+  adminEmail
 };

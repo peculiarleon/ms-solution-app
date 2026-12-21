@@ -5,6 +5,9 @@
    but follow the same subject, form and difficulty rules. */
 const crypto = require("crypto"), fs = require("fs"), path = require("path"), vm = require("vm");
 const auth = require("./auth.js"), SITE = require("./public/data/site.js"), { generate } = require("./gemini.js");
+const db = require("./db.js");
+const { limitPair } = require("./rate-limit.js");
+const { parseJsonSafe } = require("./json-safe.js");
 
 const Q = SITE.quiz, DAY = 864e5, TZ = 2 * 60 * 60 * 1000;
 const SUBJECTS = Q.subjects, FORMS = SITE.forms;
@@ -12,10 +15,16 @@ const PASS = Q.pass, QUESTIONS = Q.questions, WEIGHT = Q.weight;
 const PRIZE = SITE.prize.amount, CURRENCY = SITE.prize.currency, PRIZE_LABEL = SITE.prize.label;
 const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const rid = n => crypto.randomBytes(n).toString("hex");
-const starts = new Map();
-function limited(k, max, ms) { const n = Date.now(), a = (starts.get(k) || []).filter(t => n - t < ms); a.push(n); starts.set(k, a); return a.length > max; }
 const json = (res, s, o) => { res.writeHead(s, { "Content-Type": "application/json", "Cache-Control": "no-store" }); res.end(JSON.stringify(o)); };
 const iso = d => d.toISOString().slice(0, 10);
+function isNonStudent(u) {
+  if (typeof auth.isStudent === "function") return !auth.isStudent(u);
+  return auth.isTeacher && auth.isTeacher(u);
+}
+
+function seedFor(uid, date, subjectId, form, attempt) {
+  return crypto.createHash("sha256").update([uid, date, subjectId, String(form), String(attempt||0)].join("|")).digest("hex");
+}
 
 let TOPIC_DATA = null;
 function topics() {
@@ -72,17 +81,37 @@ function schedule(weekKey) {
   return out;
 }
 
+function rowToAttempt(row){
+  return {
+    id: row.id, uid: row.user_id, name: row.user_name, form: Number(row.form)||0,
+    date: row.quiz_date instanceof Date ? row.quiz_date.toISOString().slice(0,10) : String(row.quiz_date).slice(0,10),
+    weekKey: row.week_key, dayIndex: Number(row.day_index)||0,
+    subjectId: row.subject_id, subjectName: row.subject_name, status: row.status,
+    questions: Array.isArray(row.questions)?row.questions:(row.questions||[]),
+    answers: Array.isArray(row.answers)?row.answers:(row.answers||[]),
+    score: Number(row.score)||0, total: Number(row.total)||0, percent: Number(row.percent)||0, points: Number(row.points)||0,
+    seed: row.seed || "",
+    createdAt: row.created_at ? new Date(row.created_at).getTime() : Date.now(),
+    submittedAt: row.submitted_at ? new Date(row.submitted_at).getTime() : null
+  };
+}
+
 async function getData() {
-  const d = await auth.read("quiz.json", { items: [] });
-  return d && Array.isArray(d.items) ? d : { items: [] };
+  // compatibility shape for summary/leaders
+  const rows = await db.query("SELECT * FROM quiz_attempts WHERE created_at > now() - interval '84 days' ORDER BY created_at DESC LIMIT 3000");
+  return { items: rows.rows.map(rowToAttempt) };
 }
-async function saveData(d) {
-  const cut = Date.now() - 84 * DAY;
-  d.items = d.items.filter(x => x.createdAt >= cut);
-  if (d.items.length > 3000) d.items.length = 3000;
-  await auth.store("quiz.json", d);
+async function saveData(_d) { /* DB is source of truth; noop for compatibility */ }
+
+async function attemptForDate(_d, uid, date, subjectId) {
+  const row = await db.one("SELECT * FROM quiz_attempts WHERE user_id=$1 AND quiz_date=$2::date AND subject_id=$3", [String(uid), String(date), String(subjectId)]);
+  return row ? rowToAttempt(row) : null;
 }
-const attemptForDate = (d, uid, date) => d.items.find(x => x.uid === uid && x.date === date) || null;
+
+async function attemptsForDateSubject(date, subjectId, form) {
+  const rows = await db.query("SELECT user_id, questions FROM quiz_attempts WHERE quiz_date=$1::date AND subject_id=$2 AND form=$3 ORDER BY created_at DESC", [String(date), String(subjectId), Number(form)]);
+  return rows.rows || [];
+}
 
 function publicQuestions(item) {
   return (item.questions || []).map((q, i) => ({ n: i + 1, topic: q.topic, prompt: q.prompt, options: q.options }));
@@ -151,7 +180,7 @@ async function teacherWeek() {
   if (!wi.final) key = dateForDay(wi.key, -7);
   const w = weekFromKey(key);
 
-  const students = (await auth.getUsers()).filter(u => !auth.isTeacher(u));
+  const students = (await auth.getUsers()).filter(u => !isNonStudent(u));
   const qualifiers = [];
   for (const u of students) {
     const s = summary(d, u.id, w);
@@ -167,23 +196,30 @@ async function qualifier(studentId, weekKey) {
   if (!w.final && w.key !== weekInfo().key) return null;
   const d = await getData(), s = summary(d, String(studentId), w);
   const u = await auth.userById(String(studentId));
-  if (!u || auth.isTeacher(u) || !s.final || s.completed !== Q.days || s.percent < PASS) return null;
+  if (!u || isNonStudent(u) || !s.final || s.completed !== Q.days || s.percent < PASS) return null;
   return { studentId: u.id, name: u.name, form: u.form || 0, percent: s.percent, score: s.score, total: s.possible, weekKey: w.key };
 }
 
 const SYSTEM = "You write fair, curriculum-based multiple-choice quizzes for Zambian secondary school students (ECZ O-Level, Forms 1-4). Questions must test understanding, reasoning and application, not trivia or trick knowledge. Every question must have one clearly correct answer and three plausible but wrong options. Use simple, precise English and familiar Zambian contexts where natural. All questions must be answerable from the stated form's syllabus topics. Do not use markdown or LaTeX. Return only the requested JSON.";
 
-function promptFor(subject, form, list) {
+function promptFor(subject, form, list, seedHex) {
   const chosen = pick(list, 13).map(t => "- " + t.t + (t.c ? " (" + t.c + ")" : "")).join("\n");
+  const styles = ["real-life Zambian scenario", "short calculation or data interpretation", "cause-and-effect", "compare/contrast", "common mistake to avoid", "apply a rule to a new situation"];
+  // seed used only to vary prompt emphasis for this student; it never selects from a stored question bank
+  const n = parseInt(String(seedHex || "0").slice(0, 8), 16) || 0;
+  const style = styles[n % styles.length];
+  const angle = styles[(n >> 3) % styles.length];
   return "Create exactly " + QUESTIONS + " multiple-choice questions for " + subject.name + ", Form " + form + ".\n\n"
     + "Syllabus topics to draw from:\n" + chosen + "\n\n"
+    + "Personalisation note (same syllabus/form, but make this student's set distinct): emphasise " + style + " questions and include at least one " + angle + " question. Use fresh wording and numbers; do not copy common textbook examples.\n\n"
     + "Rules:\n"
     + "- Test logical thinking and competent application of the syllabus, including short calculations, scenarios, interpretation or cause-and-effect where suitable.\n"
-    + "- Each question must be fair and unambiguous, with exactly one correct answer and three realistic distractors.\n"
-    + "- Do not repeat a question, and cover as many of the listed topics as possible.\n"
-    + "- Keep each question and option concise. Use plain text only: no markdown, no LaTeX, no letters like A) inside the option text.\n"
-    + "- The explanation must briefly say why the correct answer is right and why the main distractor is wrong.\n\n"
-    + 'Return only JSON in this shape: {"questions":[{"topic":"topic name","prompt":"question text","options":["option 0","option 1","option 2","option 3"],"answer":0,"explanation":"short explanation"}]}';
+    + "- Vary the topics and style. Do not make all questions definitions.\n"
+    + "- Keep each question and option short and clear.\n"
+    + "- Use exactly 4 options per question.\n"
+    + "- answer must be the 0-based index of the correct option.\n"
+    + "- explanation must be one short sentence.\n\n"
+    + "Return only JSON in this shape: {\"questions\":[{\"topic\":\"...\",\"prompt\":\"...\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":0,\"explanation\":\"...\"}]}";
 }
 
 function normaliseAnswer(q) {
@@ -209,32 +245,80 @@ function cleanQuestion(q) {
     prompt: q.prompt.replace(/\s+/g, " ").trim().slice(0, 700),
     options: options.map(o => o.slice(0, 260)),
     answer,
-    explanation: String(q.explanation || "").replace(/\s+/g, " ").trim().slice(0, 500)
+    explanation: String(q.explanation || "Review this topic and the reason for the correct answer.").replace(/\s+/g, " ").trim().slice(0, 500)
   };
 }
+
 function parseQuestions(text) {
-  let obj;
-  try { obj = JSON.parse(text); }
-  catch {
-    const a = text.indexOf("{"), b = text.lastIndexOf("}");
-    if (a < 0 || b < a) return [];
-    try { obj = JSON.parse(text.slice(a, b + 1)); } catch { return []; }
-  }
-  const list = Array.isArray(obj) ? obj : obj && Array.isArray(obj.questions) ? obj.questions : [];
+  let raw = String(text || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
+  const parsed = parseJsonSafe(raw);
+  if (!parsed.ok) throw new Error("bad quiz JSON: " + parsed.error);
+  const obj = parsed.value;
+  const list = Array.isArray(obj) ? obj : obj.questions;
+  if (!Array.isArray(list)) throw new Error("bad quiz JSON");
   return list.map(cleanQuestion).filter(Boolean);
 }
 
-async function generateQuiz(subject, form, list) {
+const MAX_OVERLAP = 3; // cap overlapping questions between any two students in same form/subject/day
+const MAX_GEN_ATTEMPTS = 3;
+
+function normPrompt(p){ return String(p||"").toLowerCase().replace(/\s+/g," ").trim(); }
+function overlapCount(a, b){
+  const A = new Set((a||[]).map(q=>normPrompt(q.prompt)));
+  let n=0; (b||[]).forEach(q=>{ if(A.has(normPrompt(q.prompt))) n++; });
+  return n;
+}
+function maxOverlap(candidate, others){
+  let max = 0;
+  for (const o of others) {
+    const qs = Array.isArray(o.questions)?o.questions:(o.questions||[]);
+    if (!qs.length) continue;
+    const n = overlapCount(candidate, qs);
+    if (n > max) max = n;
+  }
+  return max;
+}
+function violatesOverlap(candidate, others){
+  return maxOverlap(candidate, others) > MAX_OVERLAP;
+}
+
+async function generateQuiz(subject, form, list, seedHex, avoidSets) {
   let last = [];
-  for (let i = 0; i < 2; i++) {
-    const text = await generate({ system: SYSTEM, user: promptFor(subject, form, list), json: true, maxOutputTokens: 6000, temperature: i ? 0.45 : 0.65 });
+  let best = null; // { out, overlap } lowest-overlap valid 10-question set
+  const recentSets = (avoidSets || []).slice(0, 20); // most recent 20 attempts = up to 200 questions for overlap check
+  for (let i = 0; i < MAX_GEN_ATTEMPTS; i++) {
+    // seed varies prompt emphasis only; questions are always AI-generated via generate()
+    const avoidPrompts = [];
+    for (const row of recentSets) {
+      const qs = Array.isArray(row.questions) ? row.questions : (row.questions || []);
+      for (const q of qs) { const p = normPrompt(q && q.prompt); if (p) avoidPrompts.push(p); }
+    }
+    // prompt gets only the most recent 40 prompts for this form/subject/day (rows are DESC)
+    const avoid = Array.from(new Set(avoidPrompts)).slice(0, 40).map((p) => "- " + p).join("\n");
+    const user = promptFor(subject, form, list, seedFor(seedHex, i, subject.id, form, "prompt"))
+      + (avoid ? ("\n\nDo NOT reuse these question prompts:\n" + avoid) : "");
+    const text = await generate({ system: SYSTEM, user, json: true, maxOutputTokens: 6000, temperature: i ? 0.45 : 0.7 });
     last = parseQuestions(text);
     const seen = new Set(), out = [];
     for (const q of last) {
-      const k = q.prompt.toLowerCase();
-      if (!seen.has(k)) { seen.add(k); out.push(q); }
+      const k = normPrompt(q.prompt);
+      if (!k || seen.has(k)) continue;
+      seen.add(k); out.push(q);
       if (out.length === QUESTIONS) break;
     }
+    if (out.length === QUESTIONS) {
+      const ov = maxOverlap(out, recentSets);
+      if (!best || ov < best.overlap) best = { out, overlap: ov };
+      if (ov <= MAX_OVERLAP) return out;
+      // overlap too high -> regenerate (capped)
+    }
+  }
+  // if all attempts exceeded overlap cap, return lowest-overlap valid set (never fail student for overlap)
+  if (best) return best.out;
+  // final fallback: return best valid set we got rather than failing student
+  if (last && last.length) {
+    const seen = new Set(), out = [];
+    for (const q of last) { const k = normPrompt(q.prompt); if (!k || seen.has(k)) continue; seen.add(k); out.push(q); if (out.length === QUESTIONS) break; }
     if (out.length === QUESTIONS) return out;
   }
   const e = new Error("The AI did not return ten usable questions. Please try again.");
@@ -243,14 +327,17 @@ async function generateQuiz(subject, form, list) {
 }
 
 async function start(req, res, me, b) {
+  if (isNonStudent(me)) return json(res, 403, { error: "Non-student accounts cannot take student quizzes." });
   const wi = weekInfo();
   if (!wi.isQuizDay) return json(res, 400, { error: "There is no new quiz today. " + (wi.dayIndex === 4 ? "Friday is consolidation day." : "The next quiz is on Monday."), week: summary(await getData(), me.id, wi) });
   if (!wi.subject) return json(res, 500, { error: "The quiz schedule is not available." });
-  if (limited("start" + me.id, 8, 36e5)) return json(res, 429, { error: "You have tried to start the quiz too many times. Please try again later." });
-  const d = await getData(), old = attemptForDate(d, me.id, wi.today);
+  const lim = await limitPair(req, me.id, "quiz-start", 8, 36e5, 60, 36e5);
+  if (lim.limited) return json(res, 429, { error: "You have tried to start the quiz too many times. Please try again later." });
+
+  const old = await attemptForDate(null, me.id, wi.today, wi.subject.id);
   if (old) {
-    if (old.status === "submitted") return json(res, 409, { error: "You have already completed today's quiz.", attempt: publicResult(old), week: summary(d, me.id, wi) });
-    return json(res, 200, { attempt: publicAttempt(old), week: summary(d, me.id, wi) });
+    if (old.status === "submitted") return json(res, 200, { already: true, attempt: publicResult(old), result: publicResult(old), week: summary(await getData(), me.id, wi) });
+    return json(res, 200, { attempt: publicAttempt(old), week: summary(await getData(), me.id, wi) });
   }
 
   let form = Number(me.form) || 0;
@@ -262,8 +349,18 @@ async function start(req, res, me, b) {
   const list = topicsFor(wi.subject, form);
   if (!list.length) return json(res, 400, { error: "No syllabus topics were found for that subject and form." });
 
+  // per-student deterministic seed (user+date+subject+form)
+  const baseSeed = seedFor(me.id, wi.today, wi.subject.id, form, 0);
   let questions;
-  try { questions = await generateQuiz(wi.subject, form, list); }
+  try {
+    const others = await attemptsForDateSubject(wi.today, wi.subject.id, form);
+    const avoid = [];
+    for (const o of others) {
+      const qs = Array.isArray(o.questions)?o.questions:(o.questions||[]);
+      for (const q of qs) avoid.push(normPrompt(q.prompt));
+    }
+    questions = await generateQuiz(wi.subject, form, list, baseSeed, others.filter(o=>String(o.user_id)!==String(me.id)));
+  }
   catch (e) {
     console.error("Quiz generation failed:", e && e.message);
     return json(res, e.status === 429 ? 429 : 502, { error: e.status === 429 ? "The AI is busy right now. Please try again in a minute." : "The quiz could not be prepared. Please try again." });
@@ -272,36 +369,68 @@ async function start(req, res, me, b) {
   const item = {
     id: rid(10), uid: me.id, name: me.name, form, date: wi.today, weekKey: wi.key, dayIndex: wi.dayIndex,
     subjectId: wi.subject.id, subjectName: wi.subject.name, status: "draft", questions,
-    answers: [], score: 0, total: QUESTIONS, percent: 0, points: 0, createdAt: Date.now()
+    answers: [], score: 0, total: QUESTIONS, percent: 0, points: 0, seed: baseSeed, createdAt: Date.now()
   };
-  d.items.push(item);
-  await saveData(d);
-  json(res, 200, { attempt: publicAttempt(item), week: summary(d, me.id, wi), form, points: me.points || 0 });
+  try {
+    await db.query(
+      `INSERT INTO quiz_attempts (id,user_id,user_name,form,quiz_date,week_key,day_index,subject_id,subject_name,status,questions,answers,score,total,percent,points,seed,created_at)
+       VALUES ($1,$2,$3,$4,$5::date,$6,$7,$8,$9,'draft',$10::jsonb,'[]'::jsonb,0,$11,0,0,$12,now())
+       ON CONFLICT (user_id, quiz_date, subject_id) DO NOTHING`,
+      [item.id, item.uid, item.name, item.form, item.date, item.weekKey, item.dayIndex, item.subjectId, item.subjectName, JSON.stringify(item.questions), QUESTIONS, item.seed]
+    );
+  } catch (e) {
+    console.error("Quiz save failed:", e && e.message);
+    return json(res, 500, { error: "Could not save the quiz. Please try again." });
+  }
+  // Source of truth: stored row
+  const stored = await attemptForDate(null, me.id, wi.today, wi.subject.id);
+  if (!stored) return json(res, 500, { error: "Could not prepare the quiz. Please try again." });
+  json(res, 200, { attempt: publicAttempt(stored), week: summary(await getData(), me.id, wi), form, points: me.points || 0 });
 }
 
 async function submit(req, res, me, b) {
-  const id = String(b.quizId || ""), answers = Array.isArray(b.answers) ? b.answers : [];
-  const d = await getData(), item = d.items.find(x => x.id === id && x.uid === me.id);
-  if (!item) return json(res, 404, { error: "That quiz was not found. Please reload and try again." });
-  if (item.status === "submitted") return json(res, 200, { result: publicResult(item), week: summary(d, me.id, weekFromKey(item.weekKey)), points: me.points || 0, already: true });
-  if (item.questions.length !== QUESTIONS) return json(res, 400, { error: "This quiz is incomplete. Please start a new one." });
+  if (isNonStudent(me)) return json(res, 403, { error: "Non-student accounts cannot take student quizzes." });
+  const lim = await limitPair(req, me.id, "quiz-submit", 10, 36e5, 60, 36e5);
+  if (lim.limited) return json(res, 429, { error: "Too many attempts. Please try again later." });
+  const id = String(b.quizId || "").slice(0, 80);
+  const answers = Array.isArray(b.answers) ? b.answers : [];
+  const row = await db.one("SELECT * FROM quiz_attempts WHERE id=$1 AND user_id=$2", [id, String(me.id)]);
+  if (!row) return json(res, 404, { error: "That quiz was not found. Please reload and try again." });
+  const item = rowToAttempt(row);
+  if (item.status === "submitted") {
+    const d = await getData();
+    return json(res, 200, { result: publicResult(item), week: summary(d, me.id, weekFromKey(item.weekKey)), points: me.points || 0, already: true });
+  }
+  if (!Array.isArray(item.questions) || item.questions.length !== QUESTIONS) return json(res, 400, { error: "This quiz is incomplete. Please start a new one." });
   if (answers.length !== QUESTIONS) return json(res, 400, { error: "Please answer all " + QUESTIONS + " questions before submitting." });
   const normal = answers.map(a => Number(a));
   if (normal.some(a => !Number.isInteger(a) || a < 0 || a > 3)) return json(res, 400, { error: "One or more answers are invalid. Please check them and submit again." });
 
   const correct = item.questions.reduce((n, q, i) => n + (normal[i] === q.answer ? 1 : 0), 0);
-  item.answers = normal;
-  item.score = correct;
-  item.total = QUESTIONS;
-  item.percent = Math.round(correct / QUESTIONS * 100);
-  item.points = correct * (Q.pointsPerCorrect || 1);
-  item.status = "submitted";
-  item.submittedAt = Date.now();
-  const points = item.points ? await auth.award(me.id, item.points) : (me.points || 0);
+  const score = correct;
+  const percent = Math.round(correct / QUESTIONS * 100);
+  const pointsAward = correct * (Q.pointsPerCorrect || 1);
+
+  // atomic: only mark submitted once; never re-award points
+  const updated = await db.one(
+    `UPDATE quiz_attempts
+     SET answers=$3::jsonb, score=$4, total=$5, percent=$6, points=$7, status='submitted', submitted_at=now()
+     WHERE id=$1 AND user_id=$2 AND status='draft'
+     RETURNING *`,
+    [id, String(me.id), JSON.stringify(normal), score, QUESTIONS, percent, pointsAward]
+  );
+  if (!updated) {
+    const again = await db.one("SELECT * FROM quiz_attempts WHERE id=$1 AND user_id=$2", [id, String(me.id)]);
+    const done = again ? rowToAttempt(again) : item;
+    const d = await getData();
+    return json(res, 200, { already: true, result: publicResult(done), week: summary(d, me.id, weekFromKey(done.weekKey)), points: me.points || 0 });
+  }
+  const finalItem = rowToAttempt(updated);
+  const points = finalItem.points ? await auth.award(me.id, finalItem.points) : (me.points || 0);
   me.points = points;
-  await saveData(d);
-  const wi = weekFromKey(item.weekKey);
-  json(res, 200, { result: publicResult(item), week: summary(d, me.id, wi), points, weekLeaders: leaders(d, wi, 20) });
+  const d = await getData();
+  const wi = weekFromKey(finalItem.weekKey);
+  json(res, 200, { result: publicResult(finalItem), week: summary(d, me.id, wi), points, weekLeaders: leaders(d, wi, 20) });
 }
 
 async function handle(req, res, me, url, b, method) {
@@ -309,8 +438,11 @@ async function handle(req, res, me, url, b, method) {
   if (u.pathname !== "/api/community" || u.searchParams.get("view") !== "quiz") return false;
   await auth.ensureLoaded();
   if (!me) { json(res, 401, { error: "Please log in first" }); return true; }
+  const lim = await limitPair(req, me.id, method === "POST" ? "quiz-action" : "quiz-view", 60, 60000, 240, 60000);
+  if (lim.limited) { json(res, 429, { error: "Too many requests. Please wait a moment." }); return true; }
   if (method === "GET") {
-    const d = await getData(), wi = weekInfo(), attempt = attemptForDate(d, me.id, wi.today);
+    const d = await getData(), wi = weekInfo();
+    const attempt = wi.subject ? await attemptForDate(d, me.id, wi.today, wi.subject.id) : null;
     const current = attempt ? (attempt.status === "draft" ? publicAttempt(attempt) : publicResult(attempt)) : null;
     json(res, 200, {
       config: { questions: QUESTIONS, days: Q.days, weight: WEIGHT, pass: PASS, prize: { amount: PRIZE, currency: CURRENCY, label: PRIZE_LABEL }, pointsPerCorrect: Q.pointsPerCorrect || 1 },
@@ -329,4 +461,4 @@ async function handle(req, res, me, url, b, method) {
   json(res, 405, { error: "Not allowed" }); return true;
 }
 
-module.exports = { handle, teacherWeek, qualifier, weekInfo, summary, schedule, getData };
+module.exports = { handle, teacherWeek, qualifier, weekInfo, summary, schedule, getData, parseQuestions };

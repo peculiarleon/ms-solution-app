@@ -13,7 +13,7 @@ Without a key the site still works (search, browse, written lessons). Only the A
 public/                     the website files served to visitors (index.html, css, js, data, vendor)
 public/data/topics.js      612 topics from the 13 ECZ O-Level syllabi (Biology, Chemistry, Physics use sub-topics)
 public/data/lessons.js     hand-written lessons (Maths Form 1 plus samples in Biology, Chemistry, Physics). Key = subjectId:topicCode
-public/data/lessons.generated.js  draft lessons made by the generator (empty until you run it)
+tools/generated.json       draft lessons made by the generator (never served to students)
 tools/generate-lessons.js  writes a draft lesson for every topic that has none:
     GEMINI_API_KEY=your_key node tools/generate-lessons.js bio          (one subject)
     GEMINI_API_KEY=your_key node tools/generate-lessons.js math --form 2
@@ -24,8 +24,29 @@ gemini.js               the only file that talks to Google Gemini (used by serve
 pdf.js                  builds the PDF downloads for saved work and shared notes (no extra dependency)
 tools/test-gemini.js      checks your key and model and prints the exact problem:  node tools/test-gemini.js
 Maths in AI answers and lessons is typeset with KaTeX, bundled in public/vendor/katex so it works offline.
-The server (server.js) answers the website and /api routes locally; the api/ folder runs the same logic on Vercel.
+The server (server.js) answers the website and /api routes locally; api/index.js runs the same logic on Vercel. Vercel Hobby allows 12 serverless functions: keep ONLY api/index.js as a function and route all /api/* requests to it via vercel.json rewrite. New endpoints go through api/index.js/server.js, never as new files in api/.
 GEMINI_THINKING defaults to high (set low, medium or off in .env if needed). If a model rejects it, the server retries without it automatically.
+
+BROWSER SUPPORT (front-end)
+Supported/tested target: Chrome, Edge, Opera, Samsung Internet and UC Browser on Android 7+ (Chromium 80+), Firefox 90+, Safari on iOS 14+ and macOS.
+Older browsers must still show readable content and navigation even if some styling is lost (plain-colour fallbacks before color-mix(), 100vh before 100dvh, inset fallbacks, no :has() dependency for core use, -webkit-backdrop-filter + solid fallback, fixed font/width fallbacks before clamp()/min()/max() where used, and flex-gap margin fallbacks via @supports not (gap: 1px)).
+JavaScript is kept compatible with this floor (no optional chaining/nullish coalescing/replaceAll/at/Object.hasOwn/structuredClone/top-level-await dependency in front-end scripts; optional catch binding avoided). Very old/no-JS browsers see a noscript message; full static/SSR subject pages are planned for the SEO phase (not built now).
+
+CROSS-BROWSER SMOKE/RESPONSIVE TESTS
+Default (Chromium only, works with system Chromium):
+  npm test
+  npm run check:responsive
+
+Select engines with BROWSERS (comma-separated: chromium,firefox,webkit). A missing engine is skipped with a clear message.
+  BROWSERS=chromium,firefox,webkit node --test --test-concurrency=1 tests/browser-smoke.test.js
+  BROWSERS=chromium,firefox,webkit npm run check:responsive
+
+Install Playwright engines (downloads browser builds):
+  npx playwright-core install firefox webkit
+  # On Debian/Ubuntu also install system deps if needed:
+  npx playwright-core install-deps firefox webkit
+
+The responsive check covers 320/375/768/1280 widths plus mobile emulations (small Android phone, iPhone, tablet). The smoke test covers student/teacher/admin flows, CSRF headers, quiz submit, and version banner behaviour.
 
 RELIABILITY
 If the first Gemini model runs out of its free quota or fails, the server tries the next one automatically and
@@ -87,7 +108,7 @@ The site sends emails through the Brevo HTTPS API (Gmail SMTP is often blocked o
 Notes: without email config, local dev prints the reset link and opens the reset screen; production shows a clear setup error. Shared-note emails also need these settings. New-sender emails can land in Spam at first.
 
 DEPLOY ON VERCEL (serverless)
-- The site is ready for Vercel: public/ holds the website, the api/ folder runs the same server code (one function per /api endpoint). npm install installs pg and bcryptjs.
+- The site is ready for Vercel: public/ holds the website and api/index.js runs the same server code as the single serverless function. npm install installs pg and bcryptjs.
 - Vercel has no permanent disk, so PostgreSQL is required. Set these in Vercel: Project > Settings > Environment Variables:
     DATABASE_URL_POOLED (or DATABASE_URL / POSTGRES_URL), JWT_SECRET=any long random string,
     GEMINI_API_KEY, GEMINI_MODEL=gemini-3.5-flash-lite, PUBLIC_URL=https://your-app.vercel.app,
@@ -98,3 +119,46 @@ DEPLOY ON VERCEL (serverless)
 - For a clean production start, use a fresh PostgreSQL database and do not copy old test accounts into it.
 - The AI request may take a while; vercel.json sets maxDuration 60s for the function (Hobby plan maximum). If your plan caps lower, lower it to match.
 - After deploying, open the site, register an account, redeploy, then log in again to confirm the account persists across serverless instances.
+
+PHASE 2 NOTES (upgrade/phase-2, Parts A/B and B follow-ups done; Part C teacher review done)
+- Part A: tools/generate-lessons.js generates draft lessons as structured JSON (current lesson shape), keyed by stable unique topic.id; skips hidden/suspect topics (suspect only when verified). Physics generation blocked until Physics list confirmed; Commerce generation blocked until strand map confirmed. Resume skips legacy subject:code only when it maps to exactly one topic (ambiguous legacy keys use unique id only). Flags: --subject --form --limit --dry-run --force --rpm. Includes request estimate (base attempts plus one capped field repair), RPM cap, retry/backoff, shared backslash-safe JSON parsing before JSON.parse, control-character rejection, sanitizeLessonText(), progress/failure logs. Surplus AI fields/items are stripped or trimmed before the strict contract is checked; missing/malformed content is rejected with a field-specific reason. A LaTeX/control-character field error gets at most one targeted field repair request (temperature 0) before whole-lesson regeneration; logs and failures file record requests, repairs, field and exact bad text. The final Summary prints generated, rejected with reasons and skipped. Loads .env the same way as gemini.js (no values printed); if GEMINI_API_KEY is missing, prints a clear message.
+- Part B DB (additive): lessons(topic_id, subject_id, form, content jsonb, status draft/approved/rejected, version, generated_at, reviewed_by, reviewed_at, review_note; unique topic_id+version); lesson_revisions(lesson_id FK, topic_id, version, content snapshot, edited_by, edited_at, note); ai_cache(key hash of normalised question+subject+form+kind, answer jsonb, created_at, expires_at, hit_count).
+- tools/import-lessons.js imports tools/generated.json (topic-id keyed) as DRAFT v1. Dry-run default; --apply prints DB host (never credentials) and requires interactive YES confirmation before writing. Idempotent; never overwrites existing rows; never touches approved/edited lessons; --force adds a NEW draft version only.
+- Serving order: approved DB lesson via GET /api/lesson?id=<topicId> (approved only, 404 otherwise; id validated; rate-limited; Cache-Control ~5 min) > hand-written public/data/lessons.js (id or legacy key) > live AI fallback. Generated drafts stay in tools/generated.json or the DB as drafts; nothing generated is written under public/ or loaded by the front end. Students never receive draft/rejected lessons; approved API content has draft:false even if an older row stored draft:true. Front end fetches lesson on demand.
+- AI answer cache (/api/ask,/api/explain): normalized question+subject+form key, only <=300 chars, no email/phone/personal data, not user-tied, not fresh/diagram, sanitized before store, 7 day expiry by default (AI_CACHE_DAYS), occasional expired/over-cap cleanup (~1 in 50 writes, >5000 rows oldest-first). tools/clear-ai-cache.js is dry-run by default (--apply/--all/--older-than/--match, host printed only, YES required). Cache hit still counts against rate limit. CSRF/origin/rate limits unchanged. /api/lesson errors use Cache-Control: no-store; frontend shows a loading state and falls back after 4s.
+
+- Part C teacher review: /teacher.html (phone responsive) + public/js/teacher.js + teacher.js API. Teacher identity is auth.isTeacher(): the logged-in email must match TEACHER_EMAIL (default peculiarleonard@gmail.com). All /api/teacher routes return 401 logged out, 403 for students; state-changing routes require the Phase 1 CSRF/origin check plus shared per-user/IP rate limiter. Dashboard shows approved/draft/rejected/missing counts and hidden/suspect separately; filter by subject/form/status/search. Review screen shows a student-style preview beside the edit form, revision history, Save draft / Approve / Reject (note required) / Revert to draft. Saving keeps draft:true, approving sets draft:false, reverting restores draft:true. Approve-all is limited to one subject+form, shows a confirmation with the count, approves only valid drafts, and records each approval in lesson_revisions with reviewed_by/reviewed_at. Stale saves/approvals return 409. No student personal data is shown; all rendered values are escaped. Vercel routes /api/teacher/* to api/index.js with the Phase 1 headers unchanged.
+- PHASE2_RUNBOOK.md gives non-developer commands for small test batches, draft review, TEST/PROD import, nightly batches, resume/retry, revert, cache clearing and quota safety. Never print keys.
+
+TESTS
+- Unit/mock tests (no database needed):  npm test
+- Real-Postgres integration tests (separate from npm test): set TEST_DATABASE_URL to a disposable Postgres database whose name contains "test", then run:
+    TEST_DATABASE_URL="postgres://USER:PASSWORD@HOST:5432/your_test_db" npm run test:integration
+  Safety: the runners refuse to start unless the database name contains "test". They never read DATABASE_URL/.env for the test target, print only host + database name (no credentials), create an isolated schema per run, and drop it afterwards. Use a dedicated empty test database; do not point it at production. Tests are split into small files under tests/integration/ (helpers.js + schema/migration/concurrency/content/roles).
+
+- Part D Past Papers (structure only): /past-papers.html + /js/past-papers.js let logged-in students browse published papers by subject/form/year/search and open a PDF or validated external link. Marking schemes are never returned with paper/question lists; students request them one question at a time. Lesson pages show a "Related past questions" section that uses stable topic.id and also resolves legacy subject:code tags.
+- Teacher APIs: /api/teacher/past-papers (list), /api/teacher/past-paper?id= (detail), /api/teacher/past-paper/save, /status, /delete and /file?id= (raw PDF, max 3 MB, %PDF- check). The upload route accepts base64 JSON up to ceil(3 MB * 4 / 3) + 256 KB (~4.25 MB) so a 3 MB PDF fits after encoding; this larger body limit applies only to past-paper upload routes, not the whole site. The /past-papers.html manage section is shown only after /api/me confirms a teacher/admin account; an admin or approved teacher reaches it from the Past Papers page. Teacher auth, CSRF/origin and shared rate limits are unchanged. Drafts stay hidden until status is published; publishing a PDF requires an uploaded file and publishing a link requires a valid http/https address. All paper/API routes send noindex; there is no sitemap entry.
+- DB (additive): past_papers(id, subject_id, form, year, paper_number, title, source_note, file_kind none/link/pdf, file_url, file_data bytea, file_size, status draft/published, created_by, created_at) and past_questions(id, paper_id FK ON DELETE CASCADE, question_number, topic_id, text, marks, marking_scheme, status). No content is seeded or scraped: the site owner must add papers and tag questions themselves.
+- IMPORTANT: only upload and publish papers you are sure you have the right to share. Check copyright, ECZ/exam-board rules and source permissions before adding any file or external link.
+
+- Part R roles (student / teacher / admin): the admin is the account with the email ADMIN_EMAIL, or TEACHER_EMAIL if ADMIN_EMAIL is unset, or peculiarleonard@gmail.com if neither is set. The admin keeps every existing teacher power. auth.isTeacher() now means approved teacher OR admin; auth.isAdmin(), auth.isStudent() and auth.teacherSubjects() are also exported. /api/me includes role, status, subjects and school as a UI hint only; the server checks roles on every request.
+- Teacher applications: /api/role/code emails a 6-digit Brevo code (15 minutes, 5 attempts, rate limited) and /api/role/apply stores the application after that code is checked. Additive tables: teacher_roles, role_audit and role_email_codes. The admin screen is a section of /teacher.html; only the admin can call /api/teacher/roles and /api/teacher/role/decide. Every apply/approve/reject/suspend/reinstate writes role_audit. Pending, rejected and suspended teachers have no teacher powers.
+- Permission defaults: prize marking is admin only; lesson review is approved teachers for their own subjects plus admin; past papers remain teacher/admin; leaderboard, prize and points exclusion apply to every non-student role. Community and quiz logic are unchanged for students.
+- Fresh-database safety: if no account exists for the admin email yet, /api/register requires a confirmed code for that email first. An existing admin account is unaffected. Never commit .env or print codes.
+
+- Part 2 dedicated teacher sign-up/login: /teacher.html has Teacher login and Apply as a teacher tabs. Public POST /api/teacher/signup/code sends a 6-digit Brevo code with a generic response that never reveals account existence; limits are 3 codes/email/hour and 10 codes/IP/hour. POST /api/teacher/signup/verify checks the code first (15-minute expiry, 5 attempts, hashed storage, constant-time compare; 5/email and 20/IP per 15 minutes), then rejects student-email conflicts, creates account_type='teacher' with pending teacher_roles and a role_audit entry. State-changing calls use the Phase 1 CSRF/origin check; the front end fetches GET /api/me first so visitors have the fs_csrf cookie before their first POST.
+- Login state routing: a non-admin teacher using the main student login is redirected to /teacher.html; an admin may use either entrance. /api/me and /api/login include account_type plus role, status and subjects as UI hints; the server rechecks teacher_roles on every protected request. Pending teachers see only the waiting message, rejected teachers see the admin note, suspended teachers see the suspended message, and students using the teacher portal get a clear link to student login. Approved teachers/admin see portal links to Lesson review, Past papers and My subjects.
+- Non-student restrictions: teachers/admin cannot start or submit the student quiz, earn quiz/community points, appear on the leaderboard, or enter the prize pool; admin may open the quiz view only. Teachers/admin cannot post in or manage the student community. Every role decision still writes role_audit; admin approval/rejection/suspension emails are sent only when Brevo is configured and fail silently otherwise.
+- Part 2 verification: mocked tests cover signup CSRF/rate limits and generic responses, code expiry/attempts, role hints and note delivery, visitor CSRF cookie, student 403 on teacher routes, quiz/admin role restrictions, and the existing admin role screen. tools/responsive-check.mjs checks teacher portal tabs/inputs and the /past-papers.html manage screen at 320/375/768/1280 px. No new Vercel function file was added.
+
+PHASE 1 SECURITY NOTES
+- Rotate exposed secrets by following ROTATE_SECRETS.md before redeploying.
+- A shared PostgreSQL rate limiter (rate_limits table) protects AI, quiz, community and account routes. Per-user limits are strict; per-IP limits are high backstops because schools share IPs.
+- Security headers are shipped as Content-Security-Policy-Report-Only first. CSP is defined once in security-headers.js and reused by server.js and vercel.json. Review browser console/Network CSP reports and /api/csp-report server logs before enforcing by renaming the header to Content-Security-Policy.
+- CSP external sources currently required by the page: Google Fonts CSS (https://fonts.googleapis.com) and font files (https://fonts.gstatic.com) loaded by public/index.html; KaTeX is local (/vendor/katex/*). connect-src allows https: for same-origin/API needs and future fetches; tighten after report review.
+- CSRF: the site reads the fs_csrf cookie and echoes it in X-CSRF-Token on state-changing POST/DELETE requests. Login/register return a fresh csrf value; GET /api/me also provides csrf. State-changing requests without a valid matching token/origin are rejected with 403. GET requests are unaffected.
+- Password reset requests and direct resets return generic responses (no email enumeration) with a minimum response time on the server.
+- Quiz attempts are stored in quiz_attempts (unique user+date+subject); regeneration uses a per-student seed and an overlap cap of 3 prompts. Resubmission returns HTTP 200 with already:true and the stored result and never re-scores or re-awards points.
+- Prize marking uses prize_audit (unique kind+week+student); week keys use Africa/Lusaka (UTC+2) Monday boundaries.
+- storage/users.json was NOT scrubbed during Phase 1 pending confirmation that accounts exist in PostgreSQL. Keep it private; do not commit it.
+- Manual verification before enforcing CSP: open the Vercel preview, use DevTools Console/Network for "Content Security Policy" report-only violations, and check server logs for [CSP-REPORT] from /api/csp-report.

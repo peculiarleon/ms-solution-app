@@ -7,10 +7,43 @@
   var L = window.MS_LESSONS || {};
   var S = window.MS_SITE || { brand: "Favour Solutions", tag: "ATGSS2026", forms: [1, 2, 3, 4], prize: { amount: 50, currency: "ZMW", label: "kwacha" }, points: { question: 1, answer: 2, accepted: 5, note: 3 } };
   var root = document.documentElement;
-  var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var rm = false;
+  try { rm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { rm = false; }
+  var store = (function () {
+    try {
+      var t = "__fs_store__";
+      window.localStorage.setItem(t, "1");
+      window.localStorage.removeItem(t);
+      return window.localStorage;
+    } catch (e) {
+      var mem = {};
+      return { getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; }, setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; } };
+    }
+  })();
   var NAV_BREAK = 1100;
+  function topicId(s, t) { return t.id || (s.id + ":" + t.f + ":" + t.c); }
+  function legacyTopicKey(s, t) { return s.id + ":" + t.c; }
+  function lessonFor(x) {
+    if (!x) return null;
+    return L[x.k] || L[x.legacy] || (x.s && x.t ? L[legacyTopicKey(x.s, x.t)] : null) || null;
+  }
+  function findTopicByKey(key) {
+    var k = String(key || "");
+    var x = all.filter(function (o) { return o.k === k || o.legacy === k; })[0];
+    if (x) return x;
+    // legacy subject:code (ambiguous) -> first match in file order
+    var parts = k.split(":");
+    if (parts.length === 2) {
+      x = all.filter(function (o) { return o.s.id === parts[0] && String(o.t.c) === parts[1]; })[0];
+      if (x) return x;
+    }
+    return null;
+  }
   var all = [];
-  D.forEach(function (s) { s.topics.forEach(function (t) { all.push({ s: s, t: t, k: s.id + ":" + t.c }); }); });
+  D.forEach(function (s) { s.topics.forEach(function (t) {
+    if (t && t.hidden) return; // hidden topics are not shown to students / search / generator
+    all.push({ s: s, t: t, k: topicId(s, t), legacy: legacyTopicKey(s, t) });
+  }); });
 
   var pointsCfg = Object.assign({ question: 1, answer: 2, accepted: 5, note: 3 }, S.points || {});
   var prizeAmount = (S.prize && S.prize.amount) || 50;
@@ -155,11 +188,12 @@
     var found = all.filter(function (x) {
       return (!sub || x.s.id === sub) && (!f || String(x.t.f) === f);
     }).map(function (x) {
-      var hay = (x.t.t + " " + x.s.name + " " + (x.t.k || "") + " " + ((L[x.k] || {}).kw || "")).toLowerCase(), sc = 0;
+      var ls = lessonFor(x);
+      var hay = (x.t.t + " " + x.s.name + " " + (x.t.k || "") + " " + ((ls || {}).kw || "")).toLowerCase(), sc = 0;
       w.forEach(function (k) { if (x.t.t.toLowerCase().indexOf(k) > -1) sc += 3; else if (hay.indexOf(k) > -1) sc += 1; });
-      return { x: x, sc: w.length ? sc : 1 };
+      return { x: x, sc: w.length ? sc : 1, ls: ls };
     }).filter(function (o) { return o.sc > 0; })
-      .sort(function (a, b) { return b.sc - a.sc || (L[b.x.k] ? 1 : 0) - (L[a.x.k] ? 1 : 0) || a.x.t.f - b.x.t.f; });
+      .sort(function (a, b) { return b.sc - a.sc || (b.ls ? 1 : 0) - (a.ls ? 1 : 0) || a.x.t.f - b.x.t.f; });
 
     var total = found.length, r = found.slice(0, 120), g = $("rgrid");
     g.innerHTML = "";
@@ -176,7 +210,8 @@
       }
       var b = document.createElement("button");
       b.className = "card"; b.dataset.k = x.k;
-      b.innerHTML = '<span class="meta">' + esc(x.s.name) + " · Form " + x.t.f + (x.t.g ? " · " + esc(x.t.g) : "") + "</span><h3>" + esc(x.t.t) + '</h3><span class="badge' + (L[x.k] ? "" : " ai") + '">' + (L[x.k] ? (L[x.k].draft ? "Draft lesson" : "Full lesson") : "Explained by Favour Solutions") + "</span>";
+      var ls = lessonFor(x);
+      b.innerHTML = '<span class="meta">' + esc(x.s.name) + " · Form " + x.t.f + (x.t.g ? " · " + esc(x.t.g) : "") + "</span><h3>" + esc(x.t.t) + '</h3><span class="badge' + (ls ? "" : " ai") + '">' + lessonBadge(ls) + "</span>";
       g.appendChild(b);
     });
     $("askbox").innerHTML = q ? '<p class="meta">' + (total ? "Not what you were looking for?" : "No syllabus topic matched.") + ' <button class="back" id="askq" type="button">Ask Favour Solutions about “' + esc($("sq").value.trim()) + '”</button></p>' : "";
@@ -201,29 +236,88 @@
 
   /* ---------- lessons ---------- */
   function list(a, t) { return "<" + t + ">" + a.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</" + t + ">"; }
-  function openLesson(k, noAuto) {
-    var x = all.filter(function (o) { return o.k === k; })[0], ls = L[k];
-    if (!x) return;
-    cur = { key: k, title: x.t.t, meta: x.s.name + " · Form " + x.t.f, answer: "" };
-    var h = '<button class="back" id="bk" type="button">← Back to results</button><span class="pill">' + esc(x.s.name) + " · Form " + x.t.f + (x.t.g ? " · " + esc(x.t.g) : "") + " · Topic " + esc(x.t.c) + "</span><h2>" + esc(x.t.t) + "</h2>" + SAVEBAR + (ls && ls.draft ? '<p class="meta">Draft lesson, awaiting teacher review.</p>' : "");
+  function lessonBadge(ls) { return !ls ? "Explained by Favour Solutions" : (ls.draft ? "Draft lesson" : "Full lesson"); }
+  function lessonSourceLabel(src, ls) {
+    if (src === "db") return '<p class="meta">Approved lesson.</p>';
+    if (ls && ls.draft) return '<p class="meta">Draft lesson, awaiting teacher review.</p>';
+    return "";
+  }
+  function renderLessonHTML(x, ls, source) {
+    var h = '<button class="back" id="bk" type="button">← Back to results</button><span class="pill">' + esc(x.s.name) + " · Form " + x.t.f + (x.t.g ? " · " + esc(x.t.g) : "") + " · Topic " + esc(x.t.c) + "</span><h2>" + esc(x.t.t) + "</h2>" + SAVEBAR + lessonSourceLabel(source, ls);
     if (ls) {
-      h += "<p>" + esc(ls.intro) + "</p><h3>Key ideas</h3>" + list(ls.points, "ul") +
-        '<h3>Worked example</h3><div class="ex"><p><strong>' + esc(ls.ex.q) + "</strong></p>" + list(ls.ex.steps, "ol") +
-        '<p class="ans">Answer: ' + esc(ls.ex.a) + "</p></div><h3>Common mistakes</h3>" + list(ls.mistakes, "ul") +
-        "<h3>Try it yourself</h3>" + ls.practice.map(function (p) { return "<details><summary>" + esc(p.q) + "</summary><p>" + esc(p.a) + "</p></details>"; }).join("");
+      h += "<p>" + esc(ls.intro || "") + "</p><h3>Key ideas</h3>" + list((ls.points||[]), "ul") +
+        '<h3>Worked example</h3><div class="ex"><p><strong>' + esc((ls.ex && ls.ex.q) || "") + "</strong></p>" + list(((ls.ex && ls.ex.steps) || []), "ol") +
+        '<p class="ans">Answer: ' + esc((ls.ex && ls.ex.a) || "") + "</p></div><h3>Common mistakes</h3>" + list((ls.mistakes||[]), "ul") +
+        "<h3>Try it yourself</h3>" + ((ls.practice||[]).map(function (p) { return "<details><summary>" + esc(p && p.q || "") + "</summary><p>" + esc(p && p.a || "") + "</p></details>"; }).join(""));
     }
     h += '<div class="aibox">' + (ls ? "<h3>Still unclear?</h3>" : "") + '<div class="airow"><button class="btn" id="askt" type="button">' + (ls ? "Explain it differently" : "Explain this topic in detail") + '</button><button class="btn ghost" id="askd" type="button">Explain with diagram</button></div><div class="out" id="aiout" aria-live="polite"></div></div>';
-    $("lbody").innerHTML = h;
-    math($("lbody")); show("results", false); show("lesson", true);
-    $("lbody").focus({ preventScroll: true }); go("lesson");
+    h += '<section class="related" id="relatedPast"><div class="head"><p class="eyebrow">Past papers</p><h3>Related past questions</h3><p class="meta" id="relatedMsg">Published questions tagged to this topic.</p></div><div class="rlist" id="relatedList"><span class="meta">Loading…</span></div></section>';
+    return h;
+  }
+  function wireLesson(x, ls, noAuto) {
     $("bk").onclick = backTo;
     $("askt").onclick = function () {
-      ask("Explain the topic “" + x.t.t + "” (" + x.s.name + ", Form " + x.t.f + ", ECZ O-Level syllabus) in detail" + (ls ? " in a different way from a standard textbook, using a new example" : ""), $("aiout"), x, !!ls);
+      ask("Explain the topic \"" + x.t.t + "\" (" + x.s.name + ", Form " + x.t.f + ", ECZ O-Level syllabus) in detail" + (ls ? " in a different way from a standard textbook, using a new example" : ""), $("aiout"), x, !!ls);
     };
     if ($("askd")) $("askd").onclick = function () {
-      ask("Explain the topic “" + x.t.t + "” (" + x.s.name + ", Form " + x.t.f + ", ECZ O-Level syllabus) in detail with a clear labelled diagram. " + (ls ? "Use a different example from the lesson." : "Include the key parts of the diagram."), $("aiout"), x, !!ls);
+      ask("Explain the topic \"" + x.t.t + "\" (" + x.s.name + ", Form " + x.t.f + ", ECZ O-Level syllabus) in detail with a clear labelled diagram. " + (ls ? "Use a different example from the lesson." : "Include the key parts of the diagram."), $("aiout"), x, !!ls);
     };
     if (!ls && !noAuto) $("askt").click();
+  }
+  async function loadRelatedPast(x) {
+    var box = $("relatedList"), msg = $("relatedMsg");
+    if (!box) return;
+    try {
+      var q = new URLSearchParams({ topic: x.k || "", legacy: x.legacy || "" });
+      var data = await api("GET", "/api/past-papers/related?" + q.toString());
+      var items = (data && data.items) || [];
+      if (!items.length) { box.innerHTML = '<p class="meta">No published past questions are tagged to this topic yet.</p>'; return; }
+      box.innerHTML = items.map(function (i) {
+        var label = esc(i.paperTitle || "Past paper") + " · " + esc(i.year) + " · Form " + esc(i.form) + " · Q" + esc(i.questionNumber) + (i.marks ? " · " + esc(i.marks) + " marks" : "");
+        return '<details class="rpq"><summary>' + label + '</summary><p>' + esc(i.text) + '</p><p class="meta"><a class="back" href="/past-papers.html?paper=' + encodeURIComponent(i.paperId) + '">Open paper →</a></p></details>';
+      }).join("");
+      math(box);
+    } catch (e) {
+      if (e && e.status === 401) {
+        if (msg) msg.textContent = "Log in from the main site to see past questions.";
+        box.innerHTML = '<p class="meta">Log in to view published past questions.</p>';
+      } else {
+        box.innerHTML = '<p class="meta">Past questions could not be loaded right now.</p>';
+      }
+    }
+  }
+  async function fetchApprovedLesson(topicId) {
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = setTimeout(function(){ try{ if(ctrl) ctrl.abort(); }catch(e){} }, 4000);
+    try {
+      var r = await fetch("/api/lesson?id=" + encodeURIComponent(topicId), { credentials: "same-origin", signal: ctrl ? ctrl.signal : undefined });
+      if (r.status === 404) return null;
+      var data = await readData(r).catch(function(){ return null; });
+      if (!r.ok || !data || !data.lesson || data.lesson.status !== "approved" || !data.lesson.content) return null;
+      return data.lesson.content;
+    } catch (e) { return null; }
+    finally { clearTimeout(timer); }
+  }
+  function renderLessonLoading(x) {
+    return '<button class="back" id="bk" type="button">← Back to results</button><span class="pill">' + esc(x.s.name) + " · Form " + x.t.f + (x.t.g ? " · " + esc(x.t.g) : "") + " · Topic " + esc(x.t.c) + "</span><h2>" + esc(x.t.t) + "</h2>" + SAVEBAR + '<p class="meta" id="lessonLoadMsg">Loading lesson…</p><div class="aibox"><div class="out" id="aiout" aria-live="polite"></div></div>';
+  }
+  async function openLesson(k, noAuto) {
+    var x = findTopicByKey(k);
+    if (!x) return;
+    cur = { key: x.k, title: x.t.t, meta: x.s.name + " · Form " + x.t.f, answer: "" };
+    // Loading state; falls back on timeout/error/offline.
+    $("lbody").innerHTML = renderLessonLoading(x);
+    show("results", false); show("lesson", true);
+    $("lbody").focus({ preventScroll: true }); go("lesson");
+    $("bk").onclick = backTo;
+    // Serving order: approved DB > lessons.js > live AI.
+    var dbLesson = await fetchApprovedLesson(x.t.id || x.k);
+    var ls = (dbLesson && typeof dbLesson === "object") ? dbLesson : (lessonFor(x) || L[String(k || "")] || null);
+    var source = dbLesson ? "db" : "local";
+    $("lbody").innerHTML = renderLessonHTML(x, ls, source);
+    math($("lbody"));
+    wireLesson(x, ls, noAuto);
+    loadRelatedPast(x);
   }
   var cur = null;
   var SAVEBAR = '<div class="savebar"><button class="btn ghost sm" id="savebtn" type="button">☆ Save for later</button><span class="meta">Saved work is kept for 7 days.</span></div>';
@@ -272,17 +366,53 @@
     var s = String(svg || "").trim();
     var m = s.match(/<svg[\s\S]*?<\/svg>/i);
     if (!m) return "";
-    s = m[0].replace(/<script[\s\S]*?<\/script>/gi, "").replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+    s = m[0];
+    s = s.replace(/<script[\s\S]*?<\/script>/gi, "");
+    s = s.replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, "");
+    s = s.replace(/<style[\s\S]*?<\/style>/gi, "");
+    s = s.replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+    s = s.replace(/\s(?:xlink:)?href\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/gi, function (_, _q, d, sq, bare) {
+      var v = String(d != null ? d : (sq != null ? sq : bare || "")).trim();
+      if (/^#[-A-Za-z0-9_]+$/.test(v)) return ' href="' + v + '"';
+      return "";
+    });
+    s = s.replace(/<([A-Za-z0-9:-]+)([^>]*)>/g, function (full, name, attrs) {
+      var tag = String(name || "").toLowerCase();
+      var allowed = {svg:1,g:1,path:1,rect:1,circle:1,ellipse:1,line:1,polyline:1,polygon:1,text:1,tspan:1,defs:1,marker:1,title:1,desc:1,use:1,symbol:1,lineargradient:1,stop:1,clippath:1};
+      if (!allowed[tag]) return "";
+      if (full.charAt(1) === "/") return "</" + tag + ">";
+      var out = "<" + tag;
+      var re = /([A-Za-z_:][A-Za-z0-9:_.-]*)\s*=\s*("([^"]*)"|'([^']*)'|([^\s"'>]+))/g;
+      var a;
+      var okAttr = {viewbox:1,width:1,height:1,xmlns:1,fill:1,stroke:1,"stroke-width":1,"stroke-linecap":1,"stroke-linejoin":1,"stroke-dasharray":1,d:1,x:1,y:1,x1:1,y1:1,x2:1,y2:1,cx:1,cy:1,r:1,rx:1,ry:1,points:1,transform:1,opacity:1,"fill-opacity":1,"stroke-opacity":1,"font-size":1,"font-family":1,"text-anchor":1,"dominant-baseline":1,id:1,class:1,offset:1,"stop-color":1,"stop-opacity":1,gradientunits:1,gradienttransform:1,"marker-end":1,"marker-start":1,refx:1,refy:1,markerwidth:1,markerheight:1,orient:1,"clip-path":1,role:1,"aria-label":1};
+      while ((a = re.exec(attrs || ""))) {
+        var attr = String(a[1] || "").toLowerCase();
+        var val = a[3] != null ? a[3] : (a[4] != null ? a[4] : a[5] || "");
+        if (attr === "href" || attr === "xlink:href") {
+          if (tag === "use" && /^#[-A-Za-z0-9_]+$/.test(val)) out += ' href="' + val + '"';
+          continue;
+        }
+        if (!okAttr[attr]) continue;
+        if (/javascript:/i.test(val) || /^data:/i.test(val)) continue;
+        out += " " + (attr === "viewbox" ? "viewBox" : attr) + '="' + esc(val) + '"';
+      }
+      if (tag === "svg") {
+        if (!/viewBox\s*=/.test(out)) out += ' viewBox="0 0 760 420"';
+        if (!/\swidth\s*=/.test(out)) out += ' width="100%"';
+        if (!/\sheight\s*=/.test(out)) out += ' height="auto"';
+        if (!/xmlns\s*=/.test(out)) out += ' xmlns="http://www.w3.org/2000/svg"';
+        out += ' class="aid-svg"';
+      }
+      return out + ">";
+    });
     if (!/^<svg[\s\S]*<\/svg>$/i.test(s)) return "";
-    if (!/viewBox\s*=/.test(s)) s = s.replace(/<svg/i, '<svg viewBox="0 0 760 420"');
-    if (!/width\s*=/.test(s)) s = s.replace(/<svg/i, '<svg width="100%"');
-    s = s.replace(/<svg/i, '<svg class="aid-svg"');
     return s;
   }
   function renderDiagram(d) {
     if (!d) return "";
     if (d.kind === "image" && d.data) {
-      var mime = String(d.mimeType || "image/png").replace(/[^a-z0-9/+.\-]/gi, "");
+      var mime = String(d.mimeType || "image/png").toLowerCase();
+      if (!/^image\/(png|jpeg|jpg|gif|webp|svg\+xml)$/.test(mime)) mime = "image/png";
       return '<figure class="aidiagram"><img class="aid-img" alt="' + esc(d.alt || "Diagram") + '" loading="lazy" src="data:' + mime + ';base64,' + String(d.data).replace(/[^A-Za-z0-9+/=_\-]/g, "") + '"></figure>';
     }
     if (d.kind === "svg") {
@@ -295,7 +425,7 @@
     var ref = cur;
     var diagram = wantsDiagram(q, x && x.s && x.s.name);
     out.innerHTML = '<p class="load">' + (diagram ? "Favour Solutions is writing your explanation and diagram…" : "Favour Solutions is writing your explanation…") + '</p>';
-    fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, subject: x ? x.s.name : "", form: x ? x.t.f : "", fresh: !!fresh, diagram: diagram }) })
+    fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken() }, body: JSON.stringify({ question: q, subject: x ? x.s.name : "", form: x ? x.t.f : "", fresh: !!fresh, diagram: diagram }), credentials: "same-origin" })
       .then(function (r) {
         return r.text().then(function (t) {
           var j;
@@ -306,9 +436,10 @@
       })
       .then(function (j) {
         var html = "";
-        if (j.diagramNotice) html += '<p class="meta notice">' + esc(j.diagramNotice) + '</p>';
+        if (j.diagramNotice) html += '<p class="meta notice">' + esc(String(j.diagramNotice)) + '</p>';
         html += renderDiagram(j.diagram);
-        html += md(j.answer || j.explanation || "");
+        var answer = j.answer || j.explanation || "";
+        html += md(answer);
         out.innerHTML = html || '<p class="meta">No answer was returned.</p>';
         math(out);
         if (cur && cur === ref) cur.answer = j.answer || j.explanation || "";
@@ -326,7 +457,10 @@
   }
 
   /* ---------- theme, progress, scroll spy, back to top ---------- */
-  function dark() { return root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+  function dark() {
+    if (root.dataset.theme) return root.dataset.theme === "dark";
+    try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; }
+  }
   function paint() {
     var d = dark(), b = $("theme"), m = document.querySelector('meta[name="theme-color"]');
     b.setAttribute("aria-pressed", d);
@@ -337,15 +471,16 @@
   $("theme").onclick = function () {
     root.classList.add("theming");
     root.dataset.theme = dark() ? "light" : "dark";
-    try { localStorage.setItem("ms_theme", root.dataset.theme); } catch (e) {}
+    try { store.setItem("ms_theme", root.dataset.theme); } catch (e) {}
     paint();
     setTimeout(function () { root.classList.remove("theming"); }, 450);
   };
   paint();
-  var scheme = matchMedia("(prefers-color-scheme: dark)");
+  var scheme = null;
+  try { scheme = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null; } catch (e) { scheme = null; }
   function onScheme() { if (!root.dataset.theme) paint(); }
-  if (scheme.addEventListener) scheme.addEventListener("change", onScheme);
-  else if (scheme.addListener) scheme.addListener(onScheme);
+  if (scheme && scheme.addEventListener) scheme.addEventListener("change", onScheme);
+  else if (scheme && scheme.addListener) scheme.addListener(onScheme);
 
   var hdr = document.querySelector("header");
   var spy = [["community", "navCommunity"], ["how", "navHow"]];
@@ -375,7 +510,9 @@
       window.scrollTo({ top: Math.max(0, e.getBoundingClientRect().top + window.scrollY - off), behavior: "auto" });
     }
   }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { syncHdr(); onS(); if (location.hash) jumpHash(); });
+  try {
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function () { syncHdr(); onS(); if (location.hash) jumpHash(); });
+  } catch (e) {}
   syncHdr();
   onS();
   if (location.hash) setTimeout(jumpHash, 60);
@@ -384,8 +521,41 @@
 
   /* ---------- accounts, saved work ---------- */
   var me = null, mode = "in", resetTok = "", pendingSave = false, savedItems = [], savedPickerLoaded = false, savedPickerLoading = false, adlg = $("adlg"), sdlg = $("sdlg");
+  function ensureDialog(d){
+    if(!d) return d;
+    if(typeof d.showModal !== "function"){
+      d.open = false;
+      d.showModal = function(){ d.open = true; d.setAttribute("open",""); d.style.display="block"; document.body.classList.add("dialog-open"); };
+      d.close = function(){ d.open = false; d.removeAttribute("open"); d.style.display="none"; if((!adlg||!adlg.open) && (!sdlg||!sdlg.open)) document.body.classList.remove("dialog-open"); };
+      d.addEventListener("click", function(e){ if(e.target===d) d.close(); });
+    } else {
+      d.addEventListener("close", function(){ if((!adlg||!adlg.open) && (!sdlg||!sdlg.open)) document.body.classList.remove("dialog-open"); });
+      d.addEventListener("cancel", function(){ setTimeout(function(){ if((!adlg||!adlg.open) && (!sdlg||!sdlg.open)) document.body.classList.remove("dialog-open"); },0); });
+    }
+    return d;
+  }
+  ensureDialog(adlg); ensureDialog(sdlg);
+  function csrfToken() {
+    var m = document.cookie.match(/(?:^|;\s*)fs_csrf=([^;]+)/);
+    if (!m) return "";
+    try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
+  }
+  function readData(res) {
+    if (res && typeof res.json === "function" && typeof res.text !== "function") {
+      return Promise.resolve(res.json()).catch(function () { return null; });
+    }
+    return Promise.resolve(res && res.text ? res.text() : "").then(function (t) {
+      try { return JSON.parse(t); } catch (e) { return null; }
+    }).catch(function () { return null; });
+  }
   function api(m, u, b) {
-    return fetch(u, { method: m, headers: b ? { "Content-Type": "application/json" } : {}, body: b ? JSON.stringify(b) : undefined, credentials: "same-origin", cache: "no-store" })
+    var headers = {};
+    if (b) headers["Content-Type"] = "application/json";
+    if (m !== "GET" && m !== "HEAD") {
+      var t = csrfToken();
+      if (t) headers["X-CSRF-Token"] = t;
+    }
+    return fetch(u, { method: m, headers: headers, body: b ? JSON.stringify(b) : undefined, credentials: "same-origin", cache: "no-store" })
       .catch(function () { throw new Error("Cannot reach the Favour Solutions server. Please check your connection."); })
       .then(function (r) {
         return r.text().then(function (t) {
@@ -427,8 +597,9 @@
   function renderAuth() {
     var a = $("authArea");
     if (me) {
-      a.innerHTML = '<div class="dd"><button class="ddb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Your account"><span class="avatar">' + esc(initials(me.name)) + '</span><span class="who">Hi, ' + esc(me.name.split(" ")[0]) + '</span><span class="pts">· ' + levelHTML(me.points || 0) + ' · ' + (me.points || 0) + " pts</span> " + CH + '</button><div class="ddm right"><button type="button" id="myCommunity">Community</button><button type="button" id="mySaved">My saved work</button><button type="button" id="logout">Log out</button></div></div>';
+      a.innerHTML = '<div class="dd"><button class="ddb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Your account"><span class="avatar">' + esc(initials(me.name)) + '</span><span class="who">Hi, ' + esc(me.name.split(" ")[0]) + '</span><span class="pts">· ' + levelHTML(me.points || 0) + ' · ' + (me.points || 0) + " pts</span> " + CH + '</button><div class="ddm right">' + (me.teacher ? '<button type="button" id="teacherReview">Review lessons</button>' : "") + '<button type="button" id="myCommunity">Community</button><button type="button" id="mySaved">My saved work</button><button type="button" id="logout">Log out</button></div></div>';
       bindDD(a.querySelector(".ddb"));
+      if (me.teacher) $("teacherReview").onclick = function () { closeDD(); location.href = "/teacher.html"; };
       $("myCommunity").onclick = function () { closeDD(); go("community"); if (me) loadCommunity(); };
       $("mySaved").onclick = function () { closeDD(); openSaved(); };
       $("logout").onclick = function () { closeDD(); doLogout(); };
@@ -451,6 +622,9 @@
     $("aPass").setAttribute("autocomplete", (m === "in") ? "current-password" : "new-password");
     $("aForgot").hidden = m !== "in"; $("aSwitch").hidden = m === "reset";
     $("aSwitch").textContent = m === "in" ? "Create an account" : m === "up" ? "I already have an account" : "Back to log in";
+    var tl = $("aTeacherLink");
+    if (!tl) { tl = document.createElement("a"); tl.id="aTeacherLink"; tl.className="back"; tl.href="/teacher.html"; tl.style.marginLeft="auto"; tl.textContent="Teacher login"; $("aSwitch").parentNode.appendChild(tl); }
+    tl.hidden = m !== "in";
     if (!adlg.open) adlg.showModal();
     setTimeout(function () {
       var f = m === "up" ? $("aName") : m === "reset" ? $("aPass") : $("aEmail");
@@ -484,6 +658,8 @@
       }
       if (mode === "reset") { resetTok = ""; history.replaceState(null, "", location.pathname); return openAuth("in", "Your password has been changed. Please log in with your new password."); }
       me = j.user; savedItems = []; savedPickerLoaded = false; commTab = "quiz"; commLoaded = false; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; adlg.close(); renderAuth(); renderCommunity();
+      // Teacher (non-admin) using student login is redirected to teacher portal.
+      if (me && me.teacher && !me.admin) { location.href = "/teacher.html"; return; }
       toast("Welcome, " + me.name.split(" ")[0] + ".");
       if (pendingSave) { pendingSave = false; saveCur(); }
       if ($("commBody")) loadCommunity();
@@ -535,9 +711,9 @@
     }).catch(function (x) { toast(x.message); });
   };
   function openSavedItem(it) {
-    var x = all.filter(function (o) { return o.k === it.key; })[0];
+    var x = findTopicByKey(it.key);
     if (x) {
-      openLesson(it.key, true);
+      openLesson(x.k, true);
       if (it.answer) { $("aiout").innerHTML = md(it.answer); math($("aiout")); cur.answer = it.answer; }
       return;
     }
@@ -660,7 +836,8 @@
     return '<details class="ccompose"><summary><span>' + esc(title) + '</span><small>' + esc(hint) + '</small></summary>' + form + '</details>';
   }
   function cformNote() {
-    return '<form class="cform" id="nForm"><label class="fld">Start from My saved work<select id="nSaved">' + savedOptions() + '</select></label><div class="crow"><label class="fld">Subject<select id="nSub">' + subjOpts() + '</select></label><label class="fld">Title<input id="nTitle" maxlength="160" placeholder="e.g. Photosynthesis summary"></label></div><label class="fld">Your notes<textarea id="nBody" rows="8" maxlength="25000" placeholder="Write the notes you want to share with your classmates."></textarea></label><label class="fld">Email classmates (optional)<input id="nRecip" placeholder="Their registered email addresses, separated by commas"></label><label class="chk2"><input type="checkbox" id="nAll"> Email every registered student</label><p class="meta2" id="nFrom"></p><p class="meta2">Notes are emailed as a document and can be downloaded as a PDF. Only students in your form see notes posted here.</p><p class="err" id="nErr"></p><button class="btn" type="submit">Share note · ' + pstr(pointsCfg.note) + "</button></form>";
+    var email = me && me.teacher ? '<label class="fld">Email classmates (optional, teacher/admin only)<input id="nRecip" placeholder="Registered email addresses, separated by commas"></label><label class="chk2"><input type="checkbox" id="nAll"> Email every registered student</label><p class="meta2">Email is limited and logged. Notes are still shared on the site.</p>' : '';
+    return '<form class="cform" id="nForm"><label class="fld">Start from My saved work<select id="nSaved">' + savedOptions() + '</select></label><div class="crow"><label class="fld">Subject<select id="nSub">' + subjOpts() + '</select></label><label class="fld">Title<input id="nTitle" maxlength="160" placeholder="e.g. Photosynthesis summary"></label></div><label class="fld">Your notes<textarea id="nBody" rows="8" maxlength="25000" placeholder="Write the notes you want to share with your classmates."></textarea></label>' + email + '<p class="meta2" id="nFrom"></p><p class="meta2">Notes can be downloaded as a PDF. Only students in your form see notes posted here.</p><p class="err" id="nErr"></p><button class="btn" type="submit">Share note · ' + pstr(pointsCfg.note) + "</button></form>";
   }
   function filterHTML() {
     var o = '<option value="">All subjects</option>';
@@ -893,8 +1070,7 @@
         toast("Your quiz is ready."); renderCommunity();
       }).catch(function (x) {
         quizStarting = false; start.disabled = false; start.textContent = "Start today's quiz";
-        if (x.status === 409) { quizData = null; loadQuiz(); toast(x.message); }
-        else if ($("quizErr")) $("quizErr").textContent = x.message;
+        if ($("quizErr")) $("quizErr").textContent = x.message;
       });
     };
     var qf = $("quizAttemptForm");
@@ -981,7 +1157,10 @@
     var nform = $("nForm");
     if (nform) nform.onsubmit = function (e) {
       e.preventDefault();
-      sendCommunity({ type: "note", subject: $("nSub").value, title: $("nTitle").value, body: $("nBody").value, emailRecipients: $("nRecip").value, emailAll: $("nAll").checked }, $("nErr"), nform.querySelector('button[type="submit"]'));
+      var p = { type: "note", subject: $("nSub").value, title: $("nTitle").value, body: $("nBody").value };
+      if (me && me.teacher && $("nRecip")) p.emailRecipients = $("nRecip").value;
+      if (me && me.teacher && $("nAll")) p.emailAll = $("nAll").checked;
+      sendCommunity(p, $("nErr"), nform.querySelector('button[type="submit"]'));
     };
     [].forEach.call(box.querySelectorAll("[data-answer]"), function (f) {
       f.onsubmit = function (e) {
@@ -1015,7 +1194,7 @@
     errEl.textContent = ""; if (btn) btn.disabled = true;
     api("POST", "/api/community", p).then(function (j) {
       if (btn) btn.disabled = false;
-      var msg = p.type === "note" ? (j.emailed ? "Note shared and emailed to " + j.emailed + (j.emailed === 1 ? " classmate" : " classmates") : "Note shared") : "Question posted";
+      var msg = p.type === "note" ? (j.emailed ? "Note shared and emailed to " + j.emailed + (j.emailed === 1 ? " classmate" : " classmates") : "Note shared on the site") : "Question posted";
       if (j.emailError) msg = "Note shared, but email was not sent: " + j.emailError;
       toast(msg);
       if (typeof j.points === "number") { me.points = j.points; renderAuth(); }
@@ -1123,7 +1302,7 @@
   }
   if (!rm) {
     var h1 = document.querySelector("h1");
-    if (h1) h1.innerHTML = h1.textContent.split(" ").map(function (w, i) { return '<span class="w" style="--i:' + i + '">' + w + "</span>"; }).join(" ");
+    if (h1) h1.innerHTML = h1.textContent.split(" ").map(function (w, i) { return '<span class="w" style="--i:' + i + '">' + esc(w) + "</span>"; }).join(" ");
   }
   $("showpw").onchange = function () {
     var t = this.checked ? "text" : "password";
