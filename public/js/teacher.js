@@ -6,7 +6,7 @@
     var m = document.cookie.match(new RegExp("(?:^|; )" + name.replace(/([.$?*|{}()[\]\\/+^])/g, "\\$1") + "=([^;]*)"));
     return m ? decodeURIComponent(m[1]) : "";
   }
-  async function readData(res) { const t = await res.text(); try { return JSON.parse(t); } catch { return { error: t || ("HTTP " + res.status) }; } }
+  async function readData(res) { const t = await res.text(); try { return JSON.parse(t); } catch (e) { return { error: t || ("HTTP " + res.status) }; } }
   async function api(url, opts) {
     opts = opts || {};
     const method = (opts.method || "GET").toUpperCase();
@@ -15,7 +15,7 @@
     if (body && typeof body === "object" && !(body instanceof FormData)) { headers["Content-Type"] = "application/json"; body = JSON.stringify(body); }
     if (["POST","PUT","DELETE","PATCH"].includes(method)) {
       let csrf = getCookie("fs_csrf");
-      if (!csrf) { try { const m = await fetch("/api/me", { credentials: "same-origin" }); const md = await readData(m); csrf = (md && md.csrf) || getCookie("fs_csrf") || ""; } catch {} }
+      if (!csrf) { try { const m = await fetch("/api/me", { credentials: "same-origin" }); const md = await readData(m); csrf = (md && md.csrf) || getCookie("fs_csrf") || ""; } catch (e) {} }
       if (csrf) headers["X-CSRF-Token"] = csrf;
     }
     const res = await fetch(url, Object.assign({}, opts, { method, headers, body, credentials: "same-origin" }));
