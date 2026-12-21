@@ -9,12 +9,68 @@ process.env.TEACHER_EMAIL = "admin@example.com";
 process.env.BCRYPT_ROUNDS = "4";
 process.env.VERCEL_GIT_COMMIT_SHA = "browser-smoke-v1";
 
+const { spawnSync } = require("node:child_process");
+const requestedBrowsers = String(process.env.BROWSERS || "chromium").split(",").map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
+const isDirectRun = require.main === module;
+if (requestedBrowsers.length > 1 && !process.env.BROWSER_SMOKE_CHILD) {
+  // Run each engine as a separate node --test process for clean isolation.
+  const test = require("node:test");
+  const assert = require("node:assert/strict");
+  test("browser smoke: cross-engine wrapper", () => {
+    let failed = false;
+    requestedBrowsers.forEach(function (name) {
+      console.log("\n=== browser-smoke: " + name + " ===");
+      const r = spawnSync(process.execPath, ["--test", __filename], {
+        stdio: "inherit",
+        env: Object.assign({}, process.env, { BROWSERS: name, BROWSER_SMOKE_CHILD: "1" })
+      });
+      if (r.status !== 0) failed = true;
+    });
+    assert.equal(failed, false);
+  });
+  // Do not register per-browser tests in this process.
+  if (!isDirectRun) {
+    module.exports = { wrapper: true };
+  } else {
+    process.exit(0);
+  }
+}
+const BROWSER_NAME = requestedBrowsers[0] || "chromium";
+const __wrapperMode = (requestedBrowsers.length > 1 && !process.env.BROWSER_SMOKE_CHILD && require.main !== module);
+
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
 const bcrypt = require("bcryptjs");
-const { chromium } = require("playwright-core");
+const playwright = require("playwright-core");
+const browserType = playwright[BROWSER_NAME];
+if (!browserType) {
+  console.error("Unknown browser '" + BROWSER_NAME + "'. Use chromium, firefox, or webkit.");
+  process.exit(2);
+}
+function canLaunch(name) {
+  try {
+    const p = typeof browserType.executablePath === "function" ? browserType.executablePath() : "";
+    return !!(p && fs.existsSync(p));
+  } catch (e) {
+    return false;
+  }
+}
+const ENGINE_AVAILABLE = canLaunch(BROWSER_NAME);
+if (!__wrapperMode && !ENGINE_AVAILABLE) {
+  const msg = "SKIP browser-smoke: " + BROWSER_NAME + " is not installed. Install with: npx playwright-core install " + BROWSER_NAME;
+  console.log(msg);
+  if (require.main === module) process.exit(0);
+  // When loaded by node --test, register a single skipped test so other test files still run.
+  const test = require("node:test");
+  test("browser smoke (" + BROWSER_NAME + "): skipped - engine not installed", { skip: msg }, () => {});
+  module.exports = { skipped: true };
+  // Prevent the rest of the file from registering tests by stubbing.
+  // (The rest of the file will still parse but we guard test.before below.)
+}
 
 const STUDENT_ID = "1";
 const TEACHER_ID = "2";
@@ -411,24 +467,33 @@ async function withPage(sessionUserId, fn, options = {}) {
   }
 }
 
-test.before(async () => {
+if (!__wrapperMode && ENGINE_AVAILABLE) test.before(async () => {
   handler = loadServer();
   server = http.createServer(handler);
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   origin = "http://127.0.0.1:" + server.address().port;
-  browser = await chromium.launch({
-    executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
-    headless: true,
-    args: ["--no-sandbox", "--disable-dev-shm-usage"]
-  });
+  const launchOpts = { headless: true };
+  let exe = "";
+  try { exe = typeof browserType.executablePath === "function" ? browserType.executablePath() : ""; } catch (e) { exe = ""; }
+  if (BROWSER_NAME === "chromium") {
+    exe = process.env.CHROMIUM_PATH || exe;
+    if (!exe || !fs.existsSync(exe)) {
+      const fallback = "/usr/bin/chromium";
+      if (fs.existsSync(fallback)) exe = fallback;
+    }
+    launchOpts.args = ["--no-sandbox", "--disable-dev-shm-usage"];
+  }
+  launchOpts.executablePath = exe;
+  console.log("browser-smoke engine: " + BROWSER_NAME + " (" + launchOpts.executablePath + ")");
+  browser = await browserType.launch(launchOpts);
 });
 
-test.after(async () => {
+if (!__wrapperMode && ENGINE_AVAILABLE) test.after(async () => {
   if (browser) await browser.close();
   if (server) await new Promise(resolve => server.close(resolve));
 });
 
-test("browser smoke: home page loads approved lesson and falls back when none is approved", async () => {
+if (!__wrapperMode && ENGINE_AVAILABLE) test("browser smoke: home page loads approved lesson and falls back when none is approved", async () => {
   await withPage(null, async page => {
     const lessonRequests = [];
     page.on("request", request => {
@@ -463,7 +528,7 @@ test("browser smoke: home page loads approved lesson and falls back when none is
   });
 });
 
-test("browser smoke: sign-up, log-out and log-in use real forms with CSRF and working sessions", async () => {
+if (!__wrapperMode && ENGINE_AVAILABLE) test("browser smoke: sign-up, log-out and log-in use real forms with CSRF and working sessions", async () => {
   const email = "browser-register@example.com";
   await withPage(null, async page => {
     const posts = trackPosts(page);
@@ -501,7 +566,7 @@ test("browser smoke: sign-up, log-out and log-in use real forms with CSRF and wo
   });
 });
 
-test("browser smoke: daily quiz starts, submits once, and resubmit reports already:true", async () => {
+if (!__wrapperMode && ENGINE_AVAILABLE) test("browser smoke: daily quiz starts, submits once, and resubmit reports already:true", async () => {
   const realNow = Date.now;
   Date.now = () => QUIZ_NOW;
   try {
@@ -561,7 +626,7 @@ test("browser smoke: daily quiz starts, submits once, and resubmit reports alrea
   }
 });
 
-test("browser smoke: student submits community question and note; admin sees note email controls", async () => {
+if (!__wrapperMode && ENGINE_AVAILABLE) test("browser smoke: student submits community question and note; admin sees note email controls", async () => {
   await withPage(COMMUNITY_ID, async page => {
     const posts = trackPosts(page);
     await page.goto(origin + "/#community", { waitUntil: "domcontentloaded" });
@@ -605,7 +670,7 @@ test("browser smoke: student submits community question and note; admin sees not
   });
 });
 
-test("browser smoke: teacher tabs switch and approved teachers do not see the admin panel", async () => {
+if (!__wrapperMode && ENGINE_AVAILABLE) test("browser smoke: teacher tabs switch and approved teachers do not see the admin panel", async () => {
   await withPage(null, async page => {
     await page.goto(origin + "/teacher.html", { waitUntil: "domcontentloaded" });
     await page.waitForSelector("#tabLogin:not([hidden])");
@@ -629,7 +694,7 @@ test("browser smoke: teacher tabs switch and approved teachers do not see the ad
   });
 });
 
-test("browser smoke: teacher applies by mail code, logs in pending, admin approves chosen subject, review tab opens", async () => {
+if (!__wrapperMode && ENGINE_AVAILABLE) test("browser smoke: teacher applies by mail code, logs in pending, admin approves chosen subject, review tab opens", async () => {
   const email = "newteacher@example.com";
   await withPage(null, async page => {
     const posts = trackPosts(page);
@@ -698,7 +763,7 @@ test("browser smoke: teacher applies by mail code, logs in pending, admin approv
   });
 });
 
-test("browser smoke: admin session shows and operates the teacher application panel", async () => {
+if (!__wrapperMode && ENGINE_AVAILABLE) test("browser smoke: admin session shows and operates the teacher application panel", async () => {
   await withPage(ADMIN_ID, async page => {
     const posts = trackPosts(page);
     await page.goto(origin + "/teacher.html", { waitUntil: "domcontentloaded" });
@@ -721,7 +786,7 @@ test("browser smoke: admin session shows and operates the teacher application pa
   });
 });
 
-test("browser smoke: build banner tracks versions and stays safe during quiz or unsaved text", async () => {
+if (!__wrapperMode && ENGINE_AVAILABLE) test("browser smoke: build banner tracks versions and stays safe during quiz or unsaved text", async () => {
   const realNow = Date.now;
   const realBuild = process.env.VERCEL_GIT_COMMIT_SHA;
   Date.now = () => QUIZ_NOW;

@@ -27,6 +27,27 @@ Maths in AI answers and lessons is typeset with KaTeX, bundled in public/vendor/
 The server (server.js) answers the website and /api routes locally; api/index.js runs the same logic on Vercel. Vercel Hobby allows 12 serverless functions: keep ONLY api/index.js as a function and route all /api/* requests to it via vercel.json rewrite. New endpoints go through api/index.js/server.js, never as new files in api/.
 GEMINI_THINKING defaults to high (set low, medium or off in .env if needed). If a model rejects it, the server retries without it automatically.
 
+BROWSER SUPPORT (front-end)
+Supported/tested target: Chrome, Edge, Opera, Samsung Internet and UC Browser on Android 7+ (Chromium 80+), Firefox 90+, Safari on iOS 14+ and macOS.
+Older browsers must still show readable content and navigation even if some styling is lost (plain-colour fallbacks before color-mix(), 100vh before 100dvh, inset fallbacks, no :has() dependency for core use, -webkit-backdrop-filter + solid fallback, fixed font/width fallbacks before clamp()/min()/max() where used, and flex-gap margin fallbacks via @supports not (gap: 1px)).
+JavaScript is kept compatible with this floor (no optional chaining/nullish coalescing/replaceAll/at/Object.hasOwn/structuredClone/top-level-await dependency in front-end scripts; optional catch binding avoided). Very old/no-JS browsers see a noscript message; full static/SSR subject pages are planned for the SEO phase (not built now).
+
+CROSS-BROWSER SMOKE/RESPONSIVE TESTS
+Default (Chromium only, works with system Chromium):
+  npm test
+  npm run check:responsive
+
+Select engines with BROWSERS (comma-separated: chromium,firefox,webkit). A missing engine is skipped with a clear message.
+  BROWSERS=chromium,firefox,webkit node --test --test-concurrency=1 tests/browser-smoke.test.js
+  BROWSERS=chromium,firefox,webkit npm run check:responsive
+
+Install Playwright engines (downloads browser builds):
+  npx playwright-core install firefox webkit
+  # On Debian/Ubuntu also install system deps if needed:
+  npx playwright-core install-deps firefox webkit
+
+The responsive check covers 320/375/768/1280 widths plus mobile emulations (small Android phone, iPhone, tablet). The smoke test covers student/teacher/admin flows, CSRF headers, quiz submit, and version banner behaviour.
+
 RELIABILITY
 If the first Gemini model runs out of its free quota or fails, the server tries the next one automatically and
 skips models that are out of quota for a while. Settings (in .env): GEMINI_MODEL=first choice,

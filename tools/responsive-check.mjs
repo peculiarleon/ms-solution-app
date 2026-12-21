@@ -1,4 +1,4 @@
-import { chromium } from "playwright-core";
+import playwright from "playwright-core";
 import http from "node:http";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -6,6 +6,12 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../public");
 const widths = [320, 375, 768, 1280];
+const requestedBrowsers = String(process.env.BROWSERS || "chromium").split(",").map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
+const devices = [
+  { name: "android-small", context: { viewport: { width: 360, height: 740 }, userAgent: "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Mobile Safari/537.36", deviceScaleFactor: 3, isMobile: true, hasTouch: true } },
+  { name: "iphone", context: { viewport: { width: 390, height: 844 }, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 14_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148 Safari/604.1", deviceScaleFactor: 3, isMobile: true, hasTouch: true } },
+  { name: "tablet", context: { viewport: { width: 820, height: 1180 }, userAgent: "Mozilla/5.0 (iPad; CPU OS 14_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148 Safari/604.1", deviceScaleFactor: 2, isMobile: true, hasTouch: true } }
+];
 const types = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -36,13 +42,26 @@ const server = http.createServer(async (req, res) => {
 
 await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
 const port = server.address().port;
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
-  headless: true,
-  args: ["--no-sandbox", "--disable-dev-shm-usage"]
-});
-
 let failed = false;
+for (const browserName of requestedBrowsers) {
+  const browserType = playwright[browserName];
+  if (!browserType) { console.error("Unknown browser '" + browserName + "'. Use chromium, firefox, or webkit."); failed = true; continue; }
+  let executablePath = "";
+  try { executablePath = typeof browserType.executablePath === "function" ? browserType.executablePath() : ""; } catch (e) { executablePath = ""; }
+  if (browserName === "chromium" && process.env.CHROMIUM_PATH) executablePath = process.env.CHROMIUM_PATH;
+  if (browserName === "chromium" && (!executablePath || !await fs.access(executablePath).then(()=>true).catch(()=>false))) {
+    const fallback = "/usr/bin/chromium";
+    if (await fs.access(fallback).then(()=>true).catch(()=>false)) executablePath = fallback;
+  }
+  if (!executablePath || !await fs.access(executablePath).then(()=>true).catch(()=>false)) {
+    console.log("SKIP responsive: " + browserName + " is not installed. Install with: npx playwright-core install " + browserName);
+    continue;
+  }
+  const launchOpts = { headless: true, executablePath };
+  if (browserName === "chromium") launchOpts.args = ["--no-sandbox", "--disable-dev-shm-usage"];
+  console.log("=== responsive: " + browserName + " ===");
+  const browser = await browserType.launch(launchOpts);
+
 try {
   for (const pagePath of ["/index.html", "/teacher.html", "/past-papers.html"]) {
   for (const width of widths) {
@@ -161,10 +180,10 @@ try {
 
     if (result.doc > result.width + 1 || result.body > result.width + 1 || result.controls.length) {
       failed = true;
-      console.error(`FAIL ${pagePath} ${width}px doc=${result.doc} body=${result.body} viewport=${result.width}`);
+      console.error(`FAIL ${browserName} ${pagePath} ${width}px doc=${result.doc} body=${result.body} viewport=${result.width}`);
       result.controls.forEach(item => console.error(" ", JSON.stringify(item)));
     } else {
-      console.log(`PASS ${pagePath} ${width}px doc=${result.doc} viewport=${result.width}`);
+      console.log(`PASS ${browserName} ${pagePath} ${width}px doc=${result.doc} viewport=${result.width}`);
     }
     await page.close();
   }
@@ -175,14 +194,36 @@ try {
   const themeColor = await themePage.evaluate(() => document.querySelector('meta[name="theme-color"]').content);
   if (themeColor !== "#0e131a") {
     failed = true;
-    console.error(`FAIL theme-color dark=${themeColor}`);
+    console.error(`FAIL ${browserName} theme-color dark=${themeColor}`);
   } else {
-    console.log("PASS theme-color dark=#0e131a");
+    console.log(`PASS ${browserName} theme-color dark=#0e131a`);
   }
   await themePage.close();
+
+  for (const device of devices) {
+    const page = await browser.newPage(device.context);
+    for (const pagePath of ["/index.html", "/past-papers.html"]) {
+      await page.goto(`http://127.0.0.1:${port}${pagePath}`, { waitUntil: "domcontentloaded" });
+      const ready = pagePath === "/past-papers.html" ? "#ppManage:not([hidden]) #mList .ppcard .btn, #ppFind" : ".ctabs [data-ctab], #menu";
+      try { await page.waitForSelector(ready, { timeout: 5000 }); } catch (e) {}
+      const result = await page.evaluate(() => {
+        const width = document.documentElement.clientWidth;
+        return { width, doc: document.documentElement.scrollWidth, body: document.body.scrollWidth };
+      });
+      if (result.doc > result.width + 2 || result.body > result.width + 2) {
+        failed = true;
+        console.error(`FAIL ${browserName} ${device.name} ${pagePath} doc=${result.doc} body=${result.body} viewport=${result.width}`);
+      } else {
+        console.log(`PASS ${browserName} ${device.name} ${pagePath} viewport=${result.width}`);
+      }
+    }
+    await page.close();
+  }
 } finally {
   await browser.close();
-  await new Promise(resolve => server.close(resolve));
 }
+}
+
+await new Promise(resolve => server.close(resolve));
 
 if (failed) process.exit(1);
