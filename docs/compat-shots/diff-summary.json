@@ -1,0 +1,730 @@
+[
+  {
+    "browser": "chromium",
+    "state": "account-menu",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "account-menu",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "account-menu",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "account-menu",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "community",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "community",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "community",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "community",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "home-logged-in",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "home-logged-in",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "home-logged-in",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "home-logged-in",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "home-logged-out",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "home-logged-out",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "home-logged-out",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "home-logged-out",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0.0003
+  },
+  {
+    "browser": "chromium",
+    "state": "lesson-approved",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "lesson-approved",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "lesson-approved",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0.0139
+  },
+  {
+    "browser": "chromium",
+    "state": "lesson-approved",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0.0144
+  },
+  {
+    "browser": "chromium",
+    "state": "login-dialog",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 3.2575
+  },
+  {
+    "browser": "chromium",
+    "state": "login-dialog",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 3.8677
+  },
+  {
+    "browser": "chromium",
+    "state": "login-dialog",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0.7563
+  },
+  {
+    "browser": "chromium",
+    "state": "login-dialog",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0.7272
+  },
+  {
+    "browser": "chromium",
+    "state": "past-papers",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "past-papers",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "past-papers",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 1.135
+  },
+  {
+    "browser": "chromium",
+    "state": "past-papers",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 1.1302
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-correct",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-correct",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-correct",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0.0155
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-correct",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-question",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-question",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-question",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-question",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-result",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-result",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-result",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 1.5694
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-result",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-start",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-start",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-start",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 1.6596
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-start",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-wrong",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-wrong",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-wrong",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0.0155
+  },
+  {
+    "browser": "chromium",
+    "state": "quiz-wrong",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 1.5508
+  },
+  {
+    "browser": "chromium",
+    "state": "teacher-portal",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "teacher-portal",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "teacher-portal",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "chromium",
+    "state": "teacher-portal",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "account-menu",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "account-menu",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "account-menu",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "account-menu",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "community",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "community",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "community",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "community",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "home-logged-in",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "home-logged-in",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "home-logged-in",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "home-logged-in",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "home-logged-out",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "home-logged-out",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "home-logged-out",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "home-logged-out",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0.0425
+  },
+  {
+    "browser": "firefox",
+    "state": "lesson-approved",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0.0089
+  },
+  {
+    "browser": "firefox",
+    "state": "lesson-approved",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "lesson-approved",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0.0031
+  },
+  {
+    "browser": "firefox",
+    "state": "lesson-approved",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "login-dialog",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 3.2719
+  },
+  {
+    "browser": "firefox",
+    "state": "login-dialog",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 3.9015
+  },
+  {
+    "browser": "firefox",
+    "state": "login-dialog",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0.7285
+  },
+  {
+    "browser": "firefox",
+    "state": "login-dialog",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0.7365
+  },
+  {
+    "browser": "firefox",
+    "state": "past-papers",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "past-papers",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "past-papers",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 1.1191
+  },
+  {
+    "browser": "firefox",
+    "state": "past-papers",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 1.119
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-correct",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-correct",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-correct",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-correct",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-question",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-question",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-question",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-question",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-result",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-result",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-result",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0.0306
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-result",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-start",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-start",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0.0122
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-start",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-start",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-wrong",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-wrong",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-wrong",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "quiz-wrong",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "teacher-portal",
+    "viewport": 375,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "teacher-portal",
+    "viewport": 375,
+    "scheme": "light",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "teacher-portal",
+    "viewport": 1280,
+    "scheme": "dark",
+    "pct": 0
+  },
+  {
+    "browser": "firefox",
+    "state": "teacher-portal",
+    "viewport": 1280,
+    "scheme": "light",
+    "pct": 0
+  }
+]

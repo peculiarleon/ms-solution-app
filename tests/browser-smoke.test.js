@@ -11,8 +11,9 @@ process.env.VERCEL_GIT_COMMIT_SHA = "browser-smoke-v1";
 
 const { spawnSync } = require("node:child_process");
 const requestedBrowsers = String(process.env.BROWSERS || "chromium").split(",").map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
+const isWrapper = requestedBrowsers.length > 1 && !process.env.BROWSER_SMOKE_CHILD;
 const isDirectRun = require.main === module;
-if (requestedBrowsers.length > 1 && !process.env.BROWSER_SMOKE_CHILD) {
+if (isWrapper) {
   // Run each engine as a separate node --test process for clean isolation.
   const test = require("node:test");
   const assert = require("node:assert/strict");
@@ -20,7 +21,7 @@ if (requestedBrowsers.length > 1 && !process.env.BROWSER_SMOKE_CHILD) {
     let failed = false;
     requestedBrowsers.forEach(function (name) {
       console.log("\n=== browser-smoke: " + name + " ===");
-      const r = spawnSync(process.execPath, ["--test", __filename], {
+      const r = spawnSync(process.execPath, [__filename], {
         stdio: "inherit",
         env: Object.assign({}, process.env, { BROWSERS: name, BROWSER_SMOKE_CHILD: "1" })
       });
@@ -28,15 +29,10 @@ if (requestedBrowsers.length > 1 && !process.env.BROWSER_SMOKE_CHILD) {
     });
     assert.equal(failed, false);
   });
-  // Do not register per-browser tests in this process.
-  if (!isDirectRun) {
-    module.exports = { wrapper: true };
-  } else {
-    process.exit(0);
-  }
-}
+  module.exports = { wrapper: true };
+} else {
 const BROWSER_NAME = requestedBrowsers[0] || "chromium";
-const __wrapperMode = (requestedBrowsers.length > 1 && !process.env.BROWSER_SMOKE_CHILD && require.main !== module);
+const __wrapperMode = false;
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -51,25 +47,29 @@ if (!browserType) {
   console.error("Unknown browser '" + BROWSER_NAME + "'. Use chromium, firefox, or webkit.");
   process.exit(2);
 }
-function canLaunch(name) {
+function executablePath() {
   try {
-    const p = typeof browserType.executablePath === "function" ? browserType.executablePath() : "";
-    return !!(p && fs.existsSync(p));
+    let p = typeof browserType.executablePath === "function" ? browserType.executablePath() : "";
+    if (BROWSER_NAME === "chromium") {
+      p = process.env.CHROMIUM_PATH || p;
+      if ((!p || !fs.existsSync(p)) && fs.existsSync("/usr/bin/chromium")) p = "/usr/bin/chromium";
+    }
+    return p || "";
   } catch (e) {
-    return false;
+    return "";
   }
 }
-const ENGINE_AVAILABLE = canLaunch(BROWSER_NAME);
+function canLaunch() {
+  const p = executablePath();
+  return !!(p && fs.existsSync(p));
+}
+const ENGINE_AVAILABLE = canLaunch();
 if (!__wrapperMode && !ENGINE_AVAILABLE) {
   const msg = "SKIP browser-smoke: " + BROWSER_NAME + " is not installed. Install with: npx playwright-core install " + BROWSER_NAME;
   console.log(msg);
   if (require.main === module) process.exit(0);
-  // When loaded by node --test, register a single skipped test so other test files still run.
-  const test = require("node:test");
   test("browser smoke (" + BROWSER_NAME + "): skipped - engine not installed", { skip: msg }, () => {});
   module.exports = { skipped: true };
-  // Prevent the rest of the file from registering tests by stubbing.
-  // (The rest of the file will still parse but we guard test.before below.)
 }
 
 const STUDENT_ID = "1";
@@ -472,18 +472,8 @@ if (!__wrapperMode && ENGINE_AVAILABLE) test.before(async () => {
   server = http.createServer(handler);
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   origin = "http://127.0.0.1:" + server.address().port;
-  const launchOpts = { headless: true };
-  let exe = "";
-  try { exe = typeof browserType.executablePath === "function" ? browserType.executablePath() : ""; } catch (e) { exe = ""; }
-  if (BROWSER_NAME === "chromium") {
-    exe = process.env.CHROMIUM_PATH || exe;
-    if (!exe || !fs.existsSync(exe)) {
-      const fallback = "/usr/bin/chromium";
-      if (fs.existsSync(fallback)) exe = fallback;
-    }
-    launchOpts.args = ["--no-sandbox", "--disable-dev-shm-usage"];
-  }
-  launchOpts.executablePath = exe;
+  const launchOpts = { headless: true, executablePath: executablePath() };
+  if (BROWSER_NAME === "chromium") launchOpts.args = ["--no-sandbox", "--disable-dev-shm-usage"];
   console.log("browser-smoke engine: " + BROWSER_NAME + " (" + launchOpts.executablePath + ")");
   browser = await browserType.launch(launchOpts);
 });
@@ -860,3 +850,4 @@ if (!__wrapperMode && ENGINE_AVAILABLE) test("browser smoke: build banner tracks
     else process.env.VERCEL_GIT_COMMIT_SHA = realBuild;
   }
 });
+}

@@ -8,3 +8,4 @@ tools/generation-*.json
 tools/generation-*.log
 node_modules/
 *.log
+docs/compat-shots/
