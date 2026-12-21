@@ -463,6 +463,9 @@ dialog::backdrop{background:rgba(10,16,28,.55);-webkit-backdrop-filter:blur(4px)
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
 body:has(dialog[open]){overflow:hidden}
 body.dialog-open{overflow:hidden}
+dialog.dialog-fallback[open]{display:flex;position:fixed;top:0;right:0;bottom:0;left:0;max-width:100%;width:100%;max-height:100%;height:100%;padding:1rem;background:rgba(10,16,28,.55);border:0;border-radius:0;margin:0;z-index:100;align-items:center;justify-content:center}
+dialog.dialog-fallback[open] > form,dialog.dialog-fallback[open] > .box{width:min(440px,calc(100% - 2rem));max-width:100%;max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 80px rgba(8,15,35,.35);margin:auto}
+#sdlg.dialog-fallback[open] > .box{width:min(560px,calc(100% - 2rem))}
 .dlg form,.dlg .box{padding:1.3rem 1.4rem 1.5rem}
 .dlg .top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .dlg h2{margin:0;font-size:1.25rem}
@@ -558,6 +561,54 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
     .cmeta>*+*{margin-left:.65rem}
   }
 }
+.no-flex-gap .btn>*+*{margin-left:.5rem}
+.no-flex-gap .back>*+*{margin-left:.3rem}
+.no-flex-gap nav>*+*{margin-left:1rem}
+.no-flex-gap .logo>*+*{margin-left:.6rem}
+.no-flex-gap .links>*+*{margin-left:1.3rem}
+.no-flex-gap .acts>*+*,.no-flex-gap #authArea>*+*{margin-left:.5rem}
+.no-flex-gap .ddb>*+*{margin-left:.35rem}
+.no-flex-gap .chips>*+*{margin-left:.5rem}
+.no-flex-gap .hstats>*+*{margin-left:2rem}
+.no-flex-gap .mtrack>*+*{margin-left:2.25rem}
+.no-flex-gap .eyebrow>*+*{margin-left:.5rem}
+.no-flex-gap .savebar>*+*{margin-left:.8rem}
+.no-flex-gap .ctop>*+*{margin-left:.75rem}
+.no-flex-gap .ctabs>*+*{margin-left:.25rem}
+.no-flex-gap .ctpoints>*+*{margin-left:.4rem}
+.no-flex-gap .cmeta>*+*{margin-left:.75rem}
+.no-flex-gap .cmeta span>*+*{margin-left:.75rem}
+.no-flex-gap .ccompose>summary>*+*{margin-left:1rem}
+.no-flex-gap .cbenefits>*+*{margin-top:.45rem}
+.no-flex-gap .cposts>*+*{margin-top:1rem}
+.no-flex-gap .cahead>*+*{margin-left:.6rem}
+.no-flex-gap .lb>*+*{margin-top:.45rem}
+.no-flex-gap .lb li>*+*{margin-left:.7rem}
+.no-flex-gap .levelnow>*+*{margin-left:1rem}
+.no-flex-gap .cphead .pills>*+*{margin-left:.35rem}
+.no-flex-gap .cpactions>*+*{margin-left:.5rem}
+.no-flex-gap .cfilter>*+*{margin-left:1rem}
+.no-flex-gap .qzhead>*+*{margin-left:1rem}
+.no-flex-gap .qzprogress>*+*{margin-left:.85rem}
+.no-flex-gap .qzq legend>*+*{margin-left:.55rem}
+.no-flex-gap .qznav>*+*{margin-left:.6rem}
+.no-flex-gap .qzjump>*+*{margin-left:.45rem}
+.no-flex-gap .qzresultline>*+*{margin-left:.8rem}
+.no-flex-gap .qzrhead>*+*{margin-left:.45rem}
+.no-flex-gap .qzra>*+*{margin-left:.6rem}
+.no-flex-gap .qzexp summary>*+*{margin-left:.35rem}
+.no-flex-gap .qzweekhead>*+*{margin-left:1rem}
+.no-flex-gap .qzqual>*+*{margin-top:.5rem}
+.no-flex-gap .qzqual li>*+*{margin-left:.8rem}
+.no-flex-gap .fbot>*+*{margin-left:1rem}
+.no-flex-gap .dlg .top>*+*{margin-left:1rem}
+.no-flex-gap .dlg .links2>*+*{margin-left:.5rem}
+.no-flex-gap .dlg label.chk>*+*{margin-left:.5rem}
+.no-flex-gap .slist>*+*{margin-top:.7rem}
+.no-flex-gap .slist li>*+*{margin-left:.8rem}
+.no-flex-gap .slist .row>*+*{margin-left:.5rem}
+.no-flex-gap #versionBanner>*+*{margin-left:.7rem}
+.no-flex-gap .airow>*+*{margin-left:.6rem}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1100px){

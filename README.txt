@@ -29,7 +29,7 @@ GEMINI_THINKING defaults to high (set low, medium or off in .env if needed). If 
 
 BROWSER SUPPORT (front-end)
 Supported/tested target: Chrome, Edge, Opera, Samsung Internet and UC Browser on Android 7+ (Chromium 80+), Firefox 90+, Safari on iOS 14+ and macOS.
-Older browsers must still show readable content and navigation even if some styling is lost (plain-colour fallbacks before color-mix(), 100vh before 100dvh, inset fallbacks, no :has() dependency for core use, -webkit-backdrop-filter + solid fallback, fixed font/width fallbacks before clamp()/min()/max() where used, and flex-gap margin fallbacks via @supports not (gap: 1px)).
+Older browsers must still show readable content and navigation even if some styling is lost (plain-colour fallbacks before color-mix(), 100vh before 100dvh, inset fallbacks, no :has() dependency for core use, -webkit-backdrop-filter + solid fallback, fixed font/width fallbacks before clamp()/min()/max() where used, and flex-gap margin fallbacks applied when a JavaScript feature check adds .no-flex-gap).
 JavaScript is kept compatible with this floor (no optional chaining/nullish coalescing/replaceAll/at/Object.hasOwn/structuredClone/top-level-await dependency in front-end scripts; optional catch binding avoided). Very old/no-JS browsers see a noscript message; full static/SSR subject pages are planned for the SEO phase (not built now).
 
 CROSS-BROWSER SMOKE/RESPONSIVE TESTS

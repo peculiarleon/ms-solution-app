@@ -518,16 +518,62 @@
   if (location.hash) setTimeout(jumpHash, 60);
   addEventListener("hashchange", jumpHash);
   $("totop").onclick = function () { scrollTo({ top: 0, behavior: rm ? "auto" : "smooth" }); };
+  try {
+    var gapProbe = document.createElement("div");
+    gapProbe.style.cssText = "display:flex;gap:1px;position:absolute;visibility:hidden;padding:0;border:0";
+    var gapA = document.createElement("div"); var gapB = document.createElement("div");
+    gapA.style.cssText = "width:1px;height:1px;padding:0;border:0"; gapB.style.cssText = "width:1px;height:1px;padding:0;border:0";
+    gapProbe.appendChild(gapA); gapProbe.appendChild(gapB);
+    document.documentElement.appendChild(gapProbe);
+    var hasFlexGap = gapProbe.getBoundingClientRect().width >= 3;
+    gapProbe.parentNode.removeChild(gapProbe);
+    if (!hasFlexGap) document.documentElement.className += (document.documentElement.className ? " " : "") + "no-flex-gap";
+  } catch (e) {}
 
   /* ---------- accounts, saved work ---------- */
   var me = null, mode = "in", resetTok = "", pendingSave = false, savedItems = [], savedPickerLoaded = false, savedPickerLoading = false, adlg = $("adlg"), sdlg = $("sdlg");
   function ensureDialog(d){
     if(!d) return d;
-    if(typeof d.showModal !== "function"){
+    var proto = window.HTMLDialogElement && window.HTMLDialogElement.prototype;
+    var hasNative = !!(proto && typeof proto.showModal === "function" && typeof proto.close === "function" && typeof d.showModal === "function");
+    if(!hasNative){
+      if (d.__fsFallbackHandlers) return d;
       d.open = false;
-      d.showModal = function(){ d.open = true; d.setAttribute("open",""); d.style.display="block"; document.body.classList.add("dialog-open"); };
-      d.close = function(){ d.open = false; d.removeAttribute("open"); d.style.display="none"; if((!adlg||!adlg.open) && (!sdlg||!sdlg.open)) document.body.classList.remove("dialog-open"); };
-      d.addEventListener("click", function(e){ if(e.target===d) d.close(); });
+      d._lastFocus = null;
+      d.showModal = function(){
+        d._lastFocus = document.activeElement;
+        d.open = true;
+        d.setAttribute("open","");
+        d.style.display = "flex";
+        if (d.className.indexOf("dialog-fallback") === -1) d.className += (d.className ? " " : "") + "dialog-fallback";
+        document.body.classList.add("dialog-open");
+        var f = d.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
+        if (f && typeof f.focus === "function") { try { f.focus(); } catch (e) {} }
+      };
+      d.close = function(){
+        if (!d.open && !d.hasAttribute("open")) return;
+        d.open = false;
+        d.removeAttribute("open");
+        d.style.display = "none";
+        if((!adlg||(!adlg.open && !adlg.hasAttribute("open"))) && (!sdlg||(!sdlg.open && !sdlg.hasAttribute("open")))) document.body.classList.remove("dialog-open");
+        var f = d._lastFocus;
+        d._lastFocus = null;
+        if (f && typeof f.focus === "function") {
+          try { f.focus(); } catch (e) {}
+        }
+        try { d.dispatchEvent(new Event("close")); } catch (e) {}
+      };
+      d.addEventListener("click", function(e){
+        if (e.target === d) d.close();
+      });
+      d.addEventListener("keydown", function(e){
+        e = e || window.event;
+        if ((e.key === "Escape" || e.key === "Esc" || e.keyCode === 27) && (d.open || d.hasAttribute("open"))) {
+          if (e.preventDefault) e.preventDefault();
+          d.close();
+        }
+      });
+      d.__fsFallbackHandlers = true;
     } else {
       d.addEventListener("close", function(){ if((!adlg||!adlg.open) && (!sdlg||!sdlg.open)) document.body.classList.remove("dialog-open"); });
       d.addEventListener("cancel", function(){ setTimeout(function(){ if((!adlg||!adlg.open) && (!sdlg||!sdlg.open)) document.body.classList.remove("dialog-open"); },0); });

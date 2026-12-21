@@ -196,7 +196,7 @@ test("source check: every bare-called identifier in app.js is defined or a known
   // Catches missing helper regressions like readData() by static scan.
   const defined = new Set([
     "window","document","console","fetch","URL","URLSearchParams","AbortController","setTimeout","clearTimeout",
-    "performance","localStorage","navigator","alert","confirm","FormData","Blob","self","globalThis","matchMedia",
+    "performance","localStorage","navigator","alert","confirm","FormData","Blob","self","globalThis","matchMedia","Event","CustomEvent",
     "Math","Number","String","Boolean","Array","Object","JSON","Date","Promise","Error","encodeURIComponent","decodeURIComponent",
     "isNaN","isFinite","parseInt","parseFloat","Infinity","Set","Map","RegExp","Option","Image","DOMParser","HTMLElement",
     "requestAnimationFrame","cancelAnimationFrame","getComputedStyle","IntersectionObserver","ResizeObserver","MutationObserver",
