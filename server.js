@@ -157,7 +157,9 @@ async function maybeDiagram(q,ctx,ip,opts){
  const ck="diag:"+ctx+String(q||"").toLowerCase().trim().slice(0,300);
  const hit=diagramCache.get(ck); if(hit&&!opts.fresh&&hit.exp>Date.now())return {diagram:hit.d,cached:true,diagramNotice:hit.n||"",diagramSource:hit.s||"cache"};
  const uid = opts.userId || null;
- const dlim = await limitPair({headers:opts.headers||{},socket:{remoteAddress:ip||""}}, uid, "ai-diagram", 8, 60000, 40, 60000);
+ // reqOrReqLike: prefer real req for clientIp() (supports PROXY_SECRET trusted header); fall back to legacy ip string.
+ const reqLike = opts.req || { headers: opts.headers || {}, socket: { remoteAddress: ip || "" } };
+ const dlim = await limitPair(reqLike, uid, "ai-diagram", 8, 60000, 40, 60000);
  if(dlim.limited)return {diagram:fallbackSvg(q,ctx),diagramNotice:"Diagram limit reached for now (to protect quota). Showing a simple fallback diagram.",diagramSource:"fallback-limit"};
  const primary=String(IMAGE||"").trim();
  const secondary=String(IMAGE_FALLBACK||"").trim();
@@ -276,7 +278,7 @@ async function ask(req,res){
   const deadline=Date.now()+(+process.env.GEMINI_TOTAL_MS||45000);
   const t=await generateContent({system:SYSTEM,user:ctx+q,maxOutputTokens:deepWanted?8192:4096,temperature:0.6,models:route.models,deadline:deadline});
   let out={answer:sanitizeAiText(t.text||""),model:t.model||route.models[0],tier:route.tier};
-  if(diagramWanted)out=Object.assign(out,await maybeDiagram(q,ctx,clientIp(req),{fresh:!!j.fresh,deadline:deadline,userId:me&&me.id}));
+  if(diagramWanted)out=Object.assign(out,await maybeDiagram(q,ctx,clientIp(req),{fresh:!!j.fresh,deadline:deadline,userId:me&&me.id,req:req,headers:req.headers}));
   cache.set(ck,{v:out,t:Date.now(),m:out.model,tier:route.tier});trimCache(cache,300);
   const aiCacheTtl = Math.max(3600, (Number(process.env.AI_CACHE_DAYS || 7) || 7) * 24 * 3600);
   if (ak) await cachePut(ak, out, aiCacheTtl);
@@ -309,7 +311,7 @@ async function explain(req,res){
   const t=await generateContent({system:SYSTEM,user:ctx+p,maxOutputTokens:8192,temperature:0.6,models:route.models,deadline:deadline});
   const explanation=sanitizeAiText(t.text||"");
   let out={explanation,answer:explanation,model:t.model||route.models[0],tier:"deep"};
-  if(diagramWanted)out=Object.assign(out,await maybeDiagram(p,ctx,clientIp(req),{fresh:!!j.fresh,deadline:deadline,userId:me&&me.id}));
+  if(diagramWanted)out=Object.assign(out,await maybeDiagram(p,ctx,clientIp(req),{fresh:!!j.fresh,deadline:deadline,userId:me&&me.id,req:req,headers:req.headers}));
   cache.set(ck,{v:out,t:Date.now(),m:out.model,tier:"deep"});trimCache(cache,300);
   const aiCacheTtl = Math.max(3600, (Number(process.env.AI_CACHE_DAYS || 7) || 7) * 24 * 3600);
   if (ak) await cachePut(ak, out, aiCacheTtl);
