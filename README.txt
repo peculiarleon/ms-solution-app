@@ -162,3 +162,12 @@ PHASE 1 SECURITY NOTES
 - Prize marking uses prize_audit (unique kind+week+student); week keys use Africa/Lusaka (UTC+2) Monday boundaries.
 - storage/users.json was NOT scrubbed during Phase 1 pending confirmation that accounts exist in PostgreSQL. Keep it private; do not commit it.
 - Manual verification before enforcing CSP: open the Vercel preview, use DevTools Console/Network for "Content Security Policy" report-only violations, and check server logs for [CSP-REPORT] from /api/csp-report.
+
+CLOUDFLARE REVERSE PROXY (Zambia access, optional)
+- Problem: Vercel app domain can be unreachable in normal browsers in Zambia (Tor works). Cloudflare workers.dev is reachable.
+- Solution: a pure reverse-proxy Cloudflare Worker forwards all requests to the Vercel origin. Backend stays on Vercel (server.js/pg/auth/rate limits unchanged). No backend code is ported to Workers.
+- Files: cloudflare/proxy-worker.js, cloudflare/wrangler.toml, cloudflare/README.md, docs/cloudflare-proxy.md. cloudflare/ is in .vercelignore.
+- Vercel env (optional, only when using proxy): PROXY_SECRET = same random value set on the Worker via `wrangler secret put PROXY_SECRET`.
+  When PROXY_SECRET is set, lib_http.js clientIp() trusts X-Client-IP only with the matching X-Proxy-Secret (constant-time); wrong/missing secret or unset PROXY_SECRET keeps the old behaviour (x-forwarded-for first entry, x-real-ip, socket).
+- No CORS/SameSite/cookie-domain changes; browser stays same-origin on the workers.dev URL.
+- Free plan ~100,000 requests/day. Later: custom domain on Cloudflare DNS in front of Vercel.

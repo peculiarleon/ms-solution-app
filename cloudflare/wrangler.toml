@@ -1,0 +1,11 @@
+name = "ms-solution-proxy"
+main = "proxy-worker.js"
+compatibility_date = "2025-12-01"
+workers_dev = true
+
+# Public var (non-secret). Set to the real Vercel origin.
+[vars]
+ORIGIN_URL = "https://ms-solution-app.vercel.app"
+
+# Secret (set via CLI, do NOT put in this file):
+#   wrangler secret put PROXY_SECRET
