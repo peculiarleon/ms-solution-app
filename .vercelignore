@@ -9,3 +9,6 @@ tools/generation-*.log
 node_modules/
 *.log
 docs/compat-shots/
+
+# Cloudflare proxy (deployed separately via Wrangler, not a Vercel function)
+cloudflare/

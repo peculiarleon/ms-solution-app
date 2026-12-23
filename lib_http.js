@@ -1,7 +1,27 @@
 "use strict";
 
+const crypto = require("crypto");
+
+function safeEqual(a, b) {
+  const aa = Buffer.from(String(a || ""), "utf8");
+  const bb = Buffer.from(String(b || ""), "utf8");
+  if (aa.length !== bb.length) return false;
+  try { return crypto.timingSafeEqual(aa, bb); } catch { return false; }
+}
+
 function clientIp(req) {
   const h = (req && req.headers) || {};
+  const proxySecret = String(process.env.PROXY_SECRET || "").trim();
+  if (proxySecret) {
+    const got = String(h["x-proxy-secret"] || "").trim();
+    if (got && safeEqual(got, proxySecret)) {
+      const clientIpHeader = String(h["x-client-ip"] || "").trim();
+      if (clientIpHeader) return clientIpHeader.slice(0, 120);
+      // Trusted proxy but missing client IP: fall through to normal logic.
+    }
+    // Missing/wrong secret: ignore spoofed x-client-ip and use normal logic.
+  }
+
   const xff = String(h["x-forwarded-for"] || "");
   if (xff) {
     const first = xff.split(",")[0].trim();
@@ -29,4 +49,4 @@ function originOf(req) {
   return proto + "://" + host;
 }
 
-module.exports = { clientIp, isSecure, originOf };
+module.exports = { clientIp, isSecure, originOf, safeEqual };
