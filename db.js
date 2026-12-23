@@ -247,6 +247,22 @@ CREATE TABLE IF NOT EXISTS role_email_codes (
   created_at timestamptz NOT NULL DEFAULT now(),
   used_at timestamptz
 );
+
+CREATE TABLE IF NOT EXISTS notifications (
+  id text PRIMARY KEY,
+  user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  type text NOT NULL DEFAULT '',
+  title text NOT NULL DEFAULT '',
+  body text NOT NULL DEFAULT '',
+  link text NOT NULL DEFAULT '',
+  meta jsonb NOT NULL DEFAULT '{}'::jsonb,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  read_at timestamptz,
+  expires_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS notifications_user_idx ON notifications (user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS notifications_user_unread_idx ON notifications (user_id, read_at, created_at DESC);
+CREATE INDEX IF NOT EXISTS notifications_expires_idx ON notifications (expires_at);
 `;
 
 let readyPromise = null;

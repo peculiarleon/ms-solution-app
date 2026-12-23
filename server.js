@@ -388,6 +388,38 @@ function handler(req,res){
       return teacher.handle(req,res);
     }).catch(e=>{console.error("teacher api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})});
   }
+  if(/^\/api\/notifications(\?|$)/.test(req.url||"")){
+    return Promise.resolve((async()=>{
+      const me=await auth.who(req);
+      if(!me){ sendJSON(res,401,{error:"Login required"}); return; }
+      const dbm=require("./db.js");
+      if(!dbm.configured){ sendJSON(res,200,{items:[],unread:0}); return; }
+      const u=new URL(req.url,"http://x");
+      if(req.method==="GET"){
+        await dbm.query("DELETE FROM notifications WHERE expires_at IS NOT NULL AND expires_at <= now()").catch(()=>{});
+        const rows=await dbm.query(
+          `SELECT id,type,title,body,link,meta,created_at,read_at,expires_at
+           FROM notifications
+           WHERE user_id=$1 AND (expires_at IS NULL OR expires_at > now())
+           ORDER BY created_at DESC LIMIT 30`, [me.id]);
+        const items=(rows.rows||[]).map(r=>({id:r.id,type:r.type,title:r.title,body:r.body,link:r.link||"",meta:r.meta||{},createdAt:r.created_at,readAt:r.read_at,expiresAt:r.expires_at}));
+        const unread=items.filter(x=>!x.readAt).length;
+        sendJSON(res,200,{items,unread}); return;
+      }
+      if(req.method==="POST"){
+        if(!requireCsrf(req,res)) return;
+        let b={}; try{ b=await readJson(req,20000); }catch{ b={}; }
+        if(b && b.markAll){
+          await dbm.query("UPDATE notifications SET read_at=now() WHERE user_id=$1 AND read_at IS NULL", [me.id]);
+          sendJSON(res,200,{ok:true}); return;
+        }
+        const id=String((b&&b.id)||"").slice(0,80);
+        if(id) await dbm.query("UPDATE notifications SET read_at=now() WHERE user_id=$1 AND id=$2", [me.id, id]);
+        sendJSON(res,200,{ok:true}); return;
+      }
+      sendJSON(res,405,{error:"Method not allowed"});
+    })()).catch(e=>{console.error("notifications api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})});
+  }
   if(/^\/api\/(community|leaderboard|reward)(\?|$)/.test(req.url||""))return Promise.resolve(community.handle(req,res,req.url)).then(h=>{if(!h)return sendJSON(res,404,{error:"Not found"})}).catch(e=>{console.error("community api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})});
   if((req.url||"").startsWith("/api/"))return Promise.resolve(auth.handle(req,res,req.url)).then(h=>{if(!h)return sendJSON(res,404,{error:"Not found"})}).catch(e=>{console.error("api error:",e&&e.stack||e);if(!res.headersSent)sendJSON(res,500,{error:"Server error. Please try again."})});
   let p=decodeURIComponent((req.url||"/").split("?")[0]);
