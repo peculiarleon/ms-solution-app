@@ -640,6 +640,14 @@ if (!__wrapperMode && ENGINE_AVAILABLE) test("browser smoke: student submits com
     await page.fill("#nBody", "A short note shared from the real form.");
     await page.locator("#nForm button[type='submit']").click();
     await page.waitForFunction(() => String(document.getElementById("commBody").textContent || "").includes("Browser smoke note"));
+    await page.waitForSelector("#commBody .cnotehead [data-nback]");
+    assert.match(await page.locator("#commBody .cnotetitle h3").innerText(), /Mathematics/);
+    await page.click("#commBody [data-nback]");
+    await page.waitForSelector("#commBody [data-nsubject='Mathematics']");
+    assert.match(await page.locator("#commBody [data-nsubject='Mathematics']").innerText(), /1 note/);
+    assert.equal(await page.locator("#commBody .cpost").count(), 0);
+    await page.click("#commBody [data-nsubject='Mathematics']");
+    await page.waitForFunction(() => String(document.getElementById("commBody").textContent || "").includes("Browser smoke note"));
 
     assert.match(await page.locator("#authArea").innerText(), /4 pts/);
     assert.equal(state.users.get(COMMUNITY_ID).points, 4);

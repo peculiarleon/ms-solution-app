@@ -1023,6 +1023,27 @@
       return '<details class="cgroup" open><summary><span>' + esc(subject) + '</span><small>' + groups[subject].length + (groups[subject].length === 1 ? " post" : " posts") + '</small></summary><div class="cposts">' + groups[subject].map(postHTML).join("") + "</div></details>";
     }).join("");
   }
+  function notesHTML() {
+    var items = commPosts.filter(function (p) { return p.type === "note"; });
+    if (commSubject) {
+      var chosen = items.filter(function (p) { return p.subject === commSubject; });
+      var head = '<div class="cnotehead"><button class="back" type="button" data-nback>← All subjects</button><div class="cnotetitle"><h3>' + esc(commSubject) + '</h3><span class="meta2">' + chosen.length + (chosen.length === 1 ? " shared note" : " shared notes") + '</span></div></div>';
+      if (!chosen.length) return head + '<div class="empty">No notes under ' + esc(commSubject) + ' yet. Choose another subject.</div>';
+      return head + '<div class="cposts">' + chosen.map(postHTML).join("") + "</div>";
+    }
+    var intro = '<div class="cnoteintro"><h3>Shared notes by subject</h3><p class="meta2">Choose a subject to read notes shared by your classmates.</p></div>';
+    if (!items.length) return intro + '<div class="empty">No notes yet in your form. Share what you have researched.</div>';
+    var counts = {}, icons = {};
+    D.forEach(function (s) { icons[s.name] = initials(s.name); });
+    items.forEach(function (p) { counts[p.subject] = (counts[p.subject] || 0) + 1; });
+    var names = [];
+    D.forEach(function (s) { if (counts[s.name]) names.push(s.name); });
+    Object.keys(counts).forEach(function (name) { if (names.indexOf(name) === -1) names.push(name); });
+    return intro + '<div class="sg csubjectlist">' + names.map(function (name) {
+      var n = counts[name];
+      return '<button class="card" type="button" data-nsubject="' + esc(name) + '"><i class="sicon">' + esc(icons[name] || initials(name)) + '</i><strong>' + esc(name) + '</strong><span class="scount">' + n + (n === 1 ? " note" : " notes") + '</span></button>';
+    }).join("") + "</div>";
+  }
   function quizWeekHTML() {
     if (!quizData || !quizData.week) return "";
     var w = quizData.week, h = '<div class="card cboard qzweek"><div class="qzweekhead"><div><h3>Your week</h3><p class="meta2">Four quizzes · 25% each · final result on Friday</p></div><strong class="qzpct">' + (w.final ? w.percent : w.average) + '%</strong></div><div class="qzdays">';
@@ -1157,7 +1178,7 @@
     if (commStats) h += '<div class="cmeta"><span>' + commStats.students + ' students</span><span>' + commStats.notes + ' shared notes</span><span>' + commStats.points + ' pts</span><span>' + esc(scope) + '</span></div>';
     if (commTab === "quiz") h += quizHTML();
     else if (commTab === "questions") h += composeHTML(cformQuestion(), "Ask a question", pstr(pointsCfg.question) + " · your form only") + filterHTML() + postsHTML("question");
-    else if (commTab === "notes") h += composeHTML(cformNote(), "Share a research note", pstr(pointsCfg.note) + " · PDF ready") + filterHTML() + postsHTML("note");
+    else if (commTab === "notes") h += composeHTML(cformNote(), "Share a research note", pstr(pointsCfg.note) + " · PDF ready") + notesHTML();
     else h += leaderboardHTML();
     box.innerHTML = h; math(box, ["qzexpbody"]); bindCommunity(); restoreCommDraft(draft);
   }
@@ -1298,6 +1319,12 @@
     });
     var sf = $("cSubjectFilter");
     if (sf) sf.onchange = function () { commSubject = sf.value; renderCommunity(); };
+    [].forEach.call(box.querySelectorAll("[data-nsubject]"), function (b) {
+      b.onclick = function () { commSubject = b.getAttribute("data-nsubject"); renderCommunity(); box.scrollIntoView({ block: "start" }); };
+    });
+    [].forEach.call(box.querySelectorAll("[data-nback]"), function (b) {
+      b.onclick = function () { commSubject = ""; renderCommunity(); box.scrollIntoView({ block: "start" }); };
+    });
     var nSaved = $("nSaved");
     if (nSaved) nSaved.onchange = function () {
       var picked = savedItems.filter(function (i) { return i.id === nSaved.value; })[0];
@@ -1355,6 +1382,7 @@
       ["qSub", "qTitle", "qBody", "nSaved", "nSub", "nTitle", "nBody", "nRecip"].forEach(function (id) { var el = $(id); if (el) el.value = ""; });
       if ($("nAll")) $("nAll").checked = false;
       if ($("nFrom")) $("nFrom").textContent = "";
+      if (p.type === "note") commSubject = p.subject || "";
       commTab = p.type === "note" ? "notes" : "questions";
       return loadCommunity();
     }).catch(function (x) { if (btn) btn.disabled = false; errEl.textContent = x.message; });
