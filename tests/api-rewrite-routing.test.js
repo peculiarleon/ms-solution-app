@@ -146,7 +146,7 @@ test("vercel config keeps one function and rewrites all API paths before SPA fal
   const spaIdx = rewrites.findIndex(r => r.destination === "/index.html");
   assert.ok(apiIdx > -1 && spaIdx > -1 && apiIdx < spaIdx, "API rewrite must come before SPA fallback");
   const spa = rewrites[spaIdx].source;
-  for (const p of ["api/", "css/", "js/", "data/", "vendor/", "og-image\\.png", "robots\\.txt", "favicon\\.ico", "\\.well-known/", "teacher\\.html", "past-papers\\.html"]) {
+  for (const p of ["api/", "css/", "js/", "data/", "vendor/", "pics/", "og-image\\.png", "robots\\.txt", "favicon\\.ico", "\\.well-known/", "teacher\\.html", "past-papers\\.html"]) {
     assert.ok(spa.includes(p), "SPA fallback must still exclude "+p);
   }
   for (const name of ["ask","community","csp-report","explain","forgot","login","logout","me","register","reset","saved","teacher"]) {

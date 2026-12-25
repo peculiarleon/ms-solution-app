@@ -30,6 +30,7 @@ const staticPaths = [
   "/data/lessons.js",
   "/vendor/katex/katex.min.css",
   "/vendor/katex/fonts/KaTeX_Main-Regular.woff2",
+  "/pics/pupil-1.jpg",
   "/og-image.png"
 ];
 
@@ -42,6 +43,7 @@ const vercelSources = [
   "/css/(.*)",
   "/data/(.*)",
   "/vendor/(.*)",
+  "/pics/(.*)",
   "/og-image.png",
   "/favicon.ico",
   "/robots.txt"

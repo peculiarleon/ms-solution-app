@@ -14,7 +14,7 @@
       "destination": "/api/index"
     },
     {
-      "source": "/((?!api/|css/|js/|data/|vendor/|og-image\\.png|robots\\.txt|favicon\\.ico|\\.well-known/|teacher\\.html|past-papers\\.html).*)",
+      "source": "/((?!api/|css/|js/|data/|vendor/|pics/|og-image\\.png|robots\\.txt|favicon\\.ico|\\.well-known/|teacher\\.html|past-papers\\.html).*)",
       "destination": "/index.html"
     }
   ],
@@ -108,6 +108,15 @@
     },
     {
       "source": "/vendor/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/pics/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
