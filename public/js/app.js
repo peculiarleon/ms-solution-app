@@ -673,7 +673,7 @@
   }
   function doLogout() {
     api("POST", "/api/logout", {}).catch(function () {}).then(function () {
-      me = null; savedItems = []; savedPickerLoaded = false; savedPickerLoading = false; commPosts = []; commStats = null; lbData = null; rewardData = null; lbError = ""; commLoaded = false; commTab = "quiz"; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false;
+      me = null; savedItems = []; savedPickerLoaded = false; savedPickerLoading = false; commPosts = []; commStats = null; lbData = null; rewardData = null; lbError = ""; commLoaded = false; commTab = "quiz"; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false;
       notifs = []; notifUnread = 0; notifOpen = false; if (notifTimer) { clearInterval(notifTimer); notifTimer = null; }
       renderAuth(); renderCommunity(); toast("You have been logged out.");
     });
@@ -810,7 +810,7 @@
         return openAuth("in", "Your password has been changed. Please log in with your new password.");
       }
       if (mode === "reset") { resetTok = ""; history.replaceState(null, "", location.pathname); return openAuth("in", "Your password has been changed. Please log in with your new password."); }
-      me = j.user; savedItems = []; savedPickerLoaded = false; commTab = "quiz"; commLoaded = false; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; notifs=[]; notifUnread=0; notifOpen=false; adlg.close(); renderAuth(); renderCommunity();
+      me = j.user; savedItems = []; savedPickerLoaded = false; commTab = "quiz"; commLoaded = false; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false; notifs=[]; notifUnread=0; notifOpen=false; adlg.close(); renderAuth(); renderCommunity();
       // Teacher (non-admin) using student login is redirected to teacher portal.
       if (me && me.teacher && !me.admin) { location.href = "/teacher.html"; return; }
       toast("Welcome, " + me.name.split(" ")[0] + ".");
@@ -907,6 +907,7 @@
   var commTab = "quiz", commSubject = "", commPosts = [], commLoaded = false, commStats = null;
   var lbData = null, rewardData = null, lbError = "";
   var quizData = null, quizLoading = false, quizError = "", quizStarting = false;
+  var weekendData = null, weekendError = "", weekendLoading = false, weekendStep = 0, weekendAnswers = [], weekendDuel = "", weekendChallengeOpen = false, weekendBusy = false;
   function subjOpts() {
     var o = '<option value="">Choose a subject</option>';
     D.forEach(function (s) { o += '<option value="' + esc(s.name) + '">' + esc(s.name) + "</option>"; });
@@ -1147,6 +1148,180 @@
     if (!lbError && me.teacher) h += rewardHTML();
     return h;
   }
+  function weekendSubnavHTML(d) {
+    var tabs = [["quiz", "Mon–Thu Quizzes"], ["results", "Friday Results"], ["weekend", "Weekend Hub"], ["leaderboard", "Leaderboard"], ["profile", "My Profile"]];
+    var h = '<div class="wksubnav" role="navigation" aria-label="Learn Hub sections"><span class="wkbrandlabel">Learn Hub</span><div class="wklinkrow">';
+    tabs.forEach(function (t) {
+      var active = t[0] === "weekend";
+      h += '<button type="button" data-wkgo="' + t[0] + '"' + (active ? ' aria-current="page"' : "") + '>' + esc(t[1]) + "</button>";
+    });
+    h += '</div><button class="wkrefresh" type="button" id="wkRefresh"' + (weekendLoading ? " disabled" : "") + ">" + (weekendLoading ? "Refreshing…" : "Refresh") + "</button></div>";
+    return h;
+  }
+  function weekendHeroHTML(d) {
+    var open = !!(d.weekend && d.weekend.open);
+    var hours = d.weekend && d.weekend.hours ? d.weekend.hours : "Friday 4PM - Sunday 9PM";
+    var profile = d.profile || {};
+    var name = profile.name || me.name || "Student";
+    var form = profile.form || me.form || 0;
+    var pts = typeof profile.points === "number" ? profile.points : (me.points || 0);
+    return '<section class="wkhero" aria-labelledby="wkHeroTitle"><div class="wkhero-main"><p class="wkeyebrow">Learn Hub · Weekend Hub</p><h3 id="wkHeroTitle">Peer Guilds &amp; Challenges</h3><p>Friday consolidates the week\'s quiz results. Team up in study rooms, duel a classmate 1v1 and complete your comeback quest.</p><div class="wkherochips"><span class="wkherochip">' + (open ? "Live now" : "Practice mode") + '</span><span class="wkherochip">' + esc(hours) + '</span><span class="wkherochip">Low-data friendly</span></div></div><div class="wkprofile" id="wkProfileCard"><span class="wkavatar me">' + esc(initials(name)) + "</span><div><strong>" + esc(name) + "</strong><span>" + (form ? "Form " + form + " · " : "") + pts + ' pts</span><span class="wkprofilemeta">Student profile</span></div></div></section>';
+  }
+  function weekendGuildsHTML(d) {
+    var guilds = d.guilds || [];
+    var active = Number(d.activeStudents) || 0;
+    var h = '<section class="wkcard" aria-labelledby="wkGuildTitle"><div class="wkcardhead"><div><h3 id="wkGuildTitle">Peer Guilds &amp; Study Rooms</h3><p class="meta2">' + active + " classmate" + (active === 1 ? "" : "s") + ' active this week.</p></div><span class="wkchip live">' + (d.weekend && d.weekend.open ? "Live Now" : "Practice") + "</span></div>";
+    if (!guilds.length) {
+      h += '<div class="wkempty">No study rooms are available right now.</div>';
+    } else {
+      h += '<div class="wkguilds">';
+      guilds.forEach(function (g) {
+        var joined = !!g.joined;
+        var posts = Number(g.posts) || 0;
+        var replies = Number(g.replies) || 0;
+        h += '<article class="wkguild' + (joined ? " on" : "") + '"><span class="wkavatar">' + esc(initials(g.name)) + '</span><div class="wkguildMain"><strong>' + esc(g.name) + '</strong><span class="meta2">' + esc(g.blurb) + '</span><div class="wkstats"><span>' + (Number(g.members) || 0) + " joined</span><span>" + posts + " post" + (posts === 1 ? "" : "s") + " this week</span><span>" + replies + " repl" + (replies === 1 ? "y" : "ies") + '</span></div></div><button class="btn sm ' + (joined ? "wkjoined" : "ghost") + '" type="button" data-wkroom="' + esc(g.id) + '" aria-pressed="' + (joined ? "true" : "false") + '">' + (joined ? "Joined" : "Join Room") + "</button></article>";
+      });
+      h += "</div>";
+      h += '<form class="wkask" id="wkAskForm"><div class="wkaskrow"><select id="wkAskRoom" aria-label="Study room">' + guilds.map(function (g) {
+        return '<option value="' + esc(g.id) + '">' + esc(g.name) + " · " + esc(g.subject) + "</option>";
+      }).join("") + '</select><input id="wkAskBody" type="text" maxlength="1200" placeholder="Ask a question or share a resource..." aria-label="Ask a study room" required><button class="btn sm wkprimary" type="submit">Post</button></div><p class="meta2">Posts as a community question in the room subject. You earn ' + pstr(pointsCfg.question) + '.</p><p class="err" id="wkAskErr"></p></form>';
+    }
+    return h + "</section>";
+  }
+  function weekendChallengeHTML(d) {
+    if (!weekendChallengeOpen) return "";
+    var classmates = d.classmates || [];
+    var subjects = d.subjects || [];
+    var h = '<form class="wkchallenge" id="wkChallengeForm"><label class="fld">Classmate<select id="wkOpp">';
+    if (classmates.length) {
+      h += classmates.map(function (c) {
+        return '<option value="' + esc(c.id) + '">' + esc(c.name) + " · Form " + (c.form || "–") + (c.active ? " · active" : "") + "</option>";
+      }).join("");
+    } else {
+      h += '<option value="">No classmates in your form yet</option>';
+    }
+    h += '</select></label><label class="fld">Subject<select id="wkSub"><option value="">Best available subject</option>' + subjects.map(function (s) {
+      return '<option value="' + esc(s.id) + '">' + esc(s.name) + "</option>";
+    }).join("") + "</select></label>";
+    h += classmates.length ? '<button class="btn sm wkprimary" type="submit">Send Challenge</button>' : '<p class="meta2">Quick Match will pair you with a practice partner.</p>';
+    return h + '<p class="err" id="wkChallengeErr"></p></form>';
+  }
+  function weekendQuestHTML(d) {
+    var q = d.quest || {};
+    var completed = Number(q.completed) || 0;
+    var target = Number(q.target) || 3;
+    var progress = Math.max(0, Math.min(100, Number(q.progress) || 0));
+    return '<div class="wkquest"><div class="wkquestTop"><div><strong>Weekend Quest</strong><span class="meta2">Complete ' + target + ' duels to unlock the Weekend Warrior badge.</span></div><span class="wkbadge' + (q.complete ? " on" : "") + '">' + esc(q.badge || "Weekend Warrior") + (q.complete ? " unlocked" : " locked") + '</span></div><div class="wkbar" role="progressbar" aria-label="Weekend Quest progress" aria-valuemin="0" aria-valuemax="' + target + '" aria-valuenow="' + Math.min(completed, target) + '"><i style="width:' + progress + '%"></i></div><span class="wkprogress">' + completed + " / " + target + " duels completed</span></div>";
+  }
+  function weekendLiveHTML(d) {
+    var list = d.liveDuels || [];
+    var h = '<div class="wklive"><h4>Current live duels</h4>';
+    if (!list.length) h += '<p class="meta2">No duels live right now. Start one and it will appear here.</p>';
+    else h += '<ul class="wkduellist">' + list.map(function (x) {
+      var score = "";
+      if (x.done && x.scores) score = '<span class="meta2">' + Number(x.scores.challenger) + " - " + Number(x.scores.opponent) + "</span>";
+      else if (x.status === "Live") score = '<span class="meta2">In progress</span>';
+      return "<li><strong>" + esc(x.challenger.name) + " vs " + esc(x.opponent.name) + "</strong>" + score + '<span class="wkchip' + (x.done ? "" : " live") + '">' + esc(x.status) + "</span></li>";
+    }).join("") + "</ul>";
+    return h + "</div>";
+  }
+  function weekendActiveDuelHTML(duel) {
+    var total = Number(duel.total) || 0;
+    var opp = duel.opponent || { name: "Classmate" };
+    var oppName = opp.name || "Classmate";
+    var subject = duel.subject && duel.subject.name ? duel.subject.name : "Revision";
+    var h = '<article class="wkduelcard"><div class="wkduelhead"><div class="wkvs"><span class="wkavatar me">' + esc(initials(me && me.name || "Me")) + '</span><span class="wkvstag">VS</span><span class="wkavatar">' + esc(initials(oppName)) + '</span></div><div><strong>You vs ' + esc(oppName) + '</strong><span class="meta2">' + esc(subject) + " · " + total + " question" + (total === 1 ? "" : "s") + (duel.isBot ? " · practice partner" : "") + "</span></div></div>";
+    if (duel.result) {
+      var res = duel.result;
+      var out = res.outcome === "win" ? "win" : res.outcome === "loss" ? "loss" : "draw";
+      var label = out === "win" ? "You won the duel" : out === "draw" ? "Duel drawn" : "You lost the duel";
+      h += '<div class="wkoutcome ' + out + '"><strong>' + label + '</strong><span class="wkscore">' + res.myScore + " / " + res.total + " vs " + res.opponentScore + " / " + res.total + "</span></div>";
+      h += '<p class="meta2">' + (out === "win" ? "Strong finish — win bonus added." : out === "draw" ? "Dead heat — draw bonus added." : "Review the questions and try another round.") + "</p>";
+      return h + "</article>";
+    }
+    if (duel.waiting) {
+      h += '<div class="wkwait"><strong>Score submitted: ' + (duel.myScore !== null ? duel.myScore : 0) + " / " + total + '</strong><p class="meta2">Waiting for ' + esc(oppName) + " to finish. You can start another duel while you wait.</p></div>";
+      return h + "</article>";
+    }
+    var qs = duel.questions || [];
+    if (!qs.length) {
+      h += '<div class="wkempty small">No questions left for this duel.</div>';
+      return h + "</article>";
+    }
+    var step = Number(weekendStep) || 0;
+    if (step < 0) step = 0;
+    if (step >= qs.length) step = qs.length - 1;
+    weekendStep = step;
+    var q = qs[step];
+    var options = q.options || [];
+    var chosen = weekendAnswers[step];
+    h += '<form class="wkquiz" id="wkDuelForm"><div class="wkqhead"><span class="wkqcount">Question ' + (step + 1) + " of " + qs.length + '</span><span class="meta2">' + (step + 1) + " / " + qs.length + '</span></div><p class="wkqprompt">' + esc(q.prompt) + '</p><div class="wkopts">';
+    options.forEach(function (o, i) {
+      var checked = typeof chosen === "number" && chosen === i;
+      h += '<label class="wkopt"><input type="radio" name="wkDuelOpt" value="' + i + '"' + (checked ? " checked" : "") + "><span>" + esc(o) + "</span></label>";
+    });
+    h += '</div><p class="err" id="wkDuelErr"></p><div class="wkqnav">' + (step > 0 ? '<button class="btn sm ghost" type="button" id="wkDPrev">← Previous</button>' : "<span></span>") + (step < qs.length - 1 ? '<button class="btn sm wkprimary" type="button" id="wkDNext">Next question →</button>' : '<button class="btn sm wkprimary" type="submit" id="wkDSubmit">Submit duel</button>') + "</div></form>";
+    return h + "</article>";
+  }
+  function weekendDuelHTML(d) {
+    var h = '<section class="wkcard wkarena" aria-labelledby="wkArenaTitle"><div class="wkcardhead"><div><h3 id="wkArenaTitle">Weekend Duel Arena</h3><p class="meta2">1v1 classmates · quick sprint · answers stay hidden until you play.</p></div><span class="wkchip live">1v1</span></div>';
+    h += '<div class="wkduelactions"><button class="btn sm wkprimary" type="button" id="wkQuick">Quick Match</button><button class="btn sm ghost" type="button" id="wkChallengeToggle" aria-expanded="' + (weekendChallengeOpen ? "true" : "false") + '" aria-controls="wkChallengeForm">Challenge Classmate</button></div>';
+    h += weekendChallengeHTML(d);
+    if (d.activeDuel) h += weekendActiveDuelHTML(d.activeDuel);
+    else h += '<div class="wkempty"><strong>No duel yet</strong><p class="meta2">Tap Quick Match to face a classmate, or send a challenge to someone in your form.</p></div>';
+    return h + weekendQuestHTML(d) + weekendLiveHTML(d) + "</section>";
+  }
+  function weekendComebackHTML(d) {
+    var c = d.comeback || {};
+    var items = c.items || [];
+    var total = Number(c.total) || 0;
+    var reviewed = Number(c.reviewed) || 0;
+    var pct = Math.max(0, Math.min(100, Number(c.wheelPct) || 0));
+    var reviewedIds = c.reviewedIds || [];
+    var bonus = Number(c.bonusPoints) || 50;
+    var h = '<section class="wkcard" aria-labelledby="wkComebackTitle"><div class="wkcardhead"><div><h3 id="wkComebackTitle">Comeback Quest</h3><p class="meta2">Review missed Monday–Thursday questions and rescue your week.</p></div><span class="wkchip gold">+' + bonus + ' pts</span></div>';
+    h += '<div class="wkcomebacktop"><div class="wkwheel" style="--wkpct:' + pct + '" role="img" aria-label="' + pct + '% of missed questions reviewed"><span>' + pct + '%</span></div><div><strong>' + (total ? total + " missed question" + (total === 1 ? "" : "s") : "No missed questions yet") + '</strong><p class="meta2">' + (total ? reviewed + " of " + total + " reviewed · " + (c.claimed ? "bonus claimed" : c.eligible ? "bonus unlocked" : "finish reviews to unlock the bonus") : "Complete Monday–Thursday quizzes to unlock your comeback quest.") + '</p><span class="wkbonus">+' + bonus + " pts bonus</span></div></div>";
+    if (items.length) {
+      h += '<div class="wkmisslist">' + items.map(function (m) {
+        var rv = reviewedIds.indexOf(m.id) > -1;
+        var chosenTxt = m.chosen === null || m.chosen === undefined ? "No answer" : (m.options[m.chosen] || "No answer");
+        var correctTxt = m.options[m.answer] || "";
+        return '<details class="wkmiss"><summary><span class="wkmissSub">' + esc(m.subject && m.subject.name || "Quiz") + '</span><span class="wkmissQ">' + esc(m.prompt) + '</span><span class="wkrv' + (rv ? " on" : "") + '">' + (rv ? "Reviewed" : "New") + '</span></summary><div class="wkmissBody"><p class="wkmissA bad">Your answer: <b>' + esc(chosenTxt) + '</b></p><p class="wkmissA ok">Correct answer: <b>' + esc(correctTxt) + "</b></p>" + (m.explanation ? '<p class="wkmissExp">' + esc(m.explanation) + "</p>" : "") + '<button class="btn sm ' + (rv ? "ghost" : "wkprimary") + '" type="button" data-wkreview="' + esc(m.id) + '"' + (rv ? " disabled" : "") + ">" + (rv ? "Reviewed" : "Mark reviewed") + "</button></div></details>";
+      }).join("") + "</div>";
+    }
+    if (c.claimed) h += '<div class="wkclaimed">Comeback bonus claimed this week (+' + bonus + " pts).</div>";
+    else h += '<button class="btn sm wkprimary" type="button" id="wkClaim"' + (c.eligible ? "" : " disabled") + ">Claim +" + bonus + ' pts</button><p class="wkhint">' + (total && !c.eligible ? "Mark every missed question as reviewed to unlock the 50-point bonus." : total ? "All missed questions reviewed. Claim your bonus." : "Your bonus will unlock after a missed quiz question.") + "</p>";
+    return h + "</section>";
+  }
+  function weekendBoardHTML(d) {
+    var b = d.leaderboard || {};
+    var items = b.items || [];
+    var h = '<section class="wkcard" aria-labelledby="wkBoardTitle"><div class="wkcardhead"><div><h3 id="wkBoardTitle">Weekend Leaderboard</h3><p class="meta2">Weekend points from duels and the comeback bonus.</p></div><span class="wkchip">Top 3</span></div>';
+    if (!items.length) h += '<div class="wkempty small"><p class="meta2">No weekend points yet. Complete duels or your comeback quest to appear here.</p></div>';
+    else {
+      h += '<ol class="wkboard">' + items.map(function (s, i) {
+        return "<li" + (s.me ? ' class="me"' : "") + '><span class="wkrank">' + (i + 1) + '</span><span class="wkavatar">' + esc(initials(s.name)) + '</span><span class="wkboardMain"><strong>' + esc(s.name) + (s.me ? " (you)" : "") + "</strong><small>" + esc(s.role || "") + '</small></span><span class="wkboardPts">' + Number(s.points || 0) + " pts</span></li>";
+      }).join("") + "</ol>";
+      if (b.me && b.me.rank > 3) h += '<p class="wknote">Your weekend rank: #' + b.me.rank + " with " + Number(b.me.points || 0) + " pts.</p>";
+    }
+    h += '<p class="wknote">Scoring: ' + Number(b.duelPoints || 5) + " pts per duel, +" + Number(b.winBonus || 5) + " win bonus, +" + Number(b.drawBonus || 2) + " draw bonus, and +" + Number(b.comebackBonus || 50) + " for the comeback quest.</p></section>";
+    return h;
+  }
+  function weekendHTML() {
+    if (weekendLoading && !weekendData) return '<div class="wk"><div class="card cboard"><p class="load">Loading Weekend Hub…</p></div></div>';
+    if (weekendError && !weekendData) return '<div class="wk"><div class="card cboard fail"><p>' + esc(weekendError) + '</p><p><button class="btn sm" type="button" id="wkRetry">Try again</button></p></div></div>';
+    if (!weekendData) return '<div class="wk"><div class="card cboard"><p class="load">Loading Weekend Hub…</p></div></div>';
+    var d = weekendData;
+    var h = '<div class="wk">' + weekendSubnavHTML(d) + weekendHeroHTML(d);
+    if (weekendError) h += '<div class="card cboard fail"><p>' + esc(weekendError) + "</p></div>";
+    if (d.studentOnly) {
+      h += '<div class="card cboard"><h3>Student accounts only</h3><p class="meta2">Weekend Hub duels, study rooms and comeback quests are for student accounts. The regular community leaderboard is available from the Leaderboard tab.</p></div>';
+      return h + '<div class="wkfoot"><span>Weekend hours: Friday 4PM - Sunday 9PM</span><span>Low-data friendly · no data-heavy videos</span></div></div>';
+    }
+    h += '<div class="wklayout"><div class="wkcol">' + weekendGuildsHTML(d) + '</div><div class="wkcol">' + weekendDuelHTML(d) + '</div><div class="wkcol wkcol-right">' + weekendComebackHTML(d) + weekendBoardHTML(d) + "</div></div>";
+    h += '<div class="wkfoot"><span>Weekend hours: Friday 4PM - Sunday 9PM</span><span>Friday consolidates weekly results · low-data · no data-heavy videos</span><span>' + esc(d.weekend && d.weekend.note || "") + "</span></div></div>";
+    return h;
+  }
   function commDraft() {
     var d = {};
     ["qSub", "qTitle", "qBody", "nSaved", "nSub", "nTitle", "nBody", "nRecip"].forEach(function (id) { var el = $(id); if (el) d[id] = el.value; });
@@ -1164,12 +1339,12 @@
   function renderCommunity() {
     var box = $("commBody"); if (!box) return;
     if (!me) {
-      box.innerHTML = '<div class="card cgate"><h3>Join your classmates</h3><p>Log in or create a free account to take the daily quiz, ask questions, share notes and earn points. Each quiz day is worth 25%; score <b>80%</b> or more for the week to qualify for <b>' + prizeAmount + "</b> " + esc(prizeLabel) + '.</p><ul class="cbenefits"><li>10 curriculum-based questions each Monday to Thursday</li><li>Weekly consolidation and prize qualification on Friday</li><li>Questions, shared notes and saved work in one place</li></ul><div class="crow"><button class="btn" type="button" id="cLogin">Log in</button><button class="btn ghost" type="button" id="cSignup">Sign up</button></div></div>';
+      box.innerHTML = '<div class="card cgate"><h3>Join your classmates</h3><p>Log in or create a free account to take the daily quiz, ask questions, share notes and join the Weekend Hub to duel classmates and earn points. Each quiz day is worth 25%; score <b>80%</b> or more for the week to qualify for <b>' + prizeAmount + "</b> " + esc(prizeLabel) + '.</p><ul class="cbenefits"><li>10 curriculum-based questions each Monday to Thursday</li><li>Weekly consolidation and prize qualification on Friday</li><li>Questions, shared notes and saved work in one place</li></ul><div class="crow"><button class="btn" type="button" id="cLogin">Log in</button><button class="btn ghost" type="button" id="cSignup">Sign up</button></div></div>';
       $("cLogin").onclick = function () { openAuth("in"); };
       $("cSignup").onclick = function () { openAuth("up"); };
       return;
     }
-    var tabs = [["quiz", "Daily quiz"], ["questions", "Questions"], ["notes", "Shared notes"], ["leaderboard", "Leaderboard"]];
+    var tabs = [["quiz", "Daily quiz"], ["questions", "Questions"], ["notes", "Shared notes"], ["weekend", "Weekend Hub"], ["leaderboard", "Leaderboard"]];
     var scope = me.teacher ? "All forms" : me.form ? "Form " + me.form + " only" : "All forms";
     var draft = commDraft();
     var h = '<div class="ctop"><div class="ctabs">' + tabs.map(function (t) {
@@ -1179,6 +1354,7 @@
     if (commTab === "quiz") h += quizHTML();
     else if (commTab === "questions") h += composeHTML(cformQuestion(), "Ask a question", pstr(pointsCfg.question) + " · your form only") + filterHTML() + postsHTML("question");
     else if (commTab === "notes") h += composeHTML(cformNote(), "Share a research note", pstr(pointsCfg.note) + " · PDF ready") + notesHTML();
+    else if (commTab === "weekend") h += weekendHTML();
     else h += leaderboardHTML();
     box.innerHTML = h; math(box, ["qzexpbody"]); bindCommunity(); restoreCommDraft(draft);
   }
@@ -1194,6 +1370,9 @@
           renderCommunity();
         } else if (commTab === "quiz") {
           if (!quizData && !quizLoading) { renderCommunity(); loadQuiz(); return; }
+          renderCommunity();
+        } else if (commTab === "weekend") {
+          if (!weekendData && !weekendLoading) { renderCommunity(); loadWeekend(); return; }
           renderCommunity();
         } else {
           if (!commLoaded) { loadCommunity(); return; }
@@ -1365,6 +1544,134 @@
         }).catch(function (x) { b.disabled = false; toast(x.message); });
       };
     });
+    [].forEach.call(box.querySelectorAll("[data-wkgo]"), function (b) {
+      b.onclick = function () {
+        var go = b.getAttribute("data-wkgo");
+        if (go === "weekend") return;
+        commTab = go === "profile" ? "leaderboard" : go;
+        if (commTab === "quiz" && !quizData && !quizLoading) { renderCommunity(); loadQuiz(); }
+        else if (commTab === "leaderboard" && !lbData) { lbData = null; lbError = ""; renderCommunity(); loadLeaderboard(); }
+        else renderCommunity();
+      };
+    });
+    var wkRefresh = $("wkRefresh");
+    if (wkRefresh) wkRefresh.onclick = function () { loadWeekend(); };
+    var wkRetry = $("wkRetry");
+    if (wkRetry) wkRetry.onclick = function () { weekendData = null; weekendError = ""; renderCommunity(); loadWeekend(); };
+    [].forEach.call(box.querySelectorAll("[data-wkroom]"), function (b) {
+      b.onclick = function () {
+        if (weekendBusy || !weekendData) return;
+        var id = b.getAttribute("data-wkroom");
+        var g = (weekendData.guilds || []).filter(function (x) { return x.id === id; })[0];
+        if (!g) return;
+        b.disabled = true; weekendBusy = true;
+        api("POST", "/api/community?view=weekend", { action: "room", roomId: id, join: !g.joined }).then(function () {
+          weekendBusy = false; toast(g.joined ? "You left " + g.name + "." : "You joined " + g.name + ".");
+          return loadWeekend();
+        }).catch(function (x) { weekendBusy = false; b.disabled = false; toast(x.message); });
+      };
+    });
+    var wkAskForm = $("wkAskForm");
+    if (wkAskForm) wkAskForm.onsubmit = function (e) {
+      e.preventDefault();
+      var roomEl = $("wkAskRoom"), bodyEl = $("wkAskBody"), errEl = $("wkAskErr"), btn = wkAskForm.querySelector('button[type="submit"]');
+      var roomId = roomEl ? roomEl.value : "", text = bodyEl ? bodyEl.value.trim() : "";
+      if (!roomId) { if (errEl) errEl.textContent = "Choose a study room first."; return; }
+      if (!text) { if (errEl) errEl.textContent = "Write a question or resource first."; return; }
+      if (errEl) errEl.textContent = ""; if (btn) btn.disabled = true;
+      api("POST", "/api/community?view=weekend", { action: "ask", roomId: roomId, body: text }).then(function (j) {
+        toast("Posted to the study room · " + pstr(j.points || pointsCfg.question));
+        return loadWeekend();
+      }).catch(function (x) { if (btn) btn.disabled = false; if (errEl) errEl.textContent = x.message; });
+    };
+    var wkQuick = $("wkQuick");
+    if (wkQuick) wkQuick.onclick = function () {
+      if (weekendBusy) return;
+      weekendBusy = true; wkQuick.disabled = true;
+      api("POST", "/api/community?view=weekend", { action: "quick" }).then(function (j) {
+        weekendBusy = false; weekendStep = 0; weekendAnswers = []; weekendDuel = j.duelId || "";
+        toast(j.opponent && /^bot:/.test(String(j.opponent.id)) ? "Practice partner matched." : "Classmate matched. Your duel is live!");
+        return loadWeekend();
+      }).catch(function (x) { weekendBusy = false; wkQuick.disabled = false; toast(x.message); });
+    };
+    var wkChallengeToggle = $("wkChallengeToggle");
+    if (wkChallengeToggle) wkChallengeToggle.onclick = function () { weekendChallengeOpen = !weekendChallengeOpen; renderCommunity(); };
+    var wkChallengeForm = $("wkChallengeForm");
+    if (wkChallengeForm) wkChallengeForm.onsubmit = function (e) {
+      e.preventDefault(); if (weekendBusy) return;
+      var oppEl = $("wkOpp"), subEl = $("wkSub"), errEl = $("wkChallengeErr"), btn = wkChallengeForm.querySelector('button[type="submit"]');
+      var opp = oppEl ? oppEl.value : "", subject = subEl ? subEl.value : "";
+      if (!opp) { if (errEl) errEl.textContent = "Choose a classmate first."; return; }
+      if (errEl) errEl.textContent = ""; if (btn) btn.disabled = true; weekendBusy = true;
+      api("POST", "/api/community?view=weekend", { action: "challenge", opponentId: opp, subjectId: subject }).then(function (j) {
+        weekendBusy = false; weekendChallengeOpen = false; weekendStep = 0; weekendAnswers = []; weekendDuel = j.duelId || "";
+        toast("Challenge sent. Your duel is live!");
+        return loadWeekend();
+      }).catch(function (x) { weekendBusy = false; if (btn) btn.disabled = false; if (errEl) errEl.textContent = x.message; });
+    };
+    var wkDuelForm = $("wkDuelForm");
+    if (wkDuelForm) {
+      var wkDuel = weekendData && weekendData.activeDuel ? weekendData.activeDuel : null;
+      var wkQs = wkDuel && wkDuel.questions ? wkDuel.questions : [];
+      var wkErr = $("wkDuelErr"), wkPrev = $("wkDPrev"), wkNext = $("wkDNext");
+      function wkDuelSave(k) {
+        var picked = wkDuelForm.querySelector('input[name="wkDuelOpt"]:checked');
+        weekendAnswers[k] = picked ? Number(picked.value) : null;
+      }
+      wkDuelForm.addEventListener("change", function (e) {
+        if (e.target && e.target.name === "wkDuelOpt") weekendAnswers[weekendStep] = Number(e.target.value);
+      });
+      if (wkPrev) wkPrev.onclick = function () { wkDuelSave(weekendStep); weekendStep = Math.max(0, weekendStep - 1); renderCommunity(); };
+      if (wkNext) wkNext.onclick = function () {
+        wkDuelSave(weekendStep);
+        if (typeof weekendAnswers[weekendStep] !== "number") { if (wkErr) wkErr.textContent = "Choose an answer before moving to the next question."; return; }
+        weekendStep = Math.min(wkQs.length - 1, weekendStep + 1); renderCommunity();
+      };
+      wkDuelForm.onsubmit = function (e) {
+        e.preventDefault(); if (weekendBusy) return;
+        wkDuelSave(weekendStep);
+        var answers = [], missing = -1, i;
+        for (i = 0; i < wkQs.length; i++) {
+          if (typeof weekendAnswers[i] !== "number") { missing = i; break; }
+          answers.push(weekendAnswers[i]);
+        }
+        if (missing > -1) {
+          weekendStep = missing; renderCommunity();
+          if ($("wkDuelErr")) $("wkDuelErr").textContent = "Please answer question " + (missing + 1) + ".";
+          return;
+        }
+        var btn = wkDuelForm.querySelector('button[type="submit"]');
+        if (btn) btn.disabled = true; weekendBusy = true; if (wkErr) wkErr.textContent = "";
+        api("POST", "/api/community?view=weekend", { action: "duelSubmit", duelId: wkDuel.id, answers: answers }).then(function (j) {
+          weekendBusy = false; weekendStep = 0; weekendAnswers = [];
+          if (typeof j.points === "number") { me.points = j.points; renderAuth(); }
+          if (j.duel && j.duel.result) toast("Duel submitted · " + j.duel.result.outcome + " · " + j.duel.result.myScore + "/" + j.duel.result.total);
+          else toast("Duel submitted. Waiting for your opponent.");
+          return loadWeekend();
+        }).catch(function (x) { weekendBusy = false; if (btn) btn.disabled = false; if (wkErr) wkErr.textContent = x.message; });
+      };
+    }
+    [].forEach.call(box.querySelectorAll("[data-wkreview]"), function (b) {
+      b.onclick = function () {
+        if (weekendBusy) return;
+        var qid = b.getAttribute("data-wkreview");
+        b.disabled = true; weekendBusy = true;
+        api("POST", "/api/community?view=weekend", { action: "review", questionId: qid }).then(function () {
+          weekendBusy = false; toast("Question marked reviewed."); return loadWeekend();
+        }).catch(function (x) { weekendBusy = false; b.disabled = false; toast(x.message); });
+      };
+    });
+    var wkClaim = $("wkClaim");
+    if (wkClaim) wkClaim.onclick = function () {
+      if (weekendBusy) return;
+      weekendBusy = true; wkClaim.disabled = true;
+      api("POST", "/api/community?view=weekend", { action: "claim" }).then(function (j) {
+        weekendBusy = false;
+        if (typeof j.points === "number") { me.points = j.points; renderAuth(); }
+        toast("Comeback bonus claimed · " + pstr(j.bonusPoints || 50));
+        return loadWeekend();
+      }).catch(function (x) { weekendBusy = false; wkClaim.disabled = false; toast(x.message); });
+    };
     var lr = $("lbRetry");
     if (lr) lr.onclick = function () { lbData = null; lbError = ""; renderCommunity(); loadLeaderboard(); };
   }
@@ -1404,6 +1711,25 @@
       else renderCommunity();
     });
   }
+  function loadWeekend() {
+    if (!me) return renderCommunity();
+    if (weekendLoading) return;
+    weekendLoading = true; weekendError = "";
+    renderCommunity();
+    return api("GET", "/api/community?view=weekend").then(function (j) {
+      weekendLoading = false; weekendData = j;
+      if (j.profile && typeof j.profile.points === "number") me.points = j.profile.points;
+      var nextId = j.activeDuel ? j.activeDuel.id : "";
+      if (nextId !== weekendDuel) { weekendDuel = nextId; weekendStep = 0; weekendAnswers = []; }
+      if (!j.activeDuel || !j.activeDuel.questions || !j.activeDuel.questions.length) { weekendStep = 0; weekendAnswers = []; }
+      else if (weekendAnswers.length > j.activeDuel.questions.length) weekendAnswers = weekendAnswers.slice(0, j.activeDuel.questions.length);
+      renderAuth(); renderCommunity();
+    }).catch(function (x) {
+      weekendLoading = false; weekendError = x.message || "Could not load Weekend Hub.";
+      if (x.status === 401) { me = null; renderAuth(); }
+      renderCommunity();
+    });
+  }
   function loadCommunity() {
     if (!me) return renderCommunity();
     return api("GET", "/api/community").then(function (j) {
@@ -1416,6 +1742,7 @@
       if (j.scoring) pointsCfg = Object.assign({}, pointsCfg, j.scoring);
       commLoaded = true; renderAuth(); renderCommunity();
       if (commTab === "quiz" && !quizData && !quizLoading) loadQuiz();
+      if (commTab === "weekend" && !weekendData && !weekendLoading) loadWeekend();
       if (commTab === "notes" && !savedPickerLoaded) return loadSavedForNotes();
     }).catch(function (x) {
       if (x.status === 401) { me = null; renderAuth(); renderCommunity(); }
@@ -1456,7 +1783,22 @@
   if (navC) navC.onclick = function (e) {
     if (e && e.preventDefault) e.preventDefault();
     enterCommunity();
-    if (me) { if (!commLoaded) loadCommunity(); else if (commTab === "quiz" && !quizData && !quizLoading) loadQuiz(); else renderCommunity(); } else renderCommunity();
+    if (me) {
+      if (!commLoaded) loadCommunity();
+      else if (commTab === "quiz" && !quizData && !quizLoading) loadQuiz();
+      else if (commTab === "weekend" && !weekendData && !weekendLoading) loadWeekend();
+      else renderCommunity();
+    } else renderCommunity();
+  };
+  var navW = $("navWeekend");
+  if (navW) navW.onclick = function (e) {
+    if (e && e.preventDefault) e.preventDefault();
+    commTab = "weekend"; enterCommunity();
+    if (me) {
+      if (!commLoaded) loadCommunity();
+      else if (!weekendData && !weekendLoading) loadWeekend();
+      else renderCommunity();
+    } else renderCommunity();
   };
 
   var rt = new URLSearchParams(location.search).get("reset");

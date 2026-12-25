@@ -10,6 +10,17 @@ const clean=s=>pdf.plain(s);
 const NOTE_LIVE_MS = 7 * 24 * 60 * 60 * 1000;
 const NOTE_NOTIFY_MAX = 300;
 const NOTE_EMAIL_BATCH = 50;
+const WEEKEND_DUEL_POINTS = 5;
+const WEEKEND_WIN_BONUS = 5;
+const WEEKEND_DRAW_BONUS = 2;
+const WEEKEND_COMEBACK_POINTS = 50;
+const WEEKEND_DUEL_TARGET = 3;
+const WEEKEND_DUEL_QUESTIONS = 5;
+const WEEKEND_ROOMS = [
+  { id: "science", name: "Science Guild", subject: "Biology", blurb: "Discussing now: Biology, Chemistry and Physics." },
+  { id: "math", name: "Math Squad", subject: "Mathematics", blurb: "Compare methods, worked examples and tricky problems." },
+  { id: "trivia", name: "General Knowledge Trivia", subject: "Civic Education", blurb: "Low-data facts and quick revision prompts." }
+];
 
 
 const json=(res,s,o)=>{res.writeHead(s,{"Content-Type":"application/json","Cache-Control":"no-store"});res.end(JSON.stringify(o))};
@@ -368,6 +379,486 @@ function sameOrigin(req){
 function parseCookies(req){ const out={}; String((req.headers&&req.headers.cookie)||"").split(/;\s*/).forEach(p=>{const i=p.indexOf("="); if(i<1) return; out[p.slice(0,i)]=decodeURIComponent(p.slice(i+1)||"");}); return out; }
 function csrfOk(req){ const c=parseCookies(req); const a=String(c.fs_csrf||""); const b=String((req.headers&& (req.headers["x-csrf-token"]||req.headers["x-xsrf-token"]))||""); if(!a||!b||a.length!==b.length) return false; try{return crypto.timingSafeEqual(Buffer.from(a),Buffer.from(b));}catch{return false;} }
 
+function weekendRoom(id){ return WEEKEND_ROOMS.find(r=>r.id===String(id||""))||null; }
+function weekendSubjects(){ return ((SITE.quiz&&SITE.quiz.subjects)||[]).map(s=>({id:s.id,name:s.name})); }
+function weekendSubject(id){ return weekendSubjects().find(s=>s.id===String(id||""))||null; }
+function weekendWeekKey(now=Date.now()){
+ if(quiz&&typeof quiz.weekInfo==="function"){ try{ return quiz.weekInfo(now).key; }catch(e){} }
+ return lusakaWeekKey(now);
+}
+function weekendIsOpen(now=Date.now()){
+ const d=new Date(now+2*60*60*1000),day=d.getUTCDay(),mins=d.getUTCHours()*60+d.getUTCMinutes();
+ if(day===5)return mins>=16*60;
+ if(day===6)return true;
+ if(day===0)return mins<=21*60;
+ return false;
+}
+function weekendDayEnd(weekKey){
+ const t=Date.parse(String(weekKey||"")+"T00:00:00Z");
+ return isFinite(t)?new Date(t+6*864e5).toISOString().slice(0,10):String(weekKey||"");
+}
+function weekendInWeek(a,weekKey){
+ if(!a)return false;
+ if(a.weekKey)return String(a.weekKey)===String(weekKey);
+ const d=String(a.date||"").slice(0,10);
+ return d>=String(weekKey)&&d<=weekendDayEnd(weekKey);
+}
+function weekendStudent(u){ return !!(u&&u.id&&!isNonStudent(u)); }
+function weekendPublicUser(u){ return {id:String(u.id),name:String(u.name||"Student"),form:Number(u.form)||0}; }
+function weekendSameForm(me,u){
+ const a=Number(me&&me.form)||0,b=Number(u&&u.form)||0;
+ return !a||!b||a===b;
+}
+async function weekendReadState(weekKey){
+ const raw=await auth.read("weekend.json",{weekKey:"",duels:[],users:{},rooms:{}});
+ if(!raw||String(raw.weekKey||"")!==String(weekKey))return {weekKey,duels:[],users:{},rooms:{}};
+ return {
+  weekKey,
+  duels:Array.isArray(raw.duels)?raw.duels.filter(d=>d&&d.id&&Array.isArray(d.questions)&&d.challenger&&d.opponent):[],
+  users:raw.users&&typeof raw.users==="object"&&!Array.isArray(raw.users)?raw.users:{},
+  rooms:raw.rooms&&typeof raw.rooms==="object"&&!Array.isArray(raw.rooms)?raw.rooms:{}
+ };
+}
+const weekendSaveState=state=>auth.store("weekend.json",state);
+function weekendUser(state,id){
+ const key=String(id||""); if(!key)return {points:0,duels:0,wins:0,reviewed:[],bonusClaimed:false};
+ let u=state.users[key];
+ if(!u||typeof u!=="object"||Array.isArray(u)){ u={points:0,duels:0,wins:0,reviewed:[],bonusClaimed:false}; state.users[key]=u; }
+ u.points=Math.max(0,Number(u.points)||0); u.duels=Math.max(0,Number(u.duels)||0); u.wins=Math.max(0,Number(u.wins)||0);
+ if(!Array.isArray(u.reviewed))u.reviewed=[];
+ u.reviewed=u.reviewed.map(String).slice(0,200); u.bonusClaimed=!!u.bonusClaimed;
+ return u;
+}
+async function weekendAttempts(){
+ if(quiz&&typeof quiz.getData==="function"){
+  try{ const d=await quiz.getData(); return d&&Array.isArray(d.items)?d.items:[]; }catch(e){ console.error("Weekend quiz attempts failed:", e && e.message); }
+ }
+ return [];
+}
+function weekendAttemptQuestions(a){
+ if(Array.isArray(a&&a.questions))return a.questions;
+ if(a&&typeof a.questions==="string"){ try{ const q=JSON.parse(a.questions); return Array.isArray(q)?q:[]; }catch(e){ return []; } }
+ return [];
+}
+function weekendSubmission(duel,uid){
+ return ((duel&&duel.submissions)||[]).find(s=>s&&String(s.uid)===String(uid))||null;
+}
+function weekendDuelDone(duel){
+ if(!duel)return false;
+ if(duel.finalized)return true;
+ const c=weekendSubmission(duel,duel.challenger&&duel.challenger.id);
+ if(duel.isBot)return !!c;
+ const o=weekendSubmission(duel,duel.opponent&&duel.opponent.id);
+ return !!(c&&o);
+}
+function weekendOutcome(myScore,oppScore){ return myScore>oppScore?"win":myScore<oppScore?"loss":"draw"; }
+function weekendQuestionDeck(attempts,me,oppId,subjectId){
+ const form=Number(me.form)||0;
+ const scoped=(attempts||[]).filter(a=>a&&a.status==="submitted"&&weekendAttemptQuestions(a).length&&(!form||!Number(a.form)||Number(a.form)===form));
+ if(!scoped.length)return null;
+ let candidates=[];
+ if(subjectId){
+  const sub=weekendSubject(subjectId);
+  candidates=scoped.filter(a=>String(a.subjectId)===String(sub&&sub.id||subjectId));
+  if(!candidates.length)return null;
+ }else{
+  const mine=scoped.filter(a=>String(a.uid)===String(me.id)||String(a.uid)===String(oppId))
+   .sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0));
+  const pref=mine[0]||scoped.slice().sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0))[0];
+  candidates=scoped.filter(a=>String(a.subjectId)===String(pref.subjectId));
+ }
+ candidates=candidates.slice().sort((a,b)=>{
+  const ap=String(a.uid)===String(me.id)||String(a.uid)===String(oppId)?1:0;
+  const bp=String(b.uid)===String(me.id)||String(b.uid)===String(oppId)?1:0;
+  return bp-ap||(Number(b.createdAt)||0)-(Number(a.createdAt)||0);
+ });
+ const seen={},out=[]; let subject=null;
+ for(const a of candidates){
+  for(const q of weekendAttemptQuestions(a)){
+   if(!q||typeof q.prompt!=="string"||!Array.isArray(q.options)||q.options.length<2)continue;
+   const ans=Number(q.answer);
+   if(!Number.isInteger(ans)||ans<0||ans>=q.options.length)continue;
+   const prompt=q.prompt.trim(); if(!prompt)continue;
+   const key=prompt.toLowerCase(); if(seen[key])continue; seen[key]=1;
+   const opts=q.options.slice(0,4).map((text,idx)=>({text:String(text),ok:idx===ans}));
+   if(opts.length<2)continue;
+   for(let i=opts.length-1;i>0;i--){ const j=crypto.randomInt(i+1); const tmp=opts[i]; opts[i]=opts[j]; opts[j]=tmp; }
+   const answer=opts.findIndex(o=>o.ok);
+   out.push({
+    prompt:prompt.slice(0,600),
+    options:opts.map(o=>o.text.slice(0,240)),
+    answer,
+    explanation:String(q.explanation||"").slice(0,1400),
+    topic:String(q.topic||"").slice(0,120)
+   });
+   if(!subject)subject={id:String(a.subjectId||""),name:String(a.subjectName||(weekendSubject(a.subjectId)||{}).name||"Revision")};
+   if(out.length>=WEEKEND_DUEL_QUESTIONS)break;
+  }
+  if(out.length>=WEEKEND_DUEL_QUESTIONS)break;
+ }
+ if(!out.length)return null;
+ return {subject,questions:out};
+}
+function weekendBotScore(total){
+ const n=Math.max(1,Number(total)||1);
+ if(n===1)return crypto.randomInt(2);
+ const min=Math.max(0,Math.floor(n*0.4));
+ const max=Math.max(min,Math.min(n,n-1));
+ return crypto.randomInt(min,max+1);
+}
+function weekendNewDuel(state,me,opponent,deck,isBot){
+ const duel={
+  id:rid(12),weekKey:state.weekKey,createdAt:Date.now(),
+  challenger:weekendPublicUser(me),opponent,
+  isBot:!!isBot,subject:deck.subject,questions:deck.questions,
+  submissions:[],botScore:isBot?weekendBotScore(deck.questions.length):null,
+  finalized:false,completedAt:null,winnerId:null
+ };
+ state.duels.push(duel);
+ if(state.duels.length>120)state.duels=state.duels.slice(-120);
+ return duel;
+}
+function weekendPublicDuelSummary(duel){
+ const done=weekendDuelDone(duel),cs=weekendSubmission(duel,duel.challenger&&duel.challenger.id),os=weekendSubmission(duel,duel.opponent&&duel.opponent.id);
+ const cScore=cs?Number(cs.score)||0:null;
+ const oScore=duel.isBot?(done?Number(duel.botScore)||0:null):(os?Number(os.score)||0:null);
+ return {
+  id:duel.id,challenger:weekendPublicUser(duel.challenger),opponent:weekendPublicUser(duel.opponent),
+  subject:duel.subject||null,isBot:!!duel.isBot,createdAt:duel.createdAt||0,done,
+  status:done?"Completed":((cs||os)?"Live":"Open"),
+  scores:done?{challenger:cScore,opponent:oScore}:null
+ };
+}
+function weekendDuelForMe(duel,meId){
+ const isChallenger=String(duel.challenger&&duel.challenger.id)===String(meId);
+ const opponent=isChallenger?duel.opponent:duel.challenger;
+ const mine=weekendSubmission(duel,meId);
+ const done=weekendDuelDone(duel);
+ const other=isChallenger
+  ?(duel.isBot?null:weekendSubmission(duel,duel.opponent&&duel.opponent.id))
+  :weekendSubmission(duel,duel.challenger&&duel.challenger.id);
+ const total=(duel.questions||[]).length;
+ const myScore=mine?Number(mine.score)||0:null;
+ const otherScore=duel.isBot?(Number(duel.botScore)||0):(other?Number(other.score)||0:null);
+ let result=null;
+ if(done){
+  const opp=Number(otherScore)||0,my=Number(myScore)||0;
+  result={myScore:my,opponentScore:opp,total,outcome:weekendOutcome(my,opp)};
+ }
+ return {
+  id:duel.id,isBot:!!duel.isBot,opponent:weekendPublicUser(opponent),
+  subject:duel.subject||null,total,createdAt:duel.createdAt||0,
+  submitted:!!mine,waiting:!!(mine&&!done),status:done?"done":(mine?"waiting":"ready"),
+  myScore,questions:mine?[]:(duel.questions||[]).map((q,i)=>({n:i+1,prompt:q.prompt,options:q.options})),
+  result
+ };
+}
+function weekendActiveDuel(duels,meId){
+ const mine=(duels||[]).filter(d=>String(d.challenger&&d.challenger.id)===String(meId)||String(d.opponent&&d.opponent.id)===String(meId));
+ if(!mine.length)return null;
+ const rank=d=>{ const s=weekendSubmission(d,meId); if(!s)return 0; return weekendDuelDone(d)?2:1; };
+ mine.sort((a,b)=>rank(a)-rank(b)||(Number(b.createdAt)||0)-(Number(a.createdAt)||0));
+ return weekendDuelForMe(mine[0],meId);
+}
+function weekendLiveDuels(duels){
+ return (duels||[]).slice().sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0)).slice(0,5).map(weekendPublicDuelSummary);
+}
+function weekendGuildView(me,state,posts,attempts,weekKey){
+ const form=Number(me.form)||0;
+ const start=Date.parse(String(weekKey)+"T00:00:00+02:00");
+ const end=start+7*864e5;
+ const active={};
+ (attempts||[]).forEach(a=>{
+  if(!a||a.status!=="submitted"||!weekendInWeek(a,weekKey))return;
+  if(form&&Number(a.form)&&Number(a.form)!==form)return;
+  active[String(a.uid)]=1;
+ });
+ const items=Array.isArray(posts&&posts.items)?posts.items:[];
+ const rooms=state.rooms||{};
+ return WEEKEND_ROOMS.map(room=>{
+  const ids=Array.isArray(rooms[room.id])?rooms[room.id].map(String):[];
+  let totalPosts=0,replies=0;
+  items.forEach(p=>{
+   if(!p||p.subject!==room.subject)return;
+   if(form&&Number(p.form)&&Number(p.form)!==form)return;
+   const c=Number(p.created)||0; if(!(c>=start&&c<end))return;
+   totalPosts++; replies+=(Array.isArray(p.answers)?p.answers.length:0);
+  });
+  return {
+   id:room.id,name:room.name,subject:room.subject,blurb:room.blurb,
+   joined:ids.indexOf(String(me.id))>-1,members:ids.length,
+   posts:totalPosts,replies,activeStudents:Object.keys(active).length
+  };
+ });
+}
+function weekendClassmates(me,users,attempts,weekKey){
+ const active={};
+ (attempts||[]).forEach(a=>{ if(a&&a.status==="submitted"&&weekendInWeek(a,weekKey))active[String(a.uid)]=1; });
+ return (users||[]).filter(u=>weekendStudent(u)&&String(u.id)!==String(me.id)&&weekendSameForm(me,u))
+  .map(u=>Object.assign(weekendPublicUser(u),{active:!!active[String(u.id)]}))
+  .sort((a,b)=>Number(b.active)-Number(a.active)||a.name.localeCompare(b.name))
+  .slice(0,80);
+}
+function weekendMissedItems(me,attempts,weekKey){
+ const seen={},out=[];
+ (attempts||[]).forEach(a=>{
+  if(!a||a.status!=="submitted"||String(a.uid)!==String(me.id)||!weekendInWeek(a,weekKey))return;
+  const qs=weekendAttemptQuestions(a),answers=Array.isArray(a.answers)?a.answers:[];
+  qs.forEach((q,i)=>{
+   if(!q||typeof q.prompt!=="string"||!Array.isArray(q.options)||q.options.length<2)return;
+   const answer=Number(q.answer); if(!Number.isInteger(answer)||answer<0||answer>=q.options.length)return;
+   const chosenRaw=answers[i],chosen=chosenRaw===null||chosenRaw===undefined?null:Number(chosenRaw);
+   const chosenOk=chosen!==null&&Number.isInteger(chosen)&&chosen>=0&&chosen<q.options.length?chosen:null;
+   if(chosenOk===answer)return;
+   const id=String(a.id||"")+":"+i; if(seen[id])return; seen[id]=1;
+   out.push({
+    id,date:String(a.date||""),subject:{id:String(a.subjectId||""),name:String(a.subjectName||(weekendSubject(a.subjectId)||{}).name||"Quiz")},
+    topic:String(q.topic||"").slice(0,120),prompt:q.prompt.slice(0,600),options:q.options.slice(0,4).map(o=>String(o).slice(0,240)),
+    chosen:chosenOk,answer,explanation:String(q.explanation||"").slice(0,1400)
+   });
+  });
+ });
+ return out;
+}
+function weekendComebackView(me,state,attempts,weekKey){
+ const user=weekendUser(state,me.id);
+ const items=weekendMissedItems(me,attempts,weekKey);
+ const set={}; user.reviewed.forEach(id=>{ set[id]=1; });
+ const reviewedIds=items.filter(q=>set[q.id]).map(q=>q.id);
+ const total=items.length,reviewed=reviewedIds.length,claimed=!!user.bonusClaimed;
+ return {
+  items,total,reviewed,reviewedIds,claimed,
+  bonusPoints:WEEKEND_COMEBACK_POINTS,
+  eligible:total>0&&reviewed>=total&&!claimed,
+  wheelPct:total?Math.round(reviewed/total*100):0
+ };
+}
+function weekendQuest(user){
+ const completed=Math.max(0,Number(user&&user.duels)||0),target=WEEKEND_DUEL_TARGET;
+ return {completed,target,progress:Math.min(100,Math.round(completed/target*100)),complete:completed>=target,badge:"Weekend Warrior"};
+}
+function weekendLeaderboard(me,state,users){
+ const byId={};
+ (users||[]).forEach(u=>{ if(u&&u.id)byId[String(u.id)]=u; });
+ const all=[];
+ Object.keys(state.users||{}).forEach(uid=>{
+  const s=state.users[uid],u=byId[String(uid)];
+  if(!u||!weekendStudent(u))return;
+  const points=Math.max(0,Number(s&&s.points)||0);
+  if(points<=0)return;
+  all.push(Object.assign(weekendPublicUser(u),{points,duels:Math.max(0,Number(s&&s.duels)||0),wins:Math.max(0,Number(s&&s.wins)||0)}));
+ });
+ all.sort((a,b)=>b.points-a.points||b.wins-a.wins||b.duels-a.duels||a.name.localeCompare(b.name));
+ const roles=["Top Peer Helper","Duel Champ","Streak Master"];
+ const items=all.slice(0,3).map((s,i)=>Object.assign({},s,{role:roles[i],me:String(s.id)===String(me.id)}));
+ const idx=all.findIndex(s=>String(s.id)===String(me.id));
+ return {
+  items,
+  me:idx>-1?Object.assign({rank:idx+1},all[idx],{role:idx<3?roles[idx]:"Weekend Learner",me:true}):null,
+  duelPoints:WEEKEND_DUEL_POINTS,winBonus:WEEKEND_WIN_BONUS,drawBonus:WEEKEND_DRAW_BONUS,comebackBonus:WEEKEND_COMEBACK_POINTS
+ };
+}
+async function weekendViewPayload(me){
+ const weekKey=weekendWeekKey(),open=weekendIsOpen();
+ const [state,attempts,posts,usersRaw]=await Promise.all([weekendReadState(weekKey),weekendAttempts(),getPosts(),auth.getUsers()]);
+ const users=Array.isArray(usersRaw)?usersRaw:[];
+ const student=weekendStudent(me);
+ const guilds=weekendGuildView(me,state,posts,attempts,weekKey);
+ const payload={
+  weekKey,weekLabel:"Week of "+weekKey,
+  weekend:{open,hours:"Friday 4PM - Sunday 9PM",label:open?"Weekend live":"Practice hours",note:open?"Weekend access is open. Duels and study rooms are live.":"Weekend access runs Friday 4PM - Sunday 9PM. You can still practise now."},
+  studentOnly:!student,
+  profile:{id:String(me.id),name:String(me.name||"Student"),form:Number(me.form)||0,points:Number(me.points)||0},
+  guilds,
+  activeStudents:guilds.reduce((n,g)=>Math.max(n,Number(g.activeStudents)||0),0),
+  classmates:student?weekendClassmates(me,users,attempts,weekKey):[],
+  subjects:weekendSubjects(),
+  liveDuels:weekendLiveDuels(state.duels),
+  leaderboard:weekendLeaderboard(me,state,users)
+ };
+ if(student){
+  payload.activeDuel=weekendActiveDuel(state.duels,me.id);
+  payload.quest=weekendQuest(weekendUser(state,me.id));
+  payload.comeback=weekendComebackView(me,state,attempts,weekKey);
+ }else{
+  payload.activeDuel=null;
+  payload.quest=weekendQuest({duels:0});
+  payload.comeback={items:[],total:0,reviewed:0,reviewedIds:[],claimed:false,bonusPoints:WEEKEND_COMEBACK_POINTS,eligible:false,wheelPct:0};
+ }
+ return payload;
+}
+async function weekendAward(state,uid,amount){
+ const user=weekendUser(state,uid);
+ const points=await auth.award(uid,amount);
+ user.points=Math.max(0,Number(user.points)||0)+Number(amount||0);
+ return typeof points==="number"?points:null;
+}
+async function weekendFinalizeDuel(state,duel){
+ if(!duel||duel.finalized)return {};
+ const c=weekendSubmission(duel,duel.challenger&&duel.challenger.id);
+ if(duel.isBot){ if(!c)return {}; }
+ else if(!c||!weekendSubmission(duel,duel.opponent&&duel.opponent.id))return {};
+ duel.finalized=true; duel.completedAt=Date.now();
+ const cScore=Number(c.score)||0;
+ const oScore=duel.isBot?Number(duel.botScore)||0:Number((weekendSubmission(duel,duel.opponent.id)||{}).score)||0;
+ duel.winnerId=cScore>oScore?String(duel.challenger.id):(oScore>cScore?String(duel.opponent.id):"draw");
+ const parts=[{id:String(duel.challenger.id),score:cScore}];
+ if(!duel.isBot)parts.push({id:String(duel.opponent.id),score:Number((weekendSubmission(duel,duel.opponent.id)||{}).score)||0});
+ const awarded={};
+ for(const p of parts){
+  const other=p.id===String(duel.challenger.id)?oScore:cScore;
+  if(p.score>other){ const u=weekendUser(state,p.id); u.wins=Math.max(0,Number(u.wins)||0)+1; }
+  const bonus=p.score>other?WEEKEND_WIN_BONUS:(p.score===other?WEEKEND_DRAW_BONUS:0);
+  if(bonus>0){ const pts=await weekendAward(state,p.id,bonus); if(typeof pts==="number")awarded[p.id]=pts; }
+ }
+ return awarded;
+}
+async function weekendQuick(req,res,me){
+ const weekKey=weekendWeekKey();
+ const [state,attempts,usersRaw]=await Promise.all([weekendReadState(weekKey),weekendAttempts(),auth.getUsers()]);
+ const users=Array.isArray(usersRaw)?usersRaw:[];
+ const incoming=state.duels.filter(d=>String(d.opponent&&d.opponent.id)===String(me.id)&&!weekendSubmission(d,me.id)&&!weekendDuelDone(d))
+  .sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0))[0];
+ if(incoming)return json(res,200,{ok:true,duelId:incoming.id,existing:true,opponent:incoming.challenger});
+ const openCount=state.duels.filter(d=>!weekendDuelDone(d)&&(String(d.challenger.id)===String(me.id)||String(d.opponent.id)===String(me.id))).length;
+ if(openCount>=10)return json(res,429,{error:"You have several duels in progress. Finish one before starting another."});
+ const classmates=weekendClassmates(me,users,attempts,weekKey);
+ const busy={};
+ state.duels.forEach(d=>{ if(!weekendDuelDone(d)){ const c=String(d.challenger.id),o=String(d.opponent.id); if(c===String(me.id))busy[o]=1; if(o===String(me.id))busy[c]=1; } });
+ const free=classmates.filter(c=>!busy[String(c.id)]);
+ let opponent=null,deck=null;
+ if(free.length){
+  opponent=weekendPublicUser(free[crypto.randomInt(free.length)]);
+  deck=weekendQuestionDeck(attempts,me,opponent.id,"");
+ }
+ if(!deck){
+  const bot={id:"bot:"+((Number(me.form)||0)||"open"),name:"Practice Partner"};
+  deck=weekendQuestionDeck(attempts,me,bot.id,"");
+  if(!deck)return json(res,400,{error:"Complete a daily quiz first so the arena can build questions from your syllabus."});
+  opponent=bot;
+ }
+ const duel=weekendNewDuel(state,me,opponent,deck,!!(opponent&&/^bot:/.test(String(opponent.id))));
+ await weekendSaveState(state);
+ json(res,200,{ok:true,duelId:duel.id,existing:false,opponent:duel.opponent});
+}
+async function weekendChallenge(req,res,me,b){
+ const weekKey=weekendWeekKey();
+ const [state,attempts,usersRaw]=await Promise.all([weekendReadState(weekKey),weekendAttempts(),auth.getUsers()]);
+ const users=Array.isArray(usersRaw)?usersRaw:[];
+ const opponentRaw=String(b.opponentId||"").slice(0,80);
+ const opponentUser=users.find(u=>u&&String(u.id)===opponentRaw);
+ if(!opponentUser||!weekendStudent(opponentUser)||!weekendSameForm(me,opponentUser)||String(opponentUser.id)===String(me.id))return json(res,404,{error:"Classmate not found in your form."});
+ const opponent=weekendPublicUser(opponentUser);
+ const subjectId=String(b.subjectId||"").slice(0,40);
+ if(subjectId&&!weekendSubject(subjectId))return json(res,400,{error:"Choose a valid subject for the duel."});
+ const existing=state.duels.find(d=>{
+  if(weekendDuelDone(d))return false;
+  const c=String(d.challenger.id),o=String(d.opponent.id),meId=String(me.id),oid=String(opponent.id);
+  return (c===meId&&o===oid)||(c===oid&&o===meId);
+ });
+ if(existing)return json(res,200,{ok:true,duelId:existing.id,existing:true,opponent:existing.challenger.id===me.id?existing.opponent:existing.challenger});
+ const openCount=state.duels.filter(d=>!weekendDuelDone(d)&&(String(d.challenger.id)===String(me.id)||String(d.opponent.id)===String(me.id))).length;
+ if(openCount>=10)return json(res,429,{error:"You have several duels in progress. Finish one before starting another."});
+ const deck=weekendQuestionDeck(attempts,me,opponent.id,subjectId||"");
+ if(!deck)return json(res,400,{error:subjectId?"No quiz questions are available for that subject yet. Try another subject.":"Complete a daily quiz first so the arena can build questions from your syllabus."});
+ const duel=weekendNewDuel(state,me,opponent,deck,false);
+ await weekendSaveState(state);
+ json(res,200,{ok:true,duelId:duel.id,existing:false,opponent:duel.opponent});
+}
+async function weekendSubmitDuel(req,res,me,b){
+ const weekKey=weekendWeekKey();
+ const state=await weekendReadState(weekKey);
+ const duel=state.duels.find(d=>d.id===String(b.duelId||""));
+ if(!duel)return json(res,404,{error:"That duel was not found. Refresh and try again."});
+ const isChallenger=String(duel.challenger&&duel.challenger.id)===String(me.id);
+ const isOpponent=!duel.isBot&&String(duel.opponent&&duel.opponent.id)===String(me.id);
+ if(!isChallenger&&!isOpponent)return json(res,403,{error:"You are not part of this duel."});
+ if(weekendSubmission(duel,me.id))return json(res,409,{error:"You already submitted this duel."});
+ const questions=duel.questions||[],answers=Array.isArray(b.answers)?b.answers:[];
+ if(answers.length!==questions.length)return json(res,400,{error:"Answer every question before submitting the duel."});
+ const normal=[];
+ for(let i=0;i<answers.length;i++){
+  const n=Number(answers[i]),q=questions[i];
+  if(!Number.isInteger(n)||n<0||n>=q.options.length)return json(res,400,{error:"One or more duel answers are invalid. Please try again."});
+  normal.push(n);
+ }
+ const correct=questions.reduce((n,q,i)=>n+(normal[i]===q.answer?1:0),0);
+ duel.submissions=Array.isArray(duel.submissions)?duel.submissions:[];
+ duel.submissions.push({uid:String(me.id),answers:normal,score:correct,submittedAt:Date.now()});
+ const user=weekendUser(state,me.id); user.duels=Math.max(0,Number(user.duels)||0)+1;
+ let points=await weekendAward(state,me.id,WEEKEND_DUEL_POINTS);
+ const awarded=await weekendFinalizeDuel(state,duel);
+ if(typeof awarded[String(me.id)]==="number")points=awarded[String(me.id)];
+ await weekendSaveState(state);
+ json(res,200,{ok:true,duelId:duel.id,points:typeof points==="number"?points:me.points||0,duel:weekendDuelForMe(duel,me.id),quest:weekendQuest(user)});
+}
+async function weekendReview(req,res,me,b){
+ const weekKey=weekendWeekKey();
+ const [state,attempts]=await Promise.all([weekendReadState(weekKey),weekendAttempts()]);
+ const items=weekendMissedItems(me,attempts,weekKey);
+ const qid=String(b.questionId||"").slice(0,120);
+ if(!items.some(q=>q.id===qid))return json(res,404,{error:"That missed question was not found in this week's quizzes."});
+ const user=weekendUser(state,me.id);
+ if(user.reviewed.indexOf(qid)===-1)user.reviewed.push(qid);
+ await weekendSaveState(state);
+ json(res,200,{ok:true,questionId:qid,comeback:weekendComebackView(me,state,attempts,weekKey)});
+}
+async function weekendClaim(req,res,me){
+ const weekKey=weekendWeekKey();
+ const [state,attempts]=await Promise.all([weekendReadState(weekKey),weekendAttempts()]);
+ const view=weekendComebackView(me,state,attempts,weekKey);
+ if(view.claimed)return json(res,409,{error:"You already claimed the comeback bonus this week."});
+ if(!view.total)return json(res,400,{error:"There are no missed quiz questions to review yet."});
+ if(view.reviewed<view.total)return json(res,400,{error:"Review every missed question before claiming the bonus."});
+ const user=weekendUser(state,me.id); user.bonusClaimed=true;
+ const points=await weekendAward(state,me.id,WEEKEND_COMEBACK_POINTS);
+ await weekendSaveState(state);
+ json(res,200,{ok:true,points:typeof points==="number"?points:me.points||0,bonusPoints:WEEKEND_COMEBACK_POINTS});
+}
+async function weekendHandle(req,res,me,url,b,m){
+ try{
+  if(!me)return json(res,401,{error:"Please log in first."});
+  if(m==="GET"){
+   json(res,200,await weekendViewPayload(me));return true;
+  }
+  if(m!=="POST")return json(res,405,{error:"Not allowed"}),true;
+  const lim=await limitPair(req,me.id,"weekend-action",60,6e4,300,36e5);
+  if(lim.limited)return json(res,429,{error:"You are using Weekend Hub too quickly. Please wait a moment."}),true;
+  const action=String(b.action||"");
+  if(action==="ask"){
+   const room=weekendRoom(b.roomId);
+   if(!room)return json(res,400,{error:"Choose a study room first."}),true;
+   const text=String(b.body||"").trim().slice(0,1200);
+   if(text.length<5)return json(res,400,{error:"Please write a question of at least 5 characters."}),true;
+   const line=text.replace(/\s+/g," ").trim();
+   const title=(line.length>90?line.slice(0,87)+"...":line)||"Study room question";
+   await create(req,res,me,{type:"question",subject:room.subject,title,body:text});
+   return true;
+  }
+  if(isNonStudent(me))return json(res,403,{error:"Weekend Hub challenges are for student accounts."}),true;
+  if(action==="room"){
+   const room=weekendRoom(b.roomId); if(!room)return json(res,400,{error:"Study room not found."}),true;
+   const weekKey=weekendWeekKey(),state=await weekendReadState(weekKey);
+   const ids=Array.isArray(state.rooms[room.id])?state.rooms[room.id].map(String):[];
+   const idx=ids.indexOf(String(me.id)); let joined=false;
+   if(idx>-1)ids.splice(idx,1); else { ids.push(String(me.id)); joined=true; }
+   state.rooms[room.id]=ids.slice(-500);
+   await weekendSaveState(state);
+   json(res,200,{ok:true,roomId:room.id,joined});return true;
+  }
+  if(action==="quick"){ await weekendQuick(req,res,me); return true; }
+  if(action==="challenge"){ await weekendChallenge(req,res,me,b); return true; }
+  if(action==="duelSubmit"){ await weekendSubmitDuel(req,res,me,b); return true; }
+  if(action==="review"){ await weekendReview(req,res,me,b); return true; }
+  if(action==="claim"){ await weekendClaim(req,res,me); return true; }
+  json(res,400,{error:"Unknown Weekend Hub action"});return true;
+ }catch(e){
+  console.error("Weekend Hub error:", e && (e.stack||e));
+  if(!res.headersSent)json(res,500,{error:"Weekend Hub is unavailable right now. Please try again."});
+  return true;
+ }
+}
+
 async function handle(req,res,url){
  const u=new URL(url,"http://x"),p=u.pathname,m=req.method,view=u.searchParams.get("view");
  if(!/^\/api\/(community|leaderboard|reward)$/.test(p))return false;
@@ -376,6 +867,7 @@ async function handle(req,res,url){
  if(m==="POST"){ if(!sameOrigin(req)||!csrfOk(req)){ json(res,403,{error:"Security check failed. Please refresh and try again."}); return true; } }
  let b={};if(m==="POST"){try{b=await body(req)}catch(e){json(res,e&&e.status===413?413:400,{error:e&&e.status===413?"Request too large":"Bad request"});return true}}
  const me=await auth.who(req);
+ if(p==="/api/community"&&view==="weekend"){await weekendHandle(req,res,me,url,b,m);return true}
  if(p==="/api/community"&&view==="quiz"){await quiz.handle(req,res,me,url,b,m);return true}
  if(p==="/api/community"&&view==="pdf"){
   if(!me)return json(res,401,{error:"Please log in first"}),true;
