@@ -57,7 +57,39 @@
     var hh = h && h.getBoundingClientRect().height;
     return (hh || 68) + 16;
   }
+  var communityView = false, homeScrollY = 0;
+  function setCommunityView(on) {
+    communityView = !!on;
+    document.body.classList.toggle("community-view", communityView);
+  }
+  function enterCommunity() {
+    if (!communityView) { closeMenu(); setCommunityView(true); }
+    window.scrollTo(0, 0);
+    try { onS(); } catch (e) {}
+    try {
+      if (location.hash !== "#community" && window.history && history.pushState) history.pushState(null, "", "#community");
+    } catch (e) {}
+  }
+  function leaveCommunity(restoreScroll) {
+    if (!communityView) return false;
+    var y = homeScrollY || 0;
+    setCommunityView(false);
+    if (restoreScroll) window.scrollTo(0, y);
+    try { onS(); } catch (e) {}
+    return true;
+  }
+  function backToHome() {
+    var y = homeScrollY || 0;
+    var was = leaveCommunity(false);
+    try {
+      if (location.hash === "#community" && window.history && history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    } catch (e) {}
+    window.scrollTo(0, was ? y : 0);
+    try { onS(); } catch (e) {}
+  }
   function go(id) {
+    if (id === "community") { enterCommunity(); return; }
+    if (communityView) leaveCommunity(false);
     var e = $(id);
     if (!e) return;
     var top = e.getBoundingClientRect().top + window.scrollY - scrollOffset();
@@ -167,6 +199,7 @@
   [].forEach.call(document.querySelectorAll("#links a"), function (a) { a.addEventListener("click", closeMenu); });
   if ($("navSearch")) $("navSearch").onclick = function () {
     closeMenu();
+    if (communityView) leaveCommunity(false);
     var f = $("sform");
     if (f) {
       var top = f.getBoundingClientRect().top + window.scrollY - (scrollOffset() + 12);
@@ -490,6 +523,7 @@
   }
   function onS() {
     var y = scrollY, m = root.scrollHeight - innerHeight;
+    if (!communityView) homeScrollY = y;
     $("prog").style.transform = "scaleX(" + (m > 0 ? y / m : 0) + ")";
     hdr.classList.toggle("scrolled", y > 8);
     $("totop").classList.toggle("show", y > 600);
@@ -504,6 +538,8 @@
   addEventListener("resize", syncHdr, { passive: true });
   function jumpHash() {
     var id = location.hash && location.hash.slice(1);
+    if (id === "community") { enterCommunity(); return; }
+    if (communityView) leaveCommunity(!id);
     if (!id || !$(id)) return;
     var e = $(id), off = scrollOffset(), top = e.getBoundingClientRect().top;
     if (top < off - 2 || top > off + 48) {
@@ -514,6 +550,7 @@
     if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function () { syncHdr(); onS(); if (location.hash) jumpHash(); });
   } catch (e) {}
   syncHdr();
+  if (location.hash === "#community") enterCommunity();
   onS();
   if (location.hash) setTimeout(jumpHash, 60);
   addEventListener("hashchange", jumpHash);
@@ -532,6 +569,7 @@
 
   /* ---------- accounts, saved work ---------- */
   var me = null, mode = "in", resetTok = "", pendingSave = false, savedItems = [], savedPickerLoaded = false, savedPickerLoading = false, adlg = $("adlg"), sdlg = $("sdlg");
+  var notifs = [], notifUnread = 0, notifTimer = null, notifOpen = false;
   function ensureDialog(d){
     if(!d) return d;
     var proto = window.HTMLDialogElement && window.HTMLDialogElement.prototype;
@@ -636,12 +674,81 @@
   function doLogout() {
     api("POST", "/api/logout", {}).catch(function () {}).then(function () {
       me = null; savedItems = []; savedPickerLoaded = false; savedPickerLoading = false; commPosts = []; commStats = null; lbData = null; rewardData = null; lbError = ""; commLoaded = false; commTab = "quiz"; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false;
+      notifs = []; notifUnread = 0; notifOpen = false; if (notifTimer) { clearInterval(notifTimer); notifTimer = null; }
       renderAuth(); renderCommunity(); toast("You have been logged out.");
     });
   }
   var CH = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  function notifIcon(){
+    return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5"/><path d="M9 17a3 3 0 0 0 6 0"/></svg>';
+  }
+  function renderNotifPanel(){
+    var box=$("notifPanel"); if(!box) return;
+    var h='<div class="notifHead"><strong>Notifications</strong>'+(notifUnread?'<button class="btn ghost sm" type="button" id="notifMarkAll">Mark all read</button>':'')+'</div>';
+    if(!notifs.length){
+      h+='<div class="notifEmpty">No notifications yet. When classmates share notes, they will appear here.</div>';
+    } else {
+      h+='<div class="notifList">'+notifs.map(function(n){
+        var when = n.createdAt ? ago(new Date(n.createdAt).getTime()) : '';
+        var href = esc(n.link || '#community');
+        return '<a class="notifItem'+(n.readAt?'':' unread')+'" href="'+href+'" data-notif-id="'+esc(n.id)+'" data-notif-link="'+href+'"><strong>'+esc(n.title||'Notification')+'</strong><span>'+esc(n.body||'')+'</span>'+(when?'<time>'+esc(when)+'</time>':'')+'</a>';
+      }).join('')+'</div>';
+    }
+    box.innerHTML=h;
+    var markAll=$("notifMarkAll");
+    if(markAll) markAll.onclick=function(e){ e.preventDefault(); markAllNotifs(); };
+    [].forEach.call(box.querySelectorAll('[data-notif-id]'), function(a){
+      a.onclick=function(e){ e.preventDefault(); openNotif(a.getAttribute('data-notif-id'), a.getAttribute('data-notif-link')||'#community'); };
+    });
+  }
+  function renderNotifs(){
+    var a=$("notifArea"); if(!a) return;
+    if(!me){ a.innerHTML=''; a.style.display='none'; return; }
+    a.style.display='';
+    var badge = notifUnread>0 ? '<span class="notifBadge">'+(notifUnread>99?'99+':notifUnread)+'</span>' : '';
+    a.innerHTML = '<button class="icon notifBtn" id="notifBtn" type="button" aria-label="Notifications" aria-haspopup="true" aria-expanded="'+(notifOpen?'true':'false')+'">'+notifIcon()+badge+'</button>'+(notifOpen?'<div class="notifPanel" id="notifPanel"></div>':'');
+    var btn=$("notifBtn");
+    if(btn) btn.onclick=function(e){ e.preventDefault(); e.stopPropagation(); notifOpen=!notifOpen; renderNotifs(); if(notifOpen){ renderNotifPanel(); loadNotifications(true); } };
+    if(notifOpen) renderNotifPanel();
+  }
+  function closeNotifs(){ if(!notifOpen) return; notifOpen=false; renderNotifs(); }
+  function loadNotifications(silent){
+    if(!me) return Promise.resolve();
+    return api("GET","/api/notifications").then(function(j){
+      notifs = Array.isArray(j.items) ? j.items : [];
+      notifUnread = Number(j.unread||0) || 0;
+      renderNotifs();
+    }).catch(function(x){
+      if(!silent && x && x.status===401){ me=null; renderAuth(); renderCommunity(); }
+    });
+  }
+  function markAllNotifs(){
+    if(!me) return;
+    api("POST","/api/notifications",{markAll:true}).then(function(){
+      notifs = notifs.map(function(n){ return Object.assign({},n,{readAt:n.readAt||new Date().toISOString()}); });
+      notifUnread = 0; renderNotifs();
+    }).catch(function(){});
+  }
+  function openNotif(id, link){
+    var n = notifs.filter(function(x){return x.id===id;})[0];
+    if(n && !n.readAt){ n.readAt = new Date().toISOString(); notifUnread = Math.max(0, notifUnread-1); renderNotifs(); }
+    api("POST","/api/notifications",{id:id}).catch(function(){});
+    notifOpen=false; renderNotifs();
+    if(link && link.indexOf('#community')===0){ if(!commLoaded) loadCommunity(); else renderCommunity(); go('community'); }
+    else if(link){ location.href = link; }
+  }
+  function startNotifPolling(){
+    if(notifTimer) clearInterval(notifTimer);
+    notifTimer = setInterval(function(){ if(me && !notifOpen) loadNotifications(true); }, 60000);
+  }
+  document.addEventListener('click', function(e){
+    var area=$('notifArea');
+    if(notifOpen && area && !area.contains(e.target)) closeNotifs();
+  });
+
   function renderAuth() {
     var a = $("authArea");
+    renderNotifs();
     if (me) {
       a.innerHTML = '<div class="dd"><button class="ddb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Your account"><span class="avatar">' + esc(initials(me.name)) + '</span><span class="who">Hi, ' + esc(me.name.split(" ")[0]) + '</span><span class="pts">· ' + levelHTML(me.points || 0) + ' · ' + (me.points || 0) + " pts</span> " + CH + '</button><div class="ddm right">' + (me.teacher ? '<button type="button" id="teacherReview">Review lessons</button>' : "") + '<button type="button" id="myCommunity">Community</button><button type="button" id="mySaved">My saved work</button><button type="button" id="logout">Log out</button></div></div>';
       bindDD(a.querySelector(".ddb"));
@@ -703,12 +810,13 @@
         return openAuth("in", "Your password has been changed. Please log in with your new password.");
       }
       if (mode === "reset") { resetTok = ""; history.replaceState(null, "", location.pathname); return openAuth("in", "Your password has been changed. Please log in with your new password."); }
-      me = j.user; savedItems = []; savedPickerLoaded = false; commTab = "quiz"; commLoaded = false; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; adlg.close(); renderAuth(); renderCommunity();
+      me = j.user; savedItems = []; savedPickerLoaded = false; commTab = "quiz"; commLoaded = false; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; notifs=[]; notifUnread=0; notifOpen=false; adlg.close(); renderAuth(); renderCommunity();
       // Teacher (non-admin) using student login is redirected to teacher portal.
       if (me && me.teacher && !me.admin) { location.href = "/teacher.html"; return; }
       toast("Welcome, " + me.name.split(" ")[0] + ".");
       if (pendingSave) { pendingSave = false; saveCur(); }
       if ($("commBody")) loadCommunity();
+      loadNotifications(true); startNotifPolling();
     }).catch(function (x) { btn.disabled = false; bad(x.message); });
   };
 
@@ -883,7 +991,7 @@
   }
   function cformNote() {
     var email = me && me.teacher ? '<label class="fld">Email classmates (optional, teacher/admin only)<input id="nRecip" placeholder="Registered email addresses, separated by commas"></label><label class="chk2"><input type="checkbox" id="nAll"> Email every registered student</label><p class="meta2">Email is limited and logged. Notes are still shared on the site.</p>' : '';
-    return '<form class="cform" id="nForm"><label class="fld">Start from My saved work<select id="nSaved">' + savedOptions() + '</select></label><div class="crow"><label class="fld">Subject<select id="nSub">' + subjOpts() + '</select></label><label class="fld">Title<input id="nTitle" maxlength="160" placeholder="e.g. Photosynthesis summary"></label></div><label class="fld">Your notes<textarea id="nBody" rows="8" maxlength="25000" placeholder="Write the notes you want to share with your classmates."></textarea></label>' + email + '<p class="meta2" id="nFrom"></p><p class="meta2">Notes can be downloaded as a PDF. Only students in your form see notes posted here.</p><p class="err" id="nErr"></p><button class="btn" type="submit">Share note · ' + pstr(pointsCfg.note) + "</button></form>";
+    return '<form class="cform" id="nForm"><label class="fld">Start from My saved work<select id="nSaved">' + savedOptions() + '</select></label><div class="crow"><label class="fld">Subject<select id="nSub">' + subjOpts() + '</select></label><label class="fld">Title<input id="nTitle" maxlength="160" placeholder="e.g. Photosynthesis summary"></label></div><label class="fld">Your notes<textarea id="nBody" rows="8" maxlength="25000" placeholder="Write the notes you want to share with your classmates."></textarea></label>' + email + '<p class="meta2" id="nFrom"></p><p class="meta2">Shared notes appear on the site for 7 days and classmates in your form are notified. Notes can be downloaded as a PDF.</p><p class="err" id="nErr"></p><button class="btn" type="submit">Share note · ' + pstr(pointsCfg.note) + "</button></form>";
   }
   function filterHTML() {
     var o = '<option value="">All subjects</option>';
@@ -935,7 +1043,7 @@
     return h;
   }
   function quizSavedHTML() {
-    return '<div class="card cboard qzsaved"><h3>Saved notes and shared notes</h3><p class="meta2">Open the lessons you saved for later, or read notes shared by your classmates.</p><div class="crow"><button class="btn ghost sm" type="button" id="quizSaved">My saved work</button><button class="btn ghost sm" type="button" id="quizNotes">Browse shared notes</button></div></div>';
+    return '<div class="card cboard qzsaved"><h3>Saved notes and shared notes</h3><p class="meta2">Open the lessons you saved for later, or read notes shared by your classmates. Shared notes stay on the site for 7 days.</p><div class="crow"><button class="btn ghost sm" type="button" id="quizSaved">My saved work</button><button class="btn ghost sm" type="button" id="quizNotes">Browse shared notes</button></div></div>';
   }
   function quizDraftHTML(a) {
     var total = a.questions.length;
@@ -1309,15 +1417,17 @@
   if ($("footSaved")) $("footSaved").onclick = function (e) { e.preventDefault(); openSaved(); };
   if ($("footLogin")) $("footLogin").onclick = function (e) { e.preventDefault(); if (me) doLogout(); else openAuth("in"); };
   if ($("footSignup")) $("footSignup").onclick = function (e) { e.preventDefault(); openAuth("up"); };
+  if ($("commBack")) $("commBack").onclick = function () { backToHome(); };
 
   /* ---------- boot ---------- */
   api("GET", "/api/me").then(function (j) {
-    me = j.user; renderAuth(); renderCommunity(); if (me) loadCommunity();
+    me = j.user; renderAuth(); renderCommunity(); if (me) { loadCommunity(); loadNotifications(true); startNotifPolling(); }
   }).catch(function () { renderAuth(); renderCommunity(); });
 
   var navC = $("navCommunity");
-  if (navC) navC.onclick = function () {
-    closeMenu();
+  if (navC) navC.onclick = function (e) {
+    if (e && e.preventDefault) e.preventDefault();
+    enterCommunity();
     if (me) { if (!commLoaded) loadCommunity(); else if (commTab === "quiz" && !quizData && !quizLoading) loadQuiz(); else renderCommunity(); } else renderCommunity();
   };
 

@@ -7,6 +7,11 @@ const { limitPair } = require("./rate-limit.js");
 const { clientIp, originOf } = require("./lib_http.js");
 const clean=s=>pdf.plain(s);
 
+const NOTE_LIVE_MS = 7 * 24 * 60 * 60 * 1000;
+const NOTE_NOTIFY_MAX = 300;
+const NOTE_EMAIL_BATCH = 50;
+
+
 const json=(res,s,o)=>{res.writeHead(s,{"Content-Type":"application/json","Cache-Control":"no-store"});res.end(JSON.stringify(o))};
 async function body(req){const pre=req.body;if(pre&&typeof pre==="object")return pre;if(typeof pre==="string"&&pre.trim()){try{return JSON.parse(pre)}catch{throw Object.assign(new Error("Bad request"),{status:400})}}let b="";for await(const c of req){b+=c;if(b.length>400000)throw Object.assign(new Error("Request too large"),{status:413})}if(!b.trim())return {}; try{return JSON.parse(b)}catch{throw Object.assign(new Error("Bad request"),{status:400})}}
 const rid=n=>crypto.randomBytes(n).toString("hex");
@@ -48,6 +53,10 @@ function publicPost(x){
   answers:(x.answers||[]).map(a=>({id:a.id,authorId:a.authorId,authorName:a.authorName,body:a.body,created:a.created,accepted:!!a.accepted}))};
 }
 
+function isNoteExpired(post, now=Date.now()){
+ return !!(post && post.type==="note" && (Number(post.created)||0) > 0 && (now - Number(post.created)) > NOTE_LIVE_MS);
+}
+
 function canSee(me,post){
  if(auth.isTeacher(me))return true;
  const mine=Number(me&&me.form)||0,theirs=Number(post&&post.form)||0;
@@ -58,6 +67,10 @@ async function students(){
   return (await auth.getUsers()).filter(u=>!isNonStudent(u))
   .map(u=>{const points=u.points|0,l=levelFor(points);return{id:u.id,name:u.name,form:Number(u.form)||0,points,level:{id:l.id,name:l.name,min:l.min}};})
   .sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
+}
+
+function validRecipientEmail(e){
+ return okEmail(e);
 }
 
 async function resolveRecipients(me,b){
@@ -78,7 +91,7 @@ async function resolveRecipients(me,b){
  }else if(requestedList){
   const raw=requestedList.split(/[\s,;]+/).map(e=>e.trim().toLowerCase()).filter(Boolean);
   for(const em of raw){
-   if(!okEmail(em)) { invalid++; continue; }
+   if(!validRecipientEmail(em)) { invalid++; continue; }
    wanted.push(em);
   }
  }
@@ -86,7 +99,7 @@ async function resolveRecipients(me,b){
  for(const e of wanted){
   const em=String(e||"").toLowerCase();
   if(!em||seen[em]||em===mine)continue;
-  if(!okEmail(em)){ invalid++; continue; }
+  if(!validRecipientEmail(em)){ invalid++; continue; }
   seen[em]=1;
   // "Email every registered student" sends only to registered accounts.
   // Manual recipients may be any valid email address.
@@ -97,22 +110,91 @@ async function resolveRecipients(me,b){
  return {recipients:out, invalid, skippedUnregistered, emailAll, entered, blocked:false, requestedCount:out.length+invalid+skippedUnregistered};
 }
 
-async function sendNoteEmails(me,item,recipients){
+async function noteAudienceUsers(item){
+ const users=await auth.getUsers();
+ const form=Number(item&&item.form)||0;
+ return users.filter(u=>{
+  if(!u || !u.id) return false;
+  if(isNonStudent(u)) return false; // notify learners only (students)
+  const uf=Number(u.form)||0;
+  if(form && uf && uf!==form) return false;
+  if(!form || !uf) return true;
+  return uf===form;
+ });
+}
+
+async function noteNotifyRecipients(item, author){
+ const users=await noteAudienceUsers(item);
+ const authorId=String(author&&author.id||"");
+ const out=[];
+ for(const u of users){
+  const id=String(u.id||"");
+  if(!id || id===authorId) continue;
+  out.push({id, email:String(u.email||"").toLowerCase()});
+  if(out.length>=NOTE_NOTIFY_MAX) break;
+ }
+ return out;
+}
+
+async function createNoteNotifications(item, recipients){
+ if(!db.configured || !recipients.length) return 0;
+ const title="New shared note: "+String(item.title||"Note").slice(0,120);
+ const body=String(item.authorName||"A classmate")+" shared "+String(item.subject||"a subject")+" notes"+(item.form?" for Form "+item.form:"")+".";
+ const link="/#community";
+ const meta={postId:item.id,type:"note",form:Number(item.form)||0,subject:String(item.subject||"").slice(0,80)};
+ const expires=new Date((Number(item.created)||Date.now()) + NOTE_LIVE_MS);
+ let n=0;
+ for(const r of recipients){
+  const uid=String(r&&r.id||""); if(!uid) continue;
+  try{
+   await db.query(
+    `INSERT INTO notifications (id,user_id,type,title,body,link,meta,created_at,expires_at)
+     VALUES ($1,$2,'note_shared',$3,$4,$5,$6::jsonb,now(),$7)`,
+    [rid(10), uid, title.slice(0,180), body.slice(0,500), link, JSON.stringify(meta), expires]
+   );
+   n++;
+  }catch(e){ console.error("Note notification insert failed:", e && e.message); }
+ }
+ return n;
+}
+
+async function sendNoteEmailsBatched(item, recipients, req){
+ if(!recipients.length) return {sent:0, error:""};
+ if(!mail.status().ok) return {sent:0, error:"Email is not set up on this server yet. Ask the administrator to set BREVO_API_KEY and MAIL_FROM."};
+ let sent=0; let error="";
+ for(let i=0;i<recipients.length;i+=NOTE_EMAIL_BATCH){
+  const batch=recipients.slice(i,i+NOTE_EMAIL_BATCH);
+  try{
+   await sendNoteEmails(item, batch, {req});
+   sent += batch.length;
+  }catch(e){
+   error=String(e&&e.message||e).slice(0,180);
+   console.error("Note email batch failed:", error);
+   break; // avoid spamming failures
+  }
+ }
+ return {sent, error};
+}
+
+
+async function sendNoteEmails(item, recipients, opts){
  const plainBody=clean(item.body);
  const buffer=pdf.create({title:item.title,subject:item.subject,author:item.authorName,body:item.body,created:item.created});
  const filename=pdf.filename(item.title);
  const preview=plainBody.length>4000?plainBody.slice(0,4000)+"\n\n[Full note is attached as a PDF document.]":plainBody;
  const sharer=String(item.authorName||"A classmate");
- const text="Hello,\n\n"+sharer+" shared a research note with you on "+SITE_NAME+".\n\nShared by: "+sharer+"\nTitle: "+item.title+"\nSubject: "+item.subject+"\n\n"+preview+"\n\n---\nOpen the attached PDF ("+filename+") for the full note. Shared on "+SITE_NAME+" by "+sharer+".";
+ const site = originOf(opts && opts.req) || "";
+ const noteLink = site ? (site + "/#community") : "";
+ const text="Hello,\n\n"+sharer+" shared a research note with you on "+SITE_NAME+".\n\nShared by: "+sharer+"\nTitle: "+item.title+"\nSubject: "+item.subject+(item.form?"\nForm: "+item.form:"")+"\n\n"+preview+"\n\n---\nOpen the attached PDF ("+filename+") for the full note."+(noteLink?"\nView shared notes: "+noteLink:"")+"\nShared on "+SITE_NAME+" by "+sharer+".";
+ const html = '<p>Hello,</p><p><b>'+esc(sharer)+'</b> shared a research note with you on '+esc(SITE_NAME)+'.</p><p style="color:#586070;margin:.2rem 0">Shared by: <b>'+esc(sharer)+'</b>'+(item.form?' · Form '+esc(item.form):'')+'</p><h2 style="margin:.2rem 0">'+esc(item.title)+'</h2><p style="color:#586070">'+esc(item.subject)+'</p><div style="white-space:pre-wrap;line-height:1.6">'+esc(preview)+'</div>'+(noteLink?'<p style="margin-top:1rem"><a href="'+esc(noteLink)+'" style="color:#2b59d9">Open shared notes</a></p>':'')+'<p style="margin-top:1rem;color:#586070">Open the attached PDF (<b>'+esc(filename)+'</b>) for the complete note. This note was shared by '+esc(sharer)+'.</p>';
  const sent=await mail.send({
   to:recipients,
   subject:"Research note shared by "+sharer+": "+item.title+" ("+item.subject+")",
   text,
-  html:'<p>Hello,</p><p><b>'+esc(sharer)+'</b> shared a research note with you on '+esc(SITE_NAME)+'.</p><p style="color:#586070;margin:.2rem 0">Shared by: <b>'+esc(sharer)+'</b></p><h2 style="margin:.2rem 0">'+esc(item.title)+'</h2><p style="color:#586070">'+esc(item.subject)+'</p><div style="white-space:pre-wrap;line-height:1.6">'+esc(preview)+'</div><p style="margin-top:1rem;color:#586070">Open the attached PDF (<b>'+esc(filename)+'</b>) for the complete note. This note was shared by '+esc(sharer)+'.</p>',
+  html,
   attachments:[{name:filename,content:buffer.toString("base64")}]
  });
- if(!sent) throw new Error("Email is not set up on this server yet. Ask the administrator to set BREVO_API_KEY and MAIL_FROM.");
- console.info("[community] note email sent",{actorId:String(me&&me.id||""),actorRole:canEmailNotes(me)?"teacher":"student",noteId:item.id,recipientCount:recipients.length,emailAll:!!item._emailAll});
+ if(!sent) throw new Error("Email is not set up on this server yet.");
  return sent;
 }
 
@@ -130,36 +212,51 @@ async function create(req,res,me,b){
  if(!form){const requested=Number(b.form);if(SITE.forms.includes(requested)){await auth.setForm(me.id,requested);me.form=requested;form=requested;}}
  const item={id:rid(8),type,subject,title,body:text,form,authorId:me.id,authorName:me.name,created:Date.now(),answers:[],acceptedAnswerId:null,emailed:0};
  let emailError="";
+ let notified=0;
  if(type==="note"){
-  const resolved=await resolveRecipients(me,b);
-  const recipients=resolved.recipients||[];
-  if(recipients.length){
-   const since=Date.now()-NOTE_EMAIL_DAY_MS;
-   const emailedToday=(data.items||[]).filter(x=>x&&x.type==="note"&&String(x.authorId||"")===String(me.id||"")&&Number(x.emailed||0)>0&&Number(x.created||0)>=since).length;
-   if(emailedToday>=NOTE_EMAIL_MAX_PER_DAY){
-    emailError="Email limit reached ("+NOTE_EMAIL_MAX_PER_DAY+" emailed notes per day). Your note was still shared on the site.";
-    console.warn("[community] note email cap reached",{actorId:String(me&&me.id||""),actorRole:canEmailNotes(me)?"teacher":"student",recipientCount:recipients.length,emailedToday});
-   } else {
-    try{
-     item._emailAll=!!resolved.emailAll;
-     await sendNoteEmails(me,item,recipients);
-     item.emailed=recipients.length;
-     if(resolved.invalid) emailError=resolved.invalid+" email address"+(resolved.invalid===1?" was":"es were")+" invalid and skipped.";
-    }catch(e){emailError=String(e.message||e).slice(0,160);console.error("Note email failed:",emailError)}
-    delete item._emailAll;
+  // Notify learners in the same form (or all forms when unspecified) on-site.
+  try{
+   const targets = await noteNotifyRecipients(item, me);
+   notified = await createNoteNotifications(item, targets);
+   // Email learners automatically (best effort). Prefer explicit teacher-selected recipients when provided,
+   // otherwise email the notified learner audience (registered emails only).
+   const resolved=await resolveRecipients(me,b);
+   let recipients = (resolved.recipients||[]).slice();
+   if(!recipients.length && !resolved.entered){
+    const seen={};
+    recipients = targets.map(t=>String(t.email||"").toLowerCase()).filter(e=>{
+     if(!e || seen[e] || !okEmail(e)) return false;
+     seen[e]=1; return true;
+    }).slice(0, NOTE_EMAIL_MAX_RECIPIENTS);
    }
-  } else if(resolved.blocked && resolved.entered){
-   console.warn("[community] blocked note email request",{actorId:String(me&&me.id||""),actorRole:canEmailNotes(me)?"teacher":"student",requestedCount:resolved.requestedCount,emailAll:!!(b&& (b.emailAll===true||b.emailAll==="true"||b.emailAll==="all"))});
-  } else if(resolved.entered && !resolved.blocked){
-   if(resolved.invalid) emailError="No valid email address was found. Check the addresses and try again.";
-   else if(resolved.emailAll) emailError="No registered student accounts were found to email.";
-   else emailError="No valid email address was found. Check the addresses and try again.";
-  }
+   if(recipients.length){
+    const since=Date.now()-NOTE_EMAIL_DAY_MS;
+    const emailedToday=(data.items||[]).filter(x=>x&&x.type==="note"&&String(x.authorId||"")===String(me.id||"")&&Number(x.emailed||0)>0&&Number(x.created||0)>=since).length;
+    if(emailedToday>=NOTE_EMAIL_MAX_PER_DAY){
+     emailError="Email limit reached ("+NOTE_EMAIL_MAX_PER_DAY+" emailed notes per day). Your note was still shared on the site.";
+    } else {
+     const out = await sendNoteEmailsBatched(item, recipients, req);
+     item.emailed = out.sent || 0;
+     if(out.error) emailError = out.error;
+     else if(resolved.invalid) emailError=resolved.invalid+" email address"+(resolved.invalid===1?" was":"es were")+" invalid and skipped.";
+     if(item.emailed>0) console.info("[community] note email sent",{actorId:String(me&&me.id||""),noteId:item.id,recipientCount:item.emailed,notified});
+    }
+   } else if(resolved.blocked && resolved.entered){
+    console.warn("[community] blocked note email request",{actorId:String(me&&me.id||""),actorRole:canEmailNotes(me)?"teacher":"student",requestedCount:resolved.requestedCount});
+   } else if(resolved.entered && !resolved.blocked){
+    if(resolved.invalid) emailError="No valid email address was found. Check the addresses and try again.";
+    else if(resolved.emailAll) emailError="No registered student accounts were found to email.";
+    else emailError="No valid email address was found. Check the addresses and try again.";
+   } else if(!mail.status().ok){
+    // No email configured; notifications still delivered on-site.
+    emailError = "";
+   }
+  }catch(e){ console.error("Note notify/email failed:", e && e.message); emailError=emailError || "Note shared, but some notifications could not be sent."; }
  }
  data.items.unshift(item);if(data.items.length>400)data.items.length=400;
  await savePosts(data);
  const points=await auth.award(me.id,POINTS[type]);
- json(res,200,{item:publicPost(item),points,emailed:item.emailed,emailError});
+ json(res,200,{item:publicPost(item),points,emailed:item.emailed,notified,emailError});
 }
 
 async function answer(req,res,me,b){
@@ -283,7 +380,7 @@ async function handle(req,res,url){
  if(p==="/api/community"&&view==="pdf"){
   if(!me)return json(res,401,{error:"Please log in first"}),true;
   const data=await getPosts(),item=data.items.find(x=>x.id===String(u.searchParams.get("id")||""));
-  if(!item||item.type!=="note"||!canSee(me,item))return json(res,404,{error:"Note not found."}),true;
+  if(!item||item.type!=="note"||!canSee(me,item)||isNoteExpired(item))return json(res,404,{error:"Note not found."}),true;
   const buffer=pdf.create({title:item.title,subject:item.subject+(item.form?" - Form "+item.form:""),author:item.authorName,created:item.created,body:item.body});
   res.writeHead(200,{"Content-Type":"application/pdf","Content-Disposition":'attachment; filename="'+pdf.filename(item.title)+'"',"Content-Length":buffer.length,"Cache-Control":"no-store"});
   res.end(buffer);return true;
@@ -295,7 +392,9 @@ async function handle(req,res,url){
   const data=await getPosts(),type=u.searchParams.get("type"),subject=u.searchParams.get("subject");
   const teacher=auth.isTeacher(me),requested=Number(u.searchParams.get("form"))||0;
   const scopeForm=teacher?(SITE.forms.includes(requested)?requested:0):(Number(me.form)||0);
-  let visible=data.items.filter(x=>canSee(me,x));
+  const now=Date.now();
+  // Hide shared notes older than 7 days from the website (they may still exist in storage).
+  let visible=data.items.filter(x=>canSee(me,x) && !(x&&x.type==="note" && isNoteExpired(x, now)));
   if(teacher&&scopeForm)visible=visible.filter(x=>!Number(x.form)||Number(x.form)===scopeForm);
   let items=visible.filter(x=>!type||x.type===type);
   if(subject)items=items.filter(x=>x.subject===subject);
