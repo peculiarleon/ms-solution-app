@@ -72,6 +72,14 @@
     }).join("");
   }
 
+  function renderHomeCounts(c) {
+    var box = $("homeCounts");
+    if (!box) return;
+    box.innerHTML = ["approved","draft","rejected","missing"].map(function(k){
+      return '<span class="tcount tcount-'+esc(k)+'">'+esc(k)+' <strong>'+Number(c[k]||0)+'</strong></span>';
+    }).join("");
+  }
+
   function renderList() {
     var ul = $("tList");
     ul.innerHTML = state.items.map(function(it){
@@ -151,6 +159,7 @@
     state.items = data.items || [];
     ensureSubjectOptions(state.items.length ? state.items : state.allItems || state.items);
     renderCounts(data.counts || {});
+    renderHomeCounts(data.counts || {});
     renderList();
   }
 
@@ -302,21 +311,39 @@
     var loginTab = document.querySelector('#tTabs button[data-tab="login"]');
     var reviewTab = document.querySelector('#tTabs button[data-tab="review"]');
     var applyTab = document.querySelector('#tTabs button[data-tab="apply"]');
+    var homeTab = document.querySelector('#tTabs button[data-tab="home"]');
     if (which === "review") {
       if (review) review.hidden = false;
       if (portal) portal.hidden = true;
       if (loginTab) loginTab.classList.remove("active");
       if (reviewTab) reviewTab.classList.add("active");
       if (applyTab) applyTab.classList.remove("active");
+      if (homeTab) homeTab.classList.remove("active");
+      return;
+    }
+    if (which === "home") {
+      if (review) review.hidden = true;
+      if (portal) portal.hidden = false;
+      if (loginBox) loginBox.hidden = true;
+      if (applyBox) applyBox.hidden = true;
+      if (statusBox) statusBox.hidden = false;
+      var homeBox = $("tHomeBox"); if (homeBox) homeBox.hidden = false;
+      var homeTitle = $("tpTitle"); if (homeTitle) homeTitle.textContent = "Home";
+      if (homeTab) homeTab.classList.add("active");
+      if (loginTab) loginTab.classList.remove("active");
+      if (reviewTab) reviewTab.classList.remove("active");
+      if (applyTab) applyTab.classList.remove("active");
       return;
     }
     if (review) review.hidden = true;
     if (portal) portal.hidden = false;
     if (statusBox) statusBox.hidden = true;
+    var homeBox2 = $("tHomeBox"); if (homeBox2) homeBox2.hidden = true;
     if (loginBox) loginBox.hidden = (which !== "login");
     if (applyBox) applyBox.hidden = (which !== "apply");
     var title = $("tpTitle");
     if (title) title.textContent = (which === "apply") ? "Apply as a teacher" : "Teacher login";
+    if (homeTab) homeTab.classList.remove("active");
     if (loginTab) loginTab.classList.toggle("active", which === "login");
     if (reviewTab) reviewTab.classList.remove("active");
     if (applyTab) applyTab.classList.toggle("active", which === "apply");
@@ -326,6 +353,7 @@
     if (review) review.hidden = true;
     if (portal) portal.hidden = false;
     $("tpLoginBox").hidden = true; $("tpApplyBox").hidden = true; $("tpStatusBox").hidden = false;
+    var homeBox = $("tHomeBox"); if (homeBox) homeBox.hidden = true;
     var el=$("tpStatusMsg"); if (!el) return;
     if (asHtml) el.innerHTML = msg; else el.textContent = msg;
     var links=$("tpApprovedLinks"); if (links) links.hidden = !(state.me && (state.me.teacher || state.me.admin));
@@ -371,6 +399,14 @@
   async function doLogout() {
     try { await api("/api/logout", { method:"POST", body:{} }); } catch(e) {}
     state.me = null;
+    var loginTab = document.querySelector('#tTabs button[data-tab="login"]');
+    var applyTab = document.querySelector('#tTabs button[data-tab="apply"]');
+    var reviewTab = document.querySelector('#tTabs button[data-tab="review"]');
+    var homeTab = document.querySelector('#tTabs button[data-tab="home"]');
+    if (loginTab) loginTab.hidden = false;
+    if (applyTab) applyTab.hidden = false;
+    if (reviewTab) reviewTab.hidden = true;
+    if (homeTab) homeTab.hidden = true;
     showPortalTab("login");
     setAuthMsg("", "Logged out.");
   }
@@ -384,6 +420,8 @@
     if (approvedTeacher && !blocked) {
       var reviewTab = document.querySelector('#tTabs button[data-tab="review"]');
       if (reviewTab) reviewTab.hidden = false;
+      var homeTab = document.querySelector('#tTabs button[data-tab="home"]');
+      if (homeTab) homeTab.hidden = false;
       var tLogin = document.querySelector('#tTabs button[data-tab="login"]');
       var tApply = document.querySelector('#tTabs button[data-tab="apply"]');
       if (tLogin) tLogin.hidden = true;
@@ -394,9 +432,10 @@
       var links=$("tpApprovedLinks");
       if (links) {
         links.hidden = false;
-        links.innerHTML = '<a class="btn sm" href="#" id="tpGoReview">Lesson review</a><a class="btn ghost sm" href="/past-papers.html">Past papers</a><a class="btn ghost sm" href="#" id="tpMySubjects">My subjects</a>';
+        links.innerHTML = '<a class="btn sm" href="#" id="tpGoReview">Lesson review</a><a class="btn ghost sm" href="/past-papers.html">Past papers</a><a class="btn ghost sm" href="#" id="tpMySubjects">My subjects</a><a class="btn ghost sm" href="/">Main site</a>' + (user.admin ? '<button class="btn ghost sm" type="button" id="tpGoAdmin">Teacher applications</button>' : '');
         var gr=$("tpGoReview"); if(gr) gr.onclick=function(e){ e.preventDefault(); showPortalTab("review"); loadDashboard().catch(function(err){ setErr(err.message); }); };
         var ms=$("tpMySubjects"); if(ms) ms.onclick=function(e){ e.preventDefault(); showPortalTab("review"); var sf=$("tSubject"); if(sf) sf.focus(); };
+        var ga=$("tpGoAdmin"); if(ga) ga.onclick=function(e){ e.preventDefault(); var ap=$("adminPanel"); if(ap && ap.scrollIntoView) ap.scrollIntoView({ behavior:"smooth" }); };
       }
       setAuthMsg("", "");
       setErr("");
@@ -404,6 +443,7 @@
       await loadAllSubjectsOnce();
       await loadDashboard();
       if (user.admin) await loadRoles();
+      showPortalTab("home");
       return;
     }
     if (accountType === "teacher" && (status === "pending" || role === "pending")) { showStatus("Your application is awaiting approval."); return; }
@@ -419,10 +459,12 @@
     var loginTab = document.querySelector('#tTabs button[data-tab="login"]');
     var reviewTab = document.querySelector('#tTabs button[data-tab="review"]');
     var applyTab = document.querySelector('#tTabs button[data-tab="apply"]');
+    var homeTab = document.querySelector('#tTabs button[data-tab="home"]');
     function goLoginOrReview(){ showPortalTab(state.me && (state.me.teacher || state.me.admin) ? 'review' : 'login'); }
     if (loginTab) loginTab.onclick = goLoginOrReview;
     if (reviewTab) reviewTab.onclick = goLoginOrReview;
     if (applyTab) applyTab.onclick = function(){ showPortalTab('apply'); };
+    if (homeTab) homeTab.onclick = function(){ showPortalTab('home'); loadDashboard().catch(function(err){ setErr(err.message); }); };
     var lb=$("tpLoginBtn"); if(lb) lb.onclick = function(){ doTeacherLogin(); };
     var cb=$("taCodeBtn"); if(cb) cb.onclick = function(){ doApplyCode(); };
     var ab=$("taApplyBtn"); if(ab) ab.onclick = function(){ doApply(); };

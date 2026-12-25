@@ -45,7 +45,8 @@ function loadTeacherPortal() {
   const tabs = {
     '#tTabs button[data-tab="review"]': el("tabReview"),
     '#tTabs button[data-tab="login"]': el("tabLogin"),
-    '#tTabs button[data-tab="apply"]': el("tabApply")
+    '#tTabs button[data-tab="apply"]': el("tabApply"),
+    '#tTabs button[data-tab="home"]': el("tabHome")
   };
   const sandbox = {
     module: { exports: {} },
@@ -93,7 +94,7 @@ test("teacher.js escapes all dynamic innerHTML values", () => {
 });
 
 test("teacher UI has preview beside editor and all review controls", () => {
-  for (const id of ["tPreview", "fIntro", "fPoints", "fExQ", "fExSteps", "fExA", "fMistakes", "fPractice", "fKw", "fNote", "btnSaveDraft", "btnApprove", "btnReject", "btnRevert", "tApproveAll", "tHistory"]) {
+  for (const id of ["tPreview", "fIntro", "fPoints", "fExQ", "fExSteps", "fExA", "fMistakes", "fPractice", "fKw", "fNote", "btnSaveDraft", "btnApprove", "btnReject", "btnRevert", "tApproveAll", "tHistory", "tabHome", "tHomeBox", "homeCounts"]) {
     assert.ok(html.includes('id="' + id + '"'), "missing control: " + id);
   }
   assert.match(html, /class="tgrid"/);
@@ -239,6 +240,9 @@ test("teacher portal afterLogin handles approved teacher state and review tab", 
   assert.match(portal.el("tpStatusMsg").innerHTML, /teacher portal/i);
   assert.equal(portal.el("tpApprovedLinks").hidden, false);
   for (const id of ["tpGoReview", "tpMySubjects"]) assert.ok(portal.el(id).innerHTML || portal.el(id).onclick);
+  assert.equal(portal.el("tabHome").hidden, false);
+  assert.equal(portal.el("tabHome").classList.contains("active"), true);
+  assert.equal(portal.el("tHomeBox").hidden, false);
   assert.equal(portal.el("adminPanel").hidden, true);
   assert.equal(portal.el("tpLoginBox").hidden, true);
   assert.equal(portal.el("tpApplyBox").hidden, true);
@@ -251,6 +255,7 @@ test("teacher portal afterLogin handles approved teacher state and review tab", 
   assert.equal(portal.el("tTeacherContent").hidden, true);
   assert.equal(portal.tab('#tTabs button[data-tab="review"]').classList.contains("active"), true);
   assert.equal(portal.tab('#tTabs button[data-tab="login"]').classList.contains("active"), false);
+  assert.equal(portal.tab('#tTabs button[data-tab="home"]').classList.contains("active"), false);
   assert.equal(portal.calls.loadDashboard, 2);
 });
 
