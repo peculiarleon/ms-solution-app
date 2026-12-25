@@ -57,7 +57,39 @@
     var hh = h && h.getBoundingClientRect().height;
     return (hh || 68) + 16;
   }
+  var communityView = false, homeScrollY = 0;
+  function setCommunityView(on) {
+    communityView = !!on;
+    document.body.classList.toggle("community-view", communityView);
+  }
+  function enterCommunity() {
+    if (!communityView) { closeMenu(); setCommunityView(true); }
+    window.scrollTo(0, 0);
+    try { onS(); } catch (e) {}
+    try {
+      if (location.hash !== "#community" && window.history && history.pushState) history.pushState(null, "", "#community");
+    } catch (e) {}
+  }
+  function leaveCommunity(restoreScroll) {
+    if (!communityView) return false;
+    var y = homeScrollY || 0;
+    setCommunityView(false);
+    if (restoreScroll) window.scrollTo(0, y);
+    try { onS(); } catch (e) {}
+    return true;
+  }
+  function backToHome() {
+    var y = homeScrollY || 0;
+    var was = leaveCommunity(false);
+    try {
+      if (location.hash === "#community" && window.history && history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    } catch (e) {}
+    window.scrollTo(0, was ? y : 0);
+    try { onS(); } catch (e) {}
+  }
   function go(id) {
+    if (id === "community") { enterCommunity(); return; }
+    if (communityView) leaveCommunity(false);
     var e = $(id);
     if (!e) return;
     var top = e.getBoundingClientRect().top + window.scrollY - scrollOffset();
@@ -167,6 +199,7 @@
   [].forEach.call(document.querySelectorAll("#links a"), function (a) { a.addEventListener("click", closeMenu); });
   if ($("navSearch")) $("navSearch").onclick = function () {
     closeMenu();
+    if (communityView) leaveCommunity(false);
     var f = $("sform");
     if (f) {
       var top = f.getBoundingClientRect().top + window.scrollY - (scrollOffset() + 12);
@@ -490,6 +523,7 @@
   }
   function onS() {
     var y = scrollY, m = root.scrollHeight - innerHeight;
+    if (!communityView) homeScrollY = y;
     $("prog").style.transform = "scaleX(" + (m > 0 ? y / m : 0) + ")";
     hdr.classList.toggle("scrolled", y > 8);
     $("totop").classList.toggle("show", y > 600);
@@ -504,6 +538,8 @@
   addEventListener("resize", syncHdr, { passive: true });
   function jumpHash() {
     var id = location.hash && location.hash.slice(1);
+    if (id === "community") { enterCommunity(); return; }
+    if (communityView) leaveCommunity(!id);
     if (!id || !$(id)) return;
     var e = $(id), off = scrollOffset(), top = e.getBoundingClientRect().top;
     if (top < off - 2 || top > off + 48) {
@@ -514,6 +550,7 @@
     if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function () { syncHdr(); onS(); if (location.hash) jumpHash(); });
   } catch (e) {}
   syncHdr();
+  if (location.hash === "#community") enterCommunity();
   onS();
   if (location.hash) setTimeout(jumpHash, 60);
   addEventListener("hashchange", jumpHash);
@@ -1380,6 +1417,7 @@
   if ($("footSaved")) $("footSaved").onclick = function (e) { e.preventDefault(); openSaved(); };
   if ($("footLogin")) $("footLogin").onclick = function (e) { e.preventDefault(); if (me) doLogout(); else openAuth("in"); };
   if ($("footSignup")) $("footSignup").onclick = function (e) { e.preventDefault(); openAuth("up"); };
+  if ($("commBack")) $("commBack").onclick = function () { backToHome(); };
 
   /* ---------- boot ---------- */
   api("GET", "/api/me").then(function (j) {
@@ -1387,8 +1425,9 @@
   }).catch(function () { renderAuth(); renderCommunity(); });
 
   var navC = $("navCommunity");
-  if (navC) navC.onclick = function () {
-    closeMenu();
+  if (navC) navC.onclick = function (e) {
+    if (e && e.preventDefault) e.preventDefault();
+    enterCommunity();
     if (me) { if (!commLoaded) loadCommunity(); else if (commTab === "quiz" && !quizData && !quizLoading) loadQuiz(); else renderCommunity(); } else renderCommunity();
   };
 

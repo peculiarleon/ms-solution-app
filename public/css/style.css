@@ -274,6 +274,16 @@ body.menu-open{overflow:hidden}
 .ppq button{min-height:40px}
 
 /* ---------- Community ---------- */
+#commBack{display:none;margin-bottom:.85rem}
+body.community-view .hero,
+body.community-view .marq,
+body.community-view #results,
+body.community-view #lesson,
+body.community-view #subjects,
+body.community-view #how,
+body.community-view footer{display:none!important}
+body.community-view #community{padding-top:1.5rem}
+body.community-view #commBack{display:inline-flex}
 .ctop{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.55rem}
 .ctabs{display:flex;align-items:center;gap:.25rem;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain;padding:.3rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
 .ctabs::-webkit-scrollbar{display:none}
