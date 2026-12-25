@@ -68,7 +68,7 @@
 
   function renderCounts(c) {
     $("tCounts").innerHTML = ["approved","draft","rejected","missing","hidden","suspect","total"].map(function(k){
-      return '<span class="tcount">'+esc(k)+': <strong>'+Number(c[k]||0)+'</strong></span>';
+      return '<span class="tcount tcount-'+esc(k)+'">'+esc(k)+' <strong>'+Number(c[k]||0)+'</strong></span>';
     }).join("");
   }
 
@@ -76,8 +76,9 @@
     var ul = $("tList");
     ul.innerHTML = state.items.map(function(it){
       var excl = it.excluded ? ' <span class="tstatus excluded">'+(it.hidden?'hidden':'suspect')+'</span>' : '';
-      return '<li><button type="button" data-id="'+esc(it.id)+'"><div><strong>'+esc(it.title)+'</strong>'+excl+' <span class="tstatus '+esc(it.status)+'">'+esc(it.status)+'</span></div><div class="tmeta">'+esc(it.subjectName)+' · Form '+esc(it.form)+' · '+esc(it.code)+'</div></button></li>';
-    }).join("") || '<li class="tmeta" style="padding:10px">No topics match.</li>';
+      var active = state.current === it.id;
+      return '<li><button class="titem'+(active?' active':'')+'" type="button" data-id="'+esc(it.id)+'" aria-pressed="'+(active?'true':'false')+'"><span class="titemhead"><strong>'+esc(it.title)+'</strong><span class="titemtags">'+excl+'<span class="tstatus '+esc(it.status)+'">'+esc(it.status)+'</span></span></span><span class="tmeta">'+esc(it.subjectName)+' · Form '+esc(it.form)+' · '+esc(it.code)+'</span></button></li>';
+    }).join("") || '<li class="tlist-empty">No topics match.</li>';
     ul.querySelectorAll("button[data-id]").forEach(function(btn){ btn.onclick = function(){ loadLesson(btn.getAttribute("data-id")); }; });
   }
 
@@ -166,6 +167,11 @@
     setErr(""); setSaveErr(""); setSaveOk("");
     const data = await api("/api/teacher/lesson?id=" + encodeURIComponent(id));
     state.current = id;
+    [].forEach.call(document.querySelectorAll("#tList .titem"), function (b) {
+      var on = b.getAttribute("data-id") === id;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
     fillEditor(data.topic, data.lesson);
     renderHistory(data.revisions || []);
   }
