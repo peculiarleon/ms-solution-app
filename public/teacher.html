@@ -106,6 +106,8 @@
     .roleapp .fld{margin-bottom:.7rem}
     .roleapp .fld input{background:var(--card)}
     .roleapp .tactions{margin-top:.4rem}
+    .thome{display:grid;gap:.9rem;margin-top:1rem}
+    .thome .tcounts{margin-top:0}
     #tpStatusBox,#tpLoginBox,#tpApplyBox{max-width:640px}
     #tpStatusMsg{font-size:.9rem;line-height:1.6}
     #tpStatusMsg strong{font-size:1rem;color:var(--ink)}
@@ -148,6 +150,7 @@
     <p class="err" id="tErr"></p>
     <!-- Teacher portal tabs -->
     <div class="ttabs" id="tTabs">
+      <button data-tab="home" type="button" id="tabHome" hidden>Home</button>
       <button class="active" data-tab="login" type="button" id="tabLogin">Teacher login</button>
       <button data-tab="apply" type="button" id="tabApply">Apply as a teacher</button>
       <button data-tab="review" type="button" id="tabReview" hidden>Lesson review</button>
@@ -247,6 +250,10 @@
       </div>
       <div id="tpStatusBox" hidden>
         <p id="tpStatusMsg" class="meta2"></p>
+        <div class="thome" id="tHomeBox" hidden>
+          <div class="tcounts" id="homeCounts" aria-label="Lesson draft overview"></div>
+          <p class="meta2">Overview across the syllabus. Use Lesson review to filter and edit drafts.</p>
+        </div>
         <div id="tpApprovedLinks" hidden class="tactions">
           <a class="btn sm" href="/teacher.html">Lesson review</a>
           <a class="btn ghost sm" href="/past-papers.html">Past papers</a>
