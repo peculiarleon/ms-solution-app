@@ -21,7 +21,7 @@ function makeAttempt(uid, name, form, subjectId, subjectName, questions, answers
   };
 }
 
-function loadWeekend() {
+function loadWeekend(options = {}) {
   const root = path.resolve(__dirname, "..");
   for (const k of Object.keys(require.cache)) {
     if (k.startsWith(root)) delete require.cache[k];
@@ -65,7 +65,7 @@ function loadWeekend() {
   } };
   require.cache[sitePath] = { id: sitePath, filename: sitePath, loaded: true, exports: require(sitePath) };
 
-  const attemptList = [
+  const attemptList = options.noAttempts ? [] : [
     makeAttempt("s1", "Alice", 2, "math", "Mathematics", [
       { topic: "Algebra", prompt: "What is 2 + 2?", options: ["4", "5", "6", "7"], answer: 0, explanation: "Two plus two is four." },
       { topic: "Algebra", prompt: "Solve x + 1 = 3.", options: ["1", "2", "3", "4"], answer: 1, explanation: "Subtract one from both sides." }
@@ -81,6 +81,7 @@ function loadWeekend() {
     getData: async () => ({ items: attemptList }),
     handle: async () => false
   };
+  if (options.weekendQuestions) quiz.weekendQuestions = options.weekendQuestions;
   require.cache[quizPath] = { id: quizPath, filename: quizPath, loaded: true, exports: quiz };
 
   store.set("community.json", { items: [] });
@@ -250,8 +251,15 @@ test("weekend comeback quest requires reviewing every missed question before awa
   out = await call(env, "POST", { action: "review", questionId: item.id });
   assert.equal(out.res.status, 200);
   assert.equal(out.json.comeback.reviewed, 1);
+  assert.equal(out.json.comeback.total, 1);
+  assert.equal(out.json.comeback.items.length, 0);
   assert.equal(out.json.comeback.eligible, true);
   assert.equal(out.json.comeback.wheelPct, 100);
+  assert.ok(JSON.stringify(env.store.get("weekend.json")).includes(item.id));
+  const afterReview = (await call(env, "GET")).json.comeback;
+  assert.equal(afterReview.items.length, 0);
+  assert.equal(afterReview.reviewed, 1);
+  assert.equal(afterReview.total, 1);
 
   out = await call(env, "POST", { action: "claim" });
   assert.equal(out.res.status, 200);
@@ -261,6 +269,38 @@ test("weekend comeback quest requires reviewing every missed question before awa
 
   out = await call(env, "POST", { action: "claim" });
   assert.equal(out.res.status, 409);
+});
+
+test("weekend quick match uses AI questions when the student has no quiz attempts", async () => {
+  let called = 0;
+  const env = loadWeekend({
+    noAttempts: true,
+    weekendQuestions: async (subjectId, form, count) => {
+      called++;
+      assert.ok(subjectId);
+      assert.equal(form, 2);
+      assert.equal(count, 5);
+      return {
+        subject: { id: subjectId, name: "Mathematics" },
+        questions: [
+          { topic: "Algebra", prompt: "If 3x = 12, what is x?", options: ["2", "3", "4", "6"], answer: 2, explanation: "Divide both sides by 3." },
+          { topic: "Algebra", prompt: "What is 5 squared?", options: ["10", "20", "25", "30"], answer: 2, explanation: "5 × 5 = 25." }
+        ]
+      };
+    }
+  });
+  const out = await call(env, "POST", { action: "quick" });
+  assert.equal(out.res.status, 200);
+  assert.equal(out.json.ok, true);
+  assert.equal(called, 1);
+  assert.ok(out.json.duelId);
+  const pay = await call(env, "GET");
+  assert.equal(pay.json.activeDuel.questions.length, 2);
+  assert.equal(pay.json.activeDuel.questions[0].prompt, "If 3x = 12, what is x?");
+  for (const q of pay.json.activeDuel.questions) {
+    assert.equal(Object.prototype.hasOwnProperty.call(q, "answer"), false);
+    assert.equal(Object.prototype.hasOwnProperty.call(q, "explanation"), false);
+  }
 });
 
 test("weekend challenge rejects invalid classmate and requires a valid subject", async () => {

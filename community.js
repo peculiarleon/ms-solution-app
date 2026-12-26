@@ -499,6 +499,50 @@ function weekendQuestionDeck(attempts,me,oppId,subjectId){
  if(!out.length)return null;
  return {subject,questions:out};
 }
+function weekendLatestSubjectId(attempts,me,oppId){
+ const form=Number(me.form)||0;
+ const scoped=(attempts||[]).filter(a=>a&&a.status==="submitted"&&weekendAttemptQuestions(a).length&&(!form||!Number(a.form)||Number(a.form)===form));
+ const mine=scoped.filter(a=>String(a.uid)===String(me.id)||String(a.uid)===String(oppId))
+  .sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0));
+ const pref=mine[0]||scoped.slice().sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0))[0];
+ return pref?String(pref.subjectId||""):"";
+}
+async function weekendAiDeck(me,subjectId,count){
+ if(!quiz||typeof quiz.weekendQuestions!=="function")return null;
+ let id=String(subjectId||"");
+ if(!id||!weekendSubject(id)){
+  const ids=weekendSubjects().map(s=>s.id);
+  if(!ids.length)return null;
+  id=ids[crypto.randomInt(ids.length)];
+ }
+ try{
+  const deck=await quiz.weekendQuestions(id,Number(me.form)||0,count||WEEKEND_DUEL_QUESTIONS);
+  if(!deck||!Array.isArray(deck.questions)||!deck.questions.length)return null;
+  const questions=[];
+  for(const q of deck.questions){
+   if(!q||typeof q.prompt!=="string"||!Array.isArray(q.options)||q.options.length<2)continue;
+   const answer=Number(q.answer);
+   if(!Number.isInteger(answer)||answer<0||answer>=Math.min(4,q.options.length))continue;
+   const opts=q.options.slice(0,4).map((text,idx)=>({text:String(text),ok:idx===answer}));
+   for(let i=opts.length-1;i>0;i--){ const j=crypto.randomInt(i+1); const t=opts[i]; opts[i]=opts[j]; opts[j]=t; }
+   questions.push({
+    prompt:q.prompt.trim().slice(0,600),
+    options:opts.map(o=>o.text.slice(0,240)),
+    answer:opts.findIndex(o=>o.ok),
+    explanation:String(q.explanation||"").slice(0,1400),
+    topic:String(q.topic||"").slice(0,120)
+   });
+   if(questions.length>=WEEKEND_DUEL_QUESTIONS)break;
+  }
+  if(questions.length<2)return null;
+  return {subject:deck.subject||weekendSubject(id),questions};
+ }catch(e){ console.error("Weekend AI questions failed:", e&&e.message); return null; }
+}
+async function weekendDeckFor(attempts,me,oppId,subjectId){
+ const ai=await weekendAiDeck(me,subjectId||weekendLatestSubjectId(attempts,me,oppId),WEEKEND_DUEL_QUESTIONS);
+ if(ai)return ai;
+ return weekendQuestionDeck(attempts,me,oppId,subjectId);
+}
 function weekendBotScore(total){
  const n=Math.max(1,Number(total)||1);
  if(n===1)return crypto.randomInt(2);
@@ -625,9 +669,10 @@ function weekendComebackView(me,state,attempts,weekKey){
  const items=weekendMissedItems(me,attempts,weekKey);
  const set={}; user.reviewed.forEach(id=>{ set[id]=1; });
  const reviewedIds=items.filter(q=>set[q.id]).map(q=>q.id);
+ const pending=items.filter(q=>!set[q.id]);
  const total=items.length,reviewed=reviewedIds.length,claimed=!!user.bonusClaimed;
  return {
-  items,total,reviewed,reviewedIds,claimed,
+  items:pending,total,reviewed,reviewedIds,claimed,
   bonusPoints:WEEKEND_COMEBACK_POINTS,
   eligible:total>0&&reviewed>=total&&!claimed,
   wheelPct:total?Math.round(reviewed/total*100):0
@@ -729,12 +774,12 @@ async function weekendQuick(req,res,me){
  let opponent=null,deck=null;
  if(free.length){
   opponent=weekendPublicUser(free[crypto.randomInt(free.length)]);
-  deck=weekendQuestionDeck(attempts,me,opponent.id,"");
+  deck=await weekendDeckFor(attempts,me,opponent.id,"");
  }
  if(!deck){
   const bot={id:"bot:"+((Number(me.form)||0)||"open"),name:"Practice Partner"};
-  deck=weekendQuestionDeck(attempts,me,bot.id,"");
-  if(!deck)return json(res,400,{error:"Complete a daily quiz first so the arena can build questions from your syllabus."});
+  deck=await weekendDeckFor(attempts,me,bot.id,"");
+  if(!deck)return json(res,400,{error:"Weekend questions are unavailable right now. Please try again."});
   opponent=bot;
  }
  const duel=weekendNewDuel(state,me,opponent,deck,!!(opponent&&/^bot:/.test(String(opponent.id))));
@@ -759,8 +804,8 @@ async function weekendChallenge(req,res,me,b){
  if(existing)return json(res,200,{ok:true,duelId:existing.id,existing:true,opponent:existing.challenger.id===me.id?existing.opponent:existing.challenger});
  const openCount=state.duels.filter(d=>!weekendDuelDone(d)&&(String(d.challenger.id)===String(me.id)||String(d.opponent.id)===String(me.id))).length;
  if(openCount>=10)return json(res,429,{error:"You have several duels in progress. Finish one before starting another."});
- const deck=weekendQuestionDeck(attempts,me,opponent.id,subjectId||"");
- if(!deck)return json(res,400,{error:subjectId?"No quiz questions are available for that subject yet. Try another subject.":"Complete a daily quiz first so the arena can build questions from your syllabus."});
+ const deck=await weekendDeckFor(attempts,me,opponent.id,subjectId||"");
+ if(!deck)return json(res,400,{error:subjectId?"No questions are available for that subject right now. Try another subject.":"Weekend questions are unavailable right now. Please try again."});
  const duel=weekendNewDuel(state,me,opponent,deck,false);
  await weekendSaveState(state);
  json(res,200,{ok:true,duelId:duel.id,existing:false,opponent:duel.opponent});

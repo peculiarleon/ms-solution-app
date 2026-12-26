@@ -202,14 +202,15 @@ async function qualifier(studentId, weekKey) {
 
 const SYSTEM = "You write fair, curriculum-based multiple-choice quizzes for Zambian secondary school students (ECZ O-Level, Forms 1-4). Questions must test understanding, reasoning and application, not trivia or trick knowledge. Every question must have one clearly correct answer and three plausible but wrong options. Use simple, precise English and familiar Zambian contexts where natural. All questions must be answerable from the stated form's syllabus topics. Do not use markdown or LaTeX. Return only the requested JSON.";
 
-function promptFor(subject, form, list, seedHex) {
+function promptFor(subject, form, list, seedHex, count) {
+  const total = Number(count) || QUESTIONS;
   const chosen = pick(list, 13).map(t => "- " + t.t + (t.c ? " (" + t.c + ")" : "")).join("\n");
   const styles = ["real-life Zambian scenario", "short calculation or data interpretation", "cause-and-effect", "compare/contrast", "common mistake to avoid", "apply a rule to a new situation"];
   // seed used only to vary prompt emphasis for this student; it never selects from a stored question bank
   const n = parseInt(String(seedHex || "0").slice(0, 8), 16) || 0;
   const style = styles[n % styles.length];
   const angle = styles[(n >> 3) % styles.length];
-  return "Create exactly " + QUESTIONS + " multiple-choice questions for " + subject.name + ", Form " + form + ".\n\n"
+  return "Create exactly " + total + " multiple-choice questions for " + subject.name + ", Form " + form + ".\n\n"
     + "Syllabus topics to draw from:\n" + chosen + "\n\n"
     + "Personalisation note (same syllabus/form, but make this student's set distinct): emphasise " + style + " questions and include at least one " + angle + " question. Use fresh wording and numbers; do not copy common textbook examples.\n\n"
     + "Rules:\n"
@@ -324,6 +325,25 @@ async function generateQuiz(subject, form, list, seedHex, avoidSets) {
   const e = new Error("The AI did not return ten usable questions. Please try again.");
   e.status = 502;
   throw e;
+}
+
+async function weekendQuestions(subjectId, form, count) {
+  const subject = SUBJECTS.find(s => String(s.id) === String(subjectId || ""));
+  if (!subject) return null;
+  const f = FORMS.includes(Number(form)) ? Number(form) : 4;
+  const list = topicsFor(subject, f);
+  if (!list.length) return null;
+  const total = Math.max(2, Math.min(10, Number(count) || 5));
+  const seed = crypto.randomBytes(8).toString("hex");
+  const text = await generate({
+    system: SYSTEM,
+    user: promptFor(subject, f, list, seed, total),
+    json: true, maxOutputTokens: Math.max(2048, total * 450), temperature: 0.7,
+    deadline: Date.now() + 20000
+  });
+  const questions = parseQuestions(text).slice(0, total);
+  if (questions.length < 2) return null;
+  return { subject: { id: subject.id, name: subject.name }, questions };
 }
 
 async function start(req, res, me, b) {
@@ -461,4 +481,4 @@ async function handle(req, res, me, url, b, method) {
   json(res, 405, { error: "Not allowed" }); return true;
 }
 
-module.exports = { handle, teacherWeek, qualifier, weekInfo, summary, schedule, getData, parseQuestions };
+module.exports = { handle, teacherWeek, qualifier, weekInfo, summary, schedule, getData, parseQuestions, weekendQuestions };
