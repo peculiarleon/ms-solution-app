@@ -528,7 +528,7 @@
     $("prog").style.transform = "scaleX(" + (m > 0 ? y / m : 0) + ")";
     hdr.classList.toggle("scrolled", y > 8);
     $("totop").classList.toggle("show", y > 600);
-    var mark = null, line = y + ((hdr && hdr.offsetHeight) || 68) + 16;
+    var mark = (!communityView && y < 240) ? "navHome" : null, line = y + ((hdr && hdr.offsetHeight) || 68) + 16;
     spy.forEach(function (p) {
       var s = $(p[0]);
       if (s && s.offsetTop <= line && s.offsetTop + s.offsetHeight > line) mark = p[1];
@@ -787,12 +787,14 @@
   }
   function renderAuth() {
     var a = $("authArea");
+    var heroLogin = $("heroLogin");
+    if (heroLogin) heroLogin.hidden = !!me;
     renderNotifs();
     if (me) {
       var left = formSwitchesLeft();
       var canSwitch = !me.teacher && (!me.role || me.role === "student");
       var formSwitchBtn = canSwitch ? '<button type="button" id="switchForm">' + (me.form ? "Switch form" : "Choose your form") + '<small>' + (left > 0 ? left + " of " + formSwitchLimit() + " switches left" : "Switch limit reached") + '</small></button>' : "";
-      a.innerHTML = '<div class="dd"><button class="ddb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Your account"><span class="avatar">' + esc(initials(me.name)) + '</span><span class="who">Hi, ' + esc(me.name.split(" ")[0]) + '</span><span class="pts">· ' + levelHTML(me.points || 0) + ' · ' + (me.points || 0) + " pts</span> " + CH + '</button><div class="ddm right">' + (me.teacher ? '<button type="button" id="teacherReview">Review lessons</button>' : "") + formSwitchBtn + '<button type="button" id="myCommunity">Community</button><button type="button" id="mySaved">My saved work</button><button type="button" id="logout">Log out</button></div></div>';
+      a.innerHTML = '<div class="dd"><button class="ddb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Your account"><span class="avatar">' + esc(initials(me.name)) + '</span><span class="who">Hi, ' + esc(me.name.split(" ")[0]) + '</span><span class="pts">' + levelHTML(me.points || 0) + ' · ' + (me.points || 0) + " pts</span> " + CH + '</button><div class="ddm right">' + (me.teacher ? '<button type="button" id="teacherReview">Review lessons</button>' : "") + formSwitchBtn + '<button type="button" id="myCommunity">Community</button><button type="button" id="mySaved">My saved work</button><button type="button" id="logout">Log out</button></div></div>';
       bindDD(a.querySelector(".ddb"));
       if (me.teacher) $("teacherReview").onclick = function () { closeDD(); location.href = "/teacher.html"; };
       if ($("switchForm")) $("switchForm").onclick = function () { closeDD(); openFormSwitch(); };
@@ -800,7 +802,7 @@
       $("mySaved").onclick = function () { closeDD(); openSaved(); };
       $("logout").onclick = function () { closeDD(); doLogout(); };
     } else {
-      a.innerHTML = '<button class="btn ghost sm" id="liBtn" type="button">Log in</button><button class="btn sm" id="suBtn" type="button">Sign up</button>';
+      a.innerHTML = '<button class="btn ghost sm" id="liBtn" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg><span>Log in</span></button><button class="btn sm" id="suBtn" type="button">Sign up</button>';
       $("liBtn").onclick = function () { openAuth("in"); };
       $("suBtn").onclick = function () { openAuth("up"); };
     }
@@ -883,6 +885,9 @@
       if (me && me.teacher && !me.admin) { location.href = "/teacher.html"; return; }
       toast("Welcome, " + me.name.split(" ")[0] + ".");
       if (pendingSave) { pendingSave = false; saveCur(); }
+      if (!pendingSave && !communityView && !cur && location.hash === "" && window.scrollY < 300) {
+        setTimeout(function () { go("search"); }, 80);
+      }
       if ($("commBody")) loadCommunity();
       loadNotifications(true); startNotifPolling();
     }).catch(function (x) { btn.disabled = false; bad(x.message); });
@@ -1852,7 +1857,23 @@
   }
 
   /* ---------- footer links ---------- */
+  function openSubjectsMenu() {
+    closeDD();
+    var dd = document.querySelector("#links .dd");
+    if (!dd) return;
+    if (innerWidth <= NAV_BREAK) setMenu(true);
+    dd.classList.add("open");
+    var b = dd.querySelector(".ddb"); if (b) b.setAttribute("aria-expanded", "true");
+    var first = dd.querySelector(".ddm button"); if (first) { try { first.focus(); } catch (e) {} }
+  }
   if ($("footSaved")) $("footSaved").onclick = function (e) { e.preventDefault(); openSaved(); };
+  if ($("footSubjects")) $("footSubjects").onclick = function (e) {
+    e.preventDefault();
+    if (communityView) leaveCommunity(false);
+    openSubjectsMenu();
+    window.scrollTo({ top: 0, behavior: rm ? "auto" : "smooth" });
+  };
+  if ($("heroLogin")) $("heroLogin").onclick = function () { openAuth("in"); };
   if ($("footLogin")) $("footLogin").onclick = function (e) { e.preventDefault(); if (me) doLogout(); else openAuth("in"); };
   if ($("footSignup")) $("footSignup").onclick = function (e) { e.preventDefault(); openAuth("up"); };
   if ($("commBack")) $("commBack").onclick = function () { backToHome(); };

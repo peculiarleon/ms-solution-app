@@ -195,7 +195,7 @@ test("timeout/error fetching approved lesson falls back to local lesson", async 
 test("source check: every bare-called identifier in app.js is defined or a known global", () => {
   // Catches missing helper regressions like readData() by static scan.
   const defined = new Set([
-    "window","document","console","fetch","URL","URLSearchParams","AbortController","setTimeout","clearTimeout",
+    "window","document","console","fetch","URL","URLSearchParams","AbortController","setTimeout","clearTimeout","setInterval","clearInterval",
     "performance","localStorage","navigator","alert","confirm","FormData","Blob","self","globalThis","matchMedia","Event","CustomEvent",
     "Math","Number","String","Boolean","Array","Object","JSON","Date","Promise","Error","encodeURIComponent","decodeURIComponent",
     "isNaN","isFinite","parseInt","parseFloat","Infinity","Set","Map","RegExp","Option","Image","DOMParser","HTMLElement",

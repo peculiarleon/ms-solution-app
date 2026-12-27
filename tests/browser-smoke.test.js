@@ -492,10 +492,10 @@ if (!__wrapperMode && ENGINE_AVAILABLE) test("browser smoke: home page loads app
     });
 
     await page.goto(origin, { waitUntil: "domcontentloaded" });
-    await page.waitForSelector("#sg .card[data-sub='math']");
     assert.match(await page.title(), /Favour Solutions/);
-
-    await page.click("#sg .card[data-sub='math']");
+    await page.click("#links .dd .ddb");
+    await page.waitForSelector("#subjMenu button[data-sub='math']");
+    await page.click("#subjMenu button[data-sub='math']");
     await page.waitForSelector("#rgrid .card[data-k='" + LESSON_ID + "']");
     await page.click("#rgrid .card[data-k='" + LESSON_ID + "']");
     await page.waitForFunction(() => String(document.getElementById("lbody").textContent || "").includes("Approved lesson from smoke test"));

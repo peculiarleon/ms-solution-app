@@ -141,7 +141,7 @@ try {
         : JSON.stringify({ paper: { id: 900001, subjectId: "math", form: 1, year: 2026, paperNumber: 1, title: "TEST PAPER - NOT REAL", sourceNote: "Responsive test fixture", fileKind: "none", fileUrl: "", hasFile: false, fileSize: 0, status: "published", createdBy: "test", createdAt: null, questionCount: 1 }, questions: [{ id: 900002, questionNumber: 1, topicId: "math:1:1.1", text: "Test question", marks: 1, status: "published" }] })
     }));
     await page.goto(`http://127.0.0.1:${port}${pagePath}`, { waitUntil: "domcontentloaded" });
-    const ready = pagePath === "/past-papers.html" ? "#ppManage:not([hidden]) #mList .ppcard .btn" : (pagePath === "/teacher.html" ? "#tTabs" : ".ctabs [data-ctab]");
+    const ready = pagePath === "/past-papers.html" ? "#ppManage:not([hidden]) #mList .ppcard .btn" : (pagePath === "/teacher.html" ? "#tTabs" : "#sform");
     await page.waitForSelector(ready, { timeout: 5000 });
 
     const result = await page.evaluate((pagePath) => {
@@ -204,7 +204,7 @@ try {
     const page = await browser.newPage(device.context);
     for (const pagePath of ["/index.html", "/past-papers.html"]) {
       await page.goto(`http://127.0.0.1:${port}${pagePath}`, { waitUntil: "domcontentloaded" });
-      const ready = pagePath === "/past-papers.html" ? "#ppManage:not([hidden]) #mList .ppcard .btn, #ppFind" : ".ctabs [data-ctab], #menu";
+      const ready = pagePath === "/past-papers.html" ? "#ppManage:not([hidden]) #mList .ppcard .btn, #ppFind" : "#sform, #menu";
       try { await page.waitForSelector(ready, { timeout: 5000 }); } catch (e) {}
       const result = await page.evaluate(() => {
         const width = document.documentElement.clientWidth;
