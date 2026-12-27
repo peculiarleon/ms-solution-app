@@ -67,7 +67,8 @@
     window.scrollTo(0, 0);
     try { onS(); } catch (e) {}
     try {
-      if (location.hash !== "#community" && window.history && history.pushState) history.pushState(null, "", "#community");
+      var want = commTab ? ("#community/" + normCommTab(commTab)) : (location.hash || "#community/quiz");
+      if (location.hash !== want && window.history && history.pushState) history.pushState(null, "", want);
     } catch (e) {}
   }
   function leaveCommunity(restoreScroll) {
@@ -82,7 +83,7 @@
     var y = homeScrollY || 0;
     var was = leaveCommunity(false);
     try {
-      if (location.hash === "#community" && window.history && history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+      if (/^#community(?:\/|$)/.test(location.hash || "") && window.history && history.replaceState) history.replaceState(null, "", location.pathname + location.search);
     } catch (e) {}
     window.scrollTo(0, was ? y : 0);
     try { onS(); } catch (e) {}
@@ -538,7 +539,13 @@
   addEventListener("resize", syncHdr, { passive: true });
   function jumpHash() {
     var id = location.hash && location.hash.slice(1);
-    if (id === "community") { enterCommunity(); return; }
+    if (id === "community" || /^community\//.test(id || "")) {
+      var tab = communityHashTab();
+      applyCommunityHashTab(tab);
+      enterCommunity();
+      setCommunityHash(tab, true);
+      return;
+    }
     if (communityView) leaveCommunity(!id);
     if (!id || !$(id)) return;
     var e = $(id), off = scrollOffset(), top = e.getBoundingClientRect().top;
@@ -550,7 +557,7 @@
     if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function () { syncHdr(); onS(); if (location.hash) jumpHash(); });
   } catch (e) {}
   syncHdr();
-  if (location.hash === "#community") enterCommunity();
+  if (/^#community(?:\/|$)/.test(location.hash || "")) enterCommunity();
   onS();
   if (location.hash) setTimeout(jumpHash, 60);
   addEventListener("hashchange", jumpHash);
@@ -673,7 +680,7 @@
   }
   function doLogout() {
     api("POST", "/api/logout", {}).catch(function () {}).then(function () {
-      me = null; savedItems = []; savedPickerLoaded = false; savedPickerLoading = false; commPosts = []; commStats = null; lbData = null; rewardData = null; lbError = ""; commLoaded = false; commTab = "quiz"; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false;
+      me = null; savedItems = []; savedPickerLoaded = false; savedPickerLoading = false; commPosts = []; commStats = null; lbData = null; rewardData = null; lbError = ""; commLoaded = false; commTab = communityHashTab(); commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false;
       notifs = []; notifUnread = 0; notifOpen = false; if (notifTimer) { clearInterval(notifTimer); notifTimer = null; }
       renderAuth(); renderCommunity(); toast("You have been logged out.");
     });
@@ -810,7 +817,7 @@
         return openAuth("in", "Your password has been changed. Please log in with your new password.");
       }
       if (mode === "reset") { resetTok = ""; history.replaceState(null, "", location.pathname); return openAuth("in", "Your password has been changed. Please log in with your new password."); }
-      me = j.user; savedItems = []; savedPickerLoaded = false; commTab = "quiz"; commLoaded = false; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false; notifs=[]; notifUnread=0; notifOpen=false; adlg.close(); renderAuth(); renderCommunity();
+      me = j.user; savedItems = []; savedPickerLoaded = false; commTab = communityHashTab(); commLoaded = false; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false; notifs=[]; notifUnread=0; notifOpen=false; adlg.close(); renderAuth(); renderCommunity();
       // Teacher (non-admin) using student login is redirected to teacher portal.
       if (me && me.teacher && !me.admin) { location.href = "/teacher.html"; return; }
       toast("Welcome, " + me.name.split(" ")[0] + ".");
@@ -904,10 +911,58 @@
   }
 
   /* ---------- community: daily quiz, questions, notes, points ---------- */
-  var commTab = "quiz", commSubject = "", commPosts = [], commLoaded = false, commStats = null;
+  var commTab = communityHashTab(), commSubject = "", commPosts = [], commLoaded = false, commStats = null;
   var lbData = null, rewardData = null, lbError = "";
   var quizData = null, quizLoading = false, quizError = "", quizStarting = false;
   var weekendData = null, weekendError = "", weekendLoading = false, weekendStep = 0, weekendAnswers = [], weekendDuel = "", weekendChallengeOpen = false, weekendBusy = false;
+  var COMMUNITY_TABS = ["quiz", "questions", "notes", "weekend", "leaderboard"];
+  function normCommTab(tab) { tab = String(tab || ""); return COMMUNITY_TABS.indexOf(tab) > -1 ? tab : "quiz"; }
+  function communityHashTab() {
+    var h = String(location.hash || "");
+    if (h === "#community") return "quiz";
+    var m = h.match(/^#community\/([a-z]+)$/);
+    return m && COMMUNITY_TABS.indexOf(m[1]) > -1 ? m[1] : "quiz";
+  }
+  function setCommunityHash(tab, replace) {
+    if (!communityView) return;
+    var hash = "#community/" + normCommTab(tab);
+    if (location.hash === hash) return;
+    try {
+      if (window.history) {
+        if (replace && history.replaceState) history.replaceState(null, "", hash);
+        else if (!replace && history.pushState) history.pushState(null, "", hash);
+      }
+    } catch (e) {}
+  }
+  function applyCommunityHashTab(tab) {
+    tab = normCommTab(tab);
+    if (tab !== commTab) commSubject = "";
+    commTab = tab;
+    if (!me) { renderCommunity(); return; }
+    if (tab === "leaderboard") {
+      if (!lbData && !lbError) { renderCommunity(); loadLeaderboard(); }
+      else renderCommunity();
+    } else if (tab === "quiz") {
+      if (!quizData && !quizLoading) { renderCommunity(); loadQuiz(); }
+      else renderCommunity();
+    } else if (tab === "weekend") {
+      if (!weekendData && !weekendLoading) { renderCommunity(); loadWeekend(); }
+      else renderCommunity();
+    } else if (!commLoaded) {
+      loadCommunity();
+    } else {
+      renderCommunity();
+      if (tab === "notes" && !savedPickerLoaded) loadSavedForNotes();
+    }
+  }
+  function openCommunityTab(tab, opts) {
+    tab = normCommTab(tab);
+    if (tab !== commTab) commSubject = "";
+    commTab = tab;
+    if (!communityView) enterCommunity();
+    setCommunityHash(tab, !!(opts && opts.replace));
+    applyCommunityHashTab(tab);
+  }
   function subjOpts() {
     var o = '<option value="">Choose a subject</option>';
     D.forEach(function (s) { o += '<option value="' + esc(s.name) + '">' + esc(s.name) + "</option>"; });
@@ -1149,14 +1204,7 @@
     return h;
   }
   function weekendSubnavHTML(d) {
-    var tabs = [["quiz", "Mon–Thu Quizzes"], ["results", "Friday Results"], ["weekend", "Weekend Hub"], ["leaderboard", "Leaderboard"], ["profile", "My Profile"]];
-    var h = '<div class="wksubnav" role="navigation" aria-label="Learn Hub sections"><span class="wkbrandlabel">Learn Hub</span><div class="wklinkrow">';
-    tabs.forEach(function (t) {
-      var active = t[0] === "weekend";
-      h += '<button type="button" data-wkgo="' + t[0] + '"' + (active ? ' aria-current="page"' : "") + '>' + esc(t[1]) + "</button>";
-    });
-    h += '</div><button class="wkrefresh" type="button" id="wkRefresh"' + (weekendLoading ? " disabled" : "") + ">" + (weekendLoading ? "Refreshing…" : "Refresh") + "</button></div>";
-    return h;
+    return '<div class="wksubnav" role="group" aria-label="Weekend Hub controls"><span class="wkbrandlabel">Weekend Hub</span><span class="wksubnote">Peer guilds · duels · comeback quest</span><button class="wkrefresh" type="button" id="wkRefresh"' + (weekendLoading ? " disabled" : "") + ">" + (weekendLoading ? "Refreshing…" : "Refresh") + "</button></div>";
   }
   function weekendHeroHTML(d) {
     var open = !!(d.weekend && d.weekend.open);
@@ -1344,7 +1392,7 @@
       $("cSignup").onclick = function () { openAuth("up"); };
       return;
     }
-    var tabs = [["quiz", "Daily quiz"], ["questions", "Questions"], ["notes", "Shared notes"], ["weekend", "Weekend Hub"], ["leaderboard", "Leaderboard"]];
+    var tabs = [["quiz", "Quizzes & results"], ["questions", "Questions"], ["notes", "Shared notes"], ["weekend", "Weekend Hub"], ["leaderboard", "Leaderboard"]];
     var scope = me.teacher ? "All forms" : me.form ? "Form " + me.form + " only" : "All forms";
     var draft = commDraft();
     var h = '<div class="ctop"><div class="ctabs">' + tabs.map(function (t) {
@@ -1361,32 +1409,14 @@
   function bindCommunity() {
     var box = $("commBody"); if (!box) return;
     [].forEach.call(box.querySelectorAll("[data-ctab]"), function (b) {
-      b.onclick = function () {
-        var nextTab = b.getAttribute("data-ctab");
-        if (nextTab !== commTab) commSubject = "";
-        commTab = nextTab;
-        if (commTab === "leaderboard") {
-          if (!lbData) { lbData = null; lbError = ""; loadLeaderboard(); return; }
-          renderCommunity();
-        } else if (commTab === "quiz") {
-          if (!quizData && !quizLoading) { renderCommunity(); loadQuiz(); return; }
-          renderCommunity();
-        } else if (commTab === "weekend") {
-          if (!weekendData && !weekendLoading) { renderCommunity(); loadWeekend(); return; }
-          renderCommunity();
-        } else {
-          if (!commLoaded) { loadCommunity(); return; }
-          renderCommunity();
-          if (commTab === "notes") loadSavedForNotes();
-        }
-      };
+      b.onclick = function () { openCommunityTab(b.getAttribute("data-ctab")); };
     });
     var cs = $("commSaved");
     if (cs) cs.onclick = function () { openSaved(); };
     var qs = $("quizSaved");
     if (qs) qs.onclick = function () { openSaved(); };
     var qn = $("quizNotes");
-    if (qn) qn.onclick = function () { commTab = "notes"; if (!commLoaded) loadCommunity(); else { renderCommunity(); loadSavedForNotes(); } };
+    if (qn) qn.onclick = function () { openCommunityTab("notes"); };
     var qr = $("quizRetry");
     if (qr) qr.onclick = function () { quizData = null; quizError = ""; renderCommunity(); loadQuiz(); };
     var qexp = [].slice.call(box.querySelectorAll(".qzexp")), qall = $("qzExpandAll");
@@ -1544,16 +1574,6 @@
         }).catch(function (x) { b.disabled = false; toast(x.message); });
       };
     });
-    [].forEach.call(box.querySelectorAll("[data-wkgo]"), function (b) {
-      b.onclick = function () {
-        var go = b.getAttribute("data-wkgo");
-        if (go === "weekend") return;
-        commTab = go === "profile" ? "leaderboard" : go;
-        if (commTab === "quiz" && !quizData && !quizLoading) { renderCommunity(); loadQuiz(); }
-        else if (commTab === "leaderboard" && !lbData) { lbData = null; lbError = ""; renderCommunity(); loadLeaderboard(); }
-        else renderCommunity();
-      };
-    });
     var wkRefresh = $("wkRefresh");
     if (wkRefresh) wkRefresh.onclick = function () { loadWeekend(); };
     var wkRetry = $("wkRetry");
@@ -1691,6 +1711,7 @@
       if ($("nFrom")) $("nFrom").textContent = "";
       if (p.type === "note") commSubject = p.subject || "";
       commTab = p.type === "note" ? "notes" : "questions";
+      if (communityView) setCommunityHash(commTab, true);
       return loadCommunity();
     }).catch(function (x) { if (btn) btn.disabled = false; errEl.textContent = x.message; });
   }
@@ -1743,6 +1764,7 @@
       commLoaded = true; renderAuth(); renderCommunity();
       if (commTab === "quiz" && !quizData && !quizLoading) loadQuiz();
       if (commTab === "weekend" && !weekendData && !weekendLoading) loadWeekend();
+      if (commTab === "leaderboard" && !lbData) loadLeaderboard();
       if (commTab === "notes" && !savedPickerLoaded) return loadSavedForNotes();
     }).catch(function (x) {
       if (x.status === 401) { me = null; renderAuth(); renderCommunity(); }
@@ -1782,23 +1804,12 @@
   var navC = $("navCommunity");
   if (navC) navC.onclick = function (e) {
     if (e && e.preventDefault) e.preventDefault();
-    enterCommunity();
-    if (me) {
-      if (!commLoaded) loadCommunity();
-      else if (commTab === "quiz" && !quizData && !quizLoading) loadQuiz();
-      else if (commTab === "weekend" && !weekendData && !weekendLoading) loadWeekend();
-      else renderCommunity();
-    } else renderCommunity();
+    openCommunityTab("quiz");
   };
   var navW = $("navWeekend");
   if (navW) navW.onclick = function (e) {
     if (e && e.preventDefault) e.preventDefault();
-    commTab = "weekend"; enterCommunity();
-    if (me) {
-      if (!commLoaded) loadCommunity();
-      else if (!weekendData && !weekendLoading) loadWeekend();
-      else renderCommunity();
-    } else renderCommunity();
+    openCommunityTab("weekend");
   };
 
   var rt = new URLSearchParams(location.search).get("reset");

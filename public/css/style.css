@@ -798,6 +798,7 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
 .wk{--wk-navy:#1d3557;--wk-blue:#457b9d;--wk-orange:#f4a261;display:grid;gap:1rem;min-width:0}
 .wksubnav{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;padding:.5rem .65rem;border:1px solid var(--line);border-radius:14px;background:var(--card);min-width:0}
 .wkbrandlabel{font-size:.8rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--wk-blue);padding:0 .25rem;white-space:nowrap}
+.wksubnote{flex:1 1 10rem;min-width:0;font-size:.82rem;line-height:1.4;color:var(--muted-2)}
 .wklinkrow{display:flex;align-items:center;gap:.2rem;flex:1 1 220px;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:.15rem;border:1px solid var(--line);border-radius:11px;background:var(--bg)}
 .wklinkrow::-webkit-scrollbar{display:none}
 .wklinkrow button{font:inherit;font-weight:600;font-size:.85rem;line-height:1;border:0;background:transparent;color:var(--muted-2);padding:.5rem .7rem;min-height:40px;border-radius:8px;cursor:pointer;white-space:nowrap;flex:none}
