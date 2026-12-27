@@ -197,6 +197,7 @@ CREATE INDEX IF NOT EXISTS past_papers_filter_idx ON past_papers (subject_id, fo
 CREATE INDEX IF NOT EXISTS past_papers_created_idx ON past_papers (created_by, created_at DESC);
 
 ALTER TABLE users ADD COLUMN IF NOT EXISTS account_type text DEFAULT 'student';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS form_switch_count integer NOT NULL DEFAULT 0;
 CREATE TABLE IF NOT EXISTS past_questions (
   id bigserial PRIMARY KEY,
   paper_id bigint NOT NULL REFERENCES past_papers(id) ON DELETE CASCADE,

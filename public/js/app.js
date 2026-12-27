@@ -575,8 +575,9 @@
   } catch (e) {}
 
   /* ---------- accounts, saved work ---------- */
-  var me = null, mode = "in", resetTok = "", pendingSave = false, savedItems = [], savedPickerLoaded = false, savedPickerLoading = false, adlg = $("adlg"), sdlg = $("sdlg");
+  var me = null, mode = "in", resetTok = "", pendingSave = false, savedItems = [], savedPickerLoaded = false, savedPickerLoading = false, adlg = $("adlg"), sdlg = $("sdlg"), fdlg = $("fdialog");
   var notifs = [], notifUnread = 0, notifTimer = null, notifOpen = false;
+  function anyDialogOpen(){ return [adlg, sdlg, fdlg].some(function(x){ return x && (x.open || x.hasAttribute("open")); }); }
   function ensureDialog(d){
     if(!d) return d;
     var proto = window.HTMLDialogElement && window.HTMLDialogElement.prototype;
@@ -600,7 +601,7 @@
         d.open = false;
         d.removeAttribute("open");
         d.style.display = "none";
-        if((!adlg||(!adlg.open && !adlg.hasAttribute("open"))) && (!sdlg||(!sdlg.open && !sdlg.hasAttribute("open")))) document.body.classList.remove("dialog-open");
+        if(!anyDialogOpen()) document.body.classList.remove("dialog-open");
         var f = d._lastFocus;
         d._lastFocus = null;
         if (f && typeof f.focus === "function") {
@@ -620,12 +621,12 @@
       });
       d.__fsFallbackHandlers = true;
     } else {
-      d.addEventListener("close", function(){ if((!adlg||!adlg.open) && (!sdlg||!sdlg.open)) document.body.classList.remove("dialog-open"); });
-      d.addEventListener("cancel", function(){ setTimeout(function(){ if((!adlg||!adlg.open) && (!sdlg||!sdlg.open)) document.body.classList.remove("dialog-open"); },0); });
+      d.addEventListener("close", function(){ if(!anyDialogOpen()) document.body.classList.remove("dialog-open"); });
+      d.addEventListener("cancel", function(){ setTimeout(function(){ if(!anyDialogOpen()) document.body.classList.remove("dialog-open"); },0); });
     }
     return d;
   }
-  ensureDialog(adlg); ensureDialog(sdlg);
+  ensureDialog(adlg); ensureDialog(sdlg); ensureDialog(fdlg);
   function csrfToken() {
     var m = document.cookie.match(/(?:^|;\s*)fs_csrf=([^;]+)/);
     if (!m) return "";
@@ -753,13 +754,48 @@
     if(notifOpen && area && !area.contains(e.target)) closeNotifs();
   });
 
+  function formSwitchLimit(){ return Number(me && me.form_switch_limit) || 2; }
+  function formSwitchesLeft(){
+    if (!me) return 0;
+    if (typeof me.form_switches_left === "number") return Math.max(0, me.form_switches_left);
+    var used = Number(me.form_switches_used) || 0;
+    return Math.max(0, formSwitchLimit() - used);
+  }
+  function openFormSwitch(){
+    if (!me) return openAuth("in", "Please log in to change your form.");
+    var current = Number(me.form) || 0;
+    var left = formSwitchesLeft();
+    var sel = $("fformSelect"), btn = $("fGo");
+    if (!fdlg || !sel || !btn) return;
+    $("ftitle").textContent = current ? "Switch form" : "Choose your form";
+    $("flForm").firstChild.nodeValue = current ? "New form" : "Your form";
+    btn.textContent = current ? "Switch form" : "Save form";
+    sel.value = "";
+    $("fErr").textContent = "";
+    if (current) {
+      $("fnote").textContent = "You are in Form " + current + ". " + (left > 0
+        ? "You can switch forms " + left + " more time" + (left === 1 ? "" : "s") + "."
+        : "You have used both form switches, so you cannot switch again.");
+    } else {
+      $("fnote").textContent = "Choose the form you are in. This sets your quizzes and community content.";
+    }
+    var blocked = !!current && left <= 0;
+    sel.disabled = blocked;
+    btn.disabled = blocked;
+    if (!fdlg.open) fdlg.showModal();
+    setTimeout(function () { if (!blocked) sel.focus(); }, 40);
+  }
   function renderAuth() {
     var a = $("authArea");
     renderNotifs();
     if (me) {
-      a.innerHTML = '<div class="dd"><button class="ddb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Your account"><span class="avatar">' + esc(initials(me.name)) + '</span><span class="who">Hi, ' + esc(me.name.split(" ")[0]) + '</span><span class="pts">· ' + levelHTML(me.points || 0) + ' · ' + (me.points || 0) + " pts</span> " + CH + '</button><div class="ddm right">' + (me.teacher ? '<button type="button" id="teacherReview">Review lessons</button>' : "") + '<button type="button" id="myCommunity">Community</button><button type="button" id="mySaved">My saved work</button><button type="button" id="logout">Log out</button></div></div>';
+      var left = formSwitchesLeft();
+      var canSwitch = !me.teacher && (!me.role || me.role === "student");
+      var formSwitchBtn = canSwitch ? '<button type="button" id="switchForm">' + (me.form ? "Switch form" : "Choose your form") + '<small>' + (left > 0 ? left + " of " + formSwitchLimit() + " switches left" : "Switch limit reached") + '</small></button>' : "";
+      a.innerHTML = '<div class="dd"><button class="ddb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Your account"><span class="avatar">' + esc(initials(me.name)) + '</span><span class="who">Hi, ' + esc(me.name.split(" ")[0]) + '</span><span class="pts">· ' + levelHTML(me.points || 0) + ' · ' + (me.points || 0) + " pts</span> " + CH + '</button><div class="ddm right">' + (me.teacher ? '<button type="button" id="teacherReview">Review lessons</button>' : "") + formSwitchBtn + '<button type="button" id="myCommunity">Community</button><button type="button" id="mySaved">My saved work</button><button type="button" id="logout">Log out</button></div></div>';
       bindDD(a.querySelector(".ddb"));
       if (me.teacher) $("teacherReview").onclick = function () { closeDD(); location.href = "/teacher.html"; };
+      if ($("switchForm")) $("switchForm").onclick = function () { closeDD(); openFormSwitch(); };
       $("myCommunity").onclick = function () { closeDD(); go("community"); if (me) loadCommunity(); };
       $("mySaved").onclick = function () { closeDD(); openSaved(); };
       $("logout").onclick = function () { closeDD(); doLogout(); };
@@ -795,7 +831,32 @@
   $("aForgot").onclick = function () { openAuth("forgot"); };
   $("aclose").onclick = function () { adlg.close(); };
   $("sclose").onclick = function () { sdlg.close(); };
-  [adlg, sdlg].forEach(function (d) { d.addEventListener("click", function (e) { if (e.target === d) d.close(); }); });
+  if ($("fclose")) $("fclose").onclick = function () { fdlg.close(); };
+  [adlg, sdlg, fdlg].forEach(function (d) { if (d) d.addEventListener("click", function (e) { if (e.target === d) d.close(); }); });
+  if ($("fform")) $("fform").onsubmit = function (e) {
+    e.preventDefault();
+    if (!me) return;
+    var form = Number($("fformSelect").value) || 0;
+    if (!form) { $("fErr").textContent = "Please choose your form."; return; }
+    if (form === Number(me.form)) { $("fErr").textContent = "You are already in Form " + form + "."; return; }
+    var btn = $("fGo"); btn.disabled = true; $("fErr").textContent = "";
+    api("POST", "/api/form", { form: form }).then(function (j) {
+      btn.disabled = false;
+      var wasCommunity = communityView;
+      me = Object.assign({}, me, j.user || { form: Number(j.form) || form });
+      savedItems = []; savedPickerLoaded = false; commLoaded = false; commSubject = ""; commStats = null;
+      quizData = null; quizError = ""; quizLoading = false; quizStarting = false;
+      weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false;
+      lbData = null; rewardData = null;
+      fdlg.close();
+      renderAuth(); renderCommunity();
+      toast("Your form is now Form " + me.form + ".");
+      if (wasCommunity) loadCommunity();
+    }).catch(function (x) {
+      btn.disabled = false;
+      $("fErr").textContent = x.message;
+    });
+  };
   $("aform").onsubmit = function (e) {
     e.preventDefault();
     var n = $("aName").value, em = $("aEmail").value.trim(), pw = $("aPass").value, btn = $("aGo");
@@ -911,11 +972,11 @@
   }
 
   /* ---------- community: daily quiz, questions, notes, points ---------- */
+  var COMMUNITY_TABS = ["quiz", "questions", "notes", "weekend", "leaderboard"];
   var commTab = communityHashTab(), commSubject = "", commPosts = [], commLoaded = false, commStats = null;
   var lbData = null, rewardData = null, lbError = "";
   var quizData = null, quizLoading = false, quizError = "", quizStarting = false;
   var weekendData = null, weekendError = "", weekendLoading = false, weekendStep = 0, weekendAnswers = [], weekendDuel = "", weekendChallengeOpen = false, weekendBusy = false;
-  var COMMUNITY_TABS = ["quiz", "questions", "notes", "weekend", "leaderboard"];
   function normCommTab(tab) { tab = String(tab || ""); return COMMUNITY_TABS.indexOf(tab) > -1 ? tab : "quiz"; }
   function communityHashTab() {
     var h = String(location.hash || "");

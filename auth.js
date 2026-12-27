@@ -13,7 +13,7 @@ const { limitIp, limitPair, hit } = require("./rate-limit.js");
 const roles = require("./roles-core.js");
 
 const scrypt = promisify(crypto.scrypt);
-const DAY = 864e5, SAVE_DAYS = 7, SESSION_DAYS = 30;
+const DAY = 864e5, SAVE_DAYS = 7, SESSION_DAYS = 30, FORM_SWITCH_LIMIT = 2;
 const BCRYPT_ROUNDS = Math.max(10, Math.min(14, Number(process.env.BCRYPT_ROUNDS) || 12));
 const DUMMY_HASH = bcrypt.hashSync("favour-solutions-invalid-password", 10);
 const sha = value => crypto.createHash("sha256").update(String(value)).digest("hex");
@@ -210,7 +210,16 @@ function rowToUser(row) {
     account_type: row.account_type || "student",
     form: Number(row.form) || 0,
     session_version: Number(row.session_version) || 0,
+    form_switches_used: Math.max(0, Number(row.form_switch_count) || 0),
     created: row.created_at ? new Date(row.created_at).getTime() : 0
+  };
+}
+function formSwitchFields(user) {
+  const used = Math.max(0, Number(user && user.form_switches_used) || 0);
+  return {
+    form_switches_used: used,
+    form_switch_limit: FORM_SWITCH_LIMIT,
+    form_switches_left: Math.max(0, FORM_SWITCH_LIMIT - used)
   };
 }
 const pub = user => Object.assign({
@@ -222,7 +231,7 @@ const pub = user => Object.assign({
   account_type: user.account_type || "student",
   teacher: roles.isTeacher(user),
   admin: roles.isAdmin(user)
-}, roles.roleHint(user));
+}, formSwitchFields(user), roles.roleHint(user));
 
 async function hashPassword(password) {
   return bcrypt.hash(password, BCRYPT_ROUNDS);
@@ -262,6 +271,50 @@ async function userById(id) {
 
 async function setForm(id, form) {
   await db.query("UPDATE users SET form = $2 WHERE id = $1", [String(id), Number(form)]);
+}
+
+async function formSwitchCount(id) {
+  const row = await db.one("SELECT form_switch_count FROM users WHERE id = $1", [String(id)]);
+  return row ? Math.max(0, Number(row.form_switch_count) || 0) : 0;
+}
+
+async function attachFormSwitchCount(user) {
+  if (!user) return user;
+  user.form_switches_used = await formSwitchCount(user.id);
+  return user;
+}
+
+async function switchForm(id, form) {
+  const target = Number(form);
+  if (!Number.isInteger(target) || target < 1 || target > 4) {
+    return { ok: false, status: 400, error: "Please choose Form 1, Form 2, Form 3 or Form 4.", form: 0, used: 0 };
+  }
+  const row = await db.one(
+    `UPDATE users
+     SET form = $2,
+         form_switch_count = CASE WHEN form = 0 THEN form_switch_count ELSE form_switch_count + 1 END
+     WHERE id = $1 AND form <> $2 AND (form = 0 OR form_switch_count < $3)
+     RETURNING form, form_switch_count`,
+    [String(id), target, FORM_SWITCH_LIMIT]
+  );
+  if (row) {
+    return { ok: true, form: Number(row.form) || target, used: Math.max(0, Number(row.form_switch_count) || 0) };
+  }
+  const current = await db.one("SELECT form, form_switch_count FROM users WHERE id = $1", [String(id)]);
+  if (!current) return { ok: false, status: 404, error: "Account not found.", form: 0, used: 0 };
+  const currentForm = Number(current.form) || 0;
+  const used = Math.max(0, Number(current.form_switch_count) || 0);
+  if (currentForm === target) {
+    return { ok: false, status: 400, error: "You are already in Form " + target + ".", form: currentForm, used };
+  }
+  if (currentForm && used >= FORM_SWITCH_LIMIT) {
+    return {
+      ok: false, status: 409,
+      error: "You can only switch forms twice. Please ask your teacher to change your form again.",
+      form: currentForm, used
+    };
+  }
+  return { ok: false, status: 409, error: "Could not switch your form right now. Please try again.", form: currentForm, used };
 }
 
 async function award(id, amount) {
@@ -333,12 +386,12 @@ function baseUrl(req) {
 async function handleInner(req, res, url) {
   const parsed = new URL(url, "http://x"), pathname = parsed.pathname, method = req.method;
   const ip = clientIp(req) || "unknown";
-  if (!/^\/api\/(register|login|logout|me|forgot|reset|saved)$/.test(pathname)) return false;
+  if (!/^\/api\/(register|login|logout|me|form|forgot|reset|saved)$/.test(pathname)) return false;
 
   // basic method guards
   if (pathname === "/api/me" && method !== "GET") { json(res, 405, { error: "Not allowed" }); return true; }
   if (pathname === "/api/saved" && !["GET","POST","DELETE"].includes(method)) { json(res, 405, { error: "Not allowed" }); return true; }
-  if (["/api/register","/api/login","/api/logout","/api/forgot","/api/reset"].includes(pathname) && method !== "POST") {
+  if (["/api/register","/api/login","/api/logout","/api/form","/api/forgot","/api/reset"].includes(pathname) && method !== "POST") {
     json(res, 405, { error: "Not allowed" }); return true;
   }
 
@@ -362,7 +415,34 @@ async function handleInner(req, res, url) {
 
   if (pathname === "/api/me" && method === "GET") {
     const user = await who(req);
+    if (user) await attachFormSwitchCount(user);
     json(res, 200, { user: user ? pub(user) : null, csrf: csrfToken }, mergeCookies(csrfSet));
+    return true;
+  }
+
+  if (pathname === "/api/form" && method === "POST") {
+    const user = await who(req);
+    if (!user) return json(res, 401, { error: "Please log in first" }, mergeCookies(csrfSet)), true;
+    if (!roles.isStudent(user)) return json(res, 403, { error: "Only student accounts can switch forms." }, mergeCookies(csrfSet)), true;
+    const lim = await limitPair(req, user.id, "form-switch", 10, 60000, 60, 60000);
+    if (lim.limited) return json(res, 429, { error: "Too many form changes. Please wait a moment." }, mergeCookies(csrfSet)), true;
+    const previousForm = Number(user.form) || 0;
+    const result = await switchForm(user.id, input.form);
+    if (!result.ok) {
+      return json(res, result.status, Object.assign({
+        error: result.error,
+        form: result.form
+      }, formSwitchFields({ form_switches_used: result.used })), mergeCookies(csrfSet)), true;
+    }
+    user.form = result.form;
+    user.form_switches_used = result.used;
+    json(res, 200, {
+      ok: true,
+      user: pub(user),
+      form: user.form,
+      from: previousForm,
+      changed: previousForm !== user.form
+    }, mergeCookies(csrfSet));
     return true;
   }
 
@@ -442,6 +522,7 @@ async function handleInner(req, res, url) {
         await db.query("UPDATE users SET password_hash = $2 WHERE id = $1", [row.id, upgraded]);
       }
       const user = await userById(row.id) || rowToUser(row);
+      await attachFormSwitchCount(user);
       const csrf = crypto.randomBytes(32).toString("hex");
       json(res, 200, { user: pub(user), csrf }, mergeCookies(csrfSet, csrfCookie(req, csrf), sessionCookie(req, await makeToken(user))));
       return true;
@@ -685,6 +766,7 @@ module.exports = {
   getUsers,
   userById,
   setForm,
+  switchForm,
   isTeacher,
   isAdmin,
   isStudent,
