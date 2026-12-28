@@ -58,7 +58,7 @@ function weekInfo(now = Date.now()) {
   return {
     key, monday: key, today: iso(d), dayIndex: idx,
     isQuizDay: idx < Q.days, final: idx >= Q.days,
-    subject: idx < Q.days ? subjectFor(weekNo, idx) : null,
+    subject: idx < Q.days ? subjectFor(key, weekNo, idx) : null,
     weekNo
   };
 }
@@ -67,7 +67,9 @@ function weekFromKey(key) {
   if (w.key < weekInfo().key) w.final = true;
   return w;
 }
-function subjectFor(weekNo, dayIndex) {
+function subjectFor(weekKey, weekNo, dayIndex) {
+  const override = Q.weekOverrides && Q.weekOverrides[weekKey];
+  if (Array.isArray(override) && override.length) return override[dayIndex % override.length];
   const n = SUBJECTS.length, start = ((weekNo * Q.days) % n + n) % n;
   return SUBJECTS[(start + dayIndex) % n];
 }
@@ -77,7 +79,7 @@ function dateForDay(weekKey, dayIndex) {
 function pubSubject(s) { return s ? { id: s.id, name: s.name } : null; }
 function schedule(weekKey) {
   const wi = weekFromKey(weekKey), out = [];
-  for (let i = 0; i < Q.days; i++) out.push({ day: DAY_NAMES[i], date: dateForDay(weekKey, i), subject: pubSubject(subjectFor(wi.weekNo, i)) });
+  for (let i = 0; i < Q.days; i++) out.push({ day: DAY_NAMES[i], date: dateForDay(weekKey, i), subject: pubSubject(subjectFor(weekKey, wi.weekNo, i)) });
   return out;
 }
 
@@ -210,11 +212,15 @@ function promptFor(subject, form, list, seedHex, count) {
   const n = parseInt(String(seedHex || "0").slice(0, 8), 16) || 0;
   const style = styles[n % styles.length];
   const angle = styles[(n >> 3) % styles.length];
+  const logicalNote = subject.logical
+    ? "- Every question must be logical and reasoning-based: give a short scenario, statement, argument, data set or rule and ask the student to infer, deduce, evaluate, compare or apply it. Avoid simple recall or definition-only questions.\n"
+    : "";
   return "Create exactly " + total + " multiple-choice questions for " + subject.name + ", Form " + form + ".\n\n"
     + "Syllabus topics to draw from:\n" + chosen + "\n\n"
     + "Personalisation note (same syllabus/form, but make this student's set distinct): emphasise " + style + " questions and include at least one " + angle + " question. Use fresh wording and numbers; do not copy common textbook examples.\n\n"
     + "Rules:\n"
     + "- Test logical thinking and competent application of the syllabus, including short calculations, scenarios, interpretation or cause-and-effect where suitable.\n"
+    + logicalNote
     + "- Vary the topics and style. Do not make all questions definitions.\n"
     + "- Keep each question and option short and clear.\n"
     + "- Use exactly 4 options per question.\n"

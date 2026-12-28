@@ -27,6 +27,14 @@
         { id: "eng", name: "English", source: "eng" },
         { id: "civic", name: "Civic Education", source: "civic" }
       ],
+      weekOverrides: {
+        "2026-12-28": [
+          { id: "re", name: "Religious Education", source: "re", logical: true },
+          { id: "eng", name: "English", source: "eng", logical: true },
+          { id: "ict", name: "ICT", source: "ict", logical: true },
+          { id: "math2", name: "Mathematics II", source: "math2", logical: true }
+        ]
+      },
       questions: 10,
       days: 4,
       weight: 25,
