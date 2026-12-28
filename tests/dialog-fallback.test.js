@@ -137,6 +137,8 @@ for (const name of BROWSERS) {
         return route.abort();
       });
       await page.goto(srv.origin + "/", { waitUntil: "domcontentloaded" });
+      await page.waitForSelector("#qdlg[open]");
+      await page.click("#qpNo");
       await page.waitForSelector("#liBtn");
 
       const hasNative = await page.evaluate(() => typeof document.createElement("dialog").showModal === "function");
@@ -176,6 +178,9 @@ for (const name of BROWSERS) {
       await page.click("#aGo");
       await page.waitForFunction(() => !document.getElementById("adlg").hasAttribute("open"));
       await page.waitForFunction(() => /Smoke Student|Smoke/.test(document.getElementById("authArea").textContent || ""));
+      await page.waitForSelector("#qdlg[open]");
+      await page.click("#qpNo");
+      await page.waitForFunction(() => !document.getElementById("qdlg").hasAttribute("open"));
       assert.equal(await page.$eval("body", b => b.classList.contains("dialog-open")), false);
 
       await page.evaluate(() => { const b=document.querySelector('.ddb'); if(b) b.click(); });
@@ -243,6 +248,8 @@ for (const name of BROWSERS) {
         return route.abort();
       });
       await page.goto(srv.origin + "/", { waitUntil: "domcontentloaded" });
+      await page.waitForSelector("#qdlg[open]");
+      await page.click("#qpNo");
       await page.waitForSelector("#liBtn");
       const hasNative = await page.evaluate(() => typeof document.createElement("dialog").showModal === "function");
       assert.equal(hasNative, true);

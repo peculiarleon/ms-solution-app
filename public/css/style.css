@@ -504,6 +504,9 @@ dialog.dialog-fallback[open] > form,dialog.dialog-fallback[open] > .box{width:mi
 .dlg .links2{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-top:.55rem}
 .dlg .links2 .back[hidden]{display:none}
 .dlg .meta{margin:.65rem 0 0;font-size:.9rem;color:var(--muted-2)}
+.dlg .qplead{margin:.9rem 0 0;font-size:1.05rem;font-weight:600;line-height:1.45}
+.dlg .qprompt-actions{margin-top:1rem;display:grid;gap:.6rem}
+.dlg .qprompt-actions .btn{margin-top:0}
 .dlg .err{min-height:1.3em;margin:.7rem 0 0}
 .dlg .box>.empty{margin:1rem 0 0}
 .dlg label.chk{display:flex;align-items:center;gap:.5rem;font-weight:500;margin-top:.7rem;cursor:pointer}

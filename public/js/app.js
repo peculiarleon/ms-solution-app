@@ -575,9 +575,10 @@
   } catch (e) {}
 
   /* ---------- accounts, saved work ---------- */
-  var me = null, mode = "in", resetTok = "", pendingSave = false, savedItems = [], savedPickerLoaded = false, savedPickerLoading = false, adlg = $("adlg"), sdlg = $("sdlg"), fdlg = $("fdialog");
+  var me = null, mode = "in", resetTok = "", pendingSave = false, savedItems = [], savedPickerLoaded = false, savedPickerLoading = false, adlg = $("adlg"), sdlg = $("sdlg"), fdlg = $("fdialog"), qdlg = $("qdlg");
+  var qPromptShown = false, pendingQuiz = false, quizAutoStart = false;
   var notifs = [], notifUnread = 0, notifTimer = null, notifOpen = false;
-  function anyDialogOpen(){ return [adlg, sdlg, fdlg].some(function(x){ return x && (x.open || x.hasAttribute("open")); }); }
+  function anyDialogOpen(){ return [adlg, sdlg, fdlg, qdlg].some(function(x){ return x && (x.open || x.hasAttribute("open")); }); }
   function ensureDialog(d){
     if(!d) return d;
     var proto = window.HTMLDialogElement && window.HTMLDialogElement.prototype;
@@ -626,7 +627,7 @@
     }
     return d;
   }
-  ensureDialog(adlg); ensureDialog(sdlg); ensureDialog(fdlg);
+  ensureDialog(adlg); ensureDialog(sdlg); ensureDialog(fdlg); ensureDialog(qdlg);
   function csrfToken() {
     var m = document.cookie.match(/(?:^|;\s*)fs_csrf=([^;]+)/);
     if (!m) return "";
@@ -683,7 +684,7 @@
     api("POST", "/api/logout", {}).catch(function () {}).then(function () {
       me = null; savedItems = []; savedPickerLoaded = false; savedPickerLoading = false; commPosts = []; commStats = null; lbData = null; rewardData = null; lbError = ""; commLoaded = false; commTab = communityHashTab(); commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false;
       notifs = []; notifUnread = 0; notifOpen = false; if (notifTimer) { clearInterval(notifTimer); notifTimer = null; }
-      renderAuth(); renderCommunity(); toast("You have been logged out.");
+      renderAuth(); renderCommunity(); qPromptShown = false; pendingQuiz = false; quizAutoStart = false; toast("You have been logged out.");
     });
   }
   var CH = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
@@ -834,7 +835,48 @@
   $("aclose").onclick = function () { adlg.close(); };
   $("sclose").onclick = function () { sdlg.close(); };
   if ($("fclose")) $("fclose").onclick = function () { fdlg.close(); };
-  [adlg, sdlg, fdlg].forEach(function (d) { if (d) d.addEventListener("click", function (e) { if (e.target === d) d.close(); }); });
+  function openQuizPrompt() {
+    if (!qdlg || qdlg.open || qPromptShown) return;
+    if (adlg && adlg.open) return;
+    if (/[?&]reset=/.test(location.search || "")) return;
+    if (/^#community(?:\/|$)/.test(location.hash || "")) return;
+    if (me && me.teacher) return;
+    qPromptShown = true;
+    if (!me) {
+      $("qptitle").textContent = "Quiz competition";
+      $("qpnote").textContent = "Log in or create a free account to take today's quiz and earn points toward the weekly prize.";
+      $("qpYes").textContent = "Log in to participate";
+    } else {
+      $("qptitle").textContent = "Quiz competition";
+      $("qpnote").textContent = "Take today's quiz, test your understanding and earn points toward the weekly prize.";
+      $("qpYes").textContent = "Yes, start quiz";
+    }
+    if (!qdlg.open) qdlg.showModal();
+  }
+  function armQuizAutoStart() {
+    if (!quizAutoStart || !quizData) return;
+    quizAutoStart = false;
+    var start = $("quizStart");
+    if (start && quizData.form && quizData.today && quizData.today.quizDay && !quizData.attempt) start.click();
+  }
+  function acceptQuizPrompt() {
+    if (qdlg) qdlg.close();
+    if (!me) {
+      pendingQuiz = true;
+      openAuth("in", "Log in to participate in the quiz competition.");
+      return;
+    }
+    quizAutoStart = true;
+    openCommunityTab("quiz");
+    if (!quizData && !quizLoading) loadQuiz();
+    else armQuizAutoStart();
+  }
+  if (qdlg) {
+    $("qpclose").onclick = function () { qdlg.close(); };
+    $("qpNo").onclick = function () { qdlg.close(); };
+    $("qpYes").onclick = acceptQuizPrompt;
+  }
+  [adlg, sdlg, fdlg, qdlg].forEach(function (d) { if (d) d.addEventListener("click", function (e) { if (e.target === d) d.close(); }); });
   if ($("fform")) $("fform").onsubmit = function (e) {
     e.preventDefault();
     if (!me) return;
@@ -884,6 +926,12 @@
       // Teacher (non-admin) using student login is redirected to teacher portal.
       if (me && me.teacher && !me.admin) { location.href = "/teacher.html"; return; }
       toast("Welcome, " + me.name.split(" ")[0] + ".");
+      qPromptShown = false;
+      if (pendingQuiz) {
+        pendingQuiz = false; quizAutoStart = true;
+        openCommunityTab("quiz");
+        if (!quizData && !quizLoading) loadQuiz(); else armQuizAutoStart();
+      } else openQuizPrompt();
       if (pendingSave) { pendingSave = false; saveCur(); }
       if (!pendingSave && !communityView && !cur && location.hash === "" && window.scrollY < 300) {
         setTimeout(function () { go("search"); }, 80);
@@ -1791,9 +1839,9 @@
       if (typeof j.points === "number") me.points = j.points;
       if (j.config && j.config.prize && typeof j.config.prize.amount === "number") { prizeAmount = j.config.prize.amount; applyPrize(); }
       if (j.config && j.config.prize && j.config.prize.currency) prizeCurrency = j.config.prize.currency;
-      renderAuth(); renderCommunity();
+      renderAuth(); renderCommunity(); armQuizAutoStart();
     }).catch(function (x) {
-      quizLoading = false; quizError = x.message;
+      quizLoading = false; quizError = x.message; quizAutoStart = false;
       if (x.status === 401) { me = null; renderAuth(); renderCommunity(); }
       else renderCommunity();
     });
@@ -1881,7 +1929,8 @@
   /* ---------- boot ---------- */
   api("GET", "/api/me").then(function (j) {
     me = j.user; renderAuth(); renderCommunity(); if (me) { loadCommunity(); loadNotifications(true); startNotifPolling(); }
-  }).catch(function () { renderAuth(); renderCommunity(); });
+    openQuizPrompt();
+  }).catch(function () { renderAuth(); renderCommunity(); openQuizPrompt(); });
 
   var navC = $("navCommunity");
   if (navC) navC.onclick = function (e) {

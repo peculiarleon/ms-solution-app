@@ -493,6 +493,8 @@ if (!__wrapperMode && ENGINE_AVAILABLE) test("browser smoke: home page loads app
 
     await page.goto(origin, { waitUntil: "domcontentloaded" });
     assert.match(await page.title(), /Favour Solutions/);
+    await page.waitForSelector("#qdlg[open]");
+    await page.click("#qpNo");
     await page.click("#links .dd .ddb");
     await page.waitForSelector("#subjMenu button[data-sub='math']");
     await page.click("#subjMenu button[data-sub='math']");
@@ -523,6 +525,8 @@ if (!__wrapperMode && ENGINE_AVAILABLE) test("browser smoke: sign-up, log-out an
   await withPage(null, async page => {
     const posts = trackPosts(page);
     await page.goto(origin, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector("#qdlg[open]");
+    await page.click("#qpNo");
     await page.waitForSelector("#suBtn");
     await page.click("#suBtn");
     await page.waitForSelector("#adlg[open]");
@@ -532,6 +536,8 @@ if (!__wrapperMode && ENGINE_AVAILABLE) test("browser smoke: sign-up, log-out an
     await page.fill("#aPass", PASSWORD);
     await page.click("#aGo");
     await page.waitForFunction(() => Boolean(document.querySelector("#authArea .avatar")));
+    await page.waitForSelector("#qdlg[open]");
+    await page.click("#qpNo");
 
     assert.match(await page.locator("#authArea").innerText(), /Browser Register|Browser/);
     assert.match(await page.locator("#authArea").innerText(), /Rising/);
