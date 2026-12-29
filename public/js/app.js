@@ -575,10 +575,11 @@
   } catch (e) {}
 
   /* ---------- accounts, saved work ---------- */
-  var me = null, mode = "in", resetTok = "", pendingSave = false, savedItems = [], savedPickerLoaded = false, savedPickerLoading = false, adlg = $("adlg"), sdlg = $("sdlg"), fdlg = $("fdialog"), qdlg = $("qdlg");
+  var me = null, mode = "in", resetTok = "", pendingSave = false, savedItems = [], savedPickerLoaded = false, savedPickerLoading = false, adlg = $("adlg"), sdlg = $("sdlg"), fdlg = $("fdialog"), qdlg = $("qdlg"), duelDlg = $("duelDlg");
   var qPromptShown = false, pendingQuiz = false, quizAutoStart = false;
   var notifs = [], notifUnread = 0, notifTimer = null, notifOpen = false;
-  function anyDialogOpen(){ return [adlg, sdlg, fdlg, qdlg].some(function(x){ return x && (x.open || x.hasAttribute("open")); }); }
+  var duelPollTimer = null, duelPollBusy = false, duelShown = {}, duelQueue = [], duelActive = null, duelRetryTimer = null;
+  function anyDialogOpen(){ return [adlg, sdlg, fdlg, qdlg, duelDlg].some(function(x){ return x && (x.open || x.hasAttribute("open")); }); }
   function ensureDialog(d){
     if(!d) return d;
     var proto = window.HTMLDialogElement && window.HTMLDialogElement.prototype;
@@ -627,7 +628,7 @@
     }
     return d;
   }
-  ensureDialog(adlg); ensureDialog(sdlg); ensureDialog(fdlg); ensureDialog(qdlg);
+  ensureDialog(adlg); ensureDialog(sdlg); ensureDialog(fdlg); ensureDialog(qdlg); ensureDialog(duelDlg);
   function csrfToken() {
     var m = document.cookie.match(/(?:^|;\s*)fs_csrf=([^;]+)/);
     if (!m) return "";
@@ -684,6 +685,7 @@
     api("POST", "/api/logout", {}).catch(function () {}).then(function () {
       me = null; savedItems = []; savedPickerLoaded = false; savedPickerLoading = false; commPosts = []; commStats = null; lbData = null; rewardData = null; lbError = ""; commLoaded = false; commTab = communityHashTab(); commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false;
       notifs = []; notifUnread = 0; notifOpen = false; if (notifTimer) { clearInterval(notifTimer); notifTimer = null; }
+      stopDuelPolling(); if (duelDlg && duelDlg.open) duelDlg.close(); duelQueue = []; duelShown = {}; duelActive = null;
       renderAuth(); renderCommunity(); qPromptShown = false; pendingQuiz = false; quizAutoStart = false; toast("You have been logged out.");
     });
   }
@@ -754,6 +756,154 @@
     var area=$('notifArea');
     if(notifOpen && area && !area.contains(e.target)) closeNotifs();
   });
+
+  /* ---------- live duel challenge popup ---------- */
+  var DUEL_SEEN_KEY = "fs_duel_seen_v1";
+  function duelSeenList(){
+    try { var v = JSON.parse(store.getItem(DUEL_SEEN_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function markDuelSeen(key){
+    var list = duelSeenList();
+    if (list.indexOf(key) > -1) return;
+    list.push(key);
+    if (list.length > 120) list = list.slice(-120);
+    try { store.setItem(DUEL_SEEN_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function stopDuelPolling(){
+    if (duelPollTimer) { clearInterval(duelPollTimer); duelPollTimer = null; }
+    if (duelRetryTimer) { clearTimeout(duelRetryTimer); duelRetryTimer = null; }
+  }
+  function startDuelPolling(){
+    if (duelPollTimer) clearInterval(duelPollTimer);
+    checkDuelPoll();
+    duelPollTimer = setInterval(function () { if (me && !document.hidden) checkDuelPoll(); }, 6000);
+  }
+  function checkDuelPoll(){
+    if (!me || duelPollBusy) return;
+    duelPollBusy = true;
+    api("GET", "/api/community?view=weekend&action=incoming").then(function (j) {
+      duelPollBusy = false;
+      if (!me) return;
+      var seen = duelSeenList();
+      (j.incoming || []).forEach(function (d) {
+        var k = "in:" + d.id;
+        if (duelShown[k]) return;
+        duelShown[k] = 1;
+        duelQueue.push({ type: "incoming", duel: d });
+      });
+      (j.accepted || []).forEach(function (d) {
+        var k = "ac:" + d.id;
+        if (duelShown[k] || seen.indexOf(k) > -1) return;
+        duelShown[k] = 1;
+        duelQueue.push({ type: "accepted", duel: d });
+      });
+      (j.declined || []).forEach(function (d) {
+        var k = "de:" + d.id;
+        if (duelShown[k] || seen.indexOf(k) > -1) return;
+        duelShown[k] = 1;
+        markDuelSeen(k);
+        var nm = d.opponent && d.opponent.name ? d.opponent.name : "Your classmate";
+        toast(nm + " declined the challenge.");
+        if (communityView && commTab === "weekend" && weekendData) loadWeekend();
+      });
+      showNextDuelPopup();
+    }).catch(function () { duelPollBusy = false; });
+  }
+  function scheduleDuelRetry(){
+    if (duelRetryTimer) return;
+    duelRetryTimer = setTimeout(function () { duelRetryTimer = null; showNextDuelPopup(); }, 700);
+  }
+  function showNextDuelPopup(){
+    if (duelActive || !duelQueue.length || !duelDlg) return;
+    if (anyDialogOpen()) { scheduleDuelRetry(); return; }
+    var item = duelQueue.shift();
+    duelActive = item;
+    renderDuelDialog(item);
+    if (!duelDlg.open) duelDlg.showModal();
+    setTimeout(function () {
+      var focusBtn = $("duelAccept") || $("duelPlay");
+      if (focusBtn && duelDlg && duelDlg.open) { try { focusBtn.focus(); } catch (e) {} }
+    }, 80);
+  }
+  function closeDuelPopup(){
+    if (duelActive && duelActive.type === "accepted" && duelActive.duel) markDuelSeen("ac:" + duelActive.duel.id);
+    if (duelDlg && duelDlg.open) duelDlg.close();
+    duelActive = null;
+    setTimeout(showNextDuelPopup, 180);
+  }
+  function renderDuelDialog(item){
+    var box = $("duelBox"); if (!box) return;
+    var d = item.duel || {}, myName = me && me.name ? me.name : "You";
+    var opp = item.type === "incoming" ? (d.challenger || {}) : (d.opponent || {});
+    var oppName = opp.name || "Classmate";
+    var subject = d.subject && d.subject.name ? d.subject.name : "Quick revision";
+    var qCount = Number(d.questions) || 0;
+    var chips = '<div class="duel-chips"><span>' + esc(subject) + "</span>" + (qCount ? "<span>" + qCount + " question" + (qCount === 1 ? "" : "s") + "</span>" : "") + "<span>" + (item.type === "incoming" ? "Winner earns bonus" : "Duel is live") + "</span></div>";
+    var h = '<div class="duel-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>';
+    h += '<div class="duel-top"><span class="duel-live"><i></i>' + (item.type === "incoming" ? "New challenge" : "Challenge accepted") + '</span><button type="button" class="icon duel-x" id="duelClose" aria-label="Close">✕</button></div>';
+    h += '<div class="duel-hero"><div class="duel-side"><span class="duel-avatar said">' + esc(initials(oppName)) + '</span><strong>' + esc(oppName) + '</strong><small>' + (opp.form ? "Form " + esc(opp.form) : "Classmate") + '</small></div>';
+    h += '<div class="duel-vs"><span>VS</span></div>';
+    h += '<div class="duel-side"><span class="duel-avatar me">' + esc(initials(myName)) + '</span><strong>You</strong><small>' + (me && me.form ? "Form " + esc(me.form) : "Ready") + '</small></div></div>';
+    if (item.type === "incoming") {
+      h += '<h2 id="duelTitle" class="duel-title">' + esc(oppName) + ' challenged you!</h2>';
+      h += '<p id="duelNote" class="duel-note">Accept to start a 1v1 quiz sprint. Answer fast, score high and climb the Weekend board.</p>';
+      h += chips;
+      h += '<div class="duel-actions"><button type="button" class="btn duel-accept" id="duelAccept">Accept &amp; play</button><button type="button" class="btn ghost duel-decline" id="duelDecline">Decline</button></div>';
+    } else {
+      h += '<h2 id="duelTitle" class="duel-title">' + esc(oppName) + ' accepted!</h2>';
+      h += '<p id="duelNote" class="duel-note">Your duel is live. Jump in now and set the score to beat.</p>';
+      h += chips;
+      h += '<div class="duel-actions"><button type="button" class="btn duel-accept" id="duelPlay">Play now</button><button type="button" class="btn ghost duel-decline" id="duelLater">Later</button></div>';
+    }
+    h += '<p class="err duel-err" id="duelErr" role="alert"></p>';
+    box.innerHTML = h;
+    var closeBtn = $("duelClose");
+    if (closeBtn) closeBtn.onclick = function () { closeDuelPopup(); };
+    var later = $("duelLater");
+    if (later) later.onclick = function () {
+      markDuelSeen("ac:" + d.id);
+      closeDuelPopup();
+      if (communityView && commTab === "weekend" && weekendData) loadWeekend();
+    };
+    var accept = $("duelAccept");
+    if (accept) accept.onclick = function () {
+      if (duelPollBusy) return;
+      var errEl = $("duelErr"), declineBtn = $("duelDecline");
+      accept.disabled = true; if (declineBtn) declineBtn.disabled = true;
+      accept.textContent = "Starting duel…"; if (errEl) errEl.textContent = "";
+      api("POST", "/api/community?view=weekend", { action: "duelAccept", duelId: d.id }).then(function () {
+        markDuelSeen("ac:" + d.id);
+        closeDuelPopup();
+        weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = "";
+        openCommunityTab("weekend");
+        toast("Duel accepted. You are up!");
+      }).catch(function (x) {
+        accept.disabled = false; if (declineBtn) declineBtn.disabled = false;
+        accept.textContent = "Accept & play"; if (errEl) errEl.textContent = x.message;
+      });
+    };
+    var decline = $("duelDecline");
+    if (decline) decline.onclick = function () {
+      var errEl = $("duelErr"), acceptBtn = $("duelAccept");
+      decline.disabled = true; if (acceptBtn) acceptBtn.disabled = true;
+      decline.textContent = "Declining…"; if (errEl) errEl.textContent = "";
+      api("POST", "/api/community?view=weekend", { action: "duelDecline", duelId: d.id }).then(function () {
+        closeDuelPopup();
+        if (communityView && commTab === "weekend" && weekendData) loadWeekend();
+        toast("Challenge declined.");
+      }).catch(function (x) {
+        decline.disabled = false; if (acceptBtn) acceptBtn.disabled = false;
+        decline.textContent = "Decline"; if (errEl) errEl.textContent = x.message;
+      });
+    };
+    var play = $("duelPlay");
+    if (play) play.onclick = function () {
+      markDuelSeen("ac:" + d.id);
+      closeDuelPopup();
+      weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = "";
+      openCommunityTab("weekend");
+    };
+  }
 
   function formSwitchLimit(){ return Number(me && me.form_switch_limit) || 2; }
   function formSwitchesLeft(){
@@ -838,6 +988,7 @@
   function openQuizPrompt() {
     if (!qdlg || qdlg.open || qPromptShown) return;
     if (adlg && adlg.open) return;
+    if (duelDlg && duelDlg.open) return;
     if (/[?&]reset=/.test(location.search || "")) return;
     if (/^#community(?:\/|$)/.test(location.hash || "")) return;
     if (me && me.teacher) return;
@@ -877,6 +1028,7 @@
     $("qpYes").onclick = acceptQuizPrompt;
   }
   [adlg, sdlg, fdlg, qdlg].forEach(function (d) { if (d) d.addEventListener("click", function (e) { if (e.target === d) d.close(); }); });
+  if (duelDlg) duelDlg.addEventListener("click", function (e) { if (e.target === duelDlg) closeDuelPopup(); });
   if ($("fform")) $("fform").onsubmit = function (e) {
     e.preventDefault();
     if (!me) return;
@@ -937,7 +1089,7 @@
         setTimeout(function () { go("search"); }, 80);
       }
       if ($("commBody")) loadCommunity();
-      loadNotifications(true); startNotifPolling();
+      loadNotifications(true); startNotifPolling(); startDuelPolling();
     }).catch(function (x) { btn.disabled = false; bad(x.message); });
   };
 
@@ -1393,6 +1545,10 @@
     var oppName = opp.name || "Classmate";
     var subject = duel.subject && duel.subject.name ? duel.subject.name : "Revision";
     var h = '<article class="wkduelcard"><div class="wkduelhead"><div class="wkvs"><span class="wkavatar me">' + esc(initials(me && me.name || "Me")) + '</span><span class="wkvstag">VS</span><span class="wkavatar">' + esc(initials(oppName)) + '</span></div><div><strong>You vs ' + esc(oppName) + '</strong><span class="meta2">' + esc(subject) + " · " + total + " question" + (total === 1 ? "" : "s") + (duel.isBot ? " · practice partner" : "") + "</span></div></div>";
+    if (duel.pending) {
+      h += '<div class="wkwait pending"><strong>Challenge sent to ' + esc(oppName) + '</strong><p class="meta2">Waiting for ' + esc(oppName) + " to accept. They will get a live pop-up to start the duel.</p></div>";
+      return h + "</article>";
+    }
     if (duel.result) {
       var res = duel.result;
       var out = res.outcome === "win" ? "win" : res.outcome === "loss" ? "loss" : "draw";
@@ -1430,7 +1586,7 @@
     h += '<div class="wkduelactions"><button class="btn sm wkprimary" type="button" id="wkQuick">Quick Match</button><button class="btn sm ghost" type="button" id="wkChallengeToggle" aria-expanded="' + (weekendChallengeOpen ? "true" : "false") + '" aria-controls="wkChallengeForm">Challenge Classmate</button></div>';
     h += weekendChallengeHTML(d);
     if (d.activeDuel) h += weekendActiveDuelHTML(d.activeDuel);
-    else h += '<div class="wkempty"><strong>No duel yet</strong><p class="meta2">Tap Quick Match to face a classmate, or send a challenge to someone in your form.</p></div>';
+    else h += '<div class="wkempty"><strong>No duel yet</strong><p class="meta2">Tap Quick Match to face a classmate, or send a challenge to someone in your form. They get a live pop-up to accept.</p></div>';
     return h + weekendQuestHTML(d) + weekendLiveHTML(d) + "</section>";
   }
   function weekendComebackHTML(d) {
@@ -1513,11 +1669,13 @@
       return '<button type="button" data-ctab="' + t[0] + '" aria-selected="' + (commTab === t[0]) + '">' + t[1] + "</button>";
     }).join("") + '</div><span class="ctpoints">' + levelHTML(me.points || 0) + ' <strong>' + (me.points || 0) + ' pts</strong>' + (me.teacher ? " · Teacher" : "") + "</span></div>";
     if (commStats) h += '<div class="cmeta"><span>' + commStats.students + ' students</span><span>' + commStats.notes + ' shared notes</span><span>' + commStats.points + ' pts</span><span>' + esc(scope) + '</span></div>';
-    if (commTab === "quiz") h += quizHTML();
-    else if (commTab === "questions") h += composeHTML(cformQuestion(), "Ask a question", pstr(pointsCfg.question) + " · your form only") + filterHTML() + postsHTML("question");
-    else if (commTab === "notes") h += composeHTML(cformNote(), "Share a research note", pstr(pointsCfg.note) + " · PDF ready") + notesHTML();
-    else if (commTab === "weekend") h += weekendHTML();
-    else h += leaderboardHTML();
+    var panel = "";
+    if (commTab === "quiz") panel = quizHTML();
+    else if (commTab === "questions") panel = composeHTML(cformQuestion(), "Ask a question", pstr(pointsCfg.question) + " · your form only") + filterHTML() + postsHTML("question");
+    else if (commTab === "notes") panel = composeHTML(cformNote(), "Share a research note", pstr(pointsCfg.note) + " · PDF ready") + notesHTML();
+    else if (commTab === "weekend") panel = weekendHTML();
+    else panel = leaderboardHTML();
+    h += '<div class="cpanel" data-cpanel="' + esc(commTab) + '">' + panel + '</div>';
     box.innerHTML = h; math(box, ["qzexpbody"]); bindCommunity(); restoreCommDraft(draft);
   }
   function bindCommunity() {
@@ -1525,6 +1683,11 @@
     [].forEach.call(box.querySelectorAll("[data-ctab]"), function (b) {
       b.onclick = function () { openCommunityTab(b.getAttribute("data-ctab")); };
     });
+    var tabsWrap = box.querySelector(".ctabs"), activeTab = box.querySelector('[data-ctab][aria-selected="true"]');
+    if (tabsWrap && activeTab && tabsWrap.scrollWidth > tabsWrap.clientWidth + 2) {
+      var tabLeft = Math.max(0, activeTab.offsetLeft - (tabsWrap.clientWidth - activeTab.offsetWidth) / 2);
+      try { tabsWrap.scrollTo({ left: tabLeft, behavior: rm ? "auto" : "smooth" }); } catch (e2) { tabsWrap.scrollLeft = tabLeft; }
+    }
     var cs = $("commSaved");
     if (cs) cs.onclick = function () { openSaved(); };
     var qs = $("quizSaved");
@@ -1739,7 +1902,8 @@
       if (errEl) errEl.textContent = ""; if (btn) btn.disabled = true; weekendBusy = true;
       api("POST", "/api/community?view=weekend", { action: "challenge", opponentId: opp, subjectId: subject }).then(function (j) {
         weekendBusy = false; weekendChallengeOpen = false; weekendStep = 0; weekendAnswers = []; weekendDuel = j.duelId || "";
-        toast("Challenge sent. Your duel is live!");
+        if (j.pending) toast("Challenge sent. Waiting for " + ((j.opponent && j.opponent.name) || "your classmate") + " to accept.");
+        else toast("Duel is live!");
         return loadWeekend();
       }).catch(function (x) { weekendBusy = false; if (btn) btn.disabled = false; if (errEl) errEl.textContent = x.message; });
     };
@@ -1928,7 +2092,7 @@
 
   /* ---------- boot ---------- */
   api("GET", "/api/me").then(function (j) {
-    me = j.user; renderAuth(); renderCommunity(); if (me) { loadCommunity(); loadNotifications(true); startNotifPolling(); }
+    me = j.user; renderAuth(); renderCommunity(); if (me) { loadCommunity(); loadNotifications(true); startNotifPolling(); startDuelPolling(); }
     openQuizPrompt();
   }).catch(function () { renderAuth(); renderCommunity(); openQuizPrompt(); });
 

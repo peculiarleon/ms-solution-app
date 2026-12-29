@@ -445,6 +445,7 @@ function weekendSubmission(duel,uid){
 }
 function weekendDuelDone(duel){
  if(!duel)return false;
+ if(duel.declined)return true;
  if(duel.finalized)return true;
  const c=weekendSubmission(duel,duel.challenger&&duel.challenger.id);
  if(duel.isBot)return !!c;
@@ -550,11 +551,13 @@ function weekendBotScore(total){
  const max=Math.max(min,Math.min(n,n-1));
  return crypto.randomInt(min,max+1);
 }
-function weekendNewDuel(state,me,opponent,deck,isBot){
+function weekendNewDuel(state,me,opponent,deck,isBot,pending){
  const duel={
   id:rid(12),weekKey:state.weekKey,createdAt:Date.now(),
   challenger:weekendPublicUser(me),opponent,
   isBot:!!isBot,subject:deck.subject,questions:deck.questions,
+  pending:!!pending&&!isBot,accepted:!(!!pending&&!isBot),acceptedAt:null,
+  declined:false,declinedAt:null,
   submissions:[],botScore:isBot?weekendBotScore(deck.questions.length):null,
   finalized:false,completedAt:null,winnerId:null
  };
@@ -578,6 +581,7 @@ function weekendDuelForMe(duel,meId){
  const opponent=isChallenger?duel.opponent:duel.challenger;
  const mine=weekendSubmission(duel,meId);
  const done=weekendDuelDone(duel);
+ const awaiting=!!(duel.pending&&!duel.accepted&&!done);
  const other=isChallenger
   ?(duel.isBot?null:weekendSubmission(duel,duel.opponent&&duel.opponent.id))
   :weekendSubmission(duel,duel.challenger&&duel.challenger.id);
@@ -592,20 +596,49 @@ function weekendDuelForMe(duel,meId){
  return {
   id:duel.id,isBot:!!duel.isBot,opponent:weekendPublicUser(opponent),
   subject:duel.subject||null,total,createdAt:duel.createdAt||0,
-  submitted:!!mine,waiting:!!(mine&&!done),status:done?"done":(mine?"waiting":"ready"),
-  myScore,questions:mine?[]:(duel.questions||[]).map((q,i)=>({n:i+1,prompt:q.prompt,options:q.options})),
+  submitted:!!mine,pending:awaiting,waiting:!!((mine&&!done)||awaiting),
+  status:done?"done":(awaiting?"pending":(mine?"waiting":"ready")),
+  myScore,questions:(mine||awaiting)?[]:(duel.questions||[]).map((q,i)=>({n:i+1,prompt:q.prompt,options:q.options})),
   result
  };
 }
 function weekendActiveDuel(duels,meId){
- const mine=(duels||[]).filter(d=>String(d.challenger&&d.challenger.id)===String(meId)||String(d.opponent&&d.opponent.id)===String(meId));
+ const isMe=String(meId);
+ const mine=(duels||[]).filter(d=>{
+  if(!d||d.declined)return false;
+  const c=String(d.challenger&&d.challenger.id)===isMe;
+  const o=String(d.opponent&&d.opponent.id)===isMe;
+  if(!c&&!o)return false;
+  if(o&&d.pending&&!d.accepted)return false;
+  return true;
+ });
  if(!mine.length)return null;
  const rank=d=>{ const s=weekendSubmission(d,meId); if(!s)return 0; return weekendDuelDone(d)?2:1; };
  mine.sort((a,b)=>rank(a)-rank(b)||(Number(b.createdAt)||0)-(Number(a.createdAt)||0));
  return weekendDuelForMe(mine[0],meId);
 }
 function weekendLiveDuels(duels){
- return (duels||[]).slice().sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0)).slice(0,5).map(weekendPublicDuelSummary);
+ return (duels||[]).filter(d=>d&&!d.declined&&!(d.pending&&!d.accepted))
+  .slice().sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0)).slice(0,5).map(weekendPublicDuelSummary);
+}
+function weekendDuelPoll(state,meId){
+ const isMe=String(meId),incoming=[],accepted=[],declined=[];
+ (state.duels||[]).forEach(d=>{
+  if(!d||!d.challenger||!d.opponent||d.isBot||!d.pending)return;
+  const isOpp=String(d.opponent.id)===isMe,isChal=String(d.challenger.id)===isMe;
+  if(!isOpp&&!isChal)return;
+  if(isOpp&&!d.accepted&&!d.declined&&!weekendDuelDone(d)&&!weekendSubmission(d,meId)){
+   incoming.push({id:d.id,challenger:weekendPublicUser(d.challenger),subject:d.subject||null,createdAt:d.createdAt||0,questions:(d.questions||[]).length});
+  }else if(isChal&&d.accepted&&!d.declined&&!weekendDuelDone(d)&&!weekendSubmission(d,meId)){
+   accepted.push({id:d.id,opponent:weekendPublicUser(d.opponent),subject:d.subject||null,acceptedAt:d.acceptedAt||d.createdAt||0});
+  }else if(isChal&&d.declined&&!d.cancelled){
+   declined.push({id:d.id,opponent:weekendPublicUser(d.opponent),subject:d.subject||null,declinedAt:d.declinedAt||0});
+  }
+ });
+ incoming.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+ accepted.sort((a,b)=>(b.acceptedAt||0)-(a.acceptedAt||0));
+ declined.sort((a,b)=>(b.declinedAt||0)-(a.declinedAt||0));
+ return {ok:true,incoming:incoming.slice(0,8),accepted:accepted.slice(0,8),declined:declined.slice(0,4)};
 }
 function weekendGuildView(me,state,posts,attempts,weekKey){
  const form=Number(me.form)||0;
@@ -762,7 +795,7 @@ async function weekendQuick(req,res,me){
  const weekKey=weekendWeekKey();
  const [state,attempts,usersRaw]=await Promise.all([weekendReadState(weekKey),weekendAttempts(),auth.getUsers()]);
  const users=Array.isArray(usersRaw)?usersRaw:[];
- const incoming=state.duels.filter(d=>String(d.opponent&&d.opponent.id)===String(me.id)&&!weekendSubmission(d,me.id)&&!weekendDuelDone(d))
+ const incoming=state.duels.filter(d=>!d.declined&&(!d.pending||d.accepted)&&String(d.opponent&&d.opponent.id)===String(me.id)&&!weekendSubmission(d,me.id)&&!weekendDuelDone(d))
   .sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0))[0];
  if(incoming)return json(res,200,{ok:true,duelId:incoming.id,existing:true,opponent:incoming.challenger});
  const openCount=state.duels.filter(d=>!weekendDuelDone(d)&&(String(d.challenger.id)===String(me.id)||String(d.opponent.id)===String(me.id))).length;
@@ -801,14 +834,14 @@ async function weekendChallenge(req,res,me,b){
   const c=String(d.challenger.id),o=String(d.opponent.id),meId=String(me.id),oid=String(opponent.id);
   return (c===meId&&o===oid)||(c===oid&&o===meId);
  });
- if(existing)return json(res,200,{ok:true,duelId:existing.id,existing:true,opponent:existing.challenger.id===me.id?existing.opponent:existing.challenger});
+ if(existing)return json(res,200,{ok:true,duelId:existing.id,existing:true,pending:!!(existing.pending&&!existing.accepted),opponent:existing.challenger.id===me.id?existing.opponent:existing.challenger});
  const openCount=state.duels.filter(d=>!weekendDuelDone(d)&&(String(d.challenger.id)===String(me.id)||String(d.opponent.id)===String(me.id))).length;
  if(openCount>=10)return json(res,429,{error:"You have several duels in progress. Finish one before starting another."});
  const deck=await weekendDeckFor(attempts,me,opponent.id,subjectId||"");
  if(!deck)return json(res,400,{error:subjectId?"No questions are available for that subject right now. Try another subject.":"Weekend questions are unavailable right now. Please try again."});
- const duel=weekendNewDuel(state,me,opponent,deck,false);
+ const duel=weekendNewDuel(state,me,opponent,deck,false,true);
  await weekendSaveState(state);
- json(res,200,{ok:true,duelId:duel.id,existing:false,opponent:duel.opponent});
+ json(res,200,{ok:true,duelId:duel.id,existing:false,pending:true,opponent:duel.opponent});
 }
 async function weekendSubmitDuel(req,res,me,b){
  const weekKey=weekendWeekKey();
@@ -818,6 +851,7 @@ async function weekendSubmitDuel(req,res,me,b){
  const isChallenger=String(duel.challenger&&duel.challenger.id)===String(me.id);
  const isOpponent=!duel.isBot&&String(duel.opponent&&duel.opponent.id)===String(me.id);
  if(!isChallenger&&!isOpponent)return json(res,403,{error:"You are not part of this duel."});
+ if(duel.pending&&!duel.accepted)return json(res,409,{error:"Wait for your classmate to accept the challenge first."});
  if(weekendSubmission(duel,me.id))return json(res,409,{error:"You already submitted this duel."});
  const questions=duel.questions||[],answers=Array.isArray(b.answers)?b.answers:[];
  if(answers.length!==questions.length)return json(res,400,{error:"Answer every question before submitting the duel."});
@@ -836,6 +870,30 @@ async function weekendSubmitDuel(req,res,me,b){
  if(typeof awarded[String(me.id)]==="number")points=awarded[String(me.id)];
  await weekendSaveState(state);
  json(res,200,{ok:true,duelId:duel.id,points:typeof points==="number"?points:me.points||0,duel:weekendDuelForMe(duel,me.id),quest:weekendQuest(user)});
+}
+async function weekendRespondDuel(req,res,me,b,accept){
+ const weekKey=weekendWeekKey();
+ const state=await weekendReadState(weekKey);
+ const duel=state.duels.find(d=>d.id===String(b.duelId||"")&&!d.declined);
+ if(!duel)return json(res,404,{error:"That challenge is no longer available."});
+ const isOpp=String(duel.opponent&&duel.opponent.id)===String(me.id);
+ const isChal=String(duel.challenger&&duel.challenger.id)===String(me.id);
+ if(accept&&!isOpp)return json(res,403,{error:"Only the challenged classmate can accept this duel."});
+ if(!isOpp&&!isChal)return json(res,403,{error:"You are not part of this duel."});
+ if(!duel.pending)return json(res,409,{error:"That duel is already live."});
+ if(!accept&&duel.accepted)return json(res,409,{error:"That challenge was already accepted."});
+ if(weekendDuelDone(duel)||weekendSubmission(duel,me.id))return json(res,409,{error:"That duel has already been played."});
+ if(accept){
+  duel.accepted=true; duel.acceptedAt=Date.now();
+ }else{
+  duel.declined=true; duel.declinedAt=Date.now(); duel.cancelled=isChal&&!isOpp;
+ }
+ await weekendSaveState(state);
+ if(accept){
+  json(res,200,{ok:true,duelId:duel.id,accepted:true,duel:weekendDuelForMe(duel,me.id)});
+ }else{
+  json(res,200,{ok:true,duelId:duel.id,declined:true,cancelled:!!duel.cancelled});
+ }
 }
 async function weekendReview(req,res,me,b){
  const weekKey=weekendWeekKey();
@@ -864,6 +922,13 @@ async function weekendHandle(req,res,me,url,b,m){
  try{
   if(!me)return json(res,401,{error:"Please log in first."});
   if(m==="GET"){
+   let incomingAction=false;
+   try{ incomingAction=new URL(String(url||""),"http://x").searchParams.get("action")==="incoming"; }catch(e){}
+   if(incomingAction){
+    if(!weekendStudent(me)){ json(res,200,{ok:true,incoming:[],accepted:[],declined:[]}); return true; }
+    const state=await weekendReadState(weekendWeekKey());
+    json(res,200,weekendDuelPoll(state,me.id));return true;
+   }
    json(res,200,await weekendViewPayload(me));return true;
   }
   if(m!=="POST")return json(res,405,{error:"Not allowed"}),true;
@@ -893,6 +958,8 @@ async function weekendHandle(req,res,me,url,b,m){
   }
   if(action==="quick"){ await weekendQuick(req,res,me); return true; }
   if(action==="challenge"){ await weekendChallenge(req,res,me,b); return true; }
+  if(action==="duelAccept"){ await weekendRespondDuel(req,res,me,b,true); return true; }
+  if(action==="duelDecline"){ await weekendRespondDuel(req,res,me,b,false); return true; }
   if(action==="duelSubmit"){ await weekendSubmitDuel(req,res,me,b); return true; }
   if(action==="review"){ await weekendReview(req,res,me,b); return true; }
   if(action==="claim"){ await weekendClaim(req,res,me); return true; }

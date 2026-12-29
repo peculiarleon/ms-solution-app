@@ -125,7 +125,7 @@ function makeRes() {
   };
 }
 
-function request(method, body) {
+function request(method, body, url) {
   const token = crypto.randomBytes(16).toString("hex");
   const headers = {};
   if (method === "POST") {
@@ -135,13 +135,13 @@ function request(method, body) {
     headers.cookie = "fs_csrf=" + token;
     headers["x-csrf-token"] = token;
   }
-  return { method, url: "/api/community?view=weekend", headers, body, socket: { encrypted: false, remoteAddress: "1.1.1.1" } };
+  return { method, url: url || "/api/community?view=weekend", headers, body, socket: { encrypted: false, remoteAddress: "1.1.1.1" } };
 }
 
-async function call(env, method, body) {
+async function call(env, method, body, url) {
   const res = makeRes();
-  const req = request(method, body);
-  const handled = await env.community.handle(req, res, "/api/community?view=weekend");
+  const req = request(method, body, url);
+  const handled = await env.community.handle(req, res, url || "/api/community?view=weekend");
   assert.equal(handled, true);
   let parsed = null;
   try { parsed = JSON.parse(res.body); } catch {}
@@ -312,4 +312,48 @@ test("weekend challenge rejects invalid classmate and requires a valid subject",
   out = await call(env, "POST", { action: "challenge", opponentId: "s2", subjectId: "math" });
   assert.equal(out.res.status, 200);
   assert.equal(out.json.ok, true);
+});
+
+test("weekend challenge waits for the opponent to accept before the duel opens", async () => {
+  const env = loadWeekend();
+  let out = await call(env, "POST", { action: "challenge", opponentId: "s2", subjectId: "math" });
+  assert.equal(out.res.status, 200);
+  assert.equal(out.json.pending, true);
+  const duelId = out.json.duelId;
+
+  let pay = await call(env, "GET");
+  assert.equal(pay.json.activeDuel.pending, true);
+  assert.equal(pay.json.activeDuel.waiting, true);
+  assert.equal(pay.json.activeDuel.questions.length, 0);
+  out = await call(env, "POST", { action: "duelSubmit", duelId, answers: [0, 0] });
+  assert.equal(out.res.status, 409);
+
+  let poll = await call(env, "GET", null, "/api/community?view=weekend&action=incoming");
+  assert.equal(poll.json.incoming.length, 0);
+
+  env.setMe("s2");
+  poll = await call(env, "GET", null, "/api/community?view=weekend&action=incoming");
+  assert.equal(poll.json.incoming.length, 1);
+  assert.equal(poll.json.incoming[0].challenger.id, "s1");
+  pay = await call(env, "GET");
+  assert.equal(pay.json.activeDuel, null);
+
+  out = await call(env, "POST", { action: "duelAccept", duelId });
+  assert.equal(out.res.status, 200);
+  assert.equal(out.json.accepted, true);
+  pay = await call(env, "GET");
+  assert.equal(pay.json.activeDuel.id, duelId);
+  assert.equal(pay.json.activeDuel.pending, false);
+  assert.ok(pay.json.activeDuel.questions.length >= 2);
+  for (const q of pay.json.activeDuel.questions) {
+    assert.equal(Object.prototype.hasOwnProperty.call(q, "answer"), false);
+  }
+
+  env.setMe("s1");
+  poll = await call(env, "GET", null, "/api/community?view=weekend&action=incoming");
+  assert.equal(poll.json.accepted.length, 1);
+  assert.equal(poll.json.accepted[0].opponent.id, "s2");
+  pay = await call(env, "GET");
+  assert.equal(pay.json.activeDuel.id, duelId);
+  assert.ok(pay.json.activeDuel.questions.length >= 2);
 });
