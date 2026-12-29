@@ -408,6 +408,19 @@ body.community-view #commBack{display:inline-flex}
 .qzbar{height:6px;flex:1;border-radius:99px;background:var(--line);overflow:hidden}
 .qzbar i{display:block;height:100%;width:10%;border-radius:inherit;background:var(--brand);transition:width .25s ease}
 .qzprogress>span{font-size:.8rem;font-weight:700;color:var(--muted-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.qztimer{margin:0 0 .8rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.qztimerhead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.35rem}
+.qztimerlabel{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:700;color:var(--muted-2);letter-spacing:.02em}
+.qztimerlabel svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#qzTime{font-size:1rem;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.qztimertrack{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.qztimertrack i{display:block;height:100%;width:100%;border-radius:inherit;background:var(--brand);transition:width .5s linear,background .25s}
+.qztimer.low{border-color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,var(--line));background:var(--card2);background:color-mix(in srgb,var(--danger) 6%,var(--card))}
+.qztimer.low #qzTime{color:var(--danger)}
+.qztimer.low .qztimertrack i{background:var(--danger)}
+.qztimer.urgent #qzTime{animation:qzpulse 1s ease-in-out infinite}
+@keyframes qzpulse{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.qztimer.urgent #qzTime{animation:none}.qztimertrack i{transition:none}}
 .qzintro{margin:0 0 .85rem}
 .qzq{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin:0 0 .6rem;background:var(--bg)}
 .qzq legend{font-weight:600;line-height:1.45;padding:0 .3rem;display:flex;gap:.55rem;align-items:flex-start;font-size:.98rem}
@@ -563,6 +576,8 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
   .cfilter>*+*{margin-left:1rem}
   .qzhead>*+*{margin-left:1rem}
   .qzprogress>*+*{margin-left:.85rem}
+  .qztimerhead>*+*{margin-left:.6rem}
+  .qztimerlabel>*+*{margin-left:.4rem}
   .qzq legend>*+*{margin-left:.55rem}
   .qznav>*+*{margin-left:.6rem}
   .qzjump>*+*{margin-left:.45rem}
@@ -620,6 +635,8 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
 .no-flex-gap .cfilter>*+*{margin-left:1rem}
 .no-flex-gap .qzhead>*+*{margin-left:1rem}
 .no-flex-gap .qzprogress>*+*{margin-left:.85rem}
+.no-flex-gap .qztimerhead>*+*{margin-left:.6rem}
+.no-flex-gap .qztimerlabel>*+*{margin-left:.4rem}
 .no-flex-gap .qzq legend>*+*{margin-left:.55rem}
 .no-flex-gap .qznav>*+*{margin-left:.6rem}
 .no-flex-gap .qzjump>*+*{margin-left:.45rem}

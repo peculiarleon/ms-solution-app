@@ -76,10 +76,33 @@ function subjectFor(weekKey, weekNo, dayIndex) {
 function dateForDay(weekKey, dayIndex) {
   return iso(new Date(Date.parse(weekKey + "T00:00:00Z") + dayIndex * DAY));
 }
+function durationMinutesFor(subject) {
+  if (subject && subject.durationMinutes !== undefined && subject.durationMinutes !== null) {
+    const n = Number(subject.durationMinutes);
+    return isFinite(n) && n > 0 ? Math.min(180, n) : 0;
+  }
+  const fallback = Number(Q.durationMinutes);
+  return isFinite(fallback) && fallback > 0 ? Math.min(180, fallback) : 0;
+}
+function durationMsFor(subject) { return Math.round(durationMinutesFor(subject) * 60000); }
+function subjectForAttempt(item) {
+  const ov = Q.weekOverrides && Q.weekOverrides[item && item.weekKey];
+  if (Array.isArray(ov) && ov.length) {
+    const at = ov[Number(item.dayIndex) % ov.length];
+    if (at && String(at.id) === String(item.subjectId)) return at;
+    const found = ov.find(x => x && String(x.id) === String(item.subjectId));
+    if (found) return found;
+  }
+  return SUBJECTS.find(x => x && String(x.id) === String(item && item.subjectId)) || null;
+}
+function attemptDurationMs(item) { return durationMsFor(subjectForAttempt(item)); }
 function pubSubject(s) { return s ? { id: s.id, name: s.name } : null; }
 function schedule(weekKey) {
   const wi = weekFromKey(weekKey), out = [];
-  for (let i = 0; i < Q.days; i++) out.push({ day: DAY_NAMES[i], date: dateForDay(weekKey, i), subject: pubSubject(subjectFor(weekKey, wi.weekNo, i)) });
+  for (let i = 0; i < Q.days; i++) {
+    const subject = subjectFor(weekKey, wi.weekNo, i);
+    out.push({ day: DAY_NAMES[i], date: dateForDay(weekKey, i), subject: pubSubject(subject), durationMinutes: durationMinutesFor(subject) });
+  }
   return out;
 }
 
@@ -119,10 +142,17 @@ function publicQuestions(item) {
   return (item.questions || []).map((q, i) => ({ n: i + 1, topic: q.topic, prompt: q.prompt, options: q.options }));
 }
 function publicAttempt(item) {
+  const durationMs = attemptDurationMs(item);
+  const durationSeconds = Math.round(durationMs / 1000);
+  const remainingSeconds = durationMs > 0
+    ? Math.max(0, Math.ceil(((Number(item.createdAt) || 0) + durationMs - Date.now()) / 1000))
+    : null;
   return {
     id: item.id, date: item.date, weekKey: item.weekKey, dayIndex: item.dayIndex, status: item.status,
     subject: { id: item.subjectId, name: item.subjectName }, form: item.form,
-    total: item.questions.length, questions: publicQuestions(item)
+    total: item.questions.length, questions: publicQuestions(item),
+    durationMinutes: durationMinutesFor(subjectForAttempt(item)),
+    durationSeconds, remainingSeconds, startedAt: item.createdAt || null
   };
 }
 function publicResult(item) {
@@ -215,12 +245,16 @@ function promptFor(subject, form, list, seedHex, count) {
   const logicalNote = subject.logical
     ? "- Every question must be logical and reasoning-based: give a short scenario, statement, argument, data set or rule and ask the student to infer, deduce, evaluate, compare or apply it. Avoid simple recall or definition-only questions.\n"
     : "";
+  const hardNote = subject.hard
+    ? "- Make this quiz genuinely challenging and thought-provoking: most questions should need at least two or three thinking steps, careful analysis, dialogue or data interpretation, or a calculation before choosing an answer. Use subtle, plausible distractors based on common misconceptions. Avoid straightforward recall, one-step questions and obvious wrong options. Keep every question fair, unambiguous and solvable from the syllabus.\n"
+    : "";
   return "Create exactly " + total + " multiple-choice questions for " + subject.name + ", Form " + form + ".\n\n"
     + "Syllabus topics to draw from:\n" + chosen + "\n\n"
     + "Personalisation note (same syllabus/form, but make this student's set distinct): emphasise " + style + " questions and include at least one " + angle + " question. Use fresh wording and numbers; do not copy common textbook examples.\n\n"
     + "Rules:\n"
     + "- Test logical thinking and competent application of the syllabus, including short calculations, scenarios, interpretation or cause-and-effect where suitable.\n"
     + logicalNote
+    + hardNote
     + "- Vary the topics and style. Do not make all questions definitions.\n"
     + "- Keep each question and option short and clear.\n"
     + "- Use exactly 4 options per question.\n"
@@ -428,9 +462,30 @@ async function submit(req, res, me, b) {
     return json(res, 200, { result: publicResult(item), week: summary(d, me.id, weekFromKey(item.weekKey)), points: me.points || 0, already: true });
   }
   if (!Array.isArray(item.questions) || item.questions.length !== QUESTIONS) return json(res, 400, { error: "This quiz is incomplete. Please start a new one." });
-  if (answers.length !== QUESTIONS) return json(res, 400, { error: "Please answer all " + QUESTIONS + " questions before submitting." });
-  const normal = answers.map(a => Number(a));
-  if (normal.some(a => !Number.isInteger(a) || a < 0 || a > 3)) return json(res, 400, { error: "One or more answers are invalid. Please check them and submit again." });
+  const durationMs = attemptDurationMs(item);
+  const deadline = durationMs > 0 ? (Number(item.createdAt) || 0) + durationMs : 0;
+  const now = Date.now();
+  const normOne = a => {
+    if (a === null || a === undefined || a === "") return -1;
+    const n = Number(a);
+    return Number.isInteger(n) && n >= 0 && n <= 3 ? n : -1;
+  };
+  const parsed = answers.map(normOne);
+  let timedOut = false;
+  let normal;
+  if (durationMs > 0 && now >= deadline) {
+    timedOut = true;
+    if (now > deadline + 30000) {
+      normal = new Array(QUESTIONS).fill(-1);
+    } else {
+      normal = new Array(QUESTIONS).fill(-1);
+      for (let i = 0; i < Math.min(QUESTIONS, parsed.length); i++) if (parsed[i] >= 0) normal[i] = parsed[i];
+    }
+  } else {
+    if (answers.length !== QUESTIONS) return json(res, 400, { error: "Please answer all " + QUESTIONS + " questions before submitting." });
+    if (parsed.some(a => a < 0)) return json(res, 400, { error: "One or more answers are invalid. Please check them and submit again." });
+    normal = parsed;
+  }
 
   const correct = item.questions.reduce((n, q, i) => n + (normal[i] === q.answer ? 1 : 0), 0);
   const score = correct;
@@ -456,7 +511,7 @@ async function submit(req, res, me, b) {
   me.points = points;
   const d = await getData();
   const wi = weekFromKey(finalItem.weekKey);
-  json(res, 200, { result: publicResult(finalItem), week: summary(d, me.id, wi), points, weekLeaders: leaders(d, wi, 20) });
+  json(res, 200, { result: publicResult(finalItem), week: summary(d, me.id, wi), points, weekLeaders: leaders(d, wi, 20), timedOut });
 }
 
 async function handle(req, res, me, url, b, method) {
@@ -471,8 +526,8 @@ async function handle(req, res, me, url, b, method) {
     const attempt = wi.subject ? await attemptForDate(d, me.id, wi.today, wi.subject.id) : null;
     const current = attempt ? (attempt.status === "draft" ? publicAttempt(attempt) : publicResult(attempt)) : null;
     json(res, 200, {
-      config: { questions: QUESTIONS, days: Q.days, weight: WEIGHT, pass: PASS, prize: { amount: PRIZE, currency: CURRENCY, label: PRIZE_LABEL }, pointsPerCorrect: Q.pointsPerCorrect || 1 },
-      today: { date: wi.today, dayIndex: wi.dayIndex, day: DAY_NAMES[wi.dayIndex], quizDay: wi.isQuizDay, final: wi.final, subject: pubSubject(wi.subject) },
+      config: { questions: QUESTIONS, days: Q.days, weight: WEIGHT, pass: PASS, prize: { amount: PRIZE, currency: CURRENCY, label: PRIZE_LABEL }, pointsPerCorrect: Q.pointsPerCorrect || 1, durationMinutes: durationMinutesFor(null) },
+      today: { date: wi.today, dayIndex: wi.dayIndex, day: DAY_NAMES[wi.dayIndex], quizDay: wi.isQuizDay, final: wi.final, subject: pubSubject(wi.subject), durationMinutes: wi.subject ? durationMinutesFor(wi.subject) : 0 },
       schedule: schedule(wi.key), week: summary(d, me.id, wi), attempt: current,
       leaders: leaders(d, wi, 20), form: me.form || 0, forms: FORMS, needsForm: !me.form,
       points: me.points || 0, teacher: auth.isTeacher(me)

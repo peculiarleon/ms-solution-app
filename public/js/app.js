@@ -683,7 +683,7 @@
   }
   function doLogout() {
     api("POST", "/api/logout", {}).catch(function () {}).then(function () {
-      me = null; savedItems = []; savedPickerLoaded = false; savedPickerLoading = false; commPosts = []; commStats = null; lbData = null; rewardData = null; lbError = ""; commLoaded = false; commTab = communityHashTab(); commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false;
+      me = null; savedItems = []; savedPickerLoaded = false; savedPickerLoading = false; commPosts = []; commStats = null; lbData = null; rewardData = null; lbError = ""; commLoaded = false; commTab = communityHashTab(); commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; quizDeadline = 0; weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false;
       notifs = []; notifUnread = 0; notifOpen = false; if (notifTimer) { clearInterval(notifTimer); notifTimer = null; }
       stopDuelPolling(); if (duelDlg && duelDlg.open) duelDlg.close(); duelQueue = []; duelShown = {}; duelActive = null;
       renderAuth(); renderCommunity(); qPromptShown = false; pendingQuiz = false; quizAutoStart = false; toast("You have been logged out.");
@@ -1041,7 +1041,7 @@
       var wasCommunity = communityView;
       me = Object.assign({}, me, j.user || { form: Number(j.form) || form });
       savedItems = []; savedPickerLoaded = false; commLoaded = false; commSubject = ""; commStats = null;
-      quizData = null; quizError = ""; quizLoading = false; quizStarting = false;
+      quizData = null; quizError = ""; quizLoading = false; quizStarting = false; quizDeadline = 0;
       weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false;
       lbData = null; rewardData = null;
       fdlg.close();
@@ -1074,7 +1074,7 @@
         return openAuth("in", "Your password has been changed. Please log in with your new password.");
       }
       if (mode === "reset") { resetTok = ""; history.replaceState(null, "", location.pathname); return openAuth("in", "Your password has been changed. Please log in with your new password."); }
-      me = j.user; savedItems = []; savedPickerLoaded = false; commTab = communityHashTab(); commLoaded = false; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false; notifs=[]; notifUnread=0; notifOpen=false; adlg.close(); renderAuth(); renderCommunity();
+      me = j.user; savedItems = []; savedPickerLoaded = false; commTab = communityHashTab(); commLoaded = false; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; quizDeadline = 0; weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false; notifs=[]; notifUnread=0; notifOpen=false; adlg.close(); renderAuth(); renderCommunity();
       // Teacher (non-admin) using student login is redirected to teacher portal.
       if (me && me.teacher && !me.admin) { location.href = "/teacher.html"; return; }
       toast("Welcome, " + me.name.split(" ")[0] + ".");
@@ -1180,7 +1180,16 @@
   var COMMUNITY_TABS = ["quiz", "questions", "notes", "weekend", "leaderboard"];
   var commTab = communityHashTab(), commSubject = "", commPosts = [], commLoaded = false, commStats = null;
   var lbData = null, rewardData = null, lbError = "";
-  var quizData = null, quizLoading = false, quizError = "", quizStarting = false;
+  var quizData = null, quizLoading = false, quizError = "", quizStarting = false, quizDeadline = 0;
+  function syncQuizDeadline(a) {
+    quizDeadline = 0;
+    if (a && typeof a.remainingSeconds === "number" && a.remainingSeconds !== null) quizDeadline = Date.now() + Math.max(0, a.remainingSeconds) * 1000;
+  }
+  function fmtQuizTime(secs) {
+    secs = Math.max(0, Math.floor(Number(secs) || 0));
+    var m = Math.floor(secs / 60), s = secs % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
   var weekendData = null, weekendError = "", weekendLoading = false, weekendStep = 0, weekendAnswers = [], weekendDuel = "", weekendChallengeOpen = false, weekendBusy = false;
   function normCommTab(tab) { tab = String(tab || ""); return COMMUNITY_TABS.indexOf(tab) > -1 ? tab : "quiz"; }
   function communityHashTab() {
@@ -1390,9 +1399,16 @@
   }
   function quizDraftHTML(a) {
     var total = a.questions.length;
-    var h = '<form class="card cquiz" id="quizAttemptForm" data-quiz="' + esc(a.id) + '"><div class="qzhead"><div><span class="pill">' + esc(a.subject.name) + '</span><h3>Today\'s quiz</h3><p class="meta2">' + esc(a.date) + ' · Form ' + a.form + ' · ' + total + ' questions</p></div><span class="qzworth">25%</span></div>';
+    var timed = typeof a.remainingSeconds === "number" && a.remainingSeconds !== null;
+    var durationMin = Number(a.durationMinutes) || 0;
+    var meta = esc(a.date) + ' · Form ' + a.form + ' · ' + total + ' questions' + (durationMin > 0 ? ' · ' + durationMin + ' minutes' : '');
+    var h = '<form class="card cquiz" id="quizAttemptForm" data-quiz="' + esc(a.id) + '"><div class="qzhead"><div><span class="pill">' + esc(a.subject.name) + '</span><h3>Today\'s quiz</h3><p class="meta2">' + meta + '</p></div><span class="qzworth">25%</span></div>';
     h += '<div class="qzprogress"><div class="qzbar" id="quizProgress" role="progressbar" aria-label="Quiz progress" aria-valuemin="1" aria-valuemax="' + total + '" aria-valuenow="1"><i></i></div><span id="quizProgressText">Question 1 of ' + total + '</span></div>';
-    h += '<p class="meta2 qzintro">Choose one answer for each question. You can go back and change an answer before you submit.</p>';
+    if (timed) {
+      var startPct = a.durationSeconds > 0 ? Math.max(0, Math.min(100, a.remainingSeconds / a.durationSeconds * 100)) : 0;
+      h += '<div class="qztimer" id="qzTimer" role="timer" aria-label="Time remaining"><div class="qztimerhead"><span class="qztimerlabel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2"></path><path d="M9 2h6"></path></svg>Time remaining</span><strong id="qzTime">' + fmtQuizTime(a.remainingSeconds) + '</strong></div><div class="qztimertrack"><i id="qzTimeFill" style="width:' + startPct + '%"></i></div></div>';
+    }
+    h += '<p class="meta2 qzintro">Choose one answer for each question. You can go back and change an answer before you submit.' + (timed ? ' The timer keeps running once your quiz starts.' : '') + '</p>';
     h += a.questions.map(function (q, i) {
       return '<fieldset class="qzq" data-qzstep="' + i + '"' + (i ? " hidden" : "") + '><legend><span class="qzno">' + q.n + '</span>' + esc(q.prompt) + '</legend><div class="qzopts">' + q.options.map(function (o, j) {
         var id = "qz" + i + "_" + j;
@@ -1418,11 +1434,13 @@
     return h;
   }
   function quizStartHTML() {
-    var q = quizData, t = q.today, total = (q.config && q.config.questions) || 10, h = '<div class="card cquiz"><div class="qzhead"><div><span class="pill">' + esc(t.subject ? t.subject.name : "Daily quiz") + '</span><h3>' + esc(t.day) + '\'s quiz</h3><p class="meta2">' + esc(t.date) + ' · ' + total + ' questions · curriculum-based</p></div><span class="qzworth">25%</span></div>';
+    var q = quizData, t = q.today, total = (q.config && q.config.questions) || 10;
+    var durMin = Number(t.durationMinutes || (q.config && q.config.durationMinutes)) || 0;
+    var h = '<div class="card cquiz"><div class="qzhead"><div><span class="pill">' + esc(t.subject ? t.subject.name : "Daily quiz") + '</span><h3>' + esc(t.day) + '\'s quiz</h3><p class="meta2">' + esc(t.date) + ' · ' + total + ' questions' + (durMin > 0 ? ' · ' + durMin + ' minutes' : '') + ' · curriculum-based</p></div><span class="qzworth">25%</span></div>';
     if (!q.form) {
       h += '<label class="fld qzform">Your form<select id="quizForm"><option value="">Choose your form</option>' + q.forms.map(function (f) { return '<option value="' + f + '">Form ' + f + '</option>'; }).join("") + '</select></label><p class="meta2">Your form is saved after your first quiz so the questions stay at the right level.</p>';
     } else h += '<p class="meta2">Questions for Form ' + q.form + '. Your form is saved on your account.</p>';
-    h += '<p class="err" id="quizErr"></p><button class="btn" type="button" id="quizStart">' + (quizStarting ? "Preparing your questions…" : "Start today\'s quiz") + '</button><p class="meta2 qzhint">Each day is worth 25%. The quiz is available once per day, Monday to Thursday.</p></div>';
+    h += '<p class="err" id="quizErr"></p><button class="btn" type="button" id="quizStart">' + (quizStarting ? "Preparing your questions…" : "Start today\'s quiz") + '</button><p class="meta2 qzhint">Each day is worth 25%. The quiz is available once per day, Monday to Thursday.' + (durMin > 0 ? ' Once you start, you have ' + durMin + ' minutes to answer all ' + total + ' questions; when time runs out, your quiz submits automatically.' : '') + '</p></div>';
     return h;
   }
   function quizHTML() {
@@ -1727,6 +1745,7 @@
       start.disabled = true; quizStarting = true; start.textContent = "Preparing your questions…"; $("quizErr").textContent = "";
       api("POST", "/api/community?view=quiz", { action: "startQuiz", form: form }).then(function (j) {
         quizStarting = false; quizData.attempt = j.attempt; quizData.week = j.week; quizData.form = j.form || form;
+        syncQuizDeadline(j.attempt);
         if (typeof j.points === "number") me.points = j.points;
         toast("Your quiz is ready."); renderCommunity();
       }).catch(function (x) {
@@ -1777,21 +1796,58 @@
         stepTo(curStep + 1);
       };
       stepTo(0, true);
-      qf.onsubmit = function (e) {
-        e.preventDefault();
-        var btn = qf.querySelector('button[type="submit"]'), answers = [];
+      var submitting = false, timeoutTries = 0, btn = qf.querySelector('button[type="submit"]');
+      function setLocked(locked) {
+        [].forEach.call(qf.querySelectorAll("button, input, select"), function (el) { el.disabled = locked; });
+        if (!locked && btn) { btn.disabled = curStep !== steps.length - 1; btn.textContent = "Submit quiz"; }
+      }
+      function finishSubmit(isTimeout) {
+        if (submitting) return;
+        var answers = [], missing = -1;
         for (var i = 0; i < steps.length; i++) {
           var picked = qf.querySelector('input[name="qz' + i + '"]:checked');
-          if (!picked) { stepTo(i, true); if (err) err.textContent = "Please answer question " + (i + 1) + "."; return; }
-          answers.push(Number(picked.value));
+          if (picked) answers.push(Number(picked.value));
+          else { if (missing < 0) missing = i; answers.push(-1); }
         }
-        btn.disabled = true; btn.textContent = "Marking…"; if (err) err.textContent = "";
+        if (!isTimeout && missing > -1) { stepTo(missing, true); if (err) err.textContent = "Please answer question " + (missing + 1) + "."; return; }
+        submitting = true;
+        setLocked(true);
+        if (btn) btn.textContent = isTimeout ? "Time up — submitting…" : "Marking…";
+        if (err) err.textContent = isTimeout ? "Time is up. Your answers are being submitted." : "";
         api("POST", "/api/community?view=quiz", { action: "submitQuiz", quizId: qf.getAttribute("data-quiz"), answers: answers }).then(function (j) {
           quizData.attempt = j.result; quizData.week = j.week; quizData.leaders = j.weekLeaders || quizData.leaders;
           if (typeof j.points === "number") me.points = j.points;
-          renderAuth(); toast("Quiz submitted · " + pstr(j.result.points || 0)); loadLeaderboard();
-        }).catch(function (x) { btn.disabled = false; btn.textContent = "Submit quiz"; if (err) err.textContent = x.message; });
-      };
+          renderAuth(); toast((j.timedOut ? "Time is up · quiz submitted · " : "Quiz submitted · ") + pstr(j.result.points || 0)); loadLeaderboard();
+        }).catch(function (x) {
+          if (isTimeout && timeoutTries < 3) {
+            timeoutTries++; submitting = false;
+            if (err) err.textContent = "Time is up. Retrying submission…";
+            setTimeout(function () { finishSubmit(true); }, 1200 * timeoutTries);
+            return;
+          }
+          submitting = false; setLocked(false); stepTo(curStep, true);
+          if (btn) btn.textContent = "Submit quiz";
+          if (err) err.textContent = x.message;
+        });
+      }
+      qf.onsubmit = function (e) { e.preventDefault(); finishSubmit(false); };
+      var timerBox = $("qzTimer"), timerTxt = $("qzTime"), timerFill = $("qzTimeFill");
+      if (timerBox && quizDeadline) {
+        var att = quizData.attempt || {}, totalSecs = Number(att.durationSeconds) || 0, timerId = 0;
+        var paintTimer = function () {
+          if (!document.body.contains(qf)) { if (timerId) { clearInterval(timerId); timerId = 0; } return; }
+          var left = Math.max(0, Math.ceil((quizDeadline - Date.now()) / 1000));
+          if (timerTxt) timerTxt.textContent = fmtQuizTime(left);
+          timerBox.className = "qztimer" + (left <= 60 ? " low" : "") + (left <= 15 ? " urgent" : "");
+          if (timerFill) timerFill.style.width = (totalSecs > 0 ? Math.max(0, Math.min(100, left / totalSecs * 100)) : 0) + "%";
+          if (left <= 0) {
+            if (timerId) { clearInterval(timerId); timerId = 0; }
+            finishSubmit(true);
+          }
+        };
+        paintTimer();
+        if (!submitting && quizDeadline > Date.now()) timerId = setInterval(paintTimer, 500);
+      }
     }
     [].forEach.call(box.querySelectorAll("[data-quizpay]"), function (b) {
       b.onclick = function () {
@@ -2000,6 +2056,7 @@
     if (commTab === "quiz") renderCommunity();
     return api("GET", "/api/community?view=quiz").then(function (j) {
       quizLoading = false; quizData = j;
+      syncQuizDeadline(j.attempt);
       if (typeof j.points === "number") me.points = j.points;
       if (j.config && j.config.prize && typeof j.config.prize.amount === "number") { prizeAmount = j.config.prize.amount; applyPrize(); }
       if (j.config && j.config.prize && j.config.prize.currency) prizeCurrency = j.config.prize.currency;

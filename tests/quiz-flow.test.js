@@ -40,7 +40,7 @@ function fakeDb() {
         if (exists) return { rows:[], rowCount:0 };
         const row = {
           id:params[0], user_id:params[1], user_name:params[2], form:params[3], quiz_date:params[4], week_key:params[5], day_index:params[6], subject_id:params[7], subject_name:params[8],
-          status:'draft', questions:JSON.parse(params[9]), answers:[], score:0, total:params[10], percent:0, points:0, seed:params[11], created_at:new Date(), submitted_at:null
+          status:'draft', questions:JSON.parse(params[9]), answers:[], score:0, total:params[10], percent:0, points:0, seed:params[11], created_at:new Date(Date.now()), submitted_at:null
         };
         store.attempts.push(row); return { rows:[], rowCount:1 };
       }
@@ -196,7 +196,7 @@ test("quiz: two simultaneous generate requests from one user create only one sto
         await new Promise(r=>setTimeout(r,10));
         const exists2 = store.attempts.find(a=>a.user_id===params[1] && a.quiz_date===params[4] && a.subject_id===params[7]);
         if (exists2) return { rows:[], rowCount:0 };
-        const row = { id:params[0], user_id:params[1], user_name:params[2], form:params[3], quiz_date:params[4], week_key:params[5], day_index:params[6], subject_id:params[7], subject_name:params[8], status:'draft', questions:JSON.parse(params[9]), answers:[], score:0, total:params[10], percent:0, points:0, seed:params[11], created_at:new Date(), submitted_at:null };
+        const row = { id:params[0], user_id:params[1], user_name:params[2], form:params[3], quiz_date:params[4], week_key:params[5], day_index:params[6], subject_id:params[7], subject_name:params[8], status:'draft', questions:JSON.parse(params[9]), answers:[], score:0, total:params[10], percent:0, points:0, seed:params[11], created_at:new Date(Date.now()), submitted_at:null };
         store.attempts.push(row); return { rows:[], rowCount:1 };
       }
       if (s.startsWith("SELECT * FROM quiz_attempts WHERE created_at")) return {rows:store.attempts.slice(), rowCount:store.attempts.length};
@@ -234,4 +234,90 @@ test("quiz: two simultaneous generate requests from one user create only one sto
     assert.equal(j1.attempt.id, rows[0].id);
     assert.equal(j2.attempt.id, rows[0].id);
   } finally { Date.now = realNow; }
+});
+
+test("quiz: ICT and Mathematics II are timed for 6 minutes, prompt harder reasoning, and enforce the deadline server-side", async () => {
+  loadFresh();
+  const db = fakeDb();
+  const prompts = [];
+  let n = 0;
+  const gem = {
+    async generate(opts) {
+      prompts.push(String(opts && opts.user || ""));
+      n++;
+      const qs = [];
+      for (let i = 1; i <= 10; i++) qs.push({
+        topic: "Topic " + i,
+        prompt: "Hard Q" + i + " variant " + n,
+        options: ["A" + n, "B" + n, "C" + n, "D" + n],
+        answer: i % 4,
+        explanation: "Because it is correct."
+      });
+      return JSON.stringify({ questions: qs });
+    }
+  };
+  require.cache[require.resolve("../db.js")] = { id: require.resolve("../db.js"), filename: require.resolve("../db.js"), loaded: true, exports: db };
+  require.cache[require.resolve("../gemini.js")] = { id: require.resolve("../gemini.js"), filename: require.resolve("../gemini.js"), loaded: true, exports: gem };
+  const rate = require("../rate-limit.js");
+  require.cache[require.resolve("../rate-limit.js")] = { id: require.resolve("../rate-limit.js"), filename: require.resolve("../rate-limit.js"), loaded: true, exports: rate };
+  const me = { id: "u9", name: "Zoe", email: "z@x.com", form: 2, points: 0 };
+  const auth = fakeAuth(me);
+  const authModPath = require.resolve("../auth.js");
+  require.cache[authModPath] = { id: authModPath, filename: authModPath, loaded: true, exports: auth };
+  delete require.cache[require.resolve("../quiz.js")];
+  const quiz = require("../quiz.js");
+
+  const sched = quiz.schedule("2026-12-28");
+  assert.deepEqual(sched.map(d => d.subject.id), ["re", "eng", "ict", "math2"]);
+  assert.deepEqual(sched.map(d => d.durationMinutes), [0, 0, 6, 6]);
+
+  const realNow = Date.now;
+  let now = Date.parse("2026-12-30T08:00:00+02:00"); // Wednesday: ICT
+  Date.now = () => now;
+  try {
+    const cfgRes = makeRes();
+    await quiz.handle({ headers: {}, socket: { remoteAddress: "9.9.9.9" } }, cfgRes, me, "http://x/api/community?view=quiz", {}, "GET");
+    assert.equal(cfgRes.status, 200);
+    const cfg = JSON.parse(cfgRes.body);
+    assert.equal(cfg.config.durationMinutes, 6);
+    assert.equal(cfg.today.subject.id, "ict");
+    assert.equal(cfg.today.durationMinutes, 6);
+
+    const startRes = makeRes();
+    await quiz.handle({ headers: {}, socket: { remoteAddress: "9.9.9.9" } }, startRes, me, "http://x/api/community?view=quiz", { action: "startQuiz" }, "POST");
+    assert.equal(startRes.status, 200);
+    const started = JSON.parse(startRes.body);
+    assert.equal(started.attempt.durationMinutes, 6);
+    assert.equal(started.attempt.durationSeconds, 360);
+    assert.equal(started.attempt.remainingSeconds, 360);
+    assert.match(prompts[0], /genuinely challenging/);
+    assert.match(prompts[0], /two or three thinking steps/);
+
+    const early = makeRes();
+    await quiz.handle({ headers: {}, socket: { remoteAddress: "9.9.9.9" } }, early, me, "http://x/api/community?view=quiz", { action: "submitQuiz", quizId: started.attempt.id, answers: [0, 1, 2] }, "POST");
+    assert.equal(early.status, 400);
+
+    now += 6 * 60000 + 5000;
+    const row = db._store.attempts.find(a => a.id === started.attempt.id);
+    const late = makeRes();
+    await quiz.handle({ headers: {}, socket: { remoteAddress: "9.9.9.9" } }, late, me, "http://x/api/community?view=quiz", { action: "submitQuiz", quizId: started.attempt.id, answers: [row.questions[0].answer] }, "POST");
+    assert.equal(late.status, 200);
+    const done = JSON.parse(late.body);
+    assert.equal(done.timedOut, true);
+    assert.equal(done.result.score, 1);
+    assert.equal(done.result.review[0].chosen, row.questions[0].answer);
+    assert.equal(done.result.review[1].chosen, -1);
+    assert.equal(done.result.review[1].correct, false);
+
+    now = Date.parse("2026-12-31T08:00:00+02:00"); // Thursday: Mathematics II
+    const mathRes = makeRes();
+    await quiz.handle({ headers: {}, socket: { remoteAddress: "9.9.9.9" } }, mathRes, me, "http://x/api/community?view=quiz", { action: "startQuiz" }, "POST");
+    assert.equal(mathRes.status, 200);
+    const math = JSON.parse(mathRes.body);
+    assert.equal(math.attempt.subject.id, "math2");
+    assert.equal(math.attempt.durationSeconds, 360);
+    assert.match(prompts[prompts.length - 1], /genuinely challenging/);
+  } finally {
+    Date.now = realNow;
+  }
 });

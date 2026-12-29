@@ -27,12 +27,13 @@
         { id: "eng", name: "English", source: "eng" },
         { id: "civic", name: "Civic Education", source: "civic" }
       ],
+      durationMinutes: 6,
       weekOverrides: {
         "2026-12-28": [
-          { id: "re", name: "Religious Education", source: "re", logical: true },
-          { id: "eng", name: "English", source: "eng", logical: true },
-          { id: "ict", name: "ICT", source: "ict", logical: true },
-          { id: "math2", name: "Mathematics II", source: "math2", logical: true }
+          { id: "re", name: "Religious Education", source: "re", logical: true, durationMinutes: 0 },
+          { id: "eng", name: "English", source: "eng", logical: true, durationMinutes: 0 },
+          { id: "ict", name: "ICT", source: "ict", logical: true, hard: true, durationMinutes: 6 },
+          { id: "math2", name: "Mathematics II", source: "math2", logical: true, hard: true, durationMinutes: 6 }
         ]
       },
       questions: 10,
