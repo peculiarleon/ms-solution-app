@@ -2,6 +2,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
+const fs = require("node:fs");
 const crypto = require("node:crypto");
 
 const WEEK = "2026-03-09";
@@ -356,4 +357,17 @@ test("weekend challenge waits for the opponent to accept before the duel opens",
   pay = await call(env, "GET");
   assert.equal(pay.json.activeDuel.id, duelId);
   assert.ok(pay.json.activeDuel.questions.length >= 2);
+});
+
+test("weekend hub mobile UI exposes clickable section tabs that open one panel at a time", () => {
+  const app = fs.readFileSync(path.resolve(__dirname, "../public/js/app.js"), "utf8");
+  const css = fs.readFileSync(path.resolve(__dirname, "../public/css/style.css"), "utf8");
+  assert.ok(app.includes('class="wktabs"'));
+  assert.ok(app.includes("Peer Guilds & Study Rooms"));
+  assert.ok(app.includes("data-wktab="));
+  assert.ok(app.includes("data-wkpanel="));
+  assert.ok(app.includes("weekendPanel = id;"));
+  assert.ok(css.includes(".wktabs{display:none}"));
+  assert.ok(css.includes(".wkpanel{display:none}"));
+  assert.ok(css.includes(".wkpanel.on{display:block}"));
 });

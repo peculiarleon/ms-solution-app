@@ -683,7 +683,7 @@
   }
   function doLogout() {
     api("POST", "/api/logout", {}).catch(function () {}).then(function () {
-      me = null; savedItems = []; savedPickerLoaded = false; savedPickerLoading = false; commPosts = []; commStats = null; lbData = null; rewardData = null; lbError = ""; commLoaded = false; commTab = communityHashTab(); commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; quizDeadline = 0; weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false;
+      me = null; savedItems = []; savedPickerLoaded = false; savedPickerLoading = false; commPosts = []; commStats = null; lbData = null; rewardData = null; lbError = ""; commLoaded = false; commTab = communityHashTab(); commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; quizDeadline = 0; weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false; weekendPanel = "guilds";
       notifs = []; notifUnread = 0; notifOpen = false; if (notifTimer) { clearInterval(notifTimer); notifTimer = null; }
       stopDuelPolling(); if (duelDlg && duelDlg.open) duelDlg.close(); duelQueue = []; duelShown = {}; duelActive = null;
       renderAuth(); renderCommunity(); qPromptShown = false; pendingQuiz = false; quizAutoStart = false; toast("You have been logged out.");
@@ -874,7 +874,7 @@
       api("POST", "/api/community?view=weekend", { action: "duelAccept", duelId: d.id }).then(function () {
         markDuelSeen("ac:" + d.id);
         closeDuelPopup();
-        weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = "";
+        weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendPanel = "duel";
         openCommunityTab("weekend");
         toast("Duel accepted. You are up!");
       }).catch(function (x) {
@@ -900,7 +900,7 @@
     if (play) play.onclick = function () {
       markDuelSeen("ac:" + d.id);
       closeDuelPopup();
-      weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = "";
+      weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendPanel = "duel";
       openCommunityTab("weekend");
     };
   }
@@ -1042,7 +1042,7 @@
       me = Object.assign({}, me, j.user || { form: Number(j.form) || form });
       savedItems = []; savedPickerLoaded = false; commLoaded = false; commSubject = ""; commStats = null;
       quizData = null; quizError = ""; quizLoading = false; quizStarting = false; quizDeadline = 0;
-      weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false;
+      weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false; weekendPanel = "guilds";
       lbData = null; rewardData = null;
       fdlg.close();
       renderAuth(); renderCommunity();
@@ -1074,7 +1074,7 @@
         return openAuth("in", "Your password has been changed. Please log in with your new password.");
       }
       if (mode === "reset") { resetTok = ""; history.replaceState(null, "", location.pathname); return openAuth("in", "Your password has been changed. Please log in with your new password."); }
-      me = j.user; savedItems = []; savedPickerLoaded = false; commTab = communityHashTab(); commLoaded = false; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; quizDeadline = 0; weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false; notifs=[]; notifUnread=0; notifOpen=false; adlg.close(); renderAuth(); renderCommunity();
+      me = j.user; savedItems = []; savedPickerLoaded = false; commTab = communityHashTab(); commLoaded = false; commSubject = ""; quizData = null; quizError = ""; quizLoading = false; quizStarting = false; quizDeadline = 0; weekendData = null; weekendError = ""; weekendLoading = false; weekendStep = 0; weekendAnswers = []; weekendDuel = ""; weekendChallengeOpen = false; weekendBusy = false; weekendPanel = "guilds"; notifs=[]; notifUnread=0; notifOpen=false; adlg.close(); renderAuth(); renderCommunity();
       // Teacher (non-admin) using student login is redirected to teacher portal.
       if (me && me.teacher && !me.admin) { location.href = "/teacher.html"; return; }
       toast("Welcome, " + me.name.split(" ")[0] + ".");
@@ -1190,7 +1190,7 @@
     var m = Math.floor(secs / 60), s = secs % 60;
     return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
   }
-  var weekendData = null, weekendError = "", weekendLoading = false, weekendStep = 0, weekendAnswers = [], weekendDuel = "", weekendChallengeOpen = false, weekendBusy = false;
+  var weekendData = null, weekendError = "", weekendLoading = false, weekendStep = 0, weekendAnswers = [], weekendDuel = "", weekendChallengeOpen = false, weekendBusy = false, weekendPanel = "guilds";
   function normCommTab(tab) { tab = String(tab || ""); return COMMUNITY_TABS.indexOf(tab) > -1 ? tab : "quiz"; }
   function communityHashTab() {
     var h = String(location.hash || "");
@@ -1644,6 +1644,24 @@
     h += '<p class="wknote">Scoring: ' + Number(b.duelPoints || 5) + " pts per duel, +" + Number(b.winBonus || 5) + " win bonus, +" + Number(b.drawBonus || 2) + " draw bonus, and +" + Number(b.comebackBonus || 50) + " for the comeback quest.</p></section>";
     return h;
   }
+  function weekendTabsHTML(d) {
+    var bonus = Number(d.comeback && d.comeback.bonusPoints) || 50;
+    var tabs = [
+      { id: "guilds", label: "Peer Guilds & Study Rooms", hint: "Join rooms & post" },
+      { id: "duel", label: "Duel Arena", hint: "Quick match 1v1" },
+      { id: "comeback", label: "Comeback Quest", hint: "Review & earn +" + bonus },
+      { id: "board", label: "Leaderboard", hint: "Top 3 this weekend" }
+    ];
+    var h = '<div class="wktabs" role="group" aria-label="Weekend Hub sections">';
+    tabs.forEach(function(t) {
+      var on = weekendPanel === t.id;
+      h += '<button class="wktab' + (on ? " on" : "") + '" type="button" data-wktab="' + t.id + '" aria-pressed="' + (on ? "true" : "false") + '"><strong>' + esc(t.label) + '</strong><small>' + esc(t.hint) + '</small></button>';
+    });
+    return h + '</div>';
+  }
+  function weekendPanelHTML(id, body) {
+    return '<div class="wkpanel' + (weekendPanel === id ? " on" : "") + '" data-wkpanel="' + id + '">' + body + '</div>';
+  }
   function weekendHTML() {
     if (weekendLoading && !weekendData) return '<div class="wk"><div class="card cboard"><p class="load">Loading Weekend Hub…</p></div></div>';
     if (weekendError && !weekendData) return '<div class="wk"><div class="card cboard fail"><p>' + esc(weekendError) + '</p><p><button class="btn sm" type="button" id="wkRetry">Try again</button></p></div></div>';
@@ -1655,7 +1673,8 @@
       h += '<div class="card cboard"><h3>Student accounts only</h3><p class="meta2">Weekend Hub duels, study rooms and comeback quests are for student accounts. The regular community leaderboard is available from the Leaderboard tab.</p></div>';
       return h + '<div class="wkfoot"><span>Weekend hours: Friday 4PM - Sunday 9PM</span><span>Low-data friendly · no data-heavy videos</span></div></div>';
     }
-    h += '<div class="wklayout"><div class="wkcol">' + weekendGuildsHTML(d) + '</div><div class="wkcol">' + weekendDuelHTML(d) + '</div><div class="wkcol wkcol-right">' + weekendComebackHTML(d) + weekendBoardHTML(d) + "</div></div>";
+    h += weekendTabsHTML(d);
+    h += '<div class="wklayout"><div class="wkcol">' + weekendPanelHTML("guilds", weekendGuildsHTML(d)) + '</div><div class="wkcol">' + weekendPanelHTML("duel", weekendDuelHTML(d)) + '</div><div class="wkcol wkcol-right">' + weekendPanelHTML("comeback", weekendComebackHTML(d)) + weekendPanelHTML("board", weekendBoardHTML(d)) + "</div></div>";
     h += '<div class="wkfoot"><span>Weekend hours: Friday 4PM - Sunday 9PM</span><span>Friday consolidates weekly results · low-data · no data-heavy videos</span><span>' + esc(d.weekend && d.weekend.note || "") + "</span></div></div>";
     return h;
   }
@@ -1922,6 +1941,26 @@
     if (wkRefresh) wkRefresh.onclick = function () { loadWeekend(); };
     var wkRetry = $("wkRetry");
     if (wkRetry) wkRetry.onclick = function () { weekendData = null; weekendError = ""; renderCommunity(); loadWeekend(); };
+    [].forEach.call(box.querySelectorAll("[data-wktab]"), function (b) {
+      b.onclick = function () {
+        var id = b.getAttribute("data-wktab");
+        if (["guilds", "duel", "comeback", "board"].indexOf(id) < 0) return;
+        weekendPanel = id;
+        [].forEach.call(box.querySelectorAll("[data-wktab]"), function (x) {
+          var on = x.getAttribute("data-wktab") === id;
+          x.classList.toggle("on", on);
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        [].forEach.call(box.querySelectorAll("[data-wkpanel]"), function (p) {
+          p.classList.toggle("on", p.getAttribute("data-wkpanel") === id);
+        });
+        var tabs = box.querySelector(".wktabs");
+        if (tabs) {
+          var top = tabs.getBoundingClientRect().top + window.scrollY - scrollOffset();
+          window.scrollTo({ top: Math.max(0, top), behavior: rm ? "auto" : "smooth" });
+        }
+      };
+    });
     [].forEach.call(box.querySelectorAll("[data-wkroom]"), function (b) {
       b.onclick = function () {
         if (weekendBusy || !weekendData) return;
