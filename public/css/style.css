@@ -439,6 +439,10 @@ body.community-view #commBack{display:inline-flex}
 .qzjump select:focus-visible{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px var(--soft)}
 @media(max-width:640px){.qzjump{flex:1 1 100%;justify-content:space-between}.qzjump select{flex:1;max-width:14rem}}
 .qzresultline{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;padding:.55rem .75rem;border-radius:12px;background:var(--soft);margin:.35rem 0 .6rem;font-size:.9rem}
+.qzretake{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;padding:.75rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin:0 0 .7rem}
+.qzretake .meta2{margin:0;max-width:60ch}
+.qzretake .btn{flex:none}
+@media (max-width:560px){.qzretake .btn{width:100%}}
 .qzreview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;max-height:56vh;max-height:min(56vh,600px);overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--line) transparent;-webkit-overflow-scrolling:touch;padding-right:.2rem;align-items:start}
 .qzr{min-width:0;border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:9px;padding:.45rem .6rem;background:var(--bg);line-height:1.35}
 .qzr.ok{border-left-color:var(--ok)}
@@ -582,6 +586,7 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
   .qznav>*+*{margin-left:.6rem}
   .qzjump>*+*{margin-left:.45rem}
   .qzresultline>*+*{margin-left:.8rem}
+  .qzretake>*+*{margin-left:.8rem}
   .qzrhead>*+*{margin-left:.45rem}
   .qzra>*+*{margin-left:.6rem}
   .qzexp summary>*+*{margin-left:.35rem}
@@ -641,6 +646,7 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
 .no-flex-gap .qznav>*+*{margin-left:.6rem}
 .no-flex-gap .qzjump>*+*{margin-left:.45rem}
 .no-flex-gap .qzresultline>*+*{margin-left:.8rem}
+.no-flex-gap .qzretake>*+*{margin-left:.8rem}
 .no-flex-gap .qzrhead>*+*{margin-left:.45rem}
 .no-flex-gap .qzra>*+*{margin-left:.6rem}
 .no-flex-gap .qzexp summary>*+*{margin-left:.35rem}

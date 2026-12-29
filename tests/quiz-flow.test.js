@@ -45,6 +45,12 @@ function fakeDb() {
         store.attempts.push(row); return { rows:[], rowCount:1 };
       }
       if (s.startsWith("UPDATE quiz_attempts")) {
+        if (s.includes("SET form=")) {
+          const row = store.attempts.find(a=>a.id===params[0] && a.user_id===params[1] && a.status==='submitted');
+          if (!row) return { rows:[], rowCount:0 };
+          row.form=params[2]; row.status='draft'; row.questions=JSON.parse(params[3]); row.answers=[]; row.score=0; row.total=params[4]; row.percent=0; row.points=0; row.seed=params[5]; row.created_at=new Date(Date.now()); row.submitted_at=null;
+          return { rows:[row], rowCount:1 };
+        }
         const row = store.attempts.find(a=>a.id===params[0] && a.user_id===params[1] && a.status==='draft');
         if (!row) return { rows:[], rowCount:0 };
         row.answers = JSON.parse(params[2]); row.score=params[3]; row.total=params[4]; row.percent=params[5]; row.points=params[6]; row.status='submitted'; row.submitted_at=new Date();
@@ -308,6 +314,34 @@ test("quiz: ICT and Mathematics II are timed for 6 minutes, prompt harder reason
     assert.equal(done.result.review[0].chosen, row.questions[0].answer);
     assert.equal(done.result.review[1].chosen, -1);
     assert.equal(done.result.review[1].correct, false);
+    assert.equal(done.result.canRetake, true);
+
+    const retakeRes = makeRes();
+    await quiz.handle({ headers: {}, socket: { remoteAddress: "9.9.9.9" } }, retakeRes, me, "http://x/api/community?view=quiz", { action: "startQuiz" }, "POST");
+    assert.equal(retakeRes.status, 200);
+    const retaken = JSON.parse(retakeRes.body);
+    assert.equal(retaken.attempt.status, "draft");
+    assert.equal(retaken.attempt.id, started.attempt.id);
+    assert.equal(retaken.attempt.subject.id, "ict");
+    assert.equal(retaken.attempt.durationSeconds, 360);
+    assert.equal(retaken.attempt.remainingSeconds, 360);
+    const retakeRow = db._store.attempts.find(a => a.id === started.attempt.id);
+    assert.match(retakeRow.seed, /:retake-1$/);
+    assert.notDeepEqual(retaken.attempt.questions.map(q => q.prompt), started.attempt.questions.map(q => q.prompt));
+    assert.equal(me.points, 0);
+
+    const retakeDoneRes = makeRes();
+    await quiz.handle({ headers: {}, socket: { remoteAddress: "9.9.9.9" } }, retakeDoneRes, me, "http://x/api/community?view=quiz", { action: "submitQuiz", quizId: retaken.attempt.id, answers: retakeRow.questions.map(q => q.answer) }, "POST");
+    assert.equal(retakeDoneRes.status, 200);
+    const retakeDone = JSON.parse(retakeDoneRes.body);
+    assert.equal(retakeDone.result.score, 10);
+    assert.equal(retakeDone.result.canRetake, undefined);
+
+    const noMoreRes = makeRes();
+    await quiz.handle({ headers: {}, socket: { remoteAddress: "9.9.9.9" } }, noMoreRes, me, "http://x/api/community?view=quiz", { action: "startQuiz" }, "POST");
+    const noMore = JSON.parse(noMoreRes.body);
+    assert.equal(noMore.already, true);
+    assert.equal(noMore.result.score, 10);
 
     now = Date.parse("2026-12-31T08:00:00+02:00"); // Thursday: Mathematics II
     const mathRes = makeRes();

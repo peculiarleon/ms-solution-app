@@ -1420,6 +1420,7 @@
   }
   function quizResultHTML(a) {
     var h = '<div class="card cquiz qzresult"><div class="qzhead"><div><span class="pill">' + esc(a.subject.name) + '</span><h3>Quiz result</h3><p class="meta2">' + esc(a.date) + ' · Form ' + a.form + '</p></div><span class="qzscore">' + a.percent + '%</span></div><div class="qzresultline"><span><strong>' + a.score + ' / ' + a.total + '</strong> correct · ' + pstr(a.points || 0) + (a.percent >= quizData.config.pass ? " · excellent work" : "") + '</span><button class="btn ghost sm" type="button" id="qzExpandAll" aria-controls="qzReview" aria-expanded="false">Expand all</button></div>';
+    if (a.canRetake) h += '<div class="qzretake"><p class="meta2">You can attempt this quiz again once. A fresh set of questions will replace this result, and the timer will restart.</p><button class="btn" type="button" id="qzRetake">Attempt again</button></div><p class="err" id="quizErr"></p>';
     h += '<div class="qzreview" id="qzReview">' + a.review.map(function (r) {
       var noAnswer = r.chosen === null || r.chosen === undefined || !r.options[r.chosen];
       var yours = noAnswer ? "No answer" : r.options[r.chosen];
@@ -1738,20 +1739,30 @@
       syncExpandAll();
     };
     syncExpandAll();
-    var start = $("quizStart");
-    if (start) start.onclick = function () {
-      var sel = $("quizForm"), form = sel ? Number(sel.value) : Number(quizData.form);
-      if (!form) { $("quizErr").textContent = "Please choose your form first."; return; }
-      start.disabled = true; quizStarting = true; start.textContent = "Preparing your questions…"; $("quizErr").textContent = "";
+    function beginQuiz(form, btn, label) {
+      btn.disabled = true; quizStarting = true; btn.textContent = "Preparing your questions…";
+      if ($("quizErr")) $("quizErr").textContent = "";
       api("POST", "/api/community?view=quiz", { action: "startQuiz", form: form }).then(function (j) {
         quizStarting = false; quizData.attempt = j.attempt; quizData.week = j.week; quizData.form = j.form || form;
         syncQuizDeadline(j.attempt);
         if (typeof j.points === "number") me.points = j.points;
         toast("Your quiz is ready."); renderCommunity();
       }).catch(function (x) {
-        quizStarting = false; start.disabled = false; start.textContent = "Start today's quiz";
+        quizStarting = false; btn.disabled = false; btn.textContent = label;
         if ($("quizErr")) $("quizErr").textContent = x.message;
       });
+    }
+    var start = $("quizStart");
+    if (start) start.onclick = function () {
+      var sel = $("quizForm"), form = sel ? Number(sel.value) : Number(quizData.form);
+      if (!form) { if ($("quizErr")) $("quizErr").textContent = "Please choose your form first."; return; }
+      beginQuiz(form, start, "Start today's quiz");
+    };
+    var retake = $("qzRetake");
+    if (retake) retake.onclick = function () {
+      if (!confirm("Attempt this quiz again? A fresh set of questions will replace your current result.")) return;
+      var form = Number(quizData.form || (quizData.attempt && quizData.attempt.form) || 0);
+      beginQuiz(form, retake, "Attempt again");
     };
     var qf = $("quizAttemptForm");
     if (qf) {

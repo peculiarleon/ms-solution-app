@@ -96,6 +96,17 @@ function subjectForAttempt(item) {
   return SUBJECTS.find(x => x && String(x.id) === String(item && item.subjectId)) || null;
 }
 function attemptDurationMs(item) { return durationMsFor(subjectForAttempt(item)); }
+function retakesAllowedFor(subject) {
+  const n = Number(subject && subject.retakes);
+  return isFinite(n) && n > 0 ? Math.floor(n) : 0;
+}
+function seedRetakeCount(seed) {
+  const m = /:retake-(\d+)$/.exec(String(seed || ""));
+  return m ? Number(m[1]) || 0 : 0;
+}
+function retakesRemaining(subject, item) {
+  return Math.max(0, retakesAllowedFor(subject) - seedRetakeCount(item && item.seed));
+}
 function pubSubject(s) { return s ? { id: s.id, name: s.name } : null; }
 function schedule(weekKey) {
   const wi = weekFromKey(weekKey), out = [];
@@ -165,6 +176,11 @@ function publicResult(item) {
       chosen: (item.answers || [])[i], correct: (item.answers || [])[i] === q.answer, explanation: q.explanation
     }))
   };
+}
+function publicResultFor(subject, item) {
+  const out = publicResult(item);
+  if (item && item.status === "submitted" && retakesRemaining(subject, item) > 0) out.canRetake = true;
+  return out;
 }
 
 function summary(d, uid, wi) {
@@ -395,9 +411,10 @@ async function start(req, res, me, b) {
   if (lim.limited) return json(res, 429, { error: "You have tried to start the quiz too many times. Please try again later." });
 
   const old = await attemptForDate(null, me.id, wi.today, wi.subject.id);
-  if (old) {
-    if (old.status === "submitted") return json(res, 200, { already: true, attempt: publicResult(old), result: publicResult(old), week: summary(await getData(), me.id, wi) });
-    return json(res, 200, { attempt: publicAttempt(old), week: summary(await getData(), me.id, wi) });
+  if (old && old.status !== "submitted") return json(res, 200, { attempt: publicAttempt(old), week: summary(await getData(), me.id, wi) });
+  if (old && old.status === "submitted") {
+    const left = retakesRemaining(wi.subject, old);
+    if (left <= 0) return json(res, 200, { already: true, attempt: publicResultFor(wi.subject, old), result: publicResultFor(wi.subject, old), week: summary(await getData(), me.id, wi) });
   }
 
   let form = Number(me.form) || 0;
@@ -409,8 +426,10 @@ async function start(req, res, me, b) {
   const list = topicsFor(wi.subject, form);
   if (!list.length) return json(res, 400, { error: "No syllabus topics were found for that subject and form." });
 
-  // per-student deterministic seed (user+date+subject+form)
-  const baseSeed = seedFor(me.id, wi.today, wi.subject.id, form, 0);
+  // per-student deterministic seed (user+date+subject+form); retakes get a fresh seed
+  const retakeNum = old ? seedRetakeCount(old.seed) + 1 : 0;
+  const genSeed = old ? seedFor(me.id, wi.today, wi.subject.id, form, "retake-" + retakeNum) : seedFor(me.id, wi.today, wi.subject.id, form, 0);
+  const baseSeed = old ? genSeed + ":retake-" + retakeNum : genSeed;
   let questions;
   try {
     const others = await attemptsForDateSubject(wi.today, wi.subject.id, form);
@@ -419,32 +438,62 @@ async function start(req, res, me, b) {
       const qs = Array.isArray(o.questions)?o.questions:(o.questions||[]);
       for (const q of qs) avoid.push(normPrompt(q.prompt));
     }
-    questions = await generateQuiz(wi.subject, form, list, baseSeed, others.filter(o=>String(o.user_id)!==String(me.id)));
+    const avoidOthers = old ? others : others.filter(o=>String(o.user_id)!==String(me.id));
+    questions = await generateQuiz(wi.subject, form, list, baseSeed, avoidOthers);
   }
   catch (e) {
     console.error("Quiz generation failed:", e && e.message);
     return json(res, e.status === 429 ? 429 : 502, { error: e.status === 429 ? "The AI is busy right now. Please try again in a minute." : "The quiz could not be prepared. Please try again." });
   }
 
-  const item = {
-    id: rid(10), uid: me.id, name: me.name, form, date: wi.today, weekKey: wi.key, dayIndex: wi.dayIndex,
-    subjectId: wi.subject.id, subjectName: wi.subject.name, status: "draft", questions,
-    answers: [], score: 0, total: QUESTIONS, percent: 0, points: 0, seed: baseSeed, createdAt: Date.now()
-  };
-  try {
-    await db.query(
-      `INSERT INTO quiz_attempts (id,user_id,user_name,form,quiz_date,week_key,day_index,subject_id,subject_name,status,questions,answers,score,total,percent,points,seed,created_at)
-       VALUES ($1,$2,$3,$4,$5::date,$6,$7,$8,$9,'draft',$10::jsonb,'[]'::jsonb,0,$11,0,0,$12,now())
-       ON CONFLICT (user_id, quiz_date, subject_id) DO NOTHING`,
-      [item.id, item.uid, item.name, item.form, item.date, item.weekKey, item.dayIndex, item.subjectId, item.subjectName, JSON.stringify(item.questions), QUESTIONS, item.seed]
-    );
-  } catch (e) {
-    console.error("Quiz save failed:", e && e.message);
-    return json(res, 500, { error: "Could not save the quiz. Please try again." });
+  let stored = null;
+  if (old) {
+    try {
+      const updated = await db.one(
+        `UPDATE quiz_attempts
+         SET form=$3, status='draft', questions=$4::jsonb, answers='[]'::jsonb, score=0, total=$5, percent=0, points=0, seed=$6, created_at=now(), submitted_at=NULL
+         WHERE id=$1 AND user_id=$2 AND status='submitted'
+         RETURNING *`,
+        [old.id, String(me.id), form, JSON.stringify(questions), QUESTIONS, baseSeed]
+      );
+      if (updated) {
+        if (Number(old.points) > 0) {
+          const p = await auth.award(me.id, -Number(old.points));
+          if (typeof p === "number") me.points = p;
+        }
+        stored = rowToAttempt(updated);
+      }
+    } catch (e) {
+      console.error("Quiz retake save failed:", e && e.message);
+      return json(res, 500, { error: "Could not prepare your retake. Please try again." });
+    }
+    if (!stored) {
+      const current = await attemptForDate(null, me.id, wi.today, wi.subject.id);
+      if (!current) return json(res, 500, { error: "Could not prepare the quiz. Please try again." });
+      if (current.status === "submitted") return json(res, 200, { already: true, attempt: publicResultFor(wi.subject, current), result: publicResultFor(wi.subject, current), week: summary(await getData(), me.id, wi) });
+      stored = current;
+    }
+  } else {
+    const item = {
+      id: rid(10), uid: me.id, name: me.name, form, date: wi.today, weekKey: wi.key, dayIndex: wi.dayIndex,
+      subjectId: wi.subject.id, subjectName: wi.subject.name, status: "draft", questions,
+      answers: [], score: 0, total: QUESTIONS, percent: 0, points: 0, seed: baseSeed, createdAt: Date.now()
+    };
+    try {
+      await db.query(
+        `INSERT INTO quiz_attempts (id,user_id,user_name,form,quiz_date,week_key,day_index,subject_id,subject_name,status,questions,answers,score,total,percent,points,seed,created_at)
+         VALUES ($1,$2,$3,$4,$5::date,$6,$7,$8,$9,'draft',$10::jsonb,'[]'::jsonb,0,$11,0,0,$12,now())
+         ON CONFLICT (user_id, quiz_date, subject_id) DO NOTHING`,
+        [item.id, item.uid, item.name, item.form, item.date, item.weekKey, item.dayIndex, item.subjectId, item.subjectName, JSON.stringify(item.questions), QUESTIONS, item.seed]
+      );
+    } catch (e) {
+      console.error("Quiz save failed:", e && e.message);
+      return json(res, 500, { error: "Could not save the quiz. Please try again." });
+    }
+    // Source of truth: stored row
+    stored = await attemptForDate(null, me.id, wi.today, wi.subject.id);
+    if (!stored) return json(res, 500, { error: "Could not prepare the quiz. Please try again." });
   }
-  // Source of truth: stored row
-  const stored = await attemptForDate(null, me.id, wi.today, wi.subject.id);
-  if (!stored) return json(res, 500, { error: "Could not prepare the quiz. Please try again." });
   json(res, 200, { attempt: publicAttempt(stored), week: summary(await getData(), me.id, wi), form, points: me.points || 0 });
 }
 
@@ -459,7 +508,7 @@ async function submit(req, res, me, b) {
   const item = rowToAttempt(row);
   if (item.status === "submitted") {
     const d = await getData();
-    return json(res, 200, { result: publicResult(item), week: summary(d, me.id, weekFromKey(item.weekKey)), points: me.points || 0, already: true });
+    return json(res, 200, { result: publicResultFor(subjectForAttempt(item), item), week: summary(d, me.id, weekFromKey(item.weekKey)), points: me.points || 0, already: true });
   }
   if (!Array.isArray(item.questions) || item.questions.length !== QUESTIONS) return json(res, 400, { error: "This quiz is incomplete. Please start a new one." });
   const durationMs = attemptDurationMs(item);
@@ -504,14 +553,14 @@ async function submit(req, res, me, b) {
     const again = await db.one("SELECT * FROM quiz_attempts WHERE id=$1 AND user_id=$2", [id, String(me.id)]);
     const done = again ? rowToAttempt(again) : item;
     const d = await getData();
-    return json(res, 200, { already: true, result: publicResult(done), week: summary(d, me.id, weekFromKey(done.weekKey)), points: me.points || 0 });
+    return json(res, 200, { already: true, result: publicResultFor(subjectForAttempt(done), done), week: summary(d, me.id, weekFromKey(done.weekKey)), points: me.points || 0 });
   }
   const finalItem = rowToAttempt(updated);
   const points = finalItem.points ? await auth.award(me.id, finalItem.points) : (me.points || 0);
   me.points = points;
   const d = await getData();
   const wi = weekFromKey(finalItem.weekKey);
-  json(res, 200, { result: publicResult(finalItem), week: summary(d, me.id, wi), points, weekLeaders: leaders(d, wi, 20), timedOut });
+  json(res, 200, { result: publicResultFor(subjectForAttempt(finalItem), finalItem), week: summary(d, me.id, wi), points, weekLeaders: leaders(d, wi, 20), timedOut });
 }
 
 async function handle(req, res, me, url, b, method) {
@@ -524,7 +573,7 @@ async function handle(req, res, me, url, b, method) {
   if (method === "GET") {
     const d = await getData(), wi = weekInfo();
     const attempt = wi.subject ? await attemptForDate(d, me.id, wi.today, wi.subject.id) : null;
-    const current = attempt ? (attempt.status === "draft" ? publicAttempt(attempt) : publicResult(attempt)) : null;
+    const current = attempt ? (attempt.status === "draft" ? publicAttempt(attempt) : publicResultFor(wi.subject, attempt)) : null;
     json(res, 200, {
       config: { questions: QUESTIONS, days: Q.days, weight: WEIGHT, pass: PASS, prize: { amount: PRIZE, currency: CURRENCY, label: PRIZE_LABEL }, pointsPerCorrect: Q.pointsPerCorrect || 1, durationMinutes: durationMinutesFor(null) },
       today: { date: wi.today, dayIndex: wi.dayIndex, day: DAY_NAMES[wi.dayIndex], quizDay: wi.isQuizDay, final: wi.final, subject: pubSubject(wi.subject), durationMinutes: wi.subject ? durationMinutesFor(wi.subject) : 0 },
