@@ -153,7 +153,14 @@ async function auditDatabase(staticAudit, envFile) {
   const host = dbHostFromUrl(url);
   const { Pool } = require("pg");
   const production = process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL) || /^https:/i.test(process.env.PUBLIC_URL || "");
-  const useSsl = production || /sslmode=require/i.test(url);
+  let localDb = false;
+  try {
+    const host = new URL(url).hostname.toLowerCase().replace(/^\[|\]$/g, "");
+    localDb = host === "localhost" || host === "127.0.0.1" || host === "::1";
+  } catch {}
+  const sslDisabled = /[?&]sslmode=disable(?:&|$)/i.test(url);
+  const sslRequired = /[?&]sslmode=require(?:&|$)/i.test(url);
+  const useSsl = !sslDisabled && (sslRequired || (production && !localDb));
   const pool = new Pool({
     connectionString: url,
     ssl: useSsl ? { rejectUnauthorized: false } : undefined,

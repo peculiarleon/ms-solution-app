@@ -275,7 +275,14 @@ function createPool() {
   const host = dbHostFromUrl(url);
   const { Pool } = require("pg");
   const production = process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL) || /^https:/i.test(process.env.PUBLIC_URL || "");
-  const useSsl = production || /sslmode=require/i.test(url);
+  let localDb = false;
+  try {
+    const host = new URL(url).hostname.toLowerCase().replace(/^\[|\]$/g, "");
+    localDb = host === "localhost" || host === "127.0.0.1" || host === "::1";
+  } catch {}
+  const sslDisabled = /[?&]sslmode=disable(?:&|$)/i.test(url);
+  const sslRequired = /[?&]sslmode=require(?:&|$)/i.test(url);
+  const useSsl = !sslDisabled && (sslRequired || (production && !localDb));
   return {
     ok: true,
     host,
@@ -303,9 +310,10 @@ async function loadDatabasePlan(mappings) {
   const { host, pool } = conn;
   try {
     const ids = collisionLookupIds(mappings);
-    const result = { ok: true, host, pastQuestions: [], lessons: [] };
+    const result = { ok: true, host, tables: { pastQuestions: false, lessons: false }, pastQuestions: [], lessons: [] };
     const hasQuestions = await pool.query("SELECT 1 FROM information_schema.tables WHERE table_name='past_questions'");
     if (hasQuestions.rowCount) {
+      result.tables.pastQuestions = true;
       const rows = await pool.query(
         `SELECT id, paper_id, question_number, topic_id, topic_scheme, status, left(text, 200) AS preview
          FROM past_questions WHERE topic_id = ANY($1::text[])
@@ -316,6 +324,7 @@ async function loadDatabasePlan(mappings) {
     }
     const hasLessons = await pool.query("SELECT 1 FROM information_schema.tables WHERE table_name='lessons'");
     if (hasLessons.rowCount) {
+      result.tables.lessons = true;
       const rows = await pool.query(
         `SELECT id, topic_id, subject_id, form, status, version, generated_at, left(content::text, 240) AS preview
          FROM lessons WHERE topic_id = ANY($1::text[])
@@ -454,7 +463,9 @@ function renderMarkdown(mappings, dbPlan, staticOnly) {
   lines.push("");
   lines.push("- Action counts: " + (Object.keys(sumBy(dbPlan.pastQuestions, "action")).length ? JSON.stringify(sumBy(dbPlan.pastQuestions, "action")) : "none"));
   lines.push("");
-  if (dbPlan.pastQuestions.length) {
+  if (!dbPlan.tables.pastQuestions) {
+    lines.push("`past_questions` table is not present in this database.");
+  } else if (dbPlan.pastQuestions.length) {
     lines.push(table([
       "Row", "Paper/Q", "Stored ID", "Scheme", "Action", "Target ID", "Preview"
     ], dbPlan.pastQuestions.map(a => [
@@ -468,7 +479,9 @@ function renderMarkdown(mappings, dbPlan, staticOnly) {
   lines.push("");
   lines.push("- Action counts: " + (Object.keys(sumBy(dbPlan.lessons, "action")).length ? JSON.stringify(sumBy(dbPlan.lessons, "action")) : "none"));
   lines.push("");
-  if (dbPlan.lessons.length) {
+  if (!dbPlan.tables.lessons) {
+    lines.push("`lessons` table is not present in this database.");
+  } else if (dbPlan.lessons.length) {
     lines.push("Every lesson row is review-only because `lessons` has no scheme column.");
     lines.push("");
     lines.push(table([

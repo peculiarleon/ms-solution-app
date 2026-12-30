@@ -16,7 +16,17 @@ const production =
   process.env.NODE_ENV === "production" ||
   Boolean(process.env.VERCEL) ||
   /^https:/i.test(process.env.PUBLIC_URL || "");
-const useSsl = production || /sslmode=require/i.test(URL);
+const localDb = (() => {
+  try {
+    const host = new URL(URL).hostname.toLowerCase().replace(/^\[|\]$/g, "");
+    return host === "localhost" || host === "127.0.0.1" || host === "::1";
+  } catch {
+    return false;
+  }
+})();
+const sslDisabled = /[?&]sslmode=disable(?:&|$)/i.test(URL);
+const sslRequired = /[?&]sslmode=require(?:&|$)/i.test(URL);
+const useSsl = !sslDisabled && (sslRequired || (production && !localDb));
 
 const PG_SCHEMA = String(process.env.PG_SCHEMA || "").trim();
 const globalKey = "__favour_solutions_pg_pool";
