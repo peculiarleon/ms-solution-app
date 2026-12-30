@@ -394,3 +394,96 @@ test("quiz: ICT and Mathematics II are timed for 6 minutes, prompt harder reason
     Date.now = realNow;
   }
 });
+
+test("quiz: Mathematics uses typed final-answer questions with flexible grading and keeps difficulty instructions", async () => {
+  loadFresh();
+  const db = fakeDb();
+  const seen = [];
+  const answers = ["12 cm", "0.5", "1,000", "x = 7", "3/4", "45%", "2.5", "4", "9", "10"];
+  const gem = {
+    async generate(opts) {
+      seen.push(opts);
+      const qs = answers.map((a, i) => ({
+        topic: "Math topic " + (i + 1),
+        prompt: "Work out question " + (i + 1) + " and give the final answer.",
+        answer: a,
+        acceptedAnswers: i === 0 ? ["12 cm", "12cm", "12"] : i === 1 ? ["0.5", "1/2"] : i === 2 ? ["1000", "1,000"] : i === 4 ? ["3/4", "0.75"] : [a],
+        explanation: "Key step for question " + (i + 1) + "."
+      }));
+      return JSON.stringify({ questions: qs });
+    }
+  };
+  require.cache[require.resolve("../db.js")] = { id: require.resolve("../db.js"), filename: require.resolve("../db.js"), loaded: true, exports: db };
+  require.cache[require.resolve("../gemini.js")] = { id: require.resolve("../gemini.js"), filename: require.resolve("../gemini.js"), loaded: true, exports: gem };
+  const rate = require("../rate-limit.js");
+  require.cache[require.resolve("../rate-limit.js")] = { id: require.resolve("../rate-limit.js"), filename: require.resolve("../rate-limit.js"), loaded: true, exports: rate };
+  const me = { id: "u10", name: "Mia", email: "m@x.com", form: 2, points: 0 };
+  const auth = fakeAuth(me);
+  const authModPath = require.resolve("../auth.js");
+  require.cache[authModPath] = { id: authModPath, filename: authModPath, loaded: true, exports: auth };
+  delete require.cache[require.resolve("../quiz.js")];
+  const quiz = require("../quiz.js");
+
+  const realNow = Date.now;
+  Date.now = () => Date.parse("2026-03-09T08:00:00+02:00"); // Monday: Mathematics
+  try {
+    const res = makeRes();
+    await quiz.handle({ headers: {}, socket: { remoteAddress: "9.9.9.9" } }, res, me, "http://x/api/community?view=quiz", { action: "startQuiz" }, "POST");
+    assert.equal(res.status, 200);
+    const started = JSON.parse(res.body);
+    assert.equal(started.attempt.subject.id, "math");
+    assert.equal(started.attempt.questions.length, 10);
+    for (const q of started.attempt.questions) {
+      assert.equal(q.type, "short");
+      assert.equal(Object.prototype.hasOwnProperty.call(q, "options"), false);
+      assert.equal(Object.prototype.hasOwnProperty.call(q, "answer"), false);
+      assert.equal(Object.prototype.hasOwnProperty.call(q, "accepted"), false);
+    }
+    assert.match(seen[0].system, /short-answer mathematics/);
+    assert.match(seen[0].user, /short-answer questions/);
+    assert.match(seen[0].user, /same logical difficulty/);
+    assert.match(seen[0].user, /acceptedAnswers/);
+    assert.match(seen[0].user, /Never give options/);
+
+    const submitted = ["12cm", "1/2", "1000", "x=7", "0.75", "45%", "2.50", "4", "9", "10"];
+    const doneRes = makeRes();
+    await quiz.handle({ headers: {}, socket: { remoteAddress: "9.9.9.9" } }, doneRes, me, "http://x/api/community?view=quiz", { action: "submitQuiz", quizId: started.attempt.id, answers: submitted }, "POST");
+    assert.equal(doneRes.status, 200);
+    const done = JSON.parse(doneRes.body);
+    assert.equal(done.result.score, 10);
+    assert.equal(done.result.percent, 100);
+    assert.equal(done.result.review[0].type, "short");
+    assert.equal(done.result.review[0].answer, "12 cm");
+    assert.equal(done.result.review[0].chosen, "12cm");
+    assert.equal(done.result.review[0].correct, true);
+    assert.equal(Object.prototype.hasOwnProperty.call(done.result.review[0], "options"), false);
+    assert.equal(done.result.review[1].correct, true);
+    assert.equal(done.result.review[4].correct, true);
+
+    const row = db._store.attempts.find(a => a.id === started.attempt.id);
+    assert.deepEqual(row.answers, submitted);
+
+    // A typed math quiz must reject unanswered short questions.
+    const start2 = makeRes();
+    const me2 = { id: "u11", name: "Noah", email: "n@x.com", form: 2, points: 0 };
+    require.cache[authModPath].exports = fakeAuth(me2);
+    delete require.cache[require.resolve("../quiz.js")];
+    const quiz2 = require("../quiz.js");
+    await quiz2.handle({ headers: {}, socket: { remoteAddress: "8.8.8.8" } }, start2, me2, "http://x/api/community?view=quiz", { action: "startQuiz" }, "POST");
+    const started2 = JSON.parse(start2.body);
+    const bad = makeRes();
+    await quiz2.handle({ headers: {}, socket: { remoteAddress: "8.8.8.8" } }, bad, me2, "http://x/api/community?view=quiz", { action: "submitQuiz", quizId: started2.attempt.id, answers: submitted.map((a, i) => i === 3 ? "  " : a) }, "POST");
+    assert.equal(bad.status, 400);
+
+    const wrong = makeRes();
+    const wrongAns = submitted.slice(); wrongAns[0] = "13 cm";
+    await quiz2.handle({ headers: {}, socket: { remoteAddress: "8.8.8.8" } }, wrong, me2, "http://x/api/community?view=quiz", { action: "submitQuiz", quizId: started2.attempt.id, answers: wrongAns }, "POST");
+    assert.equal(wrong.status, 200);
+    const wrongDone = JSON.parse(wrong.body);
+    assert.equal(wrongDone.result.score, 9);
+    assert.equal(wrongDone.result.review[0].correct, false);
+    assert.equal(wrongDone.result.review[0].chosen, "13 cm");
+  } finally {
+    Date.now = realNow;
+  }
+});

@@ -439,6 +439,10 @@ body.community-view #commBack{display:inline-flex}
 .qzopt:focus-within{border-color:var(--brand);background:var(--soft)}
 .qzopt:has(input:checked){border-color:var(--brand);background:var(--soft)}
 .qzopt input{width:auto;margin:.2rem 0 0;flex:none;accent-color:var(--brand)}
+.qzshortwrap{display:flex;flex-direction:column;gap:.35rem;margin-top:.6rem}
+.qzshortlabel{font-size:.82rem;font-weight:600;color:var(--muted-2)}
+.qzshort{width:100%;font:inherit;font-size:1rem;min-height:46px;padding:.55rem .75rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.qzshort:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px var(--soft)}
 .qznav{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-top:.9rem;padding-top:.85rem;border-top:1px solid var(--line)}
 .qznav .btn{flex:1 1 8rem}
 .qzjump{display:inline-flex;align-items:center;gap:.45rem;font-size:.85rem;font-weight:600;color:var(--muted-2)}

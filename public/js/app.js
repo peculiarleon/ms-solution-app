@@ -1473,12 +1473,16 @@
       var startPct = a.durationSeconds > 0 ? Math.max(0, Math.min(100, a.remainingSeconds / a.durationSeconds * 100)) : 0;
       h += '<div class="qztimer" id="qzTimer" role="timer" aria-label="Time remaining"><div class="qztimerhead"><span class="qztimerlabel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2"></path><path d="M9 2h6"></path></svg>Time remaining</span><strong id="qzTime">' + fmtQuizTime(a.remainingSeconds) + '</strong></div><div class="qztimertrack"><i id="qzTimeFill" style="width:' + startPct + '%"></i></div></div>';
     }
-    h += '<p class="meta2 qzintro">Choose one answer for each question. You can go back and change an answer before you submit.' + (timed ? ' The timer keeps running once your quiz starts.' : '') + '</p>';
+    var hasShort = a.questions.some(function (q) { return q.type === "short"; });
+    h += '<p class="meta2 qzintro">' + (hasShort ? "Work each answer out on paper, then type only the final answer. You can go back and change an answer before you submit." : "Choose one answer for each question. You can go back and change an answer before you submit.") + (timed ? ' The timer keeps running once your quiz starts.' : '') + '</p>';
     h += a.questions.map(function (q, i) {
-      return '<fieldset class="qzq" data-qzstep="' + i + '"' + (i ? " hidden" : "") + '><legend><span class="qzno">' + q.n + '</span>' + esc(q.prompt) + '</legend><div class="qzopts">' + q.options.map(function (o, j) {
-        var id = "qz" + i + "_" + j;
-        return '<label class="qzopt" for="' + id + '"><input type="radio" id="' + id + '" name="qz' + i + '" value="' + j + '"><span>' + esc(o) + '</span></label>';
-      }).join("") + '</div></fieldset>';
+      var body = q.type === "short"
+        ? '<div class="qzshortwrap"><label class="qzshortlabel" for="qz' + i + '">Final answer</label><input class="qzshort" type="text" id="qz' + i + '" name="qz' + i + '" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your final answer" aria-label="Final answer for question ' + q.n + '"></div>'
+        : '<div class="qzopts">' + q.options.map(function (o, j) {
+            var id = "qz" + i + "_" + j;
+            return '<label class="qzopt" for="' + id + '"><input type="radio" id="' + id + '" name="qz' + i + '" value="' + j + '"><span>' + esc(o) + '</span></label>';
+          }).join("") + '</div>';
+      return '<fieldset class="qzq" data-qzstep="' + i + '" data-qtype="' + (q.type === "short" ? "short" : "mcq") + '"' + (i ? " hidden" : "") + '><legend><span class="qzno">' + q.n + '</span>' + esc(q.prompt) + '</legend>' + body + '</fieldset>';
     }).join("");
     h += '<p class="err" id="quizErr"></p><div class="qznav"><button class="btn ghost sm" type="button" id="qzPrev" disabled>← Previous</button><label class="qzjump"><span>Jump to</span><select id="qzJump" aria-label="Jump to question">' + a.questions.map(function (q, i) { return '<option value="' + i + '">Question ' + (i + 1) + '</option>'; }).join("") + '</select></label><button class="btn sm" type="button" id="qzNext">Next question →</button><button class="btn" type="submit" id="qzSubmit" hidden>Submit quiz</button></div></form>';
     return h;
@@ -1487,9 +1491,12 @@
     var h = '<div class="card cquiz qzresult"><div class="qzhead"><div><span class="pill">' + esc(a.subject.name) + '</span><h3>Quiz result</h3><p class="meta2">' + esc(a.date) + ' · Form ' + a.form + '</p></div><span class="qzscore">' + a.percent + '%</span></div><div class="qzresultline"><span><strong>' + a.score + ' / ' + a.total + '</strong> correct · ' + pstr(a.points || 0) + (a.percent >= quizData.config.pass ? " · excellent work" : "") + '</span><button class="btn ghost sm" type="button" id="qzExpandAll" aria-controls="qzReview" aria-expanded="false">Expand all</button></div>';
     if (a.canRetake) h += '<div class="qzretake"><p class="meta2">You can attempt this quiz again once. A fresh set of questions will replace this result, and the timer will restart.</p><button class="btn" type="button" id="qzRetake">Attempt again</button></div><p class="err" id="quizErr"></p>';
     h += '<div class="qzreview" id="qzReview">' + a.review.map(function (r) {
-      var noAnswer = r.chosen === null || r.chosen === undefined || !r.options[r.chosen];
-      var yours = noAnswer ? "No answer" : r.options[r.chosen];
-      var correct = r.options[r.answer] || "";
+      var short = r.type === "short";
+      var noAnswer = short
+        ? (r.chosen === null || r.chosen === undefined || String(r.chosen).trim() === "")
+        : (r.chosen === null || r.chosen === undefined || !r.options[r.chosen]);
+      var yours = short ? (noAnswer ? "No answer" : String(r.chosen)) : (noAnswer ? "No answer" : r.options[r.chosen]);
+      var correct = short ? String(r.answer || "") : (r.options[r.answer] || "");
       var status = r.correct ? "Correct" : (noAnswer ? "No answer" : "Incorrect");
       var answers = r.correct
         ? '<span class="qzans okans" title="' + esc(yours) + '">You: ' + esc(yours) + '</span>'
@@ -1852,11 +1859,23 @@
     if (qf) {
       var steps = [].slice.call(qf.querySelectorAll(".qzq"));
       var bar = $("quizProgress"), prev = $("qzPrev"), next = $("qzNext"), submit = $("qzSubmit"), progressText = $("quizProgressText"), err = $("quizErr"), jump = $("qzJump"), curStep = 0;
+      function isShortStep(i) { return steps[i] && steps[i].getAttribute("data-qtype") === "short"; }
+      function answerFor(i) {
+        if (isShortStep(i)) {
+          var inp = qf.querySelector('input[name="qz' + i + '"]');
+          return inp ? inp.value.trim() : "";
+        }
+        var picked = qf.querySelector('input[name="qz' + i + '"]:checked');
+        return picked ? Number(picked.value) : null;
+      }
+      function questionAnswered(i) {
+        var v = answerFor(i);
+        return v !== null && v !== "";
+      }
       function refreshJump() {
         if (!jump) return;
         [].forEach.call(jump.options, function (o, i) {
-          var picked = qf.querySelector('input[name="qz' + i + '"]:checked');
-          o.textContent = "Question " + (i + 1) + (picked ? " ✓" : "");
+          o.textContent = "Question " + (i + 1) + (questionAnswered(i) ? " ✓" : "");
         });
         jump.value = String(curStep);
       }
@@ -1882,12 +1901,16 @@
       }
       if (prev) prev.onclick = function () { stepTo(curStep - 1); };
       if (jump) jump.onchange = function () { stepTo(Number(jump.value)); };
-      qf.addEventListener("change", function (e) {
+      function onQuizInput(e) {
         if (e.target && e.target.name && /^qz\d+$/.test(e.target.name)) refreshJump();
-      });
+      }
+      qf.addEventListener("change", onQuizInput);
+      qf.addEventListener("input", onQuizInput);
       if (next) next.onclick = function () {
-        var picked = qf.querySelector('input[name="qz' + curStep + '"]:checked');
-        if (!picked) { if (err) err.textContent = "Choose an answer before moving to the next question."; return; }
+        if (!questionAnswered(curStep)) {
+          if (err) err.textContent = isShortStep(curStep) ? "Type your final answer before moving to the next question." : "Choose an answer before moving to the next question.";
+          return;
+        }
         stepTo(curStep + 1);
       };
       stepTo(0, true);
@@ -1900,11 +1923,14 @@
         if (submitting) return;
         var answers = [], missing = -1;
         for (var i = 0; i < steps.length; i++) {
-          var picked = qf.querySelector('input[name="qz' + i + '"]:checked');
-          if (picked) answers.push(Number(picked.value));
-          else { if (missing < 0) missing = i; answers.push(-1); }
+          if (questionAnswered(i)) answers.push(answerFor(i));
+          else { if (missing < 0) missing = i; answers.push(isShortStep(i) ? "" : -1); }
         }
-        if (!isTimeout && missing > -1) { stepTo(missing, true); if (err) err.textContent = "Please answer question " + (missing + 1) + "."; return; }
+        if (!isTimeout && missing > -1) {
+          stepTo(missing, true);
+          if (err) err.textContent = isShortStep(missing) ? "Please type your final answer for question " + (missing + 1) + "." : "Please answer question " + (missing + 1) + ".";
+          return;
+        }
         submitting = true;
         setLocked(true);
         if (btn) btn.textContent = isTimeout ? "Time up — submitting…" : "Marking…";

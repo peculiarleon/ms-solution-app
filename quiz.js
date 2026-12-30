@@ -1,5 +1,6 @@
 /* Daily curriculum quizzes. Quizzes run Monday to Thursday, one subject per
-   day, with ten AI-generated multiple-choice questions. Each day is worth 25%
+   day, with ten AI-generated questions (Mathematics subjects are typed
+   final-answer questions; the rest are multiple-choice). Each day is worth 25%
    of the weekly result. Friday is consolidation day; an 80% weekly result
    qualifies for the configured prize. Questions are personalised per student
    but follow the same subject, form and difficulty rules. */
@@ -175,8 +176,12 @@ async function attemptsForDateSubject(date, subjectId, form) {
   return rows.rows || [];
 }
 
+function isTypedSubject(subject) { return !!(subject && subject.typed); }
+function isShortQuestion(q) { return !!(q && q.type === "short"); }
 function publicQuestions(item) {
-  return (item.questions || []).map((q, i) => ({ n: i + 1, topic: q.topic, prompt: q.prompt, options: q.options }));
+  return (item.questions || []).map((q, i) => isShortQuestion(q)
+    ? { n: i + 1, topic: q.topic, prompt: q.prompt, type: "short" }
+    : { n: i + 1, topic: q.topic, prompt: q.prompt, type: "mcq", options: q.options });
 }
 function publicAttempt(item) {
   const durationMs = attemptDurationMs(item);
@@ -197,10 +202,20 @@ function publicResult(item) {
     id: item.id, date: item.date, weekKey: item.weekKey, subject: { id: item.subjectId, name: item.subjectName },
     form: item.form, status: item.status, score: item.score, total: item.total, percent: item.percent,
     points: item.points || 0, submittedAt: item.submittedAt,
-    review: (item.questions || []).map((q, i) => ({
-      n: i + 1, topic: q.topic, prompt: q.prompt, options: q.options, answer: q.answer,
-      chosen: (item.answers || [])[i], correct: (item.answers || [])[i] === q.answer, explanation: q.explanation
-    }))
+    review: (item.questions || []).map((q, i) => {
+      const chosen = (item.answers || [])[i];
+      if (isShortQuestion(q)) {
+        const given = typeof chosen === "string" ? chosen : "";
+        return {
+          n: i + 1, topic: q.topic, prompt: q.prompt, type: "short", answer: q.answer,
+          chosen, correct: gradeShortAnswer(q, given), explanation: q.explanation
+        };
+      }
+      return {
+        n: i + 1, topic: q.topic, prompt: q.prompt, type: "mcq", options: q.options, answer: q.answer,
+        chosen, correct: chosen === q.answer, explanation: q.explanation
+      };
+    })
   };
 }
 function publicResultFor(subject, item) {
@@ -278,9 +293,11 @@ async function qualifier(studentId, weekKey) {
 }
 
 const SYSTEM = "You write fair, curriculum-based multiple-choice quizzes for Zambian secondary school students (ECZ O-Level, Forms 1-4). Questions must test understanding, reasoning and application, not trivia or trick knowledge. Every question must have one clearly correct answer and three plausible but wrong options. Use simple, precise English and familiar Zambian contexts where natural. All questions must be answerable from the stated form's syllabus topics. Do not use markdown or LaTeX. Return only the requested JSON.";
+const SYSTEM_SHORT = "You write fair, curriculum-based short-answer mathematics quizzes for Zambian secondary school students (ECZ O-Level, Forms 1-4). Students solve each question on paper and type only the final answer, so every question must have one clear, unique, unambiguous final answer that can be typed in plain text. Questions must test understanding, reasoning and multi-step application at the same difficulty as a strong multiple-choice paper, never trivia or trick knowledge. Use simple, precise English and familiar Zambian contexts where natural. All questions must be answerable from the stated form's syllabus topics. Do not include multiple-choice options or markdown or LaTeX. Return only the requested JSON.";
 
 function promptFor(subject, form, list, seedHex, count) {
   const total = Number(count) || QUESTIONS;
+  const typed = isTypedSubject(subject);
   const pickCount = Math.min(list.length, subject.hard ? 18 : 13);
   const chosen = pick(list, pickCount).map(t => {
     if (t.parentTitle) return "- " + t.t + " (" + t.c + " subtopic under " + t.parentCode + " " + t.parentTitle + ")";
@@ -295,14 +312,34 @@ function promptFor(subject, form, list, seedHex, count) {
     ? "- Every question must be logical and reasoning-based: give a short scenario, statement, argument, data set or rule and ask the student to infer, deduce, evaluate, compare or apply it. Avoid simple recall or definition-only questions.\n"
     : "";
   const hardNote = subject.hard
-    ? "- Make this quiz genuinely challenging and thought-provoking: most questions should need at least two or three thinking steps, careful analysis, dialogue or data interpretation, or a calculation before choosing an answer. Use subtle, plausible distractors based on common misconceptions. Avoid straightforward recall, one-step questions and obvious wrong options. Keep every question fair, unambiguous and solvable from the syllabus.\n"
+    ? (typed
+      ? "- Make this quiz genuinely challenging and thought-provoking: most questions should need at least two or three thinking steps, careful analysis or data interpretation, or a multi-step calculation before reaching the final answer. Use common misconceptions to set realistic traps in the reasoning, not in the wording. Avoid straightforward recall, one-step questions and obvious guesses. Keep every question fair, unambiguous and solvable from the syllabus.\n"
+      : "- Make this quiz genuinely challenging and thought-provoking: most questions should need at least two or three thinking steps, careful analysis, dialogue or data interpretation, or a calculation before choosing an answer. Use subtle, plausible distractors based on common misconceptions. Avoid straightforward recall, one-step questions and obvious wrong options. Keep every question fair, unambiguous and solvable from the syllabus.\n")
     : "";
   const ictNote = subject.id === "ict"
     ? "- For ICT, include practical scenarios such as file management, online safety, digital tools, spreadsheets, databases, networking, website design and troubleshooting. At least half the questions must require reasoning from a scenario, data, rule or comparison rather than recalling a definition. Cover the newer topics and subtopics listed above.\n"
     : "";
+  const common = "Personalisation note (same syllabus/form, but make this student's set distinct): emphasise " + style + " questions and include at least one " + angle + " question. Use fresh wording and numbers; do not copy common textbook examples.\n\n";
+  if (typed) {
+    return "Create exactly " + total + " short-answer questions for " + subject.name + ", Form " + form + ". The student solves each question on paper and types only the final answer.\n\n"
+      + "Syllabus topics to draw from:\n" + chosen + "\n\n"
+      + common
+      + "Rules:\n"
+      + "- Test logical thinking and competent application of the syllabus, including calculations, scenarios, interpretation or cause-and-effect where suitable.\n"
+      + logicalNote
+      + hardNote
+      + "- Keep the same logical difficulty as a strong exam paper: do not make a question easier just because the answer is typed. Each question should require working or reasoning before the final answer, not simple recall or a one-step lookup.\n"
+      + "- Every question must have exactly ONE correct final answer. Before finalising, solve it yourself and check that no other answer is equally valid.\n"
+      + "- The final answer must be short and typeable on a keyboard in plain text: a number, fraction, decimal, formula/expression, short word or value with a simple unit. Do not ask for diagrams, drawings, graphs, essays or long explanations.\n"
+      + "- Never give options or say 'choose', 'which of the following' or 'select'. Do not hint at the answer in the question.\n"
+      + "- answer must be the final answer only, in its simplest standard form (for example \"12 cm\", \"3/4\", \"x = 5\", \"42\"), not a full sentence and without working.\n"
+      + "- acceptedAnswers must list 2 to 4 equivalent plain-text forms a student might reasonably type, including the canonical answer and sensible variants such as with/without spaces, with/without units, fraction/decimal equivalents or singular/plural where relevant. Every accepted variant must still represent the same correct answer.\n"
+      + "- explanation must be one short sentence showing the key step or reason.\n\n"
+      + "Return only JSON in this shape: {\"questions\":[{\"topic\":\"...\",\"prompt\":\"...\",\"answer\":\"...\",\"acceptedAnswers\":[\"...\",\"...\"],\"explanation\":\"...\"}]}";
+  }
   return "Create exactly " + total + " multiple-choice questions for " + subject.name + ", Form " + form + ".\n\n"
     + "Syllabus topics to draw from:\n" + chosen + "\n\n"
-    + "Personalisation note (same syllabus/form, but make this student's set distinct): emphasise " + style + " questions and include at least one " + angle + " question. Use fresh wording and numbers; do not copy common textbook examples.\n\n"
+    + common
     + "Rules:\n"
     + "- Test logical thinking and competent application of the syllabus, including short calculations, scenarios, interpretation or cause-and-effect where suitable.\n"
     + logicalNote
@@ -328,7 +365,84 @@ function normaliseAnswer(q) {
   }
   return Number.isInteger(a) ? a : -1;
 }
-function cleanQuestion(q) {
+function cleanAnswerText(v) {
+  if (v === null || v === undefined) return "";
+  if (typeof v === "number" && !isFinite(v)) return "";
+  return String(v).replace(/\s+/g, " ").trim().slice(0, 80);
+}
+function normalizeShortAnswer(v) {
+  let s = cleanAnswerText(v).toLowerCase();
+  if (s.normalize) s = s.normalize("NFKC");
+  s = s.replace(/[−–—]/g, "-").replace(/[×✕✖]/g, "*").replace(/÷/g, "/")
+    .replace(/(\d),(?=\d)/g, "$1")
+    .replace(/\s+/g, " ").trim()
+    .replace(/\.$/, "")
+    .replace(/\s*([=+\-*/^])\s*/g, "$1");
+  return s;
+}
+function shortNumber(s) {
+  const t = String(s || "").trim();
+  let m = /^([+-]?\d+)\s+(\d+)\s*\/\s*(\d+)$/.exec(t);
+  if (m) { const d = Number(m[3]); return d ? Number(m[1]) + (m[1].charAt(0) === "-" ? -1 : 1) * Number(m[2]) / d : null; }
+  m = /^([+-]?\d+(?:\.\d+)?)\s*\/\s*([+-]?\d+(?:\.\d+)?)$/.exec(t);
+  if (m) { const d = Number(m[2]); return d ? Number(m[1]) / d : null; }
+  m = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.exec(t);
+  return m ? Number(t) : null;
+}
+function sameNumber(a, b) {
+  return Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(a), Math.abs(b));
+}
+function shortVariants(q) {
+  const list = [q && q.answer].concat((q && Array.isArray(q.accepted)) ? q.accepted : []);
+  const out = [];
+  for (const v of list) { const n = normalizeShortAnswer(v); if (n && out.indexOf(n) === -1) out.push(n); }
+  return out;
+}
+function gradeShortAnswer(q, given) {
+  const norm = normalizeShortAnswer(given);
+  if (!norm) return false;
+  const variants = shortVariants(q);
+  if (!variants.length) return false;
+  if (variants.indexOf(norm) !== -1) return true;
+  const num = shortNumber(norm);
+  if (num === null) return false;
+  for (const v of variants) {
+    const nv = shortNumber(v);
+    if (nv !== null && sameNumber(num, nv)) return true;
+  }
+  return false;
+}
+
+function cleanShortQuestion(q) {
+  if (!q || typeof q.prompt !== "string") return null;
+  const prompt = q.prompt.replace(/\s+/g, " ").trim().slice(0, 700);
+  if (!prompt) return null;
+  let answer = q.answer;
+  if (answer === undefined || answer === null || answer === "") answer = q.correct !== undefined ? q.correct : q.correctAnswer;
+  if (Array.isArray(answer)) answer = answer[0];
+  const canonical = cleanAnswerText(answer);
+  if (!canonical) return null;
+  const extras = [];
+  const rawAccepted = Array.isArray(q.acceptedAnswers) ? q.acceptedAnswers : (Array.isArray(q.accepted) ? q.accepted : []);
+  for (const v of [canonical].concat(rawAccepted)) {
+    const s = cleanAnswerText(v);
+    if (!s) continue;
+    const key = normalizeShortAnswer(s);
+    if (!key || extras.some(x => normalizeShortAnswer(x) === key)) continue;
+    extras.push(s);
+    if (extras.length >= 6) break;
+  }
+  return {
+    topic: String(q.topic || "Syllabus").replace(/\s+/g, " ").trim().slice(0, 80),
+    prompt,
+    type: "short",
+    answer: canonical,
+    accepted: extras,
+    explanation: String(q.explanation || "Review this topic and the method for the correct answer.").replace(/\s+/g, " ").trim().slice(0, 500)
+  };
+}
+
+function cleanMcqQuestion(q) {
   if (!q || typeof q.prompt !== "string" || !Array.isArray(q.options)) return null;
   const options = q.options.map(o => String(o || "").replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 4);
   const answer = normaliseAnswer(q);
@@ -343,14 +457,23 @@ function cleanQuestion(q) {
   };
 }
 
-function parseQuestions(text) {
+function cleanQuestion(q, typed) {
+  if (typed) {
+    const mcq = cleanMcqQuestion(q);
+    if (mcq) return mcq; // graceful fallback if a model still returns a valid multiple-choice item
+    return cleanShortQuestion(q);
+  }
+  return cleanMcqQuestion(q);
+}
+
+function parseQuestions(text, typed) {
   let raw = String(text || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
   const parsed = parseJsonSafe(raw);
   if (!parsed.ok) throw new Error("bad quiz JSON: " + parsed.error);
   const obj = parsed.value;
   const list = Array.isArray(obj) ? obj : obj.questions;
   if (!Array.isArray(list)) throw new Error("bad quiz JSON");
-  return list.map(cleanQuestion).filter(Boolean);
+  return list.map(q => cleanQuestion(q, typed)).filter(Boolean);
 }
 
 const MAX_OVERLAP = 3; // cap overlapping questions between any two students in same form/subject/day
@@ -391,8 +514,9 @@ async function generateQuiz(subject, form, list, seedHex, avoidSets) {
     const avoid = Array.from(new Set(avoidPrompts)).slice(0, 40).map((p) => "- " + p).join("\n");
     const user = promptFor(subject, form, list, seedFor(seedHex, i, subject.id, form, "prompt"))
       + (avoid ? ("\n\nDo NOT reuse these question prompts:\n" + avoid) : "");
-    const text = await generate({ system: SYSTEM, user, json: true, maxOutputTokens: 6000, temperature: i ? 0.45 : 0.7 });
-    last = parseQuestions(text);
+    const typed = isTypedSubject(subject);
+    const text = await generate({ system: typed ? SYSTEM_SHORT : SYSTEM, user, json: true, maxOutputTokens: 6000, temperature: i ? 0.45 : 0.7 });
+    last = parseQuestions(text, typed);
     const seen = new Set(), out = [];
     for (const q of last) {
       const k = normPrompt(q.prompt);
@@ -522,29 +646,32 @@ async function submit(req, res, me, b) {
   const durationMs = attemptDurationMs(item);
   const deadline = durationMs > 0 ? (Number(item.createdAt) || 0) + durationMs : 0;
   const now = Date.now();
-  const normOne = a => {
+  const isShort = i => isShortQuestion(item.questions[i]);
+  const normOne = (a, i) => {
+    if (isShort(i)) return cleanAnswerText(a);
     if (a === null || a === undefined || a === "") return -1;
     const n = Number(a);
     return Number.isInteger(n) && n >= 0 && n <= 3 ? n : -1;
   };
-  const parsed = answers.map(normOne);
+  const parsed = item.questions.map((q, i) => normOne(answers[i], i));
+  const missingOne = (a, i) => isShort(i) ? a === "" : a < 0;
   let timedOut = false;
   let normal;
   if (durationMs > 0 && now >= deadline) {
     timedOut = true;
     if (now > deadline + 30000) {
-      normal = new Array(QUESTIONS).fill(-1);
+      normal = item.questions.map((q, i) => isShort(i) ? "" : -1);
     } else {
-      normal = new Array(QUESTIONS).fill(-1);
-      for (let i = 0; i < Math.min(QUESTIONS, parsed.length); i++) if (parsed[i] >= 0) normal[i] = parsed[i];
+      normal = item.questions.map((q, i) => isShort(i) ? "" : -1);
+      for (let i = 0; i < Math.min(QUESTIONS, parsed.length); i++) if (!missingOne(parsed[i], i)) normal[i] = parsed[i];
     }
   } else {
     if (answers.length !== QUESTIONS) return json(res, 400, { error: "Please answer all " + QUESTIONS + " questions before submitting." });
-    if (parsed.some(a => a < 0)) return json(res, 400, { error: "One or more answers are invalid. Please check them and submit again." });
+    if (parsed.some((a, i) => missingOne(a, i))) return json(res, 400, { error: "One or more answers are invalid. Please check them and submit again." });
     normal = parsed;
   }
 
-  const correct = item.questions.reduce((n, q, i) => n + (normal[i] === q.answer ? 1 : 0), 0);
+  const correct = item.questions.reduce((n, q, i) => n + (isShortQuestion(q) ? (gradeShortAnswer(q, normal[i]) ? 1 : 0) : (normal[i] === q.answer ? 1 : 0)), 0);
   const score = correct;
   const percent = Math.round(correct / QUESTIONS * 100);
   const pointsAward = correct * (Q.pointsPerCorrect || 1);

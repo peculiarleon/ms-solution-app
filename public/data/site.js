@@ -20,7 +20,7 @@
     ],
     quiz: {
       subjects: [
-        { id: "math", name: "Mathematics", source: "math" },
+        { id: "math", name: "Mathematics", source: "math", typed: true },
         { id: "chem", name: "Chemistry", source: "chem" },
         { id: "phys", name: "Physics", source: "phys" },
         { id: "bio", name: "Biology", source: "bio" },
@@ -33,7 +33,7 @@
           { id: "re", name: "Religious Education", source: "re", logical: true, durationMinutes: 0 },
           { id: "eng", name: "English", source: "eng", logical: true, durationMinutes: 0 },
           { id: "ict", name: "ICT", source: "ict", logical: true, hard: true, durationMinutes: 6, retakes: 2 },
-          { id: "math2", name: "Mathematics II", source: "math2", logical: true, hard: true, durationMinutes: 6 }
+          { id: "math2", name: "Mathematics II", source: "math2", logical: true, hard: true, durationMinutes: 6, typed: true }
         ]
       },
       questions: 10,
