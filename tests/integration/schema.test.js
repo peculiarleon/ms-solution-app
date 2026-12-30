@@ -38,7 +38,8 @@ test("schema: idempotent creation and required tables/constraints", { skip: skip
       "users_email_lower_uniq",
       "saved_work_user_key_uniq",
       "prize_audit_week_student_uniq",
-      "quiz_attempts_user_date_subject_uniq",
+      "quiz_attempts_user_date_subject_idx",
+      "quiz_attempts_one_draft_idx",
       "lessons_topic_version_uniq",
       "past_questions_number_uniq"
     ]) {

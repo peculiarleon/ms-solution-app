@@ -36,6 +36,10 @@ test("concurrency & constraints", { skip: skipReason }, async (t) => {
     assert.equal(row.status, "submitted");
     assert.equal(Number(row.score), 2);
     assert.equal(Number(row.points), 10);
+    await db.query(ins, ["qa3"]);
+    const retake = await db.one("SELECT id,status FROM quiz_attempts WHERE user_id='u_q' AND quiz_date='2026-05-04'::date AND subject_id='math' AND status='draft'");
+    assert.equal(retake.id, "qa3");
+    await assert.rejects(() => db.query(ins, ["qa4"]), (e) => e && e.code === "23505");
   });
 
   await t.test("prize_audit unique (week, student) fails closed on duplicate", async () => {

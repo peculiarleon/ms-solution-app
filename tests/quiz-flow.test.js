@@ -27,8 +27,18 @@ function fakeDb() {
       }
       if (s.includes("DELETE FROM rate_limits")) return { rows:[], rowCount:0 };
       if (s.startsWith("SELECT * FROM quiz_attempts WHERE user_id=$1 AND quiz_date=$2::date AND subject_id=$3")) {
-        const row = store.attempts.find(a=>a.user_id===params[0] && a.quiz_date===params[1] && a.subject_id===params[2]);
+        const rows = store.attempts.filter(a=>a.user_id===params[0] && a.quiz_date===params[1] && a.subject_id===params[2]);
+        rows.sort((a,b)=>{
+          if ((a.status==='draft') !== (b.status==='draft')) return a.status==='draft' ? -1 : 1;
+          return (new Date(b.created_at) - new Date(a.created_at)) || (b._seq||0)-(a._seq||0);
+        });
+        const row = rows[0];
         return { rows: row?[row]:[], rowCount: row?1:0 };
+      }
+      if (s.includes("SELECT points FROM quiz_attempts")) {
+        const rows = store.attempts.filter(a=>a.user_id===params[0] && a.quiz_date===params[1] && a.subject_id===params[2] && a.status==='submitted' && a.id!==params[3])
+          .sort((a,b)=>(new Date(b.created_at)-new Date(a.created_at)) || (b._seq||0)-(a._seq||0));
+        return { rows: rows.slice(0,1).map(a=>({points:a.points})), rowCount: rows.length ? 1 : 0 };
       }
       if (s.startsWith("SELECT user_id, questions FROM quiz_attempts WHERE quiz_date=$1::date AND subject_id=$2 AND form=$3")) {
         const rows = store.attempts.filter(a=>a.quiz_date===params[0] && a.subject_id===params[1] && Number(a.form)===Number(params[2]))
@@ -36,11 +46,11 @@ function fakeDb() {
         return { rows, rowCount: rows.length };
       }
       if (s.startsWith("INSERT INTO quiz_attempts")) {
-        const exists = store.attempts.find(a=>a.user_id===params[1] && a.quiz_date===params[4] && a.subject_id===params[7]);
+        const exists = store.attempts.find(a=>a.user_id===params[1] && a.quiz_date===params[4] && a.subject_id===params[7] && a.status==='draft');
         if (exists) return { rows:[], rowCount:0 };
         const row = {
           id:params[0], user_id:params[1], user_name:params[2], form:params[3], quiz_date:params[4], week_key:params[5], day_index:params[6], subject_id:params[7], subject_name:params[8],
-          status:'draft', questions:JSON.parse(params[9]), answers:[], score:0, total:params[10], percent:0, points:0, seed:params[11], created_at:new Date(Date.now()), submitted_at:null
+          status:'draft', questions:JSON.parse(params[9]), answers:[], score:0, total:params[10], percent:0, points:0, seed:params[11], created_at:new Date(Date.now()), submitted_at:null, _seq: store.attempts.length
         };
         store.attempts.push(row); return { rows:[], rowCount:1 };
       }
@@ -61,7 +71,8 @@ function fakeDb() {
         return { rows: row?[row]:[], rowCount: row?1:0 };
       }
       if (s.startsWith("SELECT * FROM quiz_attempts WHERE created_at")) {
-        return { rows: store.attempts.slice(), rowCount: store.attempts.length };
+        const rows = store.attempts.slice().sort((a,b)=>(new Date(b.created_at)-new Date(a.created_at)) || (b._seq||0)-(a._seq||0));
+        return { rows, rowCount: rows.length };
       }
       return { rows: [], rowCount: 0 };
     },
@@ -326,27 +337,50 @@ test("quiz: ICT and Mathematics II are timed for 6 minutes, prompt harder reason
     assert.equal(retakeRes.status, 200);
     const retaken = JSON.parse(retakeRes.body);
     assert.equal(retaken.attempt.status, "draft");
-    assert.equal(retaken.attempt.id, started.attempt.id);
+    assert.notEqual(retaken.attempt.id, started.attempt.id);
     assert.equal(retaken.attempt.subject.id, "ict");
     assert.equal(retaken.attempt.durationSeconds, 360);
     assert.equal(retaken.attempt.remainingSeconds, 360);
-    const retakeRow = db._store.attempts.find(a => a.id === started.attempt.id);
+    const originalRow = db._store.attempts.find(a => a.id === started.attempt.id);
+    assert.equal(originalRow.status, "submitted");
+    assert.equal(originalRow.score, 1);
+    assert.equal(originalRow.points, 1);
+    const retakeRow = db._store.attempts.find(a => a.id === retaken.attempt.id);
     assert.match(retakeRow.seed, /:retake-1$/);
     assert.notDeepEqual(retaken.attempt.questions.map(q => q.prompt), started.attempt.questions.map(q => q.prompt));
-    assert.equal(me.points, 0);
+    assert.equal(me.points, 1);
 
     const retakeDoneRes = makeRes();
     await quiz.handle({ headers: {}, socket: { remoteAddress: "9.9.9.9" } }, retakeDoneRes, me, "http://x/api/community?view=quiz", { action: "submitQuiz", quizId: retaken.attempt.id, answers: retakeRow.questions.map(q => q.answer) }, "POST");
     assert.equal(retakeDoneRes.status, 200);
     const retakeDone = JSON.parse(retakeDoneRes.body);
     assert.equal(retakeDone.result.score, 10);
-    assert.equal(retakeDone.result.canRetake, undefined);
+    assert.equal(retakeDone.result.canRetake, true);
+    assert.equal(me.points, 10);
+    assert.equal(db._store.attempts.find(a => a.id === started.attempt.id).points, 1);
+
+    const secondRetakeRes = makeRes();
+    await quiz.handle({ headers: {}, socket: { remoteAddress: "9.9.9.9" } }, secondRetakeRes, me, "http://x/api/community?view=quiz", { action: "startQuiz" }, "POST");
+    assert.equal(secondRetakeRes.status, 200);
+    const secondRetaken = JSON.parse(secondRetakeRes.body);
+    assert.notEqual(secondRetaken.attempt.id, retaken.attempt.id);
+    const secondRetakeRow = db._store.attempts.find(a => a.id === secondRetaken.attempt.id);
+    assert.match(secondRetakeRow.seed, /:retake-2$/);
+    const secondRetakeDoneRes = makeRes();
+    await quiz.handle({ headers: {}, socket: { remoteAddress: "9.9.9.9" } }, secondRetakeDoneRes, me, "http://x/api/community?view=quiz", { action: "submitQuiz", quizId: secondRetaken.attempt.id, answers: secondRetakeRow.questions.map(q => q.answer) }, "POST");
+    assert.equal(secondRetakeDoneRes.status, 200);
+    const secondRetakeDone = JSON.parse(secondRetakeDoneRes.body);
+    assert.equal(secondRetakeDone.result.score, 10);
+    assert.equal(secondRetakeDone.result.canRetake, undefined);
+    assert.equal(secondRetakeDone.week.days.find(d => d.subject.id === "ict").score, 10);
+    assert.equal(secondRetakeDone.weekLeaders.find(x => x.id === "u9").score, 10);
 
     const noMoreRes = makeRes();
     await quiz.handle({ headers: {}, socket: { remoteAddress: "9.9.9.9" } }, noMoreRes, me, "http://x/api/community?view=quiz", { action: "startQuiz" }, "POST");
     const noMore = JSON.parse(noMoreRes.body);
     assert.equal(noMore.already, true);
     assert.equal(noMore.result.score, 10);
+    assert.equal(db._store.attempts.filter(a => a.user_id === "u9").length, 3);
 
     now = Date.parse("2026-12-31T08:00:00+02:00"); // Thursday: Mathematics II
     const mathRes = makeRes();

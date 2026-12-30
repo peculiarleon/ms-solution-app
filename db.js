@@ -143,7 +143,9 @@ CREATE TABLE IF NOT EXISTS quiz_attempts (
   created_at timestamptz NOT NULL DEFAULT now(),
   submitted_at timestamptz
 );
-CREATE UNIQUE INDEX IF NOT EXISTS quiz_attempts_user_date_subject_uniq ON quiz_attempts (user_id, quiz_date, subject_id);
+DROP INDEX IF EXISTS quiz_attempts_user_date_subject_uniq;
+CREATE INDEX IF NOT EXISTS quiz_attempts_user_date_subject_idx ON quiz_attempts (user_id, quiz_date, subject_id);
+CREATE UNIQUE INDEX IF NOT EXISTS quiz_attempts_one_draft_idx ON quiz_attempts (user_id, quiz_date, subject_id) WHERE status='draft';
 CREATE INDEX IF NOT EXISTS quiz_attempts_week_idx ON quiz_attempts (week_key, user_id);
 CREATE INDEX IF NOT EXISTS quiz_attempts_user_date_idx ON quiz_attempts (user_id, quiz_date DESC);
 

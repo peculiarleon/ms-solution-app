@@ -32,7 +32,7 @@
         "2026-12-28": [
           { id: "re", name: "Religious Education", source: "re", logical: true, durationMinutes: 0 },
           { id: "eng", name: "English", source: "eng", logical: true, durationMinutes: 0 },
-          { id: "ict", name: "ICT", source: "ict", logical: true, hard: true, durationMinutes: 6, retakes: 1 },
+          { id: "ict", name: "ICT", source: "ict", logical: true, hard: true, durationMinutes: 6, retakes: 2 },
           { id: "math2", name: "Mathematics II", source: "math2", logical: true, hard: true, durationMinutes: 6 }
         ]
       },

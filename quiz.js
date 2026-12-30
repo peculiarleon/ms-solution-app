@@ -161,7 +161,12 @@ async function getData() {
 async function saveData(_d) { /* DB is source of truth; noop for compatibility */ }
 
 async function attemptForDate(_d, uid, date, subjectId) {
-  const row = await db.one("SELECT * FROM quiz_attempts WHERE user_id=$1 AND quiz_date=$2::date AND subject_id=$3", [String(uid), String(date), String(subjectId)]);
+  const row = await db.one(
+    `SELECT * FROM quiz_attempts WHERE user_id=$1 AND quiz_date=$2::date AND subject_id=$3
+     ORDER BY CASE WHEN status='draft' THEN 0 ELSE 1 END, created_at DESC, submitted_at DESC NULLS LAST
+     LIMIT 1`,
+    [String(uid), String(date), String(subjectId)]
+  );
   return row ? rowToAttempt(row) : null;
 }
 
@@ -229,9 +234,12 @@ function summary(d, uid, wi) {
 }
 
 function leaders(d, wi, limit = 20) {
-  const map = new Map();
+  const map = new Map(), seen = new Set();
   for (const a of d.items) {
     if (a.weekKey !== wi.key || a.status !== "submitted") continue;
+    const key = a.uid + "|" + a.date + "|" + a.subjectId;
+    if (seen.has(key)) continue;
+    seen.add(key);
     let row = map.get(a.uid);
     if (!row) { row = { id: a.uid, name: a.name, form: a.form, score: 0, completed: 0, possible: Q.days * QUESTIONS }; map.set(a.uid, row); }
     row.score += a.score; row.completed++;
@@ -475,54 +483,25 @@ async function start(req, res, me, b) {
     return json(res, e.status === 429 ? 429 : 502, { error: e.status === 429 ? "The AI is busy right now. Please try again in a minute." : "The quiz could not be prepared. Please try again." });
   }
 
-  let stored = null;
-  if (old) {
-    try {
-      const updated = await db.one(
-        `UPDATE quiz_attempts
-         SET form=$3, status='draft', questions=$4::jsonb, answers='[]'::jsonb, score=0, total=$5, percent=0, points=0, seed=$6, created_at=now(), submitted_at=NULL
-         WHERE id=$1 AND user_id=$2 AND status='submitted'
-         RETURNING *`,
-        [old.id, String(me.id), form, JSON.stringify(questions), QUESTIONS, baseSeed]
-      );
-      if (updated) {
-        if (Number(old.points) > 0) {
-          const p = await auth.award(me.id, -Number(old.points));
-          if (typeof p === "number") me.points = p;
-        }
-        stored = rowToAttempt(updated);
-      }
-    } catch (e) {
-      console.error("Quiz retake save failed:", e && e.message);
-      return json(res, 500, { error: "Could not prepare your retake. Please try again." });
-    }
-    if (!stored) {
-      const current = await attemptForDate(null, me.id, wi.today, wi.subject.id);
-      if (!current) return json(res, 500, { error: "Could not prepare the quiz. Please try again." });
-      if (current.status === "submitted") return json(res, 200, { already: true, attempt: publicResultFor(wi.subject, current), result: publicResultFor(wi.subject, current), week: summary(await getData(), me.id, wi) });
-      stored = current;
-    }
-  } else {
-    const item = {
-      id: rid(10), uid: me.id, name: me.name, form, date: wi.today, weekKey: wi.key, dayIndex: wi.dayIndex,
-      subjectId: wi.subject.id, subjectName: wi.subject.name, status: "draft", questions,
-      answers: [], score: 0, total: QUESTIONS, percent: 0, points: 0, seed: baseSeed, createdAt: Date.now()
-    };
-    try {
-      await db.query(
-        `INSERT INTO quiz_attempts (id,user_id,user_name,form,quiz_date,week_key,day_index,subject_id,subject_name,status,questions,answers,score,total,percent,points,seed,created_at)
-         VALUES ($1,$2,$3,$4,$5::date,$6,$7,$8,$9,'draft',$10::jsonb,'[]'::jsonb,0,$11,0,0,$12,now())
-         ON CONFLICT (user_id, quiz_date, subject_id) DO NOTHING`,
-        [item.id, item.uid, item.name, item.form, item.date, item.weekKey, item.dayIndex, item.subjectId, item.subjectName, JSON.stringify(item.questions), QUESTIONS, item.seed]
-      );
-    } catch (e) {
-      console.error("Quiz save failed:", e && e.message);
-      return json(res, 500, { error: "Could not save the quiz. Please try again." });
-    }
-    // Source of truth: stored row
-    stored = await attemptForDate(null, me.id, wi.today, wi.subject.id);
-    if (!stored) return json(res, 500, { error: "Could not prepare the quiz. Please try again." });
+  const item = {
+    id: rid(10), uid: me.id, name: me.name, form, date: wi.today, weekKey: wi.key, dayIndex: wi.dayIndex,
+    subjectId: wi.subject.id, subjectName: wi.subject.name, status: "draft", questions,
+    answers: [], score: 0, total: QUESTIONS, percent: 0, points: 0, seed: baseSeed, createdAt: Date.now()
+  };
+  try {
+    await db.query(
+      `INSERT INTO quiz_attempts (id,user_id,user_name,form,quiz_date,week_key,day_index,subject_id,subject_name,status,questions,answers,score,total,percent,points,seed,created_at)
+       VALUES ($1,$2,$3,$4,$5::date,$6,$7,$8,$9,'draft',$10::jsonb,'[]'::jsonb,0,$11,0,0,$12,now())
+       ON CONFLICT (user_id, quiz_date, subject_id) WHERE status='draft' DO NOTHING`,
+      [item.id, item.uid, item.name, item.form, item.date, item.weekKey, item.dayIndex, item.subjectId, item.subjectName, JSON.stringify(item.questions), QUESTIONS, item.seed]
+    );
+  } catch (e) {
+    console.error("Quiz save failed:", e && e.message);
+    return json(res, 500, { error: "Could not save the quiz. Please try again." });
   }
+  // Source of truth: stored row. Old submitted attempts stay intact; retakes are new rows.
+  const stored = await attemptForDate(null, me.id, wi.today, wi.subject.id);
+  if (!stored) return json(res, 500, { error: "Could not prepare the quiz. Please try again." });
   json(res, 200, { attempt: publicAttempt(stored), week: summary(await getData(), me.id, wi), form, points: me.points || 0 });
 }
 
@@ -585,7 +564,14 @@ async function submit(req, res, me, b) {
     return json(res, 200, { already: true, result: publicResultFor(subjectForAttempt(done), done), week: summary(d, me.id, weekFromKey(done.weekKey)), points: me.points || 0 });
   }
   const finalItem = rowToAttempt(updated);
-  const points = finalItem.points ? await auth.award(me.id, finalItem.points) : (me.points || 0);
+  const previous = await db.one(
+    `SELECT points FROM quiz_attempts
+     WHERE user_id=$1 AND quiz_date=$2::date AND subject_id=$3 AND status='submitted' AND id<>$4
+     ORDER BY created_at DESC, submitted_at DESC NULLS LAST LIMIT 1`,
+    [String(me.id), finalItem.date, finalItem.subjectId, finalItem.id]
+  );
+  const delta = finalItem.points - Number(previous && previous.points || 0);
+  const points = delta ? await auth.award(me.id, delta) : (me.points || 0);
   me.points = points;
   const d = await getData();
   const wi = weekFromKey(finalItem.weekKey);
