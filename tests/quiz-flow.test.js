@@ -266,7 +266,7 @@ test("quiz: ICT and Mathematics II are timed for 6 minutes, prompt harder reason
   require.cache[require.resolve("../gemini.js")] = { id: require.resolve("../gemini.js"), filename: require.resolve("../gemini.js"), loaded: true, exports: gem };
   const rate = require("../rate-limit.js");
   require.cache[require.resolve("../rate-limit.js")] = { id: require.resolve("../rate-limit.js"), filename: require.resolve("../rate-limit.js"), loaded: true, exports: rate };
-  const me = { id: "u9", name: "Zoe", email: "z@x.com", form: 2, points: 0 };
+  const me = { id: "u9", name: "Zoe", email: "z@x.com", form: 3, points: 0 };
   const auth = fakeAuth(me);
   const authModPath = require.resolve("../auth.js");
   require.cache[authModPath] = { id: authModPath, filename: authModPath, loaded: true, exports: auth };
@@ -298,6 +298,11 @@ test("quiz: ICT and Mathematics II are timed for 6 minutes, prompt harder reason
     assert.equal(started.attempt.remainingSeconds, 360);
     assert.match(prompts[0], /genuinely challenging/);
     assert.match(prompts[0], /two or three thinking steps/);
+    assert.match(prompts[0], /Website design/);
+    assert.match(prompts[0], /Website Design Using Templates/);
+    assert.match(prompts[0], /subtopic under 3\.1 Website design/);
+    assert.match(prompts[0], /For ICT/);
+    assert.match(prompts[0], /Cover the newer topics and subtopics/);
 
     const early = makeRes();
     await quiz.handle({ headers: {}, socket: { remoteAddress: "9.9.9.9" } }, early, me, "http://x/api/community?view=quiz", { action: "submitQuiz", quizId: started.attempt.id, answers: [0, 1, 2] }, "POST");

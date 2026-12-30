@@ -4,7 +4,7 @@
    qualifies for the configured prize. Questions are personalised per student
    but follow the same subject, form and difficulty rules. */
 const crypto = require("crypto"), fs = require("fs"), path = require("path"), vm = require("vm");
-const auth = require("./auth.js"), SITE = require("./public/data/site.js"), { generate } = require("./gemini.js");
+const auth = require("./auth.js"), SITE = require("./public/data/site.js"), CURRICULUM = require("./curriculum.js"), { generate } = require("./gemini.js");
 const db = require("./db.js");
 const { limitPair } = require("./rate-limit.js");
 const { parseJsonSafe } = require("./json-safe.js");
@@ -36,7 +36,28 @@ function topics() {
 }
 
 const ACCOUNT_TOPIC = /account|ledger|prime entry|trial balance|capital and revenue|financial statement|ratio|reconciliation|control account|partnership|incomplete records|manufacturing|data processing|business transaction|ethics/i;
+function currentTopicsFor(subject, form) {
+  const source = (CURRICULUM.DATA.subjects || []).find(s =>
+    String(s.id) === String(subject.source) || String(s.id) === String(subject.id));
+  if (!source) return null;
+  let list = (source.topics || []).filter(t => Number(t.f) === Number(form));
+  if (subject.filter === "accounts") list = list.filter(t => ACCOUNT_TOPIC.test(t.t));
+  if (!list.length) list = (source.topics || []).filter(t => subject.filter !== "accounts" || ACCOUNT_TOPIC.test(t.t));
+  const out = [];
+  for (const t of list) {
+    out.push({ id: t.id, f: t.f, c: t.c, t: t.t, kind: "topic" });
+    for (const s of (t.subtopics || [])) {
+      out.push({
+        id: s.id, f: t.f, c: s.c, t: s.t, kind: "subtopic",
+        parentCode: t.c, parentTitle: t.t
+      });
+    }
+  }
+  return out.length ? out : null;
+}
 function topicsFor(subject, form) {
+  const current = currentTopicsFor(subject, form);
+  if (current) return current;
   const source = topics().subjects.find(s => s.id === subject.source);
   if (!source) return [];
   let list = source.topics.filter(t => t.f === form);
@@ -252,7 +273,11 @@ const SYSTEM = "You write fair, curriculum-based multiple-choice quizzes for Zam
 
 function promptFor(subject, form, list, seedHex, count) {
   const total = Number(count) || QUESTIONS;
-  const chosen = pick(list, 13).map(t => "- " + t.t + (t.c ? " (" + t.c + ")" : "")).join("\n");
+  const pickCount = Math.min(list.length, subject.hard ? 18 : 13);
+  const chosen = pick(list, pickCount).map(t => {
+    if (t.parentTitle) return "- " + t.t + " (" + t.c + " subtopic under " + t.parentCode + " " + t.parentTitle + ")";
+    return "- " + t.t + (t.c ? " (" + t.c + ")" : "");
+  }).join("\n");
   const styles = ["real-life Zambian scenario", "short calculation or data interpretation", "cause-and-effect", "compare/contrast", "common mistake to avoid", "apply a rule to a new situation"];
   // seed used only to vary prompt emphasis for this student; it never selects from a stored question bank
   const n = parseInt(String(seedHex || "0").slice(0, 8), 16) || 0;
@@ -264,6 +289,9 @@ function promptFor(subject, form, list, seedHex, count) {
   const hardNote = subject.hard
     ? "- Make this quiz genuinely challenging and thought-provoking: most questions should need at least two or three thinking steps, careful analysis, dialogue or data interpretation, or a calculation before choosing an answer. Use subtle, plausible distractors based on common misconceptions. Avoid straightforward recall, one-step questions and obvious wrong options. Keep every question fair, unambiguous and solvable from the syllabus.\n"
     : "";
+  const ictNote = subject.id === "ict"
+    ? "- For ICT, include practical scenarios such as file management, online safety, digital tools, spreadsheets, databases, networking, website design and troubleshooting. At least half the questions must require reasoning from a scenario, data, rule or comparison rather than recalling a definition. Cover the newer topics and subtopics listed above.\n"
+    : "";
   return "Create exactly " + total + " multiple-choice questions for " + subject.name + ", Form " + form + ".\n\n"
     + "Syllabus topics to draw from:\n" + chosen + "\n\n"
     + "Personalisation note (same syllabus/form, but make this student's set distinct): emphasise " + style + " questions and include at least one " + angle + " question. Use fresh wording and numbers; do not copy common textbook examples.\n\n"
@@ -271,6 +299,7 @@ function promptFor(subject, form, list, seedHex, count) {
     + "- Test logical thinking and competent application of the syllabus, including short calculations, scenarios, interpretation or cause-and-effect where suitable.\n"
     + logicalNote
     + hardNote
+    + ictNote
     + "- Vary the topics and style. Do not make all questions definitions.\n"
     + "- Keep each question and option short and clear.\n"
     + "- Use exactly 4 options per question.\n"
