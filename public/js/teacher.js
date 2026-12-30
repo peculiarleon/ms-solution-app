@@ -26,7 +26,8 @@
 
   function list(a, t) { return "<" + t + ">" + (a||[]).map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</" + t + ">"; }
   function renderLessonHTML(topic, ls) {
-    var h = '<span class="pill">' + esc(topic.subjectName) + " · Form " + topic.form + " · Topic " + esc(topic.code) + "</span><h2>" + esc(topic.title) + "</h2>";
+    var kind = topic.kind === "subtopic" ? "Subtopic" : "Topic";
+    var h = '<span class="pill">' + esc(topic.subjectName) + " · Form " + topic.form + " · " + kind + " " + esc(topic.code) + "</span><h2>" + esc(topic.title) + "</h2>";
     if (!ls) return h + '<p class="meta2">No lesson version yet.</p>';
     h += "<p>" + esc(ls.intro || "") + "</p><h3>Key ideas</h3>" + list(ls.points || [], "ul");
     h += '<h3>Worked example</h3><div class="ex"><p><strong>' + esc((ls.ex && ls.ex.q) || "") + "</strong></p>" + list(((ls.ex && ls.ex.steps) || []), "ol") + '<p class="ans">Answer: ' + esc((ls.ex && ls.ex.a) || "") + "</p></div>";
@@ -85,7 +86,9 @@
     ul.innerHTML = state.items.map(function(it){
       var excl = it.excluded ? ' <span class="tstatus excluded">'+(it.hidden?'hidden':'suspect')+'</span>' : '';
       var active = state.current === it.id;
-      return '<li><button class="titem'+(active?' active':'')+'" type="button" data-id="'+esc(it.id)+'" aria-pressed="'+(active?'true':'false')+'"><span class="titemhead"><strong>'+esc(it.title)+'</strong><span class="titemtags">'+excl+'<span class="tstatus '+esc(it.status)+'">'+esc(it.status)+'</span></span></span><span class="tmeta">'+esc(it.subjectName)+' · Form '+esc(it.form)+' · '+esc(it.code)+'</span></button></li>';
+      var isSub = it.kind === "subtopic";
+      var parent = isSub && it.parentTitle ? ' · in ' + esc(it.parentTitle) : '';
+      return '<li><button class="titem'+(isSub?' tsub':'')+(active?' active':'')+'" type="button" data-id="'+esc(it.id)+'" aria-pressed="'+(active?'true':'false')+'"><span class="titemhead"><strong>'+esc(it.title)+'</strong><span class="titemtags">'+excl+'<span class="tstatus '+esc(it.status)+'">'+esc(it.status)+'</span></span></span><span class="tmeta">'+esc(it.subjectName)+' · Form '+esc(it.form)+' · '+(isSub?'Subtopic ':'Topic ')+esc(it.code)+parent+'</span></button></li>';
     }).join("") || '<li class="tlist-empty">No topics match.</li>';
     ul.querySelectorAll("button[data-id]").forEach(function(btn){ btn.onclick = function(){ loadLesson(btn.getAttribute("data-id")); }; });
   }
@@ -105,7 +108,8 @@
     state.topic = topic; state.lesson = lessonRow;
     $("tEmpty").hidden = true; $("tEditor").hidden = false;
     $("tTopicTitle").textContent = topic.title;
-    $("tTopicMeta").textContent = topic.subjectName + " · Form " + topic.form + " · " + topic.code + " · " + topic.id + (topic.excluded ? " · EXCLUDED ("+(topic.hidden?"hidden":"suspect")+")" : "");
+    var topicKind = topic.kind === "subtopic" ? "Subtopic" : "Topic";
+    $("tTopicMeta").textContent = topic.subjectName + " · Form " + topic.form + " · " + topicKind + " " + topic.code + " · " + topic.id + (topic.kind === "subtopic" && topic.parentTitle ? " · in " + topic.parentTitle : "") + (topic.excluded ? " · EXCLUDED ("+(topic.hidden?"hidden":"suspect")+")" : "");
     var L = lessonRow && lessonRow.content ? lessonRow.content : null;
     $("tLessonMeta").textContent = lessonRow ? ("Status: " + lessonRow.status + " · Version: " + lessonRow.version + (lessonRow.reviewedAt ? " · Reviewed: " + lessonRow.reviewedAt : "")) : "No DB lesson yet (missing).";
     $("fIntro").value = L ? (L.intro||"") : "";

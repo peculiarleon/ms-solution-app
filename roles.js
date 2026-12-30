@@ -77,6 +77,9 @@ function loadSubjectsData() {
 }
 function normalizeSubjects(value) {
   const supported = new Set((loadSubjectsData().subjects || []).map(s => String(s.id)));
+  try {
+    for (const s of (require("./curriculum.js").DATA.subjects || [])) supported.add(String(s.id));
+  } catch (e) {}
   const items = rolesCore.parseList(value).map(v => String(v).trim());
   return [...new Set(items.filter(v => supported.has(v)))].slice(0, 20);
 }

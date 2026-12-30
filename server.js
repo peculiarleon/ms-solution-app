@@ -234,9 +234,15 @@ async function lesson(req,res){
   const dbm = require("./db.js");
   if(!dbm.configured) return sendJSON(res,404,{error:"Lesson not found"},{ "Cache-Control":"no-store" });
   try{
-    const row = await dbm.one(
-      `SELECT topic_id, subject_id, form, content, status, version, generated_at, reviewed_at
-       FROM lessons WHERE topic_id=$1 AND status='approved' ORDER BY version DESC LIMIT 1`, [id]);
+    const lookupIds = curriculum.lessonLookupIds(id);
+    const topicIds = lookupIds.length ? lookupIds : [id];
+    let row = null;
+    for(const topicId of topicIds){
+      row = await dbm.one(
+        `SELECT topic_id, subject_id, form, content, status, version, generated_at, reviewed_at
+         FROM lessons WHERE topic_id=$1 AND status='approved' ORDER BY version DESC LIMIT 1`, [topicId]);
+      if(row) break;
+    }
     if(!row) return sendJSON(res,404,{error:"Lesson not found"},{ "Cache-Control":"no-store" });
     // only approved returned (defensive)
     if(row.status !== "approved") return sendJSON(res,404,{error:"Lesson not found"},{ "Cache-Control":"no-store" });

@@ -45,7 +45,7 @@ function makeDb(store) {
       if (params[2]) rows = rows.filter(p => Number(p.year) === Number(params[2]));
       return { rows: rows.map(p => Object.assign({}, p, { has_file: !!p.file_data, question_count: store.questions.filter(q => q.paper_id === p.id && q.status === "published").length })), rowCount: rows.length };
     }
-    if (s.includes("SELECT id, question_number, topic_id, text, marks, status FROM past_questions WHERE paper_id=$1 AND status='published'")) {
+    if (s.includes("FROM past_questions WHERE paper_id=$1 AND status='published'")) {
       const rows = store.questions.filter(q => q.paper_id === params[0] && q.status === "published");
       return { rows, rowCount: rows.length };
     }
@@ -216,7 +216,7 @@ test("published listing and detail hide drafts and marking schemes", async () =>
   assert.equal(detail.res.status, 200);
   assert.deepEqual(json(detail.res).questions.map(q => q.id), [11]);
   assert.ok(!Object.prototype.hasOwnProperty.call(json(detail.res).questions[0], "markingScheme"));
-  assert.ok(store.calls.some(c => c.sql.includes("SELECT id, question_number, topic_id, text, marks, status FROM past_questions")));
+  assert.ok(store.calls.some(c => c.sql.includes("SELECT id, question_number, topic_id, topic_scheme, text, marks, status FROM past_questions")));
 
   const hidden = makeReqRes("/api/past-paper?id=2");
   await server(hidden.req, hidden.res);
@@ -477,4 +477,36 @@ test("teacher PDF upload rejects other types and oversized files", async () => {
   await server(good.req, good.res);
   assert.equal(good.res.status, 200);
   assert.equal(store.papers.find(p => p.id === 1).file_size, 11);
+});
+
+test("past-paper tagging uses canonical curriculum topics, subtopics and legacy ids", () => {
+  const pp = require("../past-papers.js");
+  assert.equal(pp._test.canonicalTopicId("math:1:1.1.1"), "math:1:1.1.1");
+  assert.equal(pp._test.canonicalTopicId("comm:1:1.1:principles-of-accounts"), "accounts:1:1.1");
+  assert.equal(pp._test.canonicalTopicId("mathematics-i:1.1"), "math:1:1.1");
+  assert.equal(pp._test.canonicalTopicId("does-not-exist"), null);
+  const ok = pp._test.normalizeQuestions([
+    { questionNumber: 1, topicId: "math:1:1.1.1", text: "Q1", marks: 2, status: "published" },
+    { questionNumber: 2, topicId: "comm:1:1.1:principles-of-accounts", text: "Q2", marks: 2, status: "published" }
+  ]);
+  assert.ok(ok);
+  assert.equal(ok[0].topicId, "math:1:1.1.1");
+  assert.equal(ok[1].topicId, "accounts:1:1.1");
+  assert.equal(pp._test.normalizeQuestions([{ questionNumber: 1, topicId: "math:99:9.9", text: "Q", marks: 1 }]), null);
+});
+
+test("related questions resolve canonical subtopics to legacy stored tags", async () => {
+  const store = makeStore();
+  store.questions = [questionRow(31, 1, "published", { topic_id: "bio:1:1.2.2" })];
+  const { server } = loadServer({ user: student, store });
+  const { req, res } = makeReqRes("/api/past-papers/related?topic=bio:1:1.2.3");
+  await server(req, res);
+  assert.equal(res.status, 200);
+  const items = json(res).items;
+  assert.equal(items.length, 1);
+  assert.equal(items[0].questionId, 31);
+  assert.equal(items[0].topicId, "bio:1:1.2.3");
+  const relatedCall = store.calls.filter(c => c.sql.includes("q.topic_id=ANY")).pop();
+  assert.deepEqual(relatedCall.params[1], ["bio:1:1.2.3"]);
+  assert.deepEqual(relatedCall.params[2], ["bio:1:1.2.2"]);
 });

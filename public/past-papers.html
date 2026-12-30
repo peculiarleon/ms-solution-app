@@ -81,8 +81,9 @@
     <div class="ppactions"><button class="btn" id="mUpload" type="button">Upload PDF</button></div>
   </div>
   <h3>Questions</h3>
-  <p class="ppnote">One question per row. Topic ID uses the syllabus topic id (e.g. <code>math:1:1.1</code>). Marking scheme is stored but only shown to students per-question.</p>
+  <p class="ppnote">One question per row. Use a curriculum topic or subtopic ID (e.g. <code>math:1:1.1</code> or <code>math:1:1.1.1</code>); legacy IDs are converted on save. Marking scheme is stored but only shown to students per-question.</p>
   <div id="mQuestions"></div>
+  <datalist id="ppTopicList"></datalist>
   <div class="ppactions" style="margin:10px 0"><button class="btn ghost" id="mAddQ" type="button">+ Add question</button></div>
   <h3>Existing papers (including drafts)</h3>
   <div class="pplist" id="mList"></div>
@@ -91,6 +92,7 @@
 <div id="versionBanner" role="status" aria-live="polite" hidden><span>A new version is available. Tap to refresh</span><button type="button" class="btn sm" id="versionRefresh">Refresh</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="/data/topics.js"></script>
+<script src="/data/curriculum.js"></script>
 <script src="/vendor/katex/katex.min.js"></script>
 <script src="/vendor/katex/auto-render.min.js"></script>
 <script src="/js/past-papers.js"></script>

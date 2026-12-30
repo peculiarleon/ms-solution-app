@@ -1,8 +1,38 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var D = (window.MS_DATA && window.MS_DATA.subjects) || [];
+  var CURR = (window.MS_CURRICULUM && window.MS_CURRICULUM.subjects) || [];
+  var LEGACY = (window.MS_DATA && window.MS_DATA.subjects) || [];
+  var D = CURR.length ? CURR : LEGACY;
   var root = document.documentElement;
+
+  function subjectList() {
+    var out = [], seen = {};
+    D.forEach(function (s) { if (!seen[s.id]) { seen[s.id] = true; out.push(s); } });
+    LEGACY.forEach(function (s) {
+      if (!seen[s.id]) { seen[s.id] = true; out.push({ id: s.id, name: s.name + (CURR.length ? " (legacy)" : "") }); }
+    });
+    return out;
+  }
+  function subjectName(id) {
+    var list = subjectList();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].name;
+    return id || "";
+  }
+  function fillTopicList() {
+    var list = $("ppTopicList");
+    if (!list || !CURR.length) return;
+    var html = "";
+    CURR.forEach(function (s) {
+      (s.topics || []).forEach(function (t) {
+        html += '<option value="' + esc(t.id) + '">' + esc(s.name + " · " + t.c + " " + t.t) + '</option>';
+        (t.subtopics || []).forEach(function (st) {
+          html += '<option value="' + esc(st.id) + '">' + esc(s.name + " · " + t.c + " " + t.t + " → " + st.c + " " + st.t) + '</option>';
+        });
+      });
+    });
+    list.innerHTML = html;
+  }
 
   function esc(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function csrfToken() {
@@ -54,13 +84,11 @@
     toast.t = setTimeout(function () { e.className = ""; }, 2600);
   }
   function meta(p) {
-    var s = "";
-    for (var i = 0; i < D.length; i++) if (D[i].id === p.subjectId) { s = D[i].name; break; }
-    return esc(s || p.subjectId) + " · Form " + esc(p.form) + " · " + esc(p.year) + (p.paperNumber ? " · Paper " + esc(p.paperNumber) : "") + " · " + esc(p.questionCount) + " question" + (p.questionCount === 1 ? "" : "s");
+    return esc(subjectName(p.subjectId)) + " · Form " + esc(p.form) + " · " + esc(p.year) + (p.paperNumber ? " · Paper " + esc(p.paperNumber) : "") + " · " + esc(p.questionCount) + " question" + (p.questionCount === 1 ? "" : "s");
   }
   function fillFilters() {
     var subj = $("ppSubject"), year = $("ppYear");
-    D.forEach(function (s) {
+    subjectList().forEach(function (s) {
       var o = document.createElement("option"); o.value = s.id; o.textContent = s.name; subj.appendChild(o);
     });
     var now = new Date().getFullYear();
@@ -111,14 +139,14 @@
   function mOk(msg) { var e=$("ppMOk"); if(!e) return; if(msg){e.textContent=msg;e.hidden=false;} else {e.textContent="";e.hidden=true;} var er=$("ppMErr"); if(er){er.hidden=true;er.textContent="";} }
   function mFillSubjects() {
     var sel=$("mSubject"); if(!sel || sel.options.length) return;
-    D.forEach(function(s){ var o=document.createElement("option"); o.value=s.id; o.textContent=s.name; sel.appendChild(o); });
+    subjectList().forEach(function(s){ var o=document.createElement("option"); o.value=s.id; o.textContent=s.name; sel.appendChild(o); });
   }
   function mQuestionRows(items) {
     var box=$("mQuestions"); if(!box) return;
     box.innerHTML = (items||[]).map(function(q, i){
       return '<div class="ppcard" data-qrow="'+i+'" style="margin-bottom:8px"><div class="ppfilters" style="grid-template-columns:80px 1fr 90px 1fr;margin:0">'
         + '<label class="fld">No.<input data-f="questionNumber" type="number" min="1" max="300" value="'+esc(q.questionNumber||i+1)+'"></label>'
-        + '<label class="fld">Topic ID<input data-f="topicId" type="text" maxlength="180" value="'+esc(q.topicId||"")+'" placeholder="math:1:1.1"></label>'
+        + '<label class="fld">Curriculum topic/subtopic ID<input data-f="topicId" type="text" maxlength="180" list="ppTopicList" value="'+esc(q.topicId||"")+'" placeholder="math:1:1.1.1"></label>'
         + '<label class="fld">Marks<input data-f="marks" type="number" min="0" max="100" value="'+esc(q.marks||0)+'"></label>'
         + '<label class="fld">Status<select data-f="status"><option value="draft"'+(q.status==="published"?"":" selected")+'>draft</option><option value="published"'+(q.status==="published"?" selected":"")+'>published</option></select></label>'
         + '</div>'
@@ -306,6 +334,7 @@
     var b = e.target.closest("[data-scheme]");
     if (b) loadScheme(b.getAttribute("data-scheme"), b);
   };
+  fillTopicList();
   fillFilters();
   var initial = new URLSearchParams(window.location.search).get("paper");
   initManage().catch(function(){});

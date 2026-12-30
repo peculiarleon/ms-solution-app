@@ -365,7 +365,7 @@
     var box = $("relatedList"), msg = $("relatedMsg");
     if (!box) return;
     try {
-      var q = new URLSearchParams({ topic: (x.t && x.t.legacyId) || x.k || "", legacy: x.legacy || "" });
+      var q = new URLSearchParams({ topic: (x.t && x.t.id) || x.k || "", legacy: x.legacy || "" });
       var data = await api("GET", "/api/past-papers/related?" + q.toString());
       var items = (data && data.items) || [];
       if (!items.length) { box.innerHTML = '<p class="meta">No published past questions are tagged to this topic yet.</p>'; return; }

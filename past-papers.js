@@ -5,6 +5,7 @@ const { sanitizeAiText } = require("./sanitize.js");
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const curriculum = require("./curriculum.js");
 
 const NOINDEX = { "X-Robots-Tag": "noindex" };
 const MAX_PDF = 3 * 1024 * 1024;
@@ -12,8 +13,27 @@ const MAX_PDF = 3 * 1024 * 1024;
 // sent as base64 inside JSON (~4.2 MB payload) plus metadata.
 const MAX_BODY = Math.ceil(MAX_PDF * 4 / 3) + 256 * 1024;
 const TOPIC_RE = /^[a-z0-9]+:\d+:[0-9]+(?:\.[0-9]+)*(?::[a-z0-9-]+)?$/i;
-const LEGACY_RE = /^[a-z0-9]+:[0-9]+(?:\.[0-9]+)*$/i;
 let topicDataOverride = null;
+
+const LEGACY_TO_CANONICAL = Object.create(null);
+(function buildLegacyTopicMap() {
+  const subjects = curriculum.DATA.subjects || [];
+  for (const subject of subjects) {
+    for (const topic of (subject.topics || [])) {
+      if (topic.legacyId) addLegacy(topic.legacyId, topic.id);
+      if (topic.legacy) addLegacy(topic.legacy, topic.id);
+      for (const sub of (topic.subtopics || [])) {
+        if (sub.legacyId) addLegacy(sub.legacyId, sub.id);
+        if (sub.legacy) addLegacy(sub.legacy, sub.id);
+      }
+    }
+  }
+  function addLegacy(key, id) {
+    if (!key || !id) return;
+    if (LEGACY_TO_CANONICAL[key] && LEGACY_TO_CANONICAL[key] !== id) LEGACY_TO_CANONICAL[key] = "";
+    else LEGACY_TO_CANONICAL[key] = id;
+  }
+})();
 
 function json(res, status, body, extra) {
   const h = Object.assign({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }, NOINDEX, extra || {});
@@ -44,31 +64,43 @@ function loadTopicsData() {
 function topicMatches(value) {
   const raw = safeStr(value, 180);
   if (!raw) return [];
-  const out = [];
-  for (const sub of (loadTopicsData().subjects || [])) {
-    for (const t of (sub.topics || [])) {
-      const unique = String(t.id || "");
-      const legacy = sub.id + ":" + t.c;
-      if (unique === raw || legacy === raw) {
-        if (out.indexOf(unique) === -1 && unique) out.push(unique);
+  if (topicDataOverride) {
+    const out = [];
+    for (const sub of (loadTopicsData().subjects || [])) {
+      for (const t of (sub.topics || [])) {
+        const unique = String(t.id || "");
+        const legacy = sub.id + ":" + t.c;
+        if (unique === raw || legacy === raw) {
+          if (out.indexOf(unique) === -1 && unique) out.push(unique);
+        }
       }
     }
+    return out;
   }
-  return out;
+  const hit = curriculum.resolve(raw);
+  if (!hit) return [];
+  const id = String(hit.item.id || "");
+  return id ? [id] : [];
 }
 function canonicalTopicId(value) {
   const raw = safeStr(value, 180);
   if (!raw) return null;
-  if (TOPIC_RE.test(raw)) {
-    return topicMatches(raw).indexOf(raw) !== -1 || raw.split(":").length >= 3 ? raw : raw;
-  }
-  if (!LEGACY_RE.test(raw)) return null;
   const ids = topicMatches(raw);
-  return ids.length === 1 ? ids[0] : null;
+  if (ids.length === 1) return ids[0];
+  if (topicDataOverride && TOPIC_RE.test(raw)) return raw;
+  return null;
 }
 function resolveTopicIds(value) {
   const raw = safeStr(value, 180);
   if (!raw) return [];
+  if (!topicDataOverride) {
+    const hit = curriculum.resolve(raw);
+    if (!hit) return [];
+    const out = [String(hit.item.id || "")].filter(Boolean);
+    const legacyId = String(hit.item.legacyId || "");
+    if (legacyId && out.indexOf(legacyId) === -1) out.push(legacyId);
+    return out;
+  }
   const exact = topicMatches(raw);
   if (exact.length) return exact;
   if (TOPIC_RE.test(raw)) return [raw];
@@ -95,11 +127,17 @@ function paperShape(r) {
     questionCount: Number(r.question_count) || 0
   };
 }
+function storedTopicId(raw, scheme) {
+  const value = raw ? safeStr(raw, 180) : "";
+  if (!value) return "";
+  if (scheme === "curriculum") return value;
+  return LEGACY_TO_CANONICAL[value] || value;
+}
 function questionShape(r, teacher) {
   const q = {
     id: r.id,
     questionNumber: Number(r.question_number),
-    topicId: r.topic_id ? safeStr(r.topic_id, 180) : "",
+    topicId: storedTopicId(r.topic_id, r.topic_scheme),
     text: safeStr(r.text, 6000),
     marks: Number(r.marks) || 0,
     status: r.status === "published" ? "published" : "draft"
@@ -198,7 +236,7 @@ async function detailTeacher(req, res, me, url) {
   if (id == null) return json(res, 400, { error: "Missing paper id" });
   const row = await db.one("SELECT id, subject_id, form, year, paper_number, title, source_note, file_kind, file_url, file_size, status, created_by, created_at, (file_data IS NOT NULL) AS has_file FROM past_papers WHERE id=$1", [id]);
   if (!row) return json(res, 404, { error: "Past paper not found" });
-  const rows = (await db.query("SELECT id, question_number, topic_id, text, marks, marking_scheme, status FROM past_questions WHERE paper_id=$1 ORDER BY question_number, id", [id])).rows || [];
+  const rows = (await db.query("SELECT id, question_number, topic_id, topic_scheme, text, marks, marking_scheme, status FROM past_questions WHERE paper_id=$1 ORDER BY question_number, id", [id])).rows || [];
   return json(res, 200, { paper: paperShape(row), questions: rows.map(r => questionShape(r, true)) });
 }
 async function saveTeacher(req, res, me) {
@@ -223,7 +261,7 @@ async function saveTeacher(req, res, me) {
     }
     await tx.query("DELETE FROM past_questions WHERE paper_id=$1", [paperId]);
     for (const q of questions) {
-      await tx.query("INSERT INTO past_questions (paper_id, question_number, topic_id, text, marks, marking_scheme, status) VALUES ($1,$2,$3,$4,$5,$6,$7)", [paperId, q.number, q.topicId, q.text, q.marks, q.markingScheme, q.status]);
+      await tx.query("INSERT INTO past_questions (paper_id, question_number, topic_id, topic_scheme, text, marks, marking_scheme, status) VALUES ($1,$2,$3,'curriculum',$4,$5,$6,$7)", [paperId, q.number, q.topicId, q.text, q.marks, q.markingScheme, q.status]);
     }
     return { id: paperId };
   });
@@ -318,7 +356,7 @@ async function detailStudent(req, res, me, url) {
   if (id == null) return json(res, 400, { error: "Missing paper id" });
   const row = await db.one("SELECT id, subject_id, form, year, paper_number, title, source_note, file_kind, file_url, file_size, status, created_by, created_at, (file_data IS NOT NULL) AS has_file FROM past_papers WHERE id=$1 AND status='published'", [id]);
   if (!row) return json(res, 404, { error: "Past paper not found" });
-  const rows = (await db.query("SELECT id, question_number, topic_id, text, marks, status FROM past_questions WHERE paper_id=$1 AND status='published' ORDER BY question_number, id", [id])).rows || [];
+  const rows = (await db.query("SELECT id, question_number, topic_id, topic_scheme, text, marks, status FROM past_questions WHERE paper_id=$1 AND status='published' ORDER BY question_number, id", [id])).rows || [];
   return json(res, 200, { paper: paperShape(row), questions: rows.map(r => questionShape(r, false)) });
 }
 async function fileStudent(req, res, me, url) {
@@ -347,13 +385,24 @@ async function schemeStudent(req, res, me, url) {
 }
 async function relatedStudent(req, res, me, url) {
   if (!(await guard(req, res, me, "related", 120, 600))) return;
-  const topicIds = resolveTopicIds(url.searchParams.get("topic") || "");
-  if (!topicIds.length) return json(res, 200, { items: [] });
-  const rows = (await db.query("SELECT q.id, q.question_number, q.topic_id, q.text, q.marks, p.id AS paper_id, p.title, p.subject_id, p.form, p.year, p.paper_number FROM past_questions q JOIN past_papers p ON p.id=q.paper_id WHERE q.status='published' AND p.status='published' AND q.topic_id=ANY($1::text[]) ORDER BY p.year DESC, p.subject_id, p.form, q.question_number, q.id LIMIT 50", [topicIds])).rows || [];
+  const rawTopic = safeStr(url.searchParams.get("topic") || "", 180);
+  const hit = !topicDataOverride ? curriculum.resolve(rawTopic) : null;
+  const canonicalIds = hit ? [String(hit.item.id || "")].filter(Boolean) : resolveTopicIds(rawTopic);
+  if (!canonicalIds.length) return json(res, 200, { items: [] });
+  const legacyIds = [];
+  if (hit) {
+    const legacy = String(hit.item.legacyId || "");
+    if (legacy) legacyIds.push(legacy);
+  } else {
+    legacyIds.push.apply(legacyIds, canonicalIds);
+  }
+  const candidateIds = canonicalIds.slice();
+  for (const id of legacyIds) if (candidateIds.indexOf(id) === -1) candidateIds.push(id);
+  const rows = (await db.query("SELECT q.id, q.question_number, q.topic_id, q.text, q.marks, p.id AS paper_id, p.title, p.subject_id, p.form, p.year, p.paper_number, q.topic_scheme FROM past_questions q JOIN past_papers p ON p.id=q.paper_id WHERE q.status='published' AND p.status='published' AND q.topic_id=ANY($1::text[]) AND ((q.topic_scheme='curriculum' AND q.topic_id=ANY($2::text[])) OR (q.topic_scheme<>'curriculum' AND q.topic_id=ANY($3::text[]))) ORDER BY p.year DESC, p.subject_id, p.form, q.question_number, q.id LIMIT 50", [candidateIds, canonicalIds, legacyIds])).rows || [];
   const items = rows.map(r => ({
     questionId: r.id,
     questionNumber: Number(r.question_number),
-    topicId: r.topic_id ? safeStr(r.topic_id, 180) : "",
+    topicId: storedTopicId(r.topic_id, r.topic_scheme),
     text: safeStr(r.text, 6000),
     marks: Number(r.marks) || 0,
     paperId: r.paper_id,

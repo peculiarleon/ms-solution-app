@@ -91,7 +91,8 @@ function canReviewSubject(user, subjectId) {
   if (isAdmin(user)) return true;
   if (!isTeacher(user)) return false;
   const subjects = teacherSubjects(user);
-  return subjects.includes("*") || subjects.includes(String(subjectId || ""));
+  const want = String(subjectId || "");
+  return subjects.includes("*") || subjects.includes(want) || (subjects.includes("comm") && (want === "commerce" || want === "accounts"));
 }
 async function issueCode(emailRaw) {
   const email = normalizeEmail(emailRaw);

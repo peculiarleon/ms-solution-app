@@ -53,6 +53,24 @@ function resolve(id) {
   return old || null;
 }
 
+function lessonLookupIds(id) {
+  const raw = String(id == null ? "" : id).trim();
+  const hit = resolve(raw);
+  if (!hit || !hit.item || !hit.item.id) return [];
+  const itemId = String(hit.item.id);
+  const ids = [itemId];
+  if (raw && raw !== itemId) {
+    const rawHit = resolve(raw);
+    if (rawHit && rawHit.item && rawHit.item.id === itemId) ids.push(raw);
+  }
+  const legacyId = String(hit.item.legacyId || "");
+  if (legacyId && ids.indexOf(legacyId) === -1) {
+    const legacyHit = resolve(legacyId);
+    if (legacyHit && legacyHit.item && legacyHit.item.id === itemId) ids.push(legacyId);
+  }
+  return ids;
+}
+
 function clip(value, max) {
   const s = String(value == null ? "" : value).replace(/\s+/g, " ").trim();
   if (!s) return "";
@@ -159,6 +177,7 @@ function contextFor(id) {
 module.exports = {
   DATA,
   resolve,
+  lessonLookupIds,
   contextFor,
   _indexes: { BY_ID, BY_SID, BY_LEGACY_ID, BY_LEGACY_KEY, SUBJECTS }
 };

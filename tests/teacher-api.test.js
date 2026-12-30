@@ -519,3 +519,85 @@ test('non-student accounts cannot start or submit quiz; admin may open quiz view
   assert.equal(view.code, 200);
   assert.equal(view.body.teacher, true);
 });
+
+test("teacher dashboard exposes new curriculum subjects, topics and subtopics", async () => {
+  const { teacher } = loadTeacher({ user:{id:"t1",teacher:true} });
+  let res = makeRes();
+  await teacher.handle(makeReq("GET","/api/teacher/topics?subject=accounts&form=1"), res);
+  assert.equal(res.status, 200);
+  const j = JSON.parse(res.body);
+  const topic = j.items.find(x => x.id === "accounts:1:1.1");
+  const sub = j.items.find(x => x.id === "accounts:1:1.1.1");
+  assert.ok(topic && topic.kind === "topic" && topic.subjectName === "Principles of Accounts");
+  assert.ok(sub && sub.kind === "subtopic" && sub.parentId === "accounts:1:1.1");
+  assert.equal(j.items.some(x => x.subjectId === "comm"), false);
+
+  res = makeRes();
+  await teacher.handle(makeReq("GET","/api/teacher/topics?subject=bio&form=1&q=Types%20of%20Cells"), res);
+  assert.equal(res.status, 200);
+  const found = JSON.parse(res.body).items;
+  assert.equal(found.length, 1);
+  assert.equal(found[0].id, "bio:1:1.2.3");
+  assert.equal(found[0].title, "Types of Cells");
+
+  res = makeRes();
+  await teacher.handle(makeReq("GET","/api/teacher/lesson?id=chemistry:1.1.1"), res);
+  assert.equal(res.status, 200);
+  const lesson = JSON.parse(res.body);
+  assert.equal(lesson.topic.id, "chem:1:1.1.1");
+  assert.equal(lesson.topic.kind, "subtopic");
+  assert.equal(lesson.topic.title, "Branches of Chemistry");
+});
+
+test("legacy combined commerce teacher subjects still cover split curriculum subjects", () => {
+  const core = require("../roles-core.js");
+  const user = { role_status: "approved", role_subjects: ["comm"] };
+  assert.equal(core.canReviewSubject(user, "commerce"), true);
+  assert.equal(core.canReviewSubject(user, "accounts"), true);
+  assert.equal(core.canReviewSubject(user, "math"), false);
+});
+
+test("teacher lessons resolve unambiguous legacy topic ids and keep colliding ids separate", async () => {
+  const good = baseLesson();
+  const legacyRow = {
+    id: 1, topic_id: "chem:1:1.5.1", subject_id: "chem", form: 1,
+    content: good, status: "draft", version: 3,
+    generated_at: new Date().toISOString(), reviewed_by: null, reviewed_at: null, review_note: null
+  };
+  const { teacher, store } = loadTeacher({ user: { id: "t1", teacher: true }, rows: [legacyRow] });
+
+  let res = makeRes();
+  await teacher.handle(makeReq("GET", "/api/teacher/lesson?id=chem:1:1.4.4"), res);
+  assert.equal(res.status, 200);
+  let body = JSON.parse(res.body);
+  assert.equal(body.topic.id, "chem:1:1.4.4");
+  assert.equal(body.lesson.id, 1);
+  assert.equal(body.lesson.version, 3);
+
+  res = makeRes();
+  await teacher.handle(makeReq("GET", "/api/teacher/topics?subject=chem&form=1&q=Chemical%20Symbols"), res);
+  assert.equal(res.status, 200);
+  body = JSON.parse(res.body);
+  assert.equal(body.items.length, 1);
+  assert.equal(body.items[0].status, "draft");
+
+  res = makeRes();
+  await teacher.handle(makeReq("POST", "/api/teacher/lesson/save", {
+    topicId: "chem:1:1.4.4", expectedVersion: 3, content: good, note: "legacy edit"
+  }), res);
+  assert.equal(res.status, 200);
+  assert.equal(store.rows.length, 1);
+  assert.equal(store.rows[0].id, 1);
+  assert.equal(store.revisions[0].topic_id, "chem:1:1.4.4");
+
+  const colliding = {
+    id: 2, topic_id: "bio:1:1.2.3", subject_id: "bio", form: 1,
+    content: good, status: "draft", version: 1,
+    generated_at: new Date().toISOString(), reviewed_by: null, reviewed_at: null, review_note: null
+  };
+  const collisionCase = loadTeacher({ user: { id: "t1", teacher: true }, rows: [colliding] });
+  res = makeRes();
+  await collisionCase.teacher.handle(makeReq("GET", "/api/teacher/lesson?id=bio:1:1.2.2"), res);
+  assert.equal(res.status, 200);
+  assert.equal(JSON.parse(res.body).lesson, null);
+});

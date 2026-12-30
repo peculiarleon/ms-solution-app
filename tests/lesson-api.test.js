@@ -109,3 +109,41 @@ test("GET /api/lesson rejects invalid id", async () => {
     assert.equal(res.status, 400, "bad id should be rejected: " + bad);
   }
 });
+
+function approvedRow(topicId) {
+  return {
+    topic_id: topicId, subject_id: "chem", form: 1, status: "approved", version: 1,
+    generated_at: "2026-01-01", reviewed_at: "2026-01-02",
+    content: { intro:"hi",points:["p1","p2","p3","p4","p5"],ex:{q:"q",steps:["s"],a:"a"},mistakes:["m1","m2","m3"],practice:[{q:"q1",a:"a1"},{q:"q2",a:"a2"},{q:"q3",a:"a3"}],kw:"a b c d e f g h" }
+  };
+}
+
+test("GET /api/lesson resolves unambiguous legacy topic ids", async () => {
+  const seen = [];
+  const { server } = loadServer({
+    async one(sql, params) {
+      if (!String(sql).includes("FROM lessons")) return null;
+      seen.push(params[0]);
+      return params[0] === "chem:1:1.5.1" ? approvedRow(params[0]) : null;
+    }
+  });
+  const {req,res} = makeReqRes("/api/lesson?id=chem:1:1.4.4");
+  await server(req,res);
+  assert.equal(res.status, 200);
+  assert.deepEqual(seen, ["chem:1:1.4.4", "chem:1:1.5.1"]);
+});
+
+test("GET /api/lesson does not alias colliding legacy topic ids", async () => {
+  const { server } = loadServer({
+    async one(sql, params) {
+      if (!String(sql).includes("FROM lessons")) return null;
+      return params[0] === "bio:1:1.2.3" ? approvedRow(params[0]) : null;
+    }
+  });
+  let pair = makeReqRes("/api/lesson?id=bio:1:1.2.2");
+  await server(pair.req, pair.res);
+  assert.equal(pair.res.status, 404);
+  pair = makeReqRes("/api/lesson?id=bio:1:1.2.3");
+  await server(pair.req, pair.res);
+  assert.equal(pair.res.status, 200);
+});

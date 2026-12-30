@@ -58,53 +58,105 @@ function canReviewSubject(me, subjectId) {
   if (typeof auth.isAdmin === "function" && auth.isAdmin(me)) return true;
   if (typeof auth.teacherSubjects === "function") {
     const subjects = auth.teacherSubjects(me) || [];
-    return subjects.includes("*") || subjects.includes(String(subjectId || ""));
+    const want = String(subjectId || "");
+    return subjects.includes("*") || subjects.includes(want) || (subjects.includes("comm") && (want === "commerce" || want === "accounts"));
   }
   return typeof auth.isTeacher === "function" ? auth.isTeacher(me) : !!(me && me.teacher);
 }
 
-function topicRowShape(t, sub) {
-  return { id: t.id, subjectId: sub.id, subjectName: sub.name, form: t.f, code: t.c, title: t.t, hidden: !!t.hidden, suspect: !!t.suspect, verified: !!t.verified };
+const curriculum = require("./curriculum.js");
+
+function topicForms(t) {
+  const forms = Array.isArray(t && t.forms) && t.forms.length ? t.forms : [t && t.f];
+  return forms.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 4);
 }
-function loadTopicsData() {
-  const fs = require("fs");
-  const path = require("path");
-  const vm = require("vm");
-  const box = { window: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "public/data/topics.js"), "utf8"), box);
-  return box.window.MS_DATA;
+function topicRowShape(t, sub, parent, formFilter) {
+  const forms = topicForms(t);
+  const form = formFilter && forms.indexOf(Number(formFilter)) !== -1 ? Number(formFilter) : Number(t.f);
+  const row = {
+    id: t.id,
+    subjectId: sub.id,
+    subjectName: sub.name,
+    form,
+    forms,
+    code: t.c,
+    title: t.t,
+    kind: parent ? "subtopic" : "topic",
+    parentId: parent ? parent.id : "",
+    parentTitle: parent ? parent.t : "",
+    legacyId: t.legacyId || "",
+    needsReview: !!t.needsReview,
+    hidden: false,
+    suspect: false,
+    verified: true
+  };
+  return row;
+}
+function subjectMatches(sub, subjectId) {
+  if (!subjectId) return true;
+  if (sub.id === subjectId) return true;
+  if (subjectId === "comm") return sub.id === "commerce" || sub.id === "accounts";
+  return false;
 }
 function listTopics(subjectId, form) {
-  const data = loadTopicsData();
   const out = [];
-  for (const sub of (data.subjects || [])) {
-    if (subjectId && sub.id !== subjectId) continue;
+  const hasForm = form != null && String(form).trim() !== "";
+  const formFilter = hasForm ? Number(form) : null;
+  for (const sub of (curriculum.DATA.subjects || [])) {
+    if (!subjectMatches(sub, subjectId)) continue;
     for (const t of (sub.topics || [])) {
-      if (form && Number(t.f) !== Number(form)) continue;
-      out.push(topicRowShape(t, sub));
+      const tForms = topicForms(t);
+      if (hasForm && tForms.indexOf(formFilter) === -1) continue;
+      out.push(topicRowShape(t, sub, null, hasForm ? formFilter : null));
+      for (const st of (t.subtopics || [])) {
+        const sForms = topicForms(st);
+        if (hasForm && sForms.indexOf(formFilter) === -1) continue;
+        out.push(topicRowShape(st, sub, t, hasForm ? formFilter : null));
+      }
     }
   }
   return out;
 }
 function findTopic(topicId) {
-  const data = loadTopicsData();
-  for (const sub of (data.subjects || [])) {
-    for (const t of (sub.topics || [])) {
-      if (t.id === topicId) return topicRowShape(t, sub);
-    }
+  const hit = curriculum.resolve(topicId);
+  if (!hit) return null;
+  return topicRowShape(hit.item, hit.subject, hit.kind === "subtopic" ? hit.parent : null, null);
+}
+function lessonLookupIds(topic) {
+  return curriculum.lessonLookupIds(topic && topic.id);
+}
+async function latestLessonRow(client, topic, columns, lock) {
+  for (const id of lessonLookupIds(topic)) {
+    const row = await client.one(
+      `SELECT ${columns} FROM lessons WHERE topic_id=$1 ORDER BY version DESC LIMIT 1${lock ? " FOR UPDATE" : ""}`, [id]
+    );
+    if (row) return row;
   }
   return null;
 }
 const _internal = { listTopics, findTopic };
 
-async function lessonMapForTopics(topicIds) {
-  if (!topicIds.length) return new Map();
+async function lessonMapForTopics(topics) {
+  if (!topics.length) return new Map();
+  const lookup = new Map();
+  const ids = [];
+  for (const topic of topics) {
+    const list = lessonLookupIds(topic);
+    lookup.set(topic.id, list);
+    for (const id of list) if (ids.indexOf(id) === -1) ids.push(id);
+  }
   const rows = (await db.query(
     `SELECT DISTINCT ON (topic_id) id, topic_id, subject_id, form, content, status, version, generated_at, reviewed_by, reviewed_at, review_note
-     FROM lessons WHERE topic_id = ANY($1::text[]) ORDER BY topic_id, version DESC`, [topicIds]
+     FROM lessons WHERE topic_id = ANY($1::text[]) ORDER BY topic_id, version DESC`, [ids]
   )).rows || [];
+  const byStored = new Map(rows.map(r => [r.topic_id, r]));
   const m = new Map();
-  for (const r of rows) m.set(r.topic_id, r);
+  for (const topic of topics) {
+    for (const id of lookup.get(topic.id) || []) {
+      const row = byStored.get(id);
+      if (row) { m.set(topic.id, row); break; }
+    }
+  }
   return m;
 }
 
@@ -116,7 +168,7 @@ async function handleDashboard(req, res, me, url) {
   const q = safeStr(url.searchParams.get("q") || "", 120).toLowerCase();
   if (subjectId && !canReviewSubject(me, subjectId)) { json(res, 403, { error: "This subject is not in your review list" }); return; }
   const topics = _internal.listTopics(subjectId, form).filter(t => canReviewSubject(me, t.subjectId));
-  const map = await lessonMapForTopics(topics.map(t => t.id));
+  const map = await lessonMapForTopics(topics);
   const counts = { approved: 0, draft: 0, rejected: 0, missing: 0, hidden: 0, suspect: 0, total: 0 };
   let items = topics.map(t => {
     const row = map.get(t.id);
@@ -128,7 +180,8 @@ async function handleDashboard(req, res, me, url) {
     else counts.missing++;
     counts.total++;
     return {
-      id: t.id, subjectId: t.subjectId, subjectName: t.subjectName, form: t.form, code: t.code, title: t.title,
+      id: t.id, subjectId: t.subjectId, subjectName: t.subjectName, form: t.form, forms: t.forms, code: t.code, title: t.title,
+      kind: t.kind || "topic", parentId: t.parentId || "", parentTitle: t.parentTitle || "", needsReview: !!t.needsReview,
       hidden: t.hidden, suspect: t.suspect, verified: t.verified,
       excluded: !!(t.hidden || (t.suspect && !t.verified)),
       status,
@@ -149,9 +202,9 @@ async function handleGetLesson(req, res, me, url) {
   const topic = _internal.findTopic(topicId);
   if (!topic) return json(res, 404, { error: "Topic not found" });
   if (!canReviewSubject(me, topic.subjectId)) return json(res, 403, { error: "This subject is not in your review list" });
-  const row = await db.one(
-    `SELECT id, topic_id, subject_id, form, content, status, version, generated_at, reviewed_by, reviewed_at, review_note
-     FROM lessons WHERE topic_id=$1 ORDER BY version DESC LIMIT 1`, [topicId]
+  const row = await latestLessonRow(
+    db, topic,
+    "id, topic_id, subject_id, form, content, status, version, generated_at, reviewed_by, reviewed_at, review_note", false
   );
   const revisions = row ? (await db.query(
     `SELECT version, edited_at, edited_by, note FROM lesson_revisions WHERE lesson_id=$1 ORDER BY edited_at DESC LIMIT 20`, [row.id]
@@ -181,8 +234,9 @@ async function handleSave(req, res, me) {
   const err = validateLesson(clean);
   if (err) return json(res, 400, { error: "Invalid lesson", detail: err });
   const note = safeStr(body.note, 500) || null;
+  const targetId = topic.id;
   const out = await db.transaction(async (tx) => {
-    const row = await tx.one(`SELECT * FROM lessons WHERE topic_id=$1 ORDER BY version DESC LIMIT 1 FOR UPDATE`, [topicId]);
+    const row = await latestLessonRow(tx, topic, "*", true);
     const ver = ensureVersionMatch(row, body.expectedVersion);
     if (!ver.ok) return ver;
     if (!row) {
@@ -190,14 +244,14 @@ async function handleSave(req, res, me) {
         `INSERT INTO lessons (topic_id, subject_id, form, content, status, version, generated_at, reviewed_by, reviewed_at, review_note)
          VALUES ($1,$2,$3,$4::jsonb,'draft',1,now(),$5,now(),$6)
          RETURNING id, topic_id, subject_id, form, content, status, version, generated_at, reviewed_by, reviewed_at, review_note`,
-        [topicId, topic.subjectId, topic.form, JSON.stringify(clean), me.id, note]
+        [targetId, topic.subjectId, topic.form, JSON.stringify(clean), me.id, note]
       );
       await tx.query(`INSERT INTO lesson_revisions (lesson_id, topic_id, version, content, edited_by, edited_at, note) VALUES ($1,$2,$3,$4::jsonb,$5,now(),$6)`,
-        [ins.id, topicId, ins.version, JSON.stringify(clean), me.id, note || "save draft"]);
+        [ins.id, targetId, ins.version, JSON.stringify(clean), me.id, note || "save draft"]);
       return { ok: true, row: ins };
     }
     await tx.query(`INSERT INTO lesson_revisions (lesson_id, topic_id, version, content, edited_by, edited_at, note) VALUES ($1,$2,$3,$4::jsonb,$5,now(),$6)`,
-      [row.id, topicId, row.version, JSON.stringify(clean), me.id, note || "save draft"]);
+      [row.id, targetId, row.version, JSON.stringify(clean), me.id, note || "save draft"]);
     const upd = await tx.one(
       `UPDATE lessons SET content=$2::jsonb, status='draft', reviewed_by=$3, reviewed_at=now(), review_note=$4 WHERE id=$1
        RETURNING id, topic_id, subject_id, form, content, status, version, generated_at, reviewed_by, reviewed_at, review_note`,
@@ -218,8 +272,9 @@ async function handleApprove(req, res, me) {
   if (!canReviewSubject(me, topic.subjectId)) return json(res, 403, { error: "This subject is not in your review list" });
   let content = body.content == null ? null : normLessonInput(body.content);
   const note = safeStr(body.note, 500) || null;
+  const targetId = topic.id;
   const out = await db.transaction(async (tx) => {
-    const row = await tx.one(`SELECT * FROM lessons WHERE topic_id=$1 ORDER BY version DESC LIMIT 1 FOR UPDATE`, [topicId]);
+    const row = await latestLessonRow(tx, topic, "*", true);
     const ver = ensureVersionMatch(row, body.expectedVersion);
     if (!ver.ok) return ver;
     if (!row && !content) return { ok: false, status: 400, error: "No lesson content to approve" };
@@ -231,14 +286,14 @@ async function handleApprove(req, res, me) {
         `INSERT INTO lessons (topic_id, subject_id, form, content, status, version, generated_at, reviewed_by, reviewed_at, review_note)
          VALUES ($1,$2,$3,$4::jsonb,'approved',1,now(),$5,now(),$6)
          RETURNING id, topic_id, subject_id, form, content, status, version, generated_at, reviewed_by, reviewed_at, review_note`,
-        [topicId, topic.subjectId, topic.form, JSON.stringify(clean), me.id, note || "approved"]
+        [targetId, topic.subjectId, topic.form, JSON.stringify(clean), me.id, note || "approved"]
       );
       await tx.query(`INSERT INTO lesson_revisions (lesson_id, topic_id, version, content, edited_by, edited_at, note) VALUES ($1,$2,$3,$4::jsonb,$5,now(),$6)`,
-        [ins.id, topicId, ins.version, JSON.stringify(clean), me.id, note || "approved"]);
+        [ins.id, targetId, ins.version, JSON.stringify(clean), me.id, note || "approved"]);
       return { ok: true, row: ins };
     }
     await tx.query(`INSERT INTO lesson_revisions (lesson_id, topic_id, version, content, edited_by, edited_at, note) VALUES ($1,$2,$3,$4::jsonb,$5,now(),$6)`,
-      [row.id, topicId, row.version, JSON.stringify(clean), me.id, note || "approved"]);
+      [row.id, targetId, row.version, JSON.stringify(clean), me.id, note || "approved"]);
     const upd = await tx.one(
       `UPDATE lessons SET content=$2::jsonb, status='approved', reviewed_by=$3, reviewed_at=now(), review_note=$4 WHERE id=$1
        RETURNING id, topic_id, subject_id, form, content, status, version, generated_at, reviewed_by, reviewed_at, review_note`,
@@ -258,14 +313,15 @@ async function handleReject(req, res, me) {
   if (!note) return json(res, 400, { error: "A review note is required to reject a lesson" });
   const topic = _internal.findTopic(topicId);
   if (topic && !canReviewSubject(me, topic.subjectId)) return json(res, 403, { error: "This subject is not in your review list" });
+  const writeTopicId = topic ? topic.id : topicId;
   const out = await db.transaction(async (tx) => {
-    const row = await tx.one(`SELECT * FROM lessons WHERE topic_id=$1 ORDER BY version DESC LIMIT 1 FOR UPDATE`, [topicId]);
+    const row = await latestLessonRow(tx, topic || { id: topicId }, "*", true);
     const ver = ensureVersionMatch(row, body.expectedVersion);
     if (!ver.ok) return ver;
     if (!row) return { ok: false, status: 404, error: "Lesson not found" };
     const clean = setDraftFlag(row.content || {}, false);
     await tx.query(`INSERT INTO lesson_revisions (lesson_id, topic_id, version, content, edited_by, edited_at, note) VALUES ($1,$2,$3,$4::jsonb,$5,now(),$6)`,
-      [row.id, topicId, row.version, JSON.stringify(clean), me.id, "rejected: " + note]);
+      [row.id, writeTopicId, row.version, JSON.stringify(clean), me.id, "rejected: " + note]);
     const upd = await tx.one(
       `UPDATE lessons SET content=$2::jsonb, status='rejected', reviewed_by=$3, reviewed_at=now(), review_note=$4 WHERE id=$1
        RETURNING id, topic_id, subject_id, form, content, status, version, generated_at, reviewed_by, reviewed_at, review_note`,
@@ -284,14 +340,15 @@ async function handleRevert(req, res, me) {
   const note = safeStr(body.note, 500) || "reverted to draft";
   const topic = _internal.findTopic(topicId);
   if (topic && !canReviewSubject(me, topic.subjectId)) return json(res, 403, { error: "This subject is not in your review list" });
+  const writeTopicId = topic ? topic.id : topicId;
   const out = await db.transaction(async (tx) => {
-    const row = await tx.one(`SELECT * FROM lessons WHERE topic_id=$1 ORDER BY version DESC LIMIT 1 FOR UPDATE`, [topicId]);
+    const row = await latestLessonRow(tx, topic || { id: topicId }, "*", true);
     const ver = ensureVersionMatch(row, body.expectedVersion);
     if (!ver.ok) return ver;
     if (!row) return { ok: false, status: 404, error: "Lesson not found" };
     const clean = setDraftFlag(row.content || {}, true);
     await tx.query(`INSERT INTO lesson_revisions (lesson_id, topic_id, version, content, edited_by, edited_at, note) VALUES ($1,$2,$3,$4::jsonb,$5,now(),$6)`,
-      [row.id, topicId, row.version, JSON.stringify(clean), me.id, note]);
+      [row.id, writeTopicId, row.version, JSON.stringify(clean), me.id, note]);
     const upd = await tx.one(
       `UPDATE lessons SET content=$2::jsonb, status='draft', reviewed_by=$3, reviewed_at=now(), review_note=$4 WHERE id=$1
        RETURNING id, topic_id, subject_id, form, content, status, version, generated_at, reviewed_by, reviewed_at, review_note`,
@@ -313,13 +370,25 @@ async function handleApproveAll(req, res, me) {
   const note = safeStr(body.note, 500) || "bulk approve";
   const topics = _internal.listTopics(subjectId, form).filter(t => !(t.hidden || (t.suspect && !t.verified)));
   if (!topics.length) return json(res, 404, { error: "No topics found for that subject/form" });
-  const topicIds = topics.map(t => t.id);
+  const lookup = new Map();
+  const topicIds = [];
+  for (const topic of topics) {
+    const ids = lessonLookupIds(topic);
+    lookup.set(topic.id, ids);
+    for (const id of ids) if (topicIds.indexOf(id) === -1) topicIds.push(id);
+  }
 
   const result = await db.transaction(async (tx) => {
     const rows = (await tx.query(
       `SELECT DISTINCT ON (topic_id) * FROM lessons WHERE topic_id = ANY($1::text[]) ORDER BY topic_id, version DESC FOR UPDATE`, [topicIds]
     )).rows || [];
-    const byId = new Map(rows.map(r => [r.topic_id, r]));
+    const byStored = new Map(rows.map(r => [r.topic_id, r]));
+    const byId = new Map();
+    for (const topic of topics) {
+      for (const id of lookup.get(topic.id) || []) {
+        if (byStored.has(id)) { byId.set(topic.id, byStored.get(id)); break; }
+      }
+    }
     const approved = [];
     const skippedInvalid = [];
     const skippedNotDraft = [];

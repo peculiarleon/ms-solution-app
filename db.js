@@ -203,11 +203,13 @@ CREATE TABLE IF NOT EXISTS past_questions (
   paper_id bigint NOT NULL REFERENCES past_papers(id) ON DELETE CASCADE,
   question_number integer NOT NULL,
   topic_id text,
+  topic_scheme text NOT NULL DEFAULT 'legacy',
   text text NOT NULL DEFAULT '',
   marks integer NOT NULL DEFAULT 0,
   marking_scheme text NOT NULL DEFAULT '',
   status text NOT NULL DEFAULT 'draft'
 );
+ALTER TABLE past_questions ADD COLUMN IF NOT EXISTS topic_scheme text NOT NULL DEFAULT 'legacy';
 CREATE UNIQUE INDEX IF NOT EXISTS past_questions_number_uniq ON past_questions (paper_id, question_number);
 CREATE INDEX IF NOT EXISTS past_questions_topic_idx ON past_questions (topic_id, status);
 CREATE INDEX IF NOT EXISTS past_questions_status_idx ON past_questions (status, paper_id);
