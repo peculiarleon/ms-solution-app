@@ -1,0 +1,1942 @@
+{
+ "subject": "Religious Education",
+ "slug": "religious-education",
+ "level": "Secondary Education, Ordinary Level",
+ "provenance": {
+  "source_file": null,
+  "isbn": "978-9982-54-060-5",
+  "verified_against_source": "no: source PDF not supplied for this pass"
+ },
+ "forms": [
+  {
+   "form": 1,
+   "topics": [
+    {
+     "code": "1.1",
+     "title": "Learning about religion",
+     "subtopics": [
+      {
+       "code": "1.1.1",
+       "title": "The Idea of Religion",
+       "competences": [
+        {
+         "code": "1.1.1.1",
+         "title": "Recognise other people’s Religions",
+         "learning_activities": [
+          "Describing Religion",
+          "Evaluating how religion began (Songs, Proverbs, Laws, Myths, Theories…)",
+          "Analysing ways of learning about religion (see and imitate, they read and are taught, they hear and repeat...)"
+         ],
+         "expected_standards": [
+          "Other people’s Religions recognised accordingly"
+         ],
+         "id": "religious-education:1.1.1.1"
+        },
+        {
+         "code": "1.1.1.2",
+         "title": "Appreciate Religious Education in day to day living",
+         "learning_activities": [
+          "Describing Religious Education",
+          "Explaining the purpose of Religious Education in school and society (Understanding different religions, respecting other people’s faith, Promote tolerance…)",
+          "Justifying the importance of Religious Education in society (Promotes Unity, tolerance, Creating order in Society, Helping solve problems)",
+          "Identifying the four religions in Zambia ("
+         ],
+         "expected_standards": [
+          "Religious Education in day today living appreciated accordingly."
+         ],
+         "id": "religious-education:1.1.1.2"
+        }
+       ],
+       "id": "religious-education:1.1.1"
+      },
+      {
+       "code": "1.1.2",
+       "title": "Four Religions in Zambia",
+       "competences": [
+        {
+         "code": "1.1.2.1",
+         "title": "Evaluating the four Religions in Zambia",
+         "learning_activities": [
+          "Christianity, Hinduism, Islam and Zambian Traditional Religion)",
+          "Describing the historical development of four Religions in Zambia (Important dates)",
+          "Identifying the scriptures of the four religions in Zambia (Christianity; Bible, Islam; Quran and Hadith, Hinduism; Vedas, Bhagavad- Gita, Mahabharata, Isha Upanishads; Zambian Traditional Religion; Proverbs and Songs…)",
+          "Describing the composition of scriptures of the four religions."
+         ],
+         "expected_standards": [
+          "Four Religions evaluated accordingly"
+         ],
+         "id": "religious-education:1.1.2.1"
+        }
+       ],
+       "id": "religious-education:1.1.2"
+      }
+     ],
+     "id": "religious-education:1.1"
+    },
+    {
+     "code": "1.2",
+     "title": "Growing up",
+     "subtopics": [
+      {
+       "code": "1.2.1",
+       "title": "Types of growth",
+       "competences": [
+        {
+         "code": "1.2.1.1",
+         "title": "Analyse types of growth",
+         "learning_activities": [
+          "Explaining the meaning of growth",
+          "Identifying the types of growth (physical, intellectual,social, emotional, spiritual, aesthetic)",
+          "Analysing each type of growth",
+          "Comparing characteristics of living and non- living things (Plants, Animal, Human Beings, Stones...)"
+         ],
+         "expected_standards": [
+          "Types of growth analysed appropriately"
+         ],
+         "id": "religious-education:1.2.1.1"
+        },
+        {
+         "code": "1.2.1.2",
+         "title": "Demonstrate responsible citizenship in growing up",
+         "learning_activities": [
+          "Explaining responsible citizenship",
+          "Identifying qualities of a responsible citizen",
+          "Applying sense of responsibility as you grow up"
+         ],
+         "expected_standards": [
+          "Responsible citizenship in growing up demonstrated accordingly"
+         ],
+         "id": "religious-education:1.2.1.2"
+        },
+        {
+         "code": "1.2.1.3",
+         "title": "Care for the environment",
+         "learning_activities": [
+          "Identifying ways of using the environment properly (Afforestation, Re-afforestation, waste management…)",
+          "Applying ways of caring for the environment"
+         ],
+         "expected_standards": [
+          "Environment cared for appropriately"
+         ],
+         "id": "religious-education:1.2.1.3"
+        }
+       ],
+       "id": "religious-education:1.2.1"
+      },
+      {
+       "code": "1.2.2",
+       "title": "Different ways people develop",
+       "competences": [
+        {
+         "code": "1.2.2.1",
+         "title": "Demonstrate different ways people develop",
+         "learning_activities": [
+          "Describing different ways in which people develop (Being with God, Being with other People and Using Natural resources wisely)",
+          "Explaining ways of maintaining good relations with God and other people (Reading religious texts, prayer, sharing with others, belonging to groups…)"
+         ],
+         "expected_standards": [
+          "Different ways people develop demonstrated adequately."
+         ],
+         "id": "religious-education:1.2.2.1"
+        }
+       ],
+       "id": "religious-education:1.2.2"
+      },
+      {
+       "code": "1.2.3",
+       "title": "Growing up in different religions (Hinduism, Islam, Christianity and ZTR)",
+       "competences": [
+        {
+         "code": "1.2.3.1",
+         "title": "Communicate teachings of different religions on growing up",
+         "learning_activities": [
+          "Discussing different teachings",
+          "Analysing growing up in different religions; Zambian Traditional Religion (Learn from elders through stories, myths, and folk stories),Hinduism (Parents have responsibility to teach their children),Islam (Children are expected to grow into good Muslim adults),Christianity (Parents are to train children in the way they should go (Proverbs 22:6)",
+          "Applying values of religious teachings on growing in real life situation."
+         ],
+         "expected_standards": [
+          "Teachings of different religions on growing up communicated accordingly"
+         ],
+         "id": "religious-education:1.2.3.1"
+        }
+       ],
+       "id": "religious-education:1.2.3"
+      }
+     ],
+     "id": "religious-education:1.2"
+    },
+    {
+     "code": "1.3",
+     "title": "Morality and values",
+     "subtopics": [
+      {
+       "code": "1.3.1",
+       "title": "Morality",
+       "competences": [
+        {
+         "code": "1.3.1.1",
+         "title": "Apply moral principles in daily living",
+         "learning_activities": [
+          "Describing morality",
+          "Discussing opinions on what is right and wrong",
+          "Analysing consequences of moral and immoral actions",
+          "Showing ways of applying moral principles in daily living"
+         ],
+         "expected_standards": [
+          "Moral principles applied in daily living accordingly"
+         ],
+         "id": "religious-education:1.3.1.1"
+        },
+        {
+         "code": "1.3.1.2",
+         "title": "Analyse moral dilemmas",
+         "learning_activities": [
+          "Describing moral dilemma",
+          "Analysing moral dilemmas (difficult moral situations that people find themselves in; choosing between two conflicting morals or behaviours)",
+          "Applying critical thinking in solving moral dilemmas"
+         ],
+         "expected_standards": [
+          "Moral dilemmas analysed accordingly."
+         ],
+         "id": "religious-education:1.3.1.2"
+        }
+       ],
+       "id": "religious-education:1.3.1"
+      },
+      {
+       "code": "1.3.2",
+       "title": "Sources of moral codes",
+       "competences": [
+        {
+         "code": "1.3.2.1",
+         "title": "Differentiate sources of religious and secular moral codes",
+         "learning_activities": [
+          "Identifying Religious sources of moral codes (Christianity – Bible Exodus 20:1-17, Rom. 13:1-7, 8-14. Islam – Quran 82:13-14; 17:70 and Hadit Hinduism – Bhagavad Gita 2:56; 3:19,, Zambia Traditional Religion - Proverbs, Songs)",
+          "Identifying none Religious sources of moral codes (Family, School, Friends, Constitution and Community)",
+          "Evaluating religious and secular moral codes"
+         ],
+         "expected_standards": [
+          "Sources of religious and secular moral codes differentiated accordingly"
+         ],
+         "id": "religious-education:1.3.2.1"
+        }
+       ],
+       "id": "religious-education:1.3.2"
+      }
+     ],
+     "id": "religious-education:1.3"
+    },
+    {
+     "code": "1.4",
+     "title": "Choosing and talents",
+     "subtopics": [
+      {
+       "code": "1.4.1",
+       "title": "Making Choices",
+       "competences": [
+        {
+         "code": "1.4.1.1",
+         "title": "Accept responsibility for one’s choices",
+         "learning_activities": [
+          "Describing how people make choices (See, Judge and Act)",
+          "Differentiating chosen and unchosen circumstances (Chosen circumstances:, friends, hobbies, career, marriage: Unchosen circumstances Race, Gender, parentage)",
+          "Identifying the different levels of choices (Individual, Family and Community)",
+          "Role playing acceptance of responsibility of our choices"
+         ],
+         "expected_standards": [
+          "Responsibility for one’s choice accepted accordingly"
+         ],
+         "id": "religious-education:1.4.1.1"
+        },
+        {
+         "code": "1.4.1.2",
+         "title": "Evaluate decision making steps",
+         "learning_activities": [
+          "Identifying steps of decision making see, Judge, Act",
+          "Evaluating decision making in real life situation"
+         ],
+         "expected_standards": [
+          "Decision making evaluated accordingly"
+         ],
+         "id": "religious-education:1.4.1.2"
+        }
+       ],
+       "id": "religious-education:1.4.1"
+      },
+      {
+       "code": "1.4.2",
+       "title": "Central teachings on making choices in the four religions in Zambia",
+       "competences": [
+        {
+         "code": "1.4.2.1",
+         "title": "Analyse central teachings on making choices in the four religions",
+         "learning_activities": [
+          "Identifying Central teachings of the four religions in Zambia on making choices",
+          "Evaluating Central teachings on making choices from four religions (Hinduism, Christianity, Islam and Zambian Traditional Religion)"
+         ],
+         "expected_standards": [
+          "Central teachings on making choices in the four religions analysed accordingly"
+         ],
+         "id": "religious-education:1.4.2.1"
+        }
+       ],
+       "id": "religious-education:1.4.2"
+      },
+      {
+       "code": "1.4.3",
+       "title": "Talents",
+       "competences": [
+        {
+         "code": "1.4.3.1",
+         "title": "Use talent as a source of earning a living",
+         "learning_activities": [
+          "Exploring ways talents could be a source of earning a living",
+          "Exploring how one can discover talent (trying different things,)",
+          "Demonstrating how one can develop a talent (Regular Practice)",
+          "Demonstrating how one can lose a talent (the Parable of Talents Mt 25:14-30)"
+         ],
+         "expected_standards": [
+          "Talent as a source of earning a living used skillfully"
+         ],
+         "id": "religious-education:1.4.3.1"
+        },
+        {
+         "code": "1.4.3.2",
+         "title": "Develop talent to promote entrepreneurship",
+         "learning_activities": [
+          "Identifying talents that can develop into entrepreneurial ventures (Tailoring, hair dressing, sports…)",
+          "Demonstrate how one’s talent can promote entrepreneurship"
+         ],
+         "expected_standards": [
+          "Talent to promote entrepreneurship developed accordingly"
+         ],
+         "id": "religious-education:1.4.3.2"
+        }
+       ],
+       "id": "religious-education:1.4.3"
+      }
+     ],
+     "id": "religious-education:1.4"
+    },
+    {
+     "code": "1.5",
+     "title": "Competition, co-operation and trust",
+     "subtopics": [
+      {
+       "code": "1.5.1",
+       "title": "Competition and Cooperation",
+       "competences": [
+        {
+         "code": "1.5.1.1",
+         "title": "Demonstrate understanding the importance of competition and cooperation in society",
+         "learning_activities": [
+          "Analysing competition",
+          "Analysing cooperation",
+          "Discussing positive and negative effects of competition",
+          "Discussing positive and negative effects of co- operation",
+          "Evaluating the benefits of competition and co-operation (harmony, trust, work is done in good time…)",
+          "Exploring different levels of cooperation (e.g. Nationally, Economically, Internationally and Ecumenically)"
+         ],
+         "expected_standards": [
+          "Understanding the importance of competition and cooperation in society demonstrated accordingly"
+         ],
+         "id": "religious-education:1.5.1.1"
+        },
+        {
+         "code": "1.5.1.2",
+         "title": "Promote collaboration in competition and co- operation",
+         "learning_activities": [
+          "Describing collaboration",
+          "Discussing ways in which people collaborate in competition",
+          "Discussing ways in which collaboration can enhance co- operation",
+          "Promoting collaboration in competition and co-operation"
+         ],
+         "expected_standards": [
+          "Collaboration in competition and co-operation promoted accordingly"
+         ],
+         "id": "religious-education:1.5.1.2"
+        }
+       ],
+       "id": "religious-education:1.5.1"
+      },
+      {
+       "code": "1.5.2",
+       "title": "Trust",
+       "competences": [
+        {
+         "code": "1.5.2.1",
+         "title": "Justify importance of trust in real life",
+         "learning_activities": [
+          "Describing trust",
+          "Demonstrating how trust can be created (keeping promise, keeping secret, giving back what has been borrowed…)",
+          "Discussing the importance of trust in competition and cooperation",
+          "Role playing consequences of lack of trust"
+         ],
+         "expected_standards": [
+          "Importance of trust in real life justified accordingly"
+         ],
+         "id": "religious-education:1.5.2.1"
+        }
+       ],
+       "id": "religious-education:1.5.2"
+      },
+      {
+       "code": "1.5.3",
+       "title": "Religious teachings on competition, cooperation and trust",
+       "competences": [
+        {
+         "code": "1.5.3.1",
+         "title": "Apply religious teachings on competition, cooperation and trust in society",
+         "learning_activities": [
+          "Examining Christian teachings on competition, cooperation and trust (Mark 6:1-6, Act 9:26-29)",
+          "Exploring teachings on competition, cooperation and trust in Islam, Hinduism and Zambian Traditional Religion",
+          "Evaluating the linkage between religious teachings, competition, cooperation and trust"
+         ],
+         "expected_standards": [
+          "Religious teachings on competition, cooperation and trust in society applied accordingly"
+         ],
+         "id": "religious-education:1.5.3.1"
+        }
+       ],
+       "id": "religious-education:1.5.3"
+      }
+     ],
+     "id": "religious-education:1.5"
+    },
+    {
+     "code": "1.6",
+     "title": "Learning and truth",
+     "subtopics": [
+      {
+       "code": "1.6.1",
+       "title": "Learning",
+       "competences": [
+        {
+         "code": "1.6.1.1",
+         "title": "Analyse different types of learning",
+         "learning_activities": [
+          "Discussing learning",
+          "Identifying types of learning (guided and unguided)",
+          "Identifying guided and unguided learning experiences at home and at school",
+          "Discussing advantages and disadvantages of guided and unguided learning"
+         ],
+         "expected_standards": [
+          "Different types of learning analysed accordingly"
+         ],
+         "id": "religious-education:1.6.1.1"
+        }
+       ],
+       "id": "religious-education:1.6.1"
+      },
+      {
+       "code": "1.6.2",
+       "title": "Truth",
+       "competences": [
+        {
+         "code": "1.6.2.1",
+         "title": "Explore use of social media to justify truth",
+         "learning_activities": [
+          "Discussing meaning of truth",
+          "Describing social media",
+          "Explaining different ways in which a statement can be true (factually, true to life, emotionally…)",
+          "Discussing differences among statements of fact, opinion and belief",
+          "Justifying a true statement (Question steps, who said it? what did he say? what did he mean...)",
+          "Discussing how social media can be used to justify truth"
+         ],
+         "expected_standards": [
+          "Use of social media to justify truth explored accordingly"
+         ],
+         "id": "religious-education:1.6.2.1"
+        }
+       ],
+       "id": "religious-education:1.6.2"
+      },
+      {
+       "code": "1.6.3",
+       "title": "Religious teachings on learning and truth",
+       "competences": [
+        {
+         "code": "1.6.3.1",
+         "title": "Analyse religious teachings on learning and truth",
+         "learning_activities": [
+          "Analysing teachings on learning and truth in different religions, Christianity: (Christian Sermons, Sunday school, and Bible study, Luke 6:20-26; Luke 8:1; 9:10; 18:21; John 13:12-13; 15:12), Hinduism: (learning from Guru…), Islam: (Quran 31:15), Zambian Traditional Religion: (imitating elders, Initiation ceremonies, getting counsel from the elders,)"
+         ],
+         "expected_standards": [
+          "Religious teachings on learning and truth analysed accordingly"
+         ],
+         "id": "religious-education:1.6.3.1"
+        }
+       ],
+       "id": "religious-education:1.6.3"
+      }
+     ],
+     "id": "religious-education:1.6"
+    }
+   ]
+  },
+  {
+   "form": 2,
+   "topics": [
+    {
+     "code": "2.1",
+     "title": "Division, sin and forgiveness",
+     "subtopics": [
+      {
+       "code": "2.1.1",
+       "title": "Division and hatred",
+       "competences": [
+        {
+         "code": "2.1.1.1",
+         "title": "Practise unity and love in daily living",
+         "learning_activities": [
+          "Describing meanings of division and hatred",
+          "Evaluating causes of division and hatred in modern society (Jealousy, selfishness, discrimination, greed, Poor leadership…)",
+          "Practising unity and love in daily living"
+         ],
+         "expected_standards": [
+          "Unity and love in daily living practised accordingly"
+         ],
+         "id": "religious-education:2.1.1.1"
+        }
+       ],
+       "id": "religious-education:2.1.1"
+      },
+      {
+       "code": "2.1.2",
+       "title": "Division and hatred in the four religions",
+       "competences": [
+        {
+         "code": "2.1.2.1",
+         "title": "Recognise other people’s beliefs and practices",
+         "learning_activities": [
+          "Evaluating Christian",
+          "teachings on division and hatred (Lk 12:51-53, James 4:1-2, 1Cor 1:11-13, 2 John 7- 11)",
+          "Examining Hindu",
+          "teachings on division and hatred (B. Gita 5:18)",
+          "Exploring Muslim",
+          "teachings on division and hatred (Quran 109:1-6)",
+          "Evaluating Zambia Traditional Religion",
+          "Teachings on division and hatred (Appropriate Proverbs and Songs)"
+         ],
+         "expected_standards": [
+          "Other people’s beliefs and practices recognised accordingly"
+         ],
+         "id": "religious-education:2.1.2.1"
+        }
+       ],
+       "id": "religious-education:2.1.2"
+      },
+      {
+       "code": "2.1.3",
+       "title": "Overcoming division and hatred",
+       "competences": [
+        {
+         "code": "2.1.3.1",
+         "title": "Apply religious teachings on overcoming division and hatred",
+         "learning_activities": [
+          "Analysing religious teachings on overcoming division and hatred in Christianity (Jesus Overcoming divisions, Matt 8:5-13,Luke 5:27- 30,Luke 5:12-13,John 4:6-9),: Islam: Quran 3:105, Hinduism, Bhagavad Gita 6:29, Zambia Traditional Religion: teachings from proverbs, songs, sayings, riddles…)",
+          "Role playing how to overcome division in real life."
+         ],
+         "expected_standards": [
+          "Religions teachings on overcoming division and hatred applied accordingly"
+         ],
+         "id": "religious-education:2.1.3.1"
+        }
+       ],
+       "id": "religious-education:2.1.3"
+      },
+      {
+       "code": "2.1.4",
+       "title": "Sin, Forgiveness and Reconciliation",
+       "competences": [
+        {
+         "code": "2.1.4.1",
+         "title": "Relate religious teachings on sin, forgiveness and reconciliation to real life situation",
+         "learning_activities": [
+          "Discussing sin, forgiveness and reconciliation",
+          "Exploring religious teachings on sin, forgiveness and reconciliation in different religions, Christianity: (Matt 6:12-15; Lk 15:11-32) Hinduism: (Bhagavad Gita 18:36), Islam: (Quran 4:110), Zambia Traditional Religion: (Appropriate from proverbs, songs, sayings, riddles; The three types of sins…)",
+          "Practising steps needed for forgiveness and reconciliation to take place (Repentance, Confession, Penance, Forgiveness)"
+         ],
+         "expected_standards": [
+          "Religious teachings on sin, forgiveness and reconciliation related accordingly"
+         ],
+         "id": "religious-education:2.1.4.1"
+        }
+       ],
+       "id": "religious-education:2.1.4"
+      }
+     ],
+     "id": "religious-education:2.1"
+    },
+    {
+     "code": "2.2",
+     "title": "Freedom and community",
+     "subtopics": [
+      {
+       "code": "2.2.1",
+       "title": "Freedom and Community",
+       "competences": [
+        {
+         "code": "2.2.1.1",
+         "title": "Demonstrate understanding the importance of freedom in community",
+         "learning_activities": [
+          "Showing the significance of freedom in community",
+          "Describing freedom and community",
+          "Explaining freedom in conflict",
+          "Analysing Factors that make freedom possible.",
+          "Establishing the relationship between freedom and laws in the community"
+         ],
+         "expected_standards": [
+          "Understanding the importance of freedom in community demonstrated appropriately"
+         ],
+         "id": "religious-education:2.2.1.1"
+        },
+        {
+         "code": "2.2.1.2",
+         "title": "Practice Teamwork in the community",
+         "learning_activities": [
+          "Describing collaboration in relation to freedom",
+          "Interpreting the importance of collaboration in community",
+          "Discussing the linkage between collaboration and freedom in community",
+          "Showing how teamwork can practised in community"
+         ],
+         "expected_standards": [
+          "Teamwork in the community practised accordingly"
+         ],
+         "id": "religious-education:2.2.1.2"
+        }
+       ],
+       "id": "religious-education:2.2.1"
+      },
+      {
+       "code": "2.2.2",
+       "title": "The teachings of the four religions in Zambia on freedom in community",
+       "competences": [
+        {
+         "code": "2.2.2.1",
+         "title": "Apply teachings of the four religions in Zambia on freedom in community",
+         "learning_activities": [
+          "Evaluating religious teachings of the four religions on freedom in community. Christianity (Deuteronomy 24:10-18,Mark 3:1- 6, 1 Cor. 10:24-25, Matthew 22:37-40), Hinduism (B. Gita 5:25), Islam (Quran 2:256), Zambia Traditional Religion (proverbs…)"
+         ],
+         "expected_standards": [
+          "Teachings of the four religions in Zambia on freedom in community applied accordingly"
+         ],
+         "id": "religious-education:2.2.2.1"
+        }
+       ],
+       "id": "religious-education:2.2.2"
+      }
+     ],
+     "id": "religious-education:2.2"
+    },
+    {
+     "code": "2.3",
+     "title": "Self- esteem",
+     "subtopics": [
+      {
+       "code": "2.3.1",
+       "title": "Self-Esteem",
+       "competences": [
+        {
+         "code": "2.3.1.1",
+         "title": "Analyse personal strength and weakness",
+         "learning_activities": [
+          "Exploring the meaning of self esteem",
+          "Describing types of self-esteem",
+          "Identifying factors influencing self-esteem (Conscious living, self- acceptance, self-responsibility, self-assertiveness, purposive living, personal integrity)"
+         ],
+         "expected_standards": [
+          "Personal strength and weakness analysed accordingly"
+         ],
+         "id": "religious-education:2.3.1.1"
+        }
+       ],
+       "id": "religious-education:2.3.1"
+      },
+      {
+       "code": "2.3.2",
+       "title": "Social and Emotional learning (SEL)",
+       "competences": [
+        {
+         "code": "2.3.2.1",
+         "title": "Practise Social and Emotion Learning",
+         "learning_activities": [
+          "Identifying Social and Emotional Learning competences",
+          "Exploring self-awareness, self- management, social awareness, relationship skills and responsible decision making",
+          "Discussing personal challenges with others Applying Social and Emotional Learning competences in daily life"
+         ],
+         "expected_standards": [
+          "Social and Emotional Learning competences practised accordingly"
+         ],
+         "id": "religious-education:2.3.2.1"
+        }
+       ],
+       "id": "religious-education:2.3.2"
+      },
+      {
+       "code": "2.3.3",
+       "title": "Religious teachings on self-esteem",
+       "competences": [
+        {
+         "code": "2.3.3.1",
+         "title": "Apply teachings of the four religions in Zambia on self-esteem",
+         "learning_activities": [
+          "Examining the teaching of self- esteem in different religions; Christianity (Genesis 1: 26-27, Joshua 1:1-9, 1 Samuel 16:7, 2 Tim 1:7), Hinduism, Islam, Zambia Traditional Religion (text from scholars, proverbs, songs, riddles…)",
+          "Applying teachings of the four religions in Zambia on self-esteem to real life situation"
+         ],
+         "expected_standards": [
+          "Teachings of the four religions in Zambia on self-esteem applied accordingly"
+         ],
+         "id": "religious-education:2.3.3.1"
+        }
+       ],
+       "id": "religious-education:2.3.3"
+      }
+     ],
+     "id": "religious-education:2.3"
+    },
+    {
+     "code": "2.4",
+     "title": "Ambitions and hope",
+     "subtopics": [
+      {
+       "code": "2.4.1",
+       "title": "Ambitions",
+       "competences": [
+        {
+         "code": "2.4.1.1",
+         "title": "Promote one’s ambitions",
+         "learning_activities": [
+          "Explaining meaning of ambition",
+          "Illustrating positive and negative effects of ambitions",
+          "Describing factors that determine ambitions",
+          "Promoting one’s ambitions (Determination, set goals…)"
+         ],
+         "expected_standards": [
+          "One’s ambitions promoted appropriately"
+         ],
+         "id": "religious-education:2.4.1.1"
+        },
+        {
+         "code": "2.4.1.2",
+         "title": "Demonstrate creativity and innovation in ambitions and hope",
+         "learning_activities": [
+          "Describing creativity and innovation",
+          "Discussing the importance of creativity and innovation in ambition",
+          "Explaining steps in designing a project (Identifying an ambition, describing it, planning the project and acting/conducting project)",
+          "Designing a project based on their ambitions and hope"
+         ],
+         "expected_standards": [
+          "Creativity and innovation in ambitions and hope demonstrated accordingly"
+         ],
+         "id": "religious-education:2.4.1.2"
+        }
+       ],
+       "id": "religious-education:2.4.1"
+      },
+      {
+       "code": "2.4.2",
+       "title": "Hope",
+       "competences": [
+        {
+         "code": "2.4.2.1",
+         "title": "Apply hope in daily life",
+         "learning_activities": [
+          "Describing hope",
+          "Exploring attributes of hope",
+          "Explaining the types of hope",
+          "Analysing factors that influence hope"
+         ],
+         "expected_standards": [
+          "Hope applied in daily life accordingly"
+         ],
+         "id": "religious-education:2.4.2.1"
+        }
+       ],
+       "id": "religious-education:2.4.2"
+      },
+      {
+       "code": "2.4.3",
+       "title": "Religious teachings on Ambitions and Hope",
+       "competences": [
+        {
+         "code": "2.4.3.1",
+         "title": "Analyse religious teachings on ambitions and hope",
+         "learning_activities": [
+          "Exploring religious teachings on ambitions and hope in the four religions. Christianity (Luke 12:16- 21; 12:22-34),Hinduism, Islam, Zambian Tradition Religion ."
+         ],
+         "expected_standards": [
+          "Teachings of religions on ambitions and hope analysed on accordingly"
+         ],
+         "id": "religious-education:2.4.3.1"
+        }
+       ],
+       "id": "religious-education:2.4.3"
+      }
+     ],
+     "id": "religious-education:2.4"
+    },
+    {
+     "code": "2.5",
+     "title": "Justice in society",
+     "subtopics": [
+      {
+       "code": "2.5.1",
+       "title": "Justice and injustice",
+       "competences": [
+        {
+         "code": "2.5.1.1",
+         "title": "Demonstrate understanding of justice in society",
+         "learning_activities": [
+          "Discussing justice and injustice in society",
+          "Explaining forms of justice within a social system (Distributive, Procedural, Retributive, Restorative)",
+          "Analysing forms of injustice within a social system (Bribery, Tribalism, Corruption, Nepotism…)",
+          "Describing steps needed to arrive at an informed decision",
+          "Showing importance of justice in society (equality, human dignity, equity…)"
+         ],
+         "expected_standards": [
+          "Understanding of justice in society demonstrated appropriately"
+         ],
+         "id": "religious-education:2.5.1.1"
+        },
+        {
+         "code": "2.5.1.2",
+         "title": "Demonstrate how good governance promotes social justice",
+         "learning_activities": [
+          "Discussing good governance",
+          "Explaining importance of good governance in promoting social justice",
+          "Evaluating social justice and good governance in society."
+         ],
+         "expected_standards": [
+          "How good governance promotes social justice demonstrated effectively"
+         ],
+         "id": "religious-education:2.5.1.2"
+        }
+       ],
+       "id": "religious-education:2.5.1"
+      },
+      {
+       "code": "2.5.2",
+       "title": "Religious teachings on Justice in society",
+       "competences": [
+        {
+         "code": "2.5.2.1",
+         "title": "Apply religious teachings on Justice in society",
+         "learning_activities": [
+          "Evaluating religious teachings on justice in the four religions, Christianity (Exodus 22:21-27, 2 Samuel 12;1-13, Mark 12:38-40, Luke 5:21-48; James 2: 1-19), Hinduism (None violence as only path to justice, humility, prayer, total self-knowledge, good and honesty living, deep contemplation. Also read B. Gita 3:25),Islam (Respect for workers, work is honourable, honesty and integrity, also read Quran 4:58),Zambia Traditional Religion (Justice is not concerned with revenge or punishment, but centred on reconciliation, compensation, harmony)",
+          "Showing how religious teachings on"
+         ],
+         "expected_standards": [
+          "Religious teachings on Justice in society applied accordingly"
+         ],
+         "id": "religious-education:2.5.2.1"
+        }
+       ],
+       "id": "religious-education:2.5.2"
+      }
+     ],
+     "id": "religious-education:2.5"
+    },
+    {
+     "code": "2.6",
+     "title": "Work and ethics",
+     "subtopics": [
+      {
+       "code": "2.6.1",
+       "title": "Work",
+       "competences": [
+        {
+         "code": "2.6.1.1",
+         "title": "Recognise significance of work in society",
+         "learning_activities": [
+          "Describing types of work (formal and informal)",
+          "Analysing why people work",
+          "Discussing vocation as work",
+          "Examining interdependence of work in modern Zambia .",
+          "Identifying solutions to dependence on formal employment"
+         ],
+         "expected_standards": [
+          "Significance of work in society recognised accordingly"
+         ],
+         "id": "religious-education:2.6.1.1"
+        },
+        {
+         "code": "2.6.1.2",
+         "title": "Use work as a source of investment",
+         "learning_activities": [
+          "Assessing different ways of earning money",
+          "Evaluating different work opportunities available",
+          "Exploring ways of using work as a source of investment",
+          "Analysing reasons for saving"
+         ],
+         "expected_standards": [
+          "Work as a source of investment used accordingly"
+         ],
+         "id": "religious-education:2.6.1.2"
+        },
+        {
+         "code": "2.6.1.3",
+         "title": "Show that entrepreneurial activities constitute work",
+         "learning_activities": [
+          "Describing entrepreneurial activities",
+          "Identifying entrepreneurial activities in the community",
+          "Justifying entrepreneurial activities as a form of employment"
+         ],
+         "expected_standards": [
+          "Entrepreneurial activities constitute work shown accordingly"
+         ],
+         "id": "religious-education:2.6.1.3"
+        }
+       ],
+       "id": "religious-education:2.6.1"
+      },
+      {
+       "code": "2.6.2",
+       "title": "Ethics",
+       "competences": [
+        {
+         "code": "2.6.2.1",
+         "title": "Show positive attitudes towards work",
+         "learning_activities": [
+          "Describing ethics",
+          "Demonstrating the relationship between ethics and work",
+          "Evaluating attitudes to work in Zambia today",
+          "Exploring importance of positive attitudes towards work",
+          "Examining relevance of the Code of ethics at work (dress code, conduct, punctuality…)"
+         ],
+         "expected_standards": [
+          "Positive attitudes towards work shown accordingly"
+         ],
+         "id": "religious-education:2.6.2.1"
+        }
+       ],
+       "id": "religious-education:2.6.2"
+      },
+      {
+       "code": "2.6.3",
+       "title": "Religious teachings on work",
+       "competences": [
+        {
+         "code": "2.6.3.1",
+         "title": "Analyse teachings of the four religions on work",
+         "learning_activities": [
+          "Examining religious teachings on work in the four religions, Christianity Gen 2: 15, Ex 20: 8- 11, Deut. 24: 10-15. Math 25: 14- 30, 2Th 3: 10-12), Hindu (work is a source of happiness, one should work without looking for approval or thanks, work is for the right motives, also read B.Gita 3:8),Muslim(work is a command, no disrespect for manual workers, also read Quran 53:39…), Zambia Traditional Religion (everyone is a worker, neglect to work results in lack of food, work is communally done, also add appropriate proverbs…)"
+         ],
+         "expected_standards": [
+          "Teachings of four religions on work analysed accordingly"
+         ],
+         "id": "religious-education:2.6.3.1"
+        }
+       ],
+       "id": "religious-education:2.6.3"
+      }
+     ],
+     "id": "religious-education:2.6"
+    }
+   ]
+  },
+  {
+   "form": 3,
+   "topics": [
+    {
+     "code": "3.1",
+     "title": "Admission practices in Zambian society",
+     "subtopics": [
+      {
+       "code": "3.1.1",
+       "title": "Admission practices",
+       "competences": [
+        {
+         "code": "3.1.1.1",
+         "title": "Evaluate role of admission practices in Zambian society",
+         "learning_activities": [
+          "Describing admission practices",
+          "Identifying groups and institutions to which people in Zambia are admitted (family, churches, clubs, schools, colleges, secret societies…)",
+          "Distinguishing various admission practices",
+          "Assessing the importance of admission practices in Zambian society (shaping individual and community identity)"
+         ],
+         "expected_standards": [
+          "Role of admission practices in Zambian society evaluated accordingly"
+         ],
+         "id": "religious-education:3.1.1.1"
+        },
+        {
+         "code": "3.1.1.2",
+         "title": "Exhibit Loyalty and devotion in society",
+         "learning_activities": [
+          "Describing loyalty and devotion",
+          "Identifying groups and institutions to which people in Zambia are loyal and devoted to (family, churches, clubs, schools, colleges, secret societies…)",
+          "Explaining importance of being loyal and devoted to groups and institutions one belongs to."
+         ],
+         "expected_standards": [
+          "Loyalty and devotion in society exhibited accordingly"
+         ],
+         "id": "religious-education:3.1.1.2"
+        }
+       ],
+       "id": "religious-education:3.1.1"
+      },
+      {
+       "code": "3.1.2",
+       "title": "Religious teachings on admission practices",
+       "competences": [
+        {
+         "code": "3.1.2.1",
+         "title": "Analyse teachings of the four religions on admission practices",
+         "learning_activities": [
+          "Discussing importance of religious teachings on admission practices",
+          "Analysing admission practices in four religions (Christianity. Hinduism. Islam and Zambian Traditional Religion)"
+         ],
+         "expected_standards": [
+          "Teachings of the four religions on admission practices analysed appropriately"
+         ],
+         "id": "religious-education:3.1.2.1"
+        }
+       ],
+       "id": "religious-education:3.1.2"
+      }
+     ],
+     "id": "religious-education:3.1"
+    },
+    {
+     "code": "3.2",
+     "title": "Leisure in society",
+     "subtopics": [
+      {
+       "code": "3.2.1",
+       "title": "Leisure",
+       "competences": [
+        {
+         "code": "3.2.1.1",
+         "title": "Promote positive leisure time activities in modern society",
+         "learning_activities": [
+          "Describing leisure",
+          "Identifying present day positive leisure activities (reading, sports, movies, gym, visitation",
+          "Examining ways in which leisure time is abused (beer drinking, clubbing…)",
+          "Promoting constructive leisure time activities (Learning new skills, Playing sports…)"
+         ],
+         "expected_standards": [
+          "Positive leisure time activities promoted accordingly"
+         ],
+         "id": "religious-education:3.2.1.1"
+        },
+        {
+         "code": "3.2.1.2",
+         "title": "Recognise personal role in environmental management",
+         "learning_activities": [
+          "Exploring personal role in environmental management",
+          "Showing how one can use leisure time to participate in appropriate mitigation measures to climate change"
+         ],
+         "expected_standards": [
+          "Personal role in environmental management recognized accordingly"
+         ],
+         "id": "religious-education:3.2.1.2"
+        },
+        {
+         "code": "3.2.1.3",
+         "title": "Explore impact of digital literacy on leisure",
+         "learning_activities": [
+          "Discussing social media",
+          "Discussing the positive influence of social media on leisure (learning tool, zoom meetings, google meetings…)",
+          "Analysing the negative influence of social media on leisure (cyber bullying, watching and circulating pornographic materials…)",
+          "Examining the influence of digital literacy on leisure"
+         ],
+         "expected_standards": [
+          "Impact of digital literacy on leisure explored accordingly"
+         ],
+         "id": "religious-education:3.2.1.3"
+        }
+       ],
+       "id": "religious-education:3.2.1"
+      },
+      {
+       "code": "3.2.2",
+       "title": "Religious teachings on Leisure",
+       "competences": [
+        {
+         "code": "3.2.2.1",
+         "title": "Evaluate religious teachings on leisure in the four religions",
+         "learning_activities": [
+          "Discussing religious teachings on leisure in the four religions, Christianity (Exodus 20:8-11, Ecclesiastes 3: 1-8, Mark 2:23-28, 1 Cor. 6: 12-20),John 4: 6-34), Hindu,(festivals, visiting friends…), Muslim teachings on leisure ((festivals, visiting friends or places, sports…), Zambian Traditional Religion (Visitations, Sports, Song and Dance, Ceremonies…)"
+         ],
+         "expected_standards": [
+          "Religious teachings on leisure in the four religions evaluated accordingly"
+         ],
+         "id": "religious-education:3.2.2.1"
+        }
+       ],
+       "id": "religious-education:3.2.2"
+      }
+     ],
+     "id": "religious-education:3.2"
+    },
+    {
+     "code": "3.3",
+     "title": "Friendship and love",
+     "subtopics": [
+      {
+       "code": "3.3.1",
+       "title": "Friendship",
+       "competences": [
+        {
+         "code": "3.3.1.1",
+         "title": "Demonstrate Understanding the importance of friendship and love",
+         "learning_activities": [
+          "Discussing friendship",
+          "Identifying the three values of friendship (Respect, Responsibility, Compassion)",
+          "Discussing types of friendship (Same age group, elderly and young, people and their God)",
+          "Examining levels of friendship (acquaintance, casual friendship, close friendship/ fellowship, intimate friendship).",
+          "Evaluating characteristics of healthy and unhealthy relationship (honesty, trust, respect and open communication)"
+         ],
+         "expected_standards": [
+          "Understanding the importance of friendship and love demonstrated accordingly"
+         ],
+         "id": "religious-education:3.3.1.1"
+        }
+       ],
+       "id": "religious-education:3.3.1"
+      },
+      {
+       "code": "3.3.2",
+       "title": "Love",
+       "competences": [
+        {
+         "code": "3.3.2.1",
+         "title": "Distinguish types of love",
+         "learning_activities": [
+          "Identifying types of love (civic,parental,agape,filial…)",
+          "Distinguishing love and infatuation",
+          "Analysing values on which friendship and love are based (respect, compassion, honest, responsibility…)"
+         ],
+         "expected_standards": [
+          "Types of love distinguished accordingly"
+         ],
+         "id": "religious-education:3.3.2.1"
+        },
+        {
+         "code": "3.3.2.2",
+         "title": "Justify importance of collaboration in friendship and love",
+         "learning_activities": [
+          "Describing collaboration in friendship and love",
+          "Showing the importance of collaboration in friendship and love",
+          "Analysing situations that may require collaboration in friendship and love"
+         ],
+         "expected_standards": [
+          "Importance of collaboration in friendship and love justified accordingly"
+         ],
+         "id": "religious-education:3.3.2.2"
+        },
+        {
+         "code": "3.3.2.3",
+         "title": "Use appropriate language to express oneself in friendship and love",
+         "learning_activities": [
+          "Explaining importance of communication in friendship and love",
+          "Analysing ways of effective communication within friendship and love (verbal and none verbal)",
+          "Showing the significance of using appropriate language to express oneself"
+         ],
+         "expected_standards": [
+          "Appropriate language to express oneself in friendship and love used correctly"
+         ],
+         "id": "religious-education:3.3.2.3"
+        }
+       ],
+       "id": "religious-education:3.3.2"
+      },
+      {
+       "code": "3.3.3",
+       "title": "Religious teaching on friendship and love",
+       "competences": [
+        {
+         "code": "3.3.3.1",
+         "title": "Examine religious teachings on friendship and love",
+         "learning_activities": [
+          "Analysing teachings on friendship and love in the four religion, Christianity (Acts 9:26-30, Ruth 1:1- 17, 1 Sam 18,19 &20),Hindu (Selflessness and unconditional love, read also Rig-Veda 5.51.5, Mahabharata 175,45), Muslim (Quran 30:21, Hadith 48:813),Zambian Traditional Religion (Proverbs and songs)",
+          "Analysing the similarities and differences in the four religions on friendship and love"
+         ],
+         "expected_standards": [
+          "Religious teachings on friendship and love examined accordingly"
+         ],
+         "id": "religious-education:3.3.3.1"
+        }
+       ],
+       "id": "religious-education:3.3.3"
+      }
+     ],
+     "id": "religious-education:3.3"
+    },
+    {
+     "code": "3.4",
+     "title": "Faith and prayer",
+     "subtopics": [
+      {
+       "code": "3.4.1",
+       "title": "Faith",
+       "competences": [
+        {
+         "code": "3.4.1.1",
+         "title": "Justify the role of faith in life",
+         "learning_activities": [
+          "Explaining the concept of faith and its significance in life",
+          "Analysing the role of Faith in life (spiritual growth, moral guidance, comfort and solace, resilience and coping, forgiveness and reconciliation…)"
+         ],
+         "expected_standards": [
+          "Role of faith in life justified adequately"
+         ],
+         "id": "religious-education:3.4.1.1"
+        }
+       ],
+       "id": "religious-education:3.4.1"
+      },
+      {
+       "code": "3.4.2",
+       "title": "Prayer",
+       "competences": [
+        {
+         "code": "3.4.2.1",
+         "title": "Interpret the significance of prayer in one’s life",
+         "learning_activities": [
+          "Discussing prayer (meaning of prayer)",
+          "Identifying three categories of prayer (Private, Community, prayer of Action)",
+          "Classifying elements of prayer (confession, thanks giving, intercession…)",
+          "Discussing the significance of prayer in one’s life(spiritual growth…)",
+          "Asking thoughtful questions about prayer (why do we pray? Is prayer important? does prayer work...?)"
+         ],
+         "expected_standards": [
+          "Significance of Prayer in ones life interpreted accordingly"
+         ],
+         "id": "religious-education:3.4.2.1"
+        }
+       ],
+       "id": "religious-education:3.4.2"
+      },
+      {
+       "code": "3.4.3",
+       "title": "Religious teachings on faith and prayer",
+       "competences": [
+        {
+         "code": "3.4.3.1",
+         "title": "Analyse religious teachings on faith and prayer in the four religions",
+         "learning_activities": [
+          "Analysing religious teachings on faith and prayer in the four religions (Hebrews 10:32-39, Mark 11:20-25, Luke 18:9-14. Isaiah 41:9-13), Hinduism (prayer is directed to Brahman, pray using sacred books, also read B. Gita 17:2), Islam (praying five times a day, also read Quran 40:60), Zambian Tradition Religion (praying at special times and places, God and Ancestors, Places of worship, traditional ceremonies and the place of chief priest)."
+         ],
+         "expected_standards": [
+          "Religious teachings on faith and prayer in the four religions analysed appropriately"
+         ],
+         "id": "religious-education:3.4.3.1"
+        },
+        {
+         "code": "3.4.3.2",
+         "title": "Apply financial management skills in wealthy creation",
+         "learning_activities": [
+          "Describing wealth (family, individual…)",
+          "Explaining the concept of financial stewardship from a religious perspective",
+          "Identifying ethical ways of wealth creation (running a legal/genuine business such as running a grocery shop, farming…)",
+          "Explaining the importance of financial literacy in wealthy creation (savings, record keeping, investing…)",
+          "Analyzing religious teachings on money management (tithing, saving…)",
+          "Applying financial skills in financial management"
+         ],
+         "expected_standards": [
+          "Financial management skills in wealthy creation applied accordingly"
+         ],
+         "id": "religious-education:3.4.3.2"
+        }
+       ],
+       "id": "religious-education:3.4.3"
+      }
+     ],
+     "id": "religious-education:3.4"
+    },
+    {
+     "code": "3.5",
+     "title": "Wealth and happiness",
+     "subtopics": [
+      {
+       "code": "3.5.1",
+       "title": "Wealth",
+       "competences": [
+        {
+         "code": "3.5.1.2",
+         "title": "Use entrepreneurship skills in wealth creation",
+         "learning_activities": [
+          "Describing entrepreneurship",
+          "Explaining benefits of entrepreneurship in wealthy creation",
+          "Identifying various entrepreneurial activities (running a legal/genuine business such as running a grocery shop, farming…)",
+          "Applying financial skills in entrepreneurial activities",
+          "Applying emerging technologies in wealth creation ethically (Phone, WhatsApp, Facebook…be aware of scammers))",
+          "Evaluating religious teachings on entrepreneurship"
+         ],
+         "expected_standards": [
+          "Entrepreneurship skills in wealth creation used accordingly"
+         ],
+         "id": "religious-education:3.5.1.2"
+        }
+       ],
+       "id": "religious-education:3.5.1"
+      },
+      {
+       "code": "3.5.2",
+       "title": "Happiness",
+       "competences": [
+        {
+         "code": "3.5.2.1",
+         "title": "Apply emotional intelligence in maintaining happiness",
+         "learning_activities": [
+          "Describing happiness",
+          "Identifying sources of happiness in modern Zambian society (money, car, good clothes…)",
+          "Explaining how to manage personal emotions in sustaining happiness",
+          "Communicating and relating effectively with others in sustaining happiness",
+          "Differentiating between happiness and pleasure"
+         ],
+         "expected_standards": [
+          "Emotional intelligence in maintaining happiness applied accordingly"
+         ],
+         "id": "religious-education:3.5.2.1"
+        }
+       ],
+       "id": "religious-education:3.5.2"
+      },
+      {
+       "code": "3.5.3",
+       "title": "Religious teachings on wealth and happiness",
+       "competences": [
+        {
+         "code": "3.5.3.1",
+         "title": "Evaluate religious teachings on wealth and happiness",
+         "learning_activities": [
+          "Discussing religious teachings on wealth and happiness in, Christianity (Matthew 5:1-10,, Amos 8:4-6, Mark 10:17-30, Luke 12:13-34, 1 Timothy 6;6-10, James 5:1-6),Hinduism (Bhagavad. Gita 16:12, way to happiness includes learning what is needed for oneself and for society to develop free, Bhagavad. Gita v 28, Upanishad 233/16), Islam (going for pilgrimage to Mecca, it is not sin to be rich as long as the wealth has been obtained honestly and through hard work, also Quran 18:46), Zambian Tradition Religion (wealth is acquired through hard work, sharing is vital, use proverbs such as ''they (wealthy) are never dug hurriedly, having many wives and disciplined children, having land that produce good harvest….)",
+          "Comparing and contrasting the religious teachings in the 4 religions"
+         ],
+         "expected_standards": [
+          "Religious teachings on wealth and happiness in the four religions evaluated accordingly"
+         ],
+         "id": "religious-education:3.5.3.1"
+        },
+        {
+         "code": "3.5.3.2",
+         "title": "Apply religious teachings on wealthy and happiness in real life situation",
+         "learning_activities": [
+          "Discussing how the teachings can be applied in the real life situations"
+         ],
+         "expected_standards": [
+          "Religious teachings on wealthy and happiness in real life situations applied accordingly"
+         ],
+         "id": "religious-education:3.5.3.2"
+        }
+       ],
+       "id": "religious-education:3.5.3"
+      }
+     ],
+     "id": "religious-education:3.5"
+    },
+    {
+     "code": "3.6",
+     "title": "Suffering",
+     "subtopics": [
+      {
+       "code": "3.6.1",
+       "title": "Types of Suffering",
+       "competences": [
+        {
+         "code": "3.6.1.1",
+         "title": "Distinguish different types of suffering in society",
+         "learning_activities": [
+          "Describing suffering",
+          "Discussing causes of suffering (sickness, unemployment, poverty, disability, natural disasters…)",
+          "Explaining different types of suffering (physical, intellectual, emotional)",
+          "Analysing people’s reactions to suffering (blaming God, giving up, crying, accepting situation….)"
+         ],
+         "expected_standards": [
+          "Different types of suffering in society distinguished accordingly"
+         ],
+         "id": "religious-education:3.6.1.1"
+        },
+        {
+         "code": "3.6.1.2",
+         "title": "Apply problem solving skills in suffering",
+         "learning_activities": [
+          "Describing problem solving",
+          "Identifying personal and community problems",
+          "Applying problem solving and stress management skills to mitigate or end suffering (identifying the problem, planning and investigating, presenting reasoned explanations of the problem, gathering more information about the problem (research problem), action…)"
+         ],
+         "expected_standards": [
+          "Problem solving skills in suffering applied accordingly"
+         ],
+         "id": "religious-education:3.6.1.2"
+        }
+       ],
+       "id": "religious-education:3.6.1"
+      },
+      {
+       "code": "3.6.2",
+       "title": "Religious teachings on suffering",
+       "competences": [
+        {
+         "code": "3.6.2.1",
+         "title": "Evaluate religious teachings on suffering in the four religions",
+         "learning_activities": [
+          "Examining teachings on suffering in Christianity (Deut. 28:15-24, 2 Cor 12:7-10, Mk 8:34-35, 2 Cor 4:16-18, Lk 22:39-46), Hinduism (it is part of life, suffering is a gift from God and we have to bear it, way to measure one’s strength of mind"
+         ],
+         "expected_standards": [
+          "Religious teachings on suffering in the four religions evaluated accordingly"
+         ],
+         "id": "religious-education:3.6.2.1"
+        }
+       ],
+       "id": "religious-education:3.6.2"
+      }
+     ],
+     "id": "religious-education:3.6"
+    }
+   ]
+  },
+  {
+   "form": 4,
+   "topics": [
+    {
+     "code": "4.1",
+     "title": "Death and life after death",
+     "subtopics": [
+      {
+       "code": "4.1.1",
+       "title": "Death",
+       "competences": [
+        {
+         "code": "4.1.1.1",
+         "title": "Demonstrate understanding of death",
+         "learning_activities": [
+          "Describing attitudes towards death in present day society (self-management, helping those who are bereaved, denial, respect for the dead….)",
+          "Explaining various beliefs on death (death is caused by witchcraft, death is the will of God, death is not the end of life, the soul does not die, and death is a transition…)",
+          "Identifying ways in which people in modern society prepare for death (writing a will, buying burial site, investment, praying to God….)",
+          "Analysing reactions to death (e.g. fear, shock, blaming God, blaming others and self….)",
+          "Discussing ways of showing respect for the dead (attend burial, wearing black clothes, contributing money, sleeping at the funeral, standing still, observing a moment of silence for the departed, Government declaring national mourning for the departed)"
+         ],
+         "expected_standards": [
+          "Understanding of death demonstrated accordingly"
+         ],
+         "id": "religious-education:4.1.1.1"
+        },
+        {
+         "code": "4.1.1.2",
+         "title": "Show empathy for other people",
+         "learning_activities": [
+          "Exploring how people react to bereavement",
+          "Showing ways of expressing empathy to other people who have lost the beloved one",
+          "Analysing the essence of expressing empathy to other people"
+         ],
+         "expected_standards": [
+          "Empathy for other people shown accordingly"
+         ],
+         "id": "religious-education:4.1.1.2"
+        }
+       ],
+       "id": "religious-education:4.1.1"
+      },
+      {
+       "code": "4.1.2",
+       "title": "Religious teachings about death and Life after death",
+       "competences": [
+        {
+         "code": "4.1.2.1",
+         "title": "Analyse religious teachings on death and life after death",
+         "learning_activities": [
+          "Examining teachings on death and life after death (Isa 38:9-20, Dan 12:1-3, John 11:11 -44, 1 Cor 15:1-28, Luke 12:4-7, 1 Cor 15:51-58), Hinduism (B. Gita 2:22-24, Re-incarnation, Upanishads 5:3),Islam (Death and Resurrection, Quran 4:78),Zambian Tradition Religion (good spirits become ancestral spirits, bad spirits become wandering spirits and harm the living…)"
+         ],
+         "expected_standards": [
+          "Understanding of religious teachings on death and life after death analysed accordingly"
+         ],
+         "id": "religious-education:4.1.2.1"
+        }
+       ],
+       "id": "religious-education:4.1.2"
+      }
+     ],
+     "id": "religious-education:4.1"
+    },
+    {
+     "code": "4.2",
+     "title": "Leadership and integrity",
+     "subtopics": [
+      {
+       "code": "4.2.1",
+       "title": "Leadership",
+       "competences": [
+        {
+         "code": "4.2.1.1",
+         "title": "Demonstrate understanding of leadership in various situations",
+         "learning_activities": [
+          "Describing leadership",
+          "Identifying various forms of leadership in the community",
+          "Explaining the link between authority and leadership",
+          "Identifying Characteristics of a good leader.",
+          "Justifying leadership in society (guidance and direction, problem solving and decision making, role model and mentorship….)"
+         ],
+         "expected_standards": [
+          "Understanding of leadership in various situation demonstrated accordingly"
+         ],
+         "id": "religious-education:4.2.1.1"
+        },
+        {
+         "code": "4.2.1.2",
+         "title": "Promote integrity in leadership",
+         "learning_activities": [
+          "Describing integrity",
+          "Explaining significance of integrity in leadership (consistence of action, promotes moral values, promotes accountability, promotes fairness, and enhances trust and credibility….)",
+          "Practising integrity in leadership"
+         ],
+         "expected_standards": [
+          "Integrity in leadership promoted accordingly"
+         ],
+         "id": "religious-education:4.2.1.2"
+        },
+        {
+         "code": "4.2.1.3",
+         "title": "Advocate good governance in leadership",
+         "learning_activities": [
+          "Describing governance",
+          "Explaining tenets of good governance (being accountable, being transparent, respect for human rights, respect for regulations and the law…)",
+          "Justifying democracy as part of good governance",
+          "Explaining importance of good governance in religious organisation"
+         ],
+         "expected_standards": [
+          "Good governance in leadership advocated accordingly"
+         ],
+         "id": "religious-education:4.2.1.3"
+        }
+       ],
+       "id": "religious-education:4.2.1"
+      },
+      {
+       "code": "4.2.2",
+       "title": "Religious teachings on leadership and integrity",
+       "competences": [
+        {
+         "code": "4.2.2.1",
+         "title": "Demonstrate understanding of religious teachings on leadership and integrity",
+         "learning_activities": [
+          "Examining religious teachings on leadership and integrity in Christianity (Ezekiel 34: 1-10; 11-16, John 10:11- 16; 13:1-15, Prov 11:3, Rom 13:1-7), Hinduism (leaders should uphold and promote righteousness, leaders should speak and act truthfully, without deception…),Islam (Obedience to Allah and instructions from Prophet Muhammad…),Zambian Traditional Religion (appropriate proverbs and songs)"
+         ],
+         "expected_standards": [
+          "Understanding of religious teachings on leadership and integrity demonstrated accordingly"
+         ],
+         "id": "religious-education:4.2.2.1"
+        }
+       ],
+       "id": "religious-education:4.2.2"
+      }
+     ],
+     "id": "religious-education:4.2"
+    },
+    {
+     "code": "4.3",
+     "title": "Courtship and marriage",
+     "subtopics": [
+      {
+       "code": "4.3.1",
+       "title": "Courtship",
+       "competences": [
+        {
+         "code": "4.3.1.1",
+         "title": "Explore importance of courtship",
+         "learning_activities": [
+          "Describing courtship",
+          "Explaining importance of courtship in modern society",
+          "Identifying Qualities of a good husband (Caring, Loving, Supportive, Faithfulness)",
+          "Identifying qualities of a good partner (loving, kind, cheerful, understanding…)",
+          "Identifying Responsibilities of husbands (protecting wife, support wife and family, help train and teach children…)",
+          "Identifying Responsibilities of wives (Brings up children and trains them, care for family and home, fulfils husband need…)"
+         ],
+         "expected_standards": [
+          "Importance of courtship explored accordingly"
+         ],
+         "id": "religious-education:4.3.1.1"
+        }
+       ],
+       "id": "religious-education:4.3.1"
+      },
+      {
+       "code": "4.3.2",
+       "title": "Marriage",
+       "competences": [
+        {
+         "code": "4.3.2.1",
+         "title": "Demonstrate understanding of healthy marriages",
+         "learning_activities": [
+          "Describing Marriage",
+          "Explaining importance of marriage in modern society",
+          "Explaining importance of marriage in modern society",
+          "Discussing the difference between courtship and marriage",
+          "Identifying Qualities of a good husband (Caring, Loving, Supportive, Faithfulness)",
+          "Identifying qualities of a good wife (submission, loving, kind, cheerful, understanding…)",
+          "Identifying Responsibilities of husbands (protecting wife, support wife and family, help train and teach children…)",
+          "Identifying Responsibilities of wives (Brings up children and trains them, care for family and home, fulfils husband need…)"
+         ],
+         "expected_standards": [
+          "Understanding of Healthy marriages demonstrated accordingly"
+         ],
+         "id": "religious-education:4.3.2.1"
+        },
+        {
+         "code": "4.3.2.2",
+         "title": "Examine the importance of communication in marriage",
+         "learning_activities": [
+          "Describing communication",
+          "Identifying factors that promote effective communication (active listening, open mindedness, empathy, transparent…)",
+          "Explaining the importance of effective communication in marriage (prevention of misunderstandings and conflicts, clarity of issues, enhancing transparency, promotes oneness…)",
+          "Discussing the causes of divorce (lack of communication, social media unfaithfulness…)"
+         ],
+         "expected_standards": [
+          "Importance of communication in marriage examined accordingly"
+         ],
+         "id": "religious-education:4.3.2.2"
+        },
+        {
+         "code": "4.3.2.3",
+         "title": "Analyse factors that promote strong marriage relationships",
+         "learning_activities": [
+          "Identifying factors aimed at promoting strong marital relationships (Facebook, picnics, workshops, vacations, personalised gestures and codes, active listening…)",
+          "Explaining how mentioned factors can promote strong marital relationships",
+          "Discussing how to budget and handle finances together",
+          "Role playing on how identified factors aimed at promoting strong marital relationships"
+         ],
+         "expected_standards": [
+          "Factors that promote strong marriage relationships analysed accordingly"
+         ],
+         "id": "religious-education:4.3.2.3"
+        },
+        {
+         "code": "4.3.2.4",
+         "title": "Apply emotional intelligence in marital relationships",
+         "learning_activities": [
+          "Describing emotional intelligence",
+          "Describing marital relationships",
+          "Explaining the importance of self-control in marital relationship",
+          "Discussing Gender Based Violence as a major problem in marital relationships",
+          "Applying Social and Emotion Learning skills in resolving Gender Based Violence and other marital problems"
+         ],
+         "expected_standards": [
+          "Emotional intelligence in marital relationships applied accordingly"
+         ],
+         "id": "religious-education:4.3.2.4"
+        }
+       ],
+       "id": "religious-education:4.3.2"
+      },
+      {
+       "code": "4.3.3",
+       "title": "Religious teachings on courtship and marriage",
+       "competences": [
+        {
+         "code": "4.3.3.1",
+         "title": "Analyse religious teachings on courtship and marriage",
+         "learning_activities": [
+          "Describe religious teachings on courtship and marriage in the four religions",
+          "Analysing religious teachings on courtship and marriage in Christianity (Gen 2:18-25, Malachi 2:13-16, Hosea 2:1-3, John 4:16-19, Eph. 5:21-23), Hinduism (No courtship, arranged marriages, divorce not allowed, dowry paid by bride’s family…),Islam (man is in charge of woman polygamy allowed, man pays dowry …),Zambia Tradition Religion (wives are regarded as husband’s property, man pays dowry or lobola, also see appropriate proverbs and songs…)",
+          "Discussing celibacy in Christianity (Math 19:10-12, 1 Cor 7:1-7)"
+         ],
+         "expected_standards": [
+          "Religious teachings on courtship and marriage analysed accordingly"
+         ],
+         "id": "religious-education:4.3.3.1"
+        }
+       ],
+       "id": "religious-education:4.3.3"
+      }
+     ],
+     "id": "religious-education:4.3"
+    },
+    {
+     "code": "4.4",
+     "title": "Relationship between parents and children",
+     "subtopics": [
+      {
+       "code": "4.4.1",
+       "title": "Parent- children relationship",
+       "competences": [
+        {
+         "code": "4.4.1.1",
+         "title": "Appreciate parent- children relationships",
+         "learning_activities": [
+          "Describing Parent/children relationships",
+          "Identifying types of parent/children relationships (biological, adopted, step, guardian…)",
+          "Analysing duties of parents to their children and children to their parents",
+          "Explaining importance of parent/children relationship"
+         ],
+         "expected_standards": [
+          "Parent-children relationships appreciated accordingly"
+         ],
+         "id": "religious-education:4.4.1.1"
+        },
+        {
+         "code": "4.4.1.2",
+         "title": "Apply human rights in Parent- children relationships",
+         "learning_activities": [
+          "Describing human rights",
+          "Identifying sources of conflicts in parent- children relationships (generation gap, media influence, peer influence, forced marriages, gender roles…)",
+          "Explaining misinterpretation of human rights in parent- children relationships (e.g. children thinking that they cannot be disciplined by parents and parents thinking they have the right to discipline…)",
+          "Explaining situations where human rights are applicable in parent- children relationship)"
+         ],
+         "expected_standards": [
+          "Human rights in Parent - Children relationships applied accordingly"
+         ],
+         "id": "religious-education:4.4.1.2"
+        }
+       ],
+       "id": "religious-education:4.4.1"
+      },
+      {
+       "code": "4.4.2",
+       "title": "Religious teachings on children- parent relationships",
+       "competences": [
+        {
+         "code": "4.4.2.2",
+         "title": "Utilise religious teachings on children- parent relationships",
+         "learning_activities": [
+          "Discussing children-parent relationship and the importance",
+          "Discussing religious teachings on parent/ children relationships in Christianity",
+          "(Deut. 6:4-9, 1Samuel 3:1-14, Psalms 127: 3-5, Prov. 22:6, Exo 20:12,Col 3:20, Mark 7:9-13, Luke 2: 40-52, Eph 6:1-4), Hinduism (parents are responsible for training, discipline, spiritual and moral education and guidance, children taught to respect elders and it is also their duty especially of sons to take care of their parents in their old age…),Islam (parents train and discipline their children and teach them the beliefs and duties of Islam…), Zambia Traditional Religion (children are allowed and cared for but after a certain age are segregated according to sex, fathers train their sons, mothers train their daughters…)"
+         ],
+         "expected_standards": [
+          "Religious teachings on children parent relationships utilised accordingly"
+         ],
+         "id": "religious-education:4.4.2.2"
+        }
+       ],
+       "id": "religious-education:4.4.2"
+      }
+     ],
+     "id": "religious-education:4.4"
+    },
+    {
+     "code": "4.5",
+     "title": "National values and principles",
+     "subtopics": [
+      {
+       "code": "4.5.1",
+       "title": "National Values and Principles",
+       "competences": [
+        {
+         "code": "4.5.1.1",
+         "title": "Apply National Values and Principles in daily living",
+         "learning_activities": [
+          "Describing National Values and Principles",
+          "Examining National Values and Principles",
+          "Identifying Sources of National Values and Principles",
+          "Discussing objectives of National Values and Principles (Promotion of hard work and accountability…)",
+          "Assessing Challenges the Values and Principles seek to address (Corruption, Tribalism…)",
+          "Evaluating Opportunities for promotion of National Values and Principles (School system, religious institutions civil society organisations, media…)",
+          "Examining Roles of stakeholders in the promotion and Reporting of National Values and Principles"
+         ],
+         "expected_standards": [
+          "National Values and Principles in daily living applied accordingly"
+         ],
+         "id": "religious-education:4.5.1.1"
+        }
+       ],
+       "id": "religious-education:4.5.1"
+      }
+     ],
+     "id": "religious-education:4.5"
+    },
+    {
+     "code": "4.6",
+     "title": "Ecumenism",
+     "subtopics": [
+      {
+       "code": "4.6.1",
+       "title": "Ecumenism",
+       "competences": [
+        {
+         "code": "4.6.1.1",
+         "title": "Explore merging technologies in promoting unity and cooperation",
+         "learning_activities": [
+          "Discussing Ecumenism",
+          "Identifying emerging technologies in promoting ecumenism",
+          "Identifying types Ecumenism (Governmental faith ecumenism, service life and action oriented ecumenism, Biblical ecumenism)",
+          "Explaining importance of Ecumenism",
+          "Justifying the use of emerging technologies in ecumenical work",
+          "Discussing challenges faced in Ecumenism (Prejudice, dogmatism, religionism…)",
+          "Identifying ways in which religions can work together"
+         ],
+         "expected_standards": [
+          "Merging technologies in promoting unity and cooperation explored accordingly"
+         ],
+         "id": "religious-education:4.6.1.1"
+        },
+        {
+         "code": "4.6.1.2",
+         "title": "Demonstrate collaboration in Ecumenical work",
+         "learning_activities": [
+          "Describing collaboration in ecumenical work",
+          "Identifying possible areas in which collaboration can enhance ecumenical work",
+          "Justifying collaboration in ecumenical work"
+         ],
+         "expected_standards": [
+          "Collaboration in Ecumenical work demonstrated accordingly"
+         ],
+         "id": "religious-education:4.6.1.2"
+        }
+       ],
+       "id": "religious-education:4.6.1"
+      },
+      {
+       "code": "4.6.2",
+       "title": "Religious teachings on Ecumenism",
+       "competences": [
+        {
+         "code": "4.6.2.1",
+         "title": "Promote interfaith dialogue",
+         "learning_activities": [
+          "Explaining the concept of ecumenism and its significance in the four religions",
+          "Discuss the importance of dialogue and c",
+          "Examining Christian teachings on Ecumenism (Acts 15; Psalm 133, Eph 4:3-6)",
+          "Exploring Hindu teachings on Ecumenism (tolerance and acceptance, B. Gita 4:11, respect for others faith, unity in diversity…)",
+          "Analysing Muslim teachings on Ecumenism (respect and tolerance, interface dialogue, common ground, no compulsion in religion…)",
+          "Evaluating Zambian Traditional Religion teachings on Ecumenism (Ubuntu philosophy, inter-tribal harmony, respect for traditional leader, shared values and customs…)"
+         ],
+         "expected_standards": [
+          "Interfaith dialogue promoted accordingly"
+         ],
+         "id": "religious-education:4.6.2.1"
+        }
+       ],
+       "id": "religious-education:4.6.2"
+      }
+     ],
+     "id": "religious-education:4.6"
+    }
+   ]
+  }
+ ],
+ "introduction": [
+  {
+   "title": "FORM 1 – 4",
+   "content": [
+    "9 789982 540605 Printed by Zambia Educational Publishing House - -"
+   ]
+  },
+  {
+   "title": "LUSAKA",
+   "content": [
+    "Republic of Zambia"
+   ]
+  },
+  {
+   "title": "FORM 1 – 4",
+   "content": [
+    "Developed by the Curriculum Development Centre © Curriculum Development Centre, 2024 All rights reserved. No part of this publication may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording or otherwise without prior written permission of the copyright owner."
+   ]
+  },
+  {
+   "title": "ISBN: 978-9982-54-060-5",
+   "content": [
+    "First Published 2024 by Zambia Educational Publishing House Light Industrial Area Chishango Road"
+   ]
+  },
+  {
+   "title": "P.O. BOX 32708",
+   "content": [
+    "Lusaka Zambia Printed by:",
+    "Printed by: Zambia Education Publishing House (ZEPH)"
+   ]
+  },
+  {
+   "title": "VISION",
+   "content": [
+    "Quality, life long education for all which is accessible, inclusive and relevant to individual, national and global needs and value systems.",
+    "Religious Education Syllabus 2024 iv"
+   ]
+  },
+  {
+   "title": "PREFACE",
+   "content": [
+    "The Religious Education Syllabus for Ordinary level Secondary Education has been reviewed to provide a national age-appropriate curriculum for learners from Form 1 to 4. The syllabus aims to provide quality education that is aligned with the Competence Based Curriculum and twenty first Century Skills. It also aims to impart the knowledge, skills, values and positive attitudes that are aimed at enabling learners to live and grow into productive and useful members of their communities and the Zambian society.",
+    "The syllabus has integrated necessary content/topics for Ordinary Secondary School level to provide holistic development of learners. The content provided at this level is designed to promote and support the linkage between the Ordinary Level Secondary School and Advanced Level Secondary Education.",
+    "The content/topics provided in this syllabus are aimed at facilitating holistic development of learners' physical, mental, emotional, social, spiritual and moral faculties.",
+    "The suggested activities are designed to offer children hands-on experiences through learner centered approaches. Thus, the learners will develop knowledge for their personal and national development.",
+    "Cross cutting themes and emerging issues such as National Values and Principles, Life Skills and Health Education, Climate Change and Financial Education have been incorporated in the syllabus to ensure that learners cultivate a mindset that prepare them to live responsible lives and be protected from life threatening vices.",
+    "It is hoped that the syllabus will make learning at Ordinary Secondary School level more meaningful and enjoyable as it is highly activity oriented and allow for a smooth transition from Ordinary Secondary School Level to the Advanced Secondary School level or Tertiary Education.",
+    "Joel Kamoko, (Mr.) Permanent Secretary- Education Services"
+   ]
+  },
+  {
+   "title": "MINISTRY OF EDUCATION",
+   "content": [
+    "Religious Education Syllabus 2024 v"
+   ]
+  },
+  {
+   "title": "ACKNOWLEDGMENT",
+   "content": [
+    "This Religious Education syllabus is a result of broad-based consultation involving several stakeholders within and outside the education system. Many individuals, institutions, and organisations were consulted to give views on the existing syllabus; and to give them an opportunity to make suggestions for the new syllabus.",
+    "The Ministry of Education wishes to express heartfelt gratitude to all those who participated for their valuable contributions, which resulted in the development of this syllabus.",
+    "Many thanks go to individuals, institutions, and organisations that provided the technical and financial input for the successful development of this syllabus. These include teachers, lecturers from colleges of Education and the University of Zambia. I am also grateful to the Directorate of Secondary Education in the Ministry of Education.",
+    "Last but not the least, I recognise the commitment and hard work of all the members of staff at the Curriculum Development Centre in ensuring that this syllabus comes to reality.",
+    "Charles Ndakala, (Dr.) Director – Curriculum Development"
+   ]
+  },
+  {
+   "title": "MINISTRY OF EDUCATION",
+   "content": [
+    "Religious Education Syllabus 2024 vi"
+   ]
+  },
+  {
+   "title": "INTRODUCTION",
+   "content": [
+    "The aim of Religious Education is to foster the development of personally held civic, moral and spiritual values. The learners are expected to attain a suitable level of competence in knowledge and understanding of spiritual, religious and moral values and the traditions within which they have developed .The appreciation of other religions should be drawn from the four main religious traditions in Zambia, namely; Christianity, Hinduism, Zambian Traditional and Islam.",
+    "Values and character development occur over a period of years and within a number of environments. The family being the first institution one comes in contact with, its influence continues to be extremely important to a child's character and values development as pupils progress through Education.",
+    "The teaching of Religious Education in schools is different from faith development or evangelism in churches. There is no room for Church Doctrines. The teachers have the obligation of tackling religion from an Educational point of view. In this way young people have the benefit of growing in faith in their churches and coming to a deeper understanding of that commitment as they learn to express it in ways which are intelligible even to those who belong to a different church or faith.",
+    "Religious Education has a special role to play in nation-building because it enables people to overcome the barriers of religious prejudice and to avoid bigotry and fanaticism. In order to live together in harmony, people need to or understand one another and accept the fact that others have ways of viewing the World and God which are fundamentally different. They need to have accurate ideas of what other people believe and do. They must develop an attitude of openness and tolerance so that they are ready to listen and ask questions instead of making nasty judgments based on insufficient grounds or inaccurate information.",
+    "Moral and Spiritual values embrace the attributes of the individual that contribute to the dignity of man, betterment of self and the community, and to the general welfare of mankind.",
+    ". > Religious Education Syllabus 2024 vii"
+   ]
+  },
+  {
+   "title": "RATIONALE",
+   "content": [
+    "The people of Zambia live in multi-cultural societies where they are in constant contact with numerous religious ideas. This variety of ideas, along with scientific and technological developments and rapid social changes, has led to the questioning of traditional values. The Religious Education syllabus is designed to provide learners with opportunities to participate in the age-long search of human beings for the meaning and purpose of life and to facilitate an appreciation and an affirmation of their own sense of uniqueness and identity. Its intended purpose seeks to help them become aware of the interconnectedness among God, human beings, and the world. The syllabus exposes learners to different religious ideas, values, and ways of expressing them so that they can interact meaningfully with people of different religious and cultural persuasions in Zambia and the world. Further, the syllabus seeks to foster understanding, appreciation, and respect for the religious, ethnic, cultural, political, and other aspects of plurality in Zambian society. It is intended that the study of the Religious Education syllabus will help learners to understand their society and the belief systems of others, clarify their own belief systems, deal with problems, and resolve conflicts. This syllabus will contribute to the development of the ideal Zambian person by promoting and encouraging the cross-pollination of ideas among learners of different ethnic backgrounds, cultures, and points of view. The syllabus will also help learners develop intellectually and seek to refine their critical thinking skills, judgments and acquisition of competences.",
+    "Key Competencies of Religious Education The key competencies of Religious Education are outlined at the beginning of each level in the syllabus.",
+    "Structure of the Syllabus At the beginning of each grade level for Religious Education Ordinary Level Secondary syllabus, are key competences and descriptors to be developed by the learners.",
+    "For easy reference, the syllabus is arranged as follows; the topic, sub-topic, specific competences, learning activities, and expected standard.",
+    "Suggested Teaching Methodology Learners are at the centre of all teaching and learning activities, and this is the primary focus of learner-centred teaching. It provides them with the chance to actively and independently engage in their education. Learners are encouraged to make an effort to comprehend tasks that the teacher facilitates. A teacher facilitates learning by building on a learner's past knowledge, skills, values, attitudes, and experiences. These experiences need to be interesting in order to guarantee effective learning. Here are a few recommended methodologies:",
+    "• Individual work",
+    "• Team work/Group work",
+    "• Question and answer",
+    "• Fieldtrips Religious Education Syllabus 2024 viii",
+    "• Exploration",
+    "• Discussion",
+    "• Inquiry",
+    "• Pairs",
+    "• Project work Time Allocation The standard period allocation for Religious Education at Ordinary Secondary level has been prescribed in the Zambia Education Curriculum Framework (ZECF) of 2023. The minimum learner-teacher contact time for the Ordinary Secondary school level is 3 hours and 20 minutes per week, translating into five (5) periods for the learning area. The duration of a single period at this level is 40 minutes.",
+    "Assessment The four-year Ordinary Level Secondary Education program will assess learners using a range of techniques to determine their knowledge, abilities, and overall comprehension. School-based and national assessments will be formative and summative, respectively. The forms of School-Based Assessment (SBA) include research, projects, end-of-term exams, practical work, assignments, and assessments in class. The outcomes of the SBA will be incorporated into the planning, content, scheduling, learner groups, monitoring, and strategies for helping learners get over obstacles to learning. SBA's contribution to the final grade will vary based on the subject criteria. The Examinations Council of Zambia will administer the School Certificate Ordinary Level Examination at the conclusion of Form 4. Learners are expected to sit for summative examinations at the end of Form 4 before proceeding to Form 5 or tertiary education.",
+    "Religious Education Syllabus 2024 ix"
+   ]
+  },
+  {
+   "title": "FORM 1",
+   "content": [
+    "Religious Education Syllabus 2024 1"
+   ]
+  },
+  {
+   "title": "S/N COMPETENCE DESCRIPTORS",
+   "content": [
+    "• Distinguish types of grow th 1 Analytical Thinking • Examine sources of religious and secular moral codes",
+    "• Analyse central teachings on making choices in the four religions",
+    "• Demonstrate understanding of responsible citizenship in growing up 2 Citizenship",
+    "• Accept responsibility for one’s choices",
+    "• . Demonstrate understanding importance of collaboration in competition and co-operation 3 Collaboration • Justify importance of trust in real life",
+    "• Apply religious teachings on competition, cooperation and trust in society 4 Communication • Communicate teachings of different religions on growing up 5 Creativity and Innovation • Explore importance of competition and cooperation in society",
+    "• Show significance of religious Education in the day to day living",
+    "• Analyse religious teachings on learning and truth 6 Critical-Thinking • Evaluate four main religions in Zambia",
+    "• Differentiate sources of religious and secular moral codes",
+    "• Examine teachings of different religions on growing up 7 Digital • Explore the use of social media to justify truth",
+    "• Recognise other people’s religion",
+    "• Show different ways people develop 8 Emotional Intelligence",
+    "• Apply moral principles in daily living",
+    "• Analyse interpersonal dilemmas 9 Entrepreneurship • Develop talent to promote entrepreneurship 10 Environmental Sustainability • Apply religious teachings on environmental sustainability 11 Financial Education • Use talent as source of earning a living 12 Problem Solving • Analyse moral dilemma Re li gious Education Syllabus 2024 2"
+   ]
+  }
+ ],
+ "appendices": []
+}

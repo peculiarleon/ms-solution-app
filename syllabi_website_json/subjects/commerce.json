@@ -1,0 +1,1513 @@
+{
+ "subject": "Commerce",
+ "slug": "commerce",
+ "level": "Secondary Education, Ordinary Level",
+ "provenance": {
+  "source_file": null,
+  "isbn": "978-9982-00-937-0",
+  "verified_against_source": "no: source PDF not supplied for this pass"
+ },
+ "forms": [
+  {
+   "form": 1,
+   "topics": [
+    {
+     "code": "1.1",
+     "title": "Commerce",
+     "subtopics": [
+      {
+       "code": "1.1.1",
+       "title": "Introduction to Commerce",
+       "competences": [
+        {
+         "code": "1.1.1.1",
+         "title": "Show understanding of the importance of Commerce",
+         "learning_activities": [
+          "Describing Commerce: (Trade and Aids to Trade)",
+          "Discussing the importance of Commerce (to an Individual, Nation and the World)",
+          "Identifying career prospects in Commerce (Entrepreneur, Marketer, Economist…)"
+         ],
+         "expected_standards": [
+          "Understanding of the importance of Commerce shown accordingly"
+         ],
+         "id": "commerce:1.1.1.1"
+        }
+       ],
+       "id": "commerce:1.1.1"
+      }
+     ],
+     "id": "commerce:1.1"
+    },
+    {
+     "code": "1.2",
+     "title": "Production",
+     "subtopics": [
+      {
+       "code": "1.2.1",
+       "title": "Stages of Production",
+       "competences": [
+        {
+         "code": "1.2.1.1",
+         "title": "Demonstrate knowledge of stages of production",
+         "learning_activities": [
+          "Explaining production",
+          "Describing needs and wants",
+          "Discussing the methods of production (Direct and Indirect)",
+          "Discussing the stages of production (Primary, Secondary and Tertiary)",
+          "Researching on linkages in the stages of production"
+         ],
+         "expected_standards": [
+          "Knowledge of stages of production demonstrated accordingly"
+         ],
+         "id": "commerce:1.2.1.1"
+        }
+       ],
+       "id": "commerce:1.2.1"
+      },
+      {
+       "code": "1.2.2",
+       "title": "Specialisation",
+       "competences": [
+        {
+         "code": "1.2.2.1",
+         "title": "Exhibit understanding of the importance of Specialisation to trade",
+         "learning_activities": [
+          "Explaining Specialisation",
+          "Exploring the drivers of Specialisation (Division of Labour, Government Policies, Technology…)",
+          "Discussing various forms of Specialisation (Nation, Region, Individual, Process…)",
+          "Researching on real life scenarios on the benefits and challenges of Specialisation",
+          "Explaining the linkage between Specialisation and Trade"
+         ],
+         "expected_standards": [
+          "The importance of Specialisation to trade exhibited accordingly"
+         ],
+         "id": "commerce:1.2.2.1"
+        }
+       ],
+       "id": "commerce:1.2.2"
+      },
+      {
+       "code": "1.2.3",
+       "title": "Factors of Production",
+       "competences": [
+        {
+         "code": "1.2.3.1",
+         "title": "Demonstrate knowledge on the use of factors of production",
+         "learning_activities": [
+          "Explaining factors of production (Land, Capital, Enterprise, Labour, Technology)",
+          "Discussing the rewards of factors of production",
+          "Demonstrating the use of factors of production in productive activities"
+         ],
+         "expected_standards": [
+          "Knowledge on the use of factors of production demonstrated accordingly"
+         ],
+         "id": "commerce:1.2.3.1"
+        },
+        {
+         "code": "1.2.3.2",
+         "title": "Apply technological factors of production in production processes",
+         "learning_activities": [
+          "Identifying technological factors of production (Information Technology, Automation, Machinery…)",
+          "Researching on the benefits of technological factors of production",
+          "Demonstrating use of technological factors in production processes"
+         ],
+         "expected_standards": [
+          "Technological factors of production applied accordingly"
+         ],
+         "id": "commerce:1.2.3.2"
+        }
+       ],
+       "id": "commerce:1.2.3"
+      },
+      {
+       "code": "1.2.4",
+       "title": "Production and the environment",
+       "competences": [
+        {
+         "code": "1.2.4.1",
+         "title": "Practise environmental management strategies in production processes",
+         "learning_activities": [
+          "Stating the effects of production on the environment (Pollution, Littering, Deforestation…)",
+          "Investigating possible solutions to the environmental effects (Applying Acceptable Waste Management Methods, Tree Planting, Public Awareness, Community Involvement, 3 Rs…)",
+          "Practising possible solutions to the effects of production on the environment (as indicated above)"
+         ],
+         "expected_standards": [
+          "Environmental management strategies in production processes practised appropriately"
+         ],
+         "id": "commerce:1.2.4.1"
+        }
+       ],
+       "id": "commerce:1.2.4"
+      }
+     ],
+     "id": "commerce:1.2"
+    },
+    {
+     "code": "1.3",
+     "title": "Home trade",
+     "subtopics": [
+      {
+       "code": "1.3.1",
+       "title": "Retail Trade",
+       "competences": [
+        {
+         "code": "1.3.1.1",
+         "title": "Practise running a Retail Business",
+         "learning_activities": [
+          "Describing home trade",
+          "Demonstrating the functions of a retailer",
+          "Researching on the factors to consider before putting up a retail business (Location, Capital, Trading Hours…)",
+          "Investigating opportunities and challenges of running a retail business",
+          "Practising running a retail business"
+         ],
+         "expected_standards": [
+          "Running a retail business practised successfully"
+         ],
+         "id": "commerce:1.3.1.1"
+        }
+       ],
+       "id": "commerce:1.3.1"
+      },
+      {
+       "code": "1.3.2",
+       "title": "Wholesale Trade",
+       "competences": [
+        {
+         "code": "1.3.2.1",
+         "title": "Practise running a wholesale business",
+         "learning_activities": [
+          "Describing wholesale trade",
+          "Demonstrating functions of a wholesaler",
+          "Investigating opportunities and challenges of running a wholesale business",
+          "Practising running a wholesale business"
+         ],
+         "expected_standards": [
+          "Running a wholesale business practised successfully"
+         ],
+         "id": "commerce:1.3.2.1"
+        }
+       ],
+       "id": "commerce:1.3.2"
+      },
+      {
+       "code": "1.3.3",
+       "title": "Documents used in Home Trade",
+       "competences": [
+        {
+         "code": "1.3.3.1",
+         "title": "Prepare documents used in home trade",
+         "learning_activities": [
+          "Describing documents used in home trades (Enquiry, Debit note, Invoice…)",
+          "Applying the terms and conditions of sale and payments (Trade and Cash Discounts)",
+          "Preparing documents used in home trade"
+         ],
+         "expected_standards": [
+          "Documents used in home trade prepared correctly"
+         ],
+         "id": "commerce:1.3.3.1"
+        }
+       ],
+       "id": "commerce:1.3.3"
+      }
+     ],
+     "id": "commerce:1.3"
+    },
+    {
+     "code": "1.4",
+     "title": "Contracts",
+     "subtopics": [
+      {
+       "code": "1.4.1",
+       "title": "Business Contracts",
+       "competences": [
+        {
+         "code": "1.4.1.1",
+         "title": "Exhibit knowledge of a Business Contract",
+         "learning_activities": [
+          "Explaining simple business contract",
+          "Explaining the importance of a simple business contracts",
+          "Identifying parties to a simple business contract (Offeror, Offeree, Witness…)",
+          "Describing the elements of a simple business contract (offer and acceptance, consideration…)",
+          "Distinguishing between an offer and an invitation to treat",
+          "Discussing discharge of a business contract (performance, death of a partners, insanity, bankruptcy, terminal illness, vitiating factors…)"
+         ],
+         "expected_standards": [
+          "Knowledge of a business contract exhibited accordingly"
+         ],
+         "id": "commerce:1.4.1.1"
+        }
+       ],
+       "id": "commerce:1.4.1"
+      }
+     ],
+     "id": "commerce:1.4"
+    },
+    {
+     "code": "1.5",
+     "title": "Entrepreneurship",
+     "subtopics": [
+      {
+       "code": "1.5.1",
+       "title": "Entrepreneur",
+       "competences": [
+        {
+         "code": "1.5.1.1",
+         "title": "Exhibit Personal Entrepreneurial Characteristics (PECs)",
+         "learning_activities": [
+          "Explaining Entrepreneurship and Entrepreneur",
+          "Describing Personal Entrepreneurial Characteristics – PECs (Risk Taking, Persistence, Goal Setting, Creativity, Networking…)",
+          "Practising ways of strengthening PECs (Training, Motivational Talks, Reading Books…)"
+         ],
+         "expected_standards": [
+          "Personal Entrepreneurial Characteristics (PECs) exhibited appropriately"
+         ],
+         "id": "commerce:1.5.1.1"
+        }
+       ],
+       "id": "commerce:1.5.1"
+      },
+      {
+       "code": "1.5.2",
+       "title": "Entrepreneurial Activities",
+       "competences": [
+        {
+         "code": "1.5.2.1",
+         "title": "Engage in entrepreneurial activities",
+         "learning_activities": [
+          "Identifying entrepreneurial activities in the communities (Sports, Hair Saloon, Cosmetology, Phone Repair…)",
+          "Discussing reasons for entrepreneurship (Self- Reliance, Create Jobs, Innovation…)",
+          "Engaging in entrepreneurial activities identified in the communities"
+         ],
+         "expected_standards": [
+          "Entrepreneurial activities engaged in successfully"
+         ],
+         "id": "commerce:1.5.2.1"
+        }
+       ],
+       "id": "commerce:1.5.2"
+      }
+     ],
+     "id": "commerce:1.5"
+    }
+   ]
+  },
+  {
+   "form": 2,
+   "topics": [
+    {
+     "code": "2.1",
+     "title": "Entrepreneurship",
+     "subtopics": [
+      {
+       "code": "2.1.1",
+       "title": "Business Idea",
+       "competences": [
+        {
+         "code": "2.1.1.1",
+         "title": "Generate business idea",
+         "learning_activities": [
+          "Discussing business ideas",
+          "Exploring sources of business ideas (Self, Family, Books…)",
+          "Analysing business ideas using Strengths, Weakness, Opportunities and Threats (SWOT) analysis model",
+          "Developing suitable business idea"
+         ],
+         "expected_standards": [
+          "Business idea generated successfully"
+         ],
+         "id": "commerce:2.1.1.1"
+        },
+        {
+         "code": "2.1.1.2",
+         "title": "Prepare a business plan",
+         "learning_activities": [
+          "Discussing contents of a business Plan (Executive Summary, Marketing, Financial Planning…)",
+          "Describing the functions of a business plan",
+          "Preparing a business plan"
+         ],
+         "expected_standards": [
+          "Business plan prepared accordingly"
+         ],
+         "id": "commerce:2.1.1.2"
+        }
+       ],
+       "id": "commerce:2.1.1"
+      },
+      {
+       "code": "2.1.2",
+       "title": "Financing Businesses",
+       "competences": [
+        {
+         "code": "2.1.2.1",
+         "title": "Utilise sources of financing businesses",
+         "learning_activities": [
+          "Exploring sources of financing businesses (Leasing, Subletting, Savings, Loans…)",
+          "Using suitable sources of financing businesses"
+         ],
+         "expected_standards": [
+          "Ways of financing businesses utilised accordingly"
+         ],
+         "id": "commerce:2.1.2.1"
+        }
+       ],
+       "id": "commerce:2.1.2"
+      },
+      {
+       "code": "2.1.3",
+       "title": "Business Ethics",
+       "competences": [
+        {
+         "code": "2.1.3.1",
+         "title": "Practise business ethics",
+         "learning_activities": [
+          "Describing business ethics (Honesty, Integrity, Fairness…)",
+          "Discussing the effects of non- adherence to business ethics (Loss of Business, Imprisonment, Blacklisting…)",
+          "Applying business ethics in business situations"
+         ],
+         "expected_standards": [
+          "Business ethics Practised accordingly"
+         ],
+         "id": "commerce:2.1.3.1"
+        }
+       ],
+       "id": "commerce:2.1.3"
+      },
+      {
+       "code": "2.1.4",
+       "title": "Fraud",
+       "competences": [
+        {
+         "code": "2.1.4.1",
+         "title": "Apply safety measures to prevent fraudulent activities/situations",
+         "learning_activities": [
+          "Explaining fraud",
+          "Investigating common areas of fraudulent situations (Scam Online Shopping, ATM, Internet, Mobile Phones…)",
+          "Detecting fraudulent situations",
+          "Describing different fraudulent activities (hacking, scamming…)",
+          "Discussing Effects of fraud (Loss Of Money, Bankruptcy, Debt…)",
+          "Identify institutions where fraudulent activities can be reported (ZICTA, Police…)",
+          "Applying safety measures (two step verification, updating PIN…)"
+         ],
+         "expected_standards": [
+          "Safety measures to prevent fraudulent activities/situations applied accordingly"
+         ],
+         "id": "commerce:2.1.4.1"
+        }
+       ],
+       "id": "commerce:2.1.4"
+      },
+      {
+       "code": "2.1.5",
+       "title": "Wages and Salaries",
+       "competences": [
+        {
+         "code": "2.1.5.1",
+         "title": "Show knowledge of calculating Wages and Salaries",
+         "learning_activities": [
+          "Explaining wages and salaries",
+          "Stating methods of calculating wages and salaries",
+          "Preparing Time Cards",
+          "Interpreting pay slip (Gross Pay, Basic Pay, Net Pay, Deductions: Voluntary and Statutory…)",
+          "Preparing wage sheets"
+         ],
+         "expected_standards": [
+          "Knowledge of calculating Wages and Salaries shown correctly"
+         ],
+         "id": "commerce:2.1.5.1"
+        }
+       ],
+       "id": "commerce:2.1.5"
+      },
+      {
+       "code": "2.1.6",
+       "title": "Personal Financial Management",
+       "competences": [
+        {
+         "code": "2.1.6.1",
+         "title": "Apply knowledge of personal financial management",
+         "learning_activities": [
+          "Explaining personal financial Management (Saving, Investment, Budgeting, Borrowing, Risk Management).",
+          "Explaining the importance of personal financial management",
+          "Practising personal financial management"
+         ],
+         "expected_standards": [
+          "Knowledge of personal financial management applied accordingly"
+         ],
+         "id": "commerce:2.1.6.1"
+        },
+        {
+         "code": "2.1.6.2",
+         "title": "Practise different methods of saving",
+         "learning_activities": [
+          "Explaining the importance of saving.",
+          "Discussing methods of savings (Personal Bank Account, Traditional Methods, Mobile Money).",
+          "Practising suitable saving methods"
+         ],
+         "expected_standards": [
+          "Different methods of saving practised accordingly."
+         ],
+         "id": "commerce:2.1.6.2"
+        },
+        {
+         "code": "2.1.6.3",
+         "title": "Engage in different methods of Investment",
+         "learning_activities": [
+          "Explaining investment.",
+          "Discovering methods of investment (Shares, Bonds, Entrepreneurship…)",
+          "Discussing the importance of investing",
+          "Distinguishing saving from investing",
+          "Applying different methods of investment"
+         ],
+         "expected_standards": [
+          "Engaged in different methods of investment successfully"
+         ],
+         "id": "commerce:2.1.6.3"
+        },
+        {
+         "code": "2.1.6.4",
+         "title": "Prepare a budget",
+         "learning_activities": [
+          "Explaining budgeting",
+          "Describing types of budgets (Individual, Home, Business, National)",
+          "Examining reasons for budgeting",
+          "Preparing a budget (Individual, Home, Business)"
+         ],
+         "expected_standards": [
+          "Personal budget prepared correctly."
+         ],
+         "id": "commerce:2.1.6.4"
+        },
+        {
+         "code": "2.1.6.5",
+         "title": "Practise ways of managing debt",
+         "learning_activities": [
+          "Explaining borrowing",
+          "Discussing reasons for borrowing",
+          "Interpreting and negotiating terms and conditions of borrowing",
+          "Discussing dangers of over borrowing",
+          "Explaining debt management techniques (Payment Plan, Budget Creation…)",
+          "Demonstrating debt management techniques"
+         ],
+         "expected_standards": [
+          "Ways of managing debt practised accordingly"
+         ],
+         "id": "commerce:2.1.6.5"
+        },
+        {
+         "code": "2.1.6.6",
+         "title": "Apply Financial Risk Management Strategies",
+         "learning_activities": [
+          "Explaining Financial Risk Management.",
+          "Discussing importance of Financial Risk Management",
+          "Researching strategies for Financial Risk Management (Insurance, Collateral, Diversification, Emergence Funds, Guarantor…)",
+          "Exploring social security schemes (NAPSA, PSPF, Workers Compensation, NHIMA…)",
+          "Applying Financial Risk Management Strategies"
+         ],
+         "expected_standards": [
+          "Financial risk Management Strategies applied accordingly."
+         ],
+         "id": "commerce:2.1.6.6"
+        }
+       ],
+       "id": "commerce:2.1.6"
+      }
+     ],
+     "id": "commerce:2.1"
+    },
+    {
+     "code": "2.2",
+     "title": "Buying and selling on credit",
+     "subtopics": [
+      {
+       "code": "2.2.1",
+       "title": "Methods of buying and selling on credit",
+       "competences": [
+        {
+         "code": "2.2.1.1",
+         "title": "Use suitable methods of buying and selling on credit",
+         "learning_activities": [
+          "Explaining buying and selling on credit.",
+          "Analysing methods of buying and selling on credit (hire Purchase, Deferred Payments, Lay Bye, Credit Cards, Informal Credit)",
+          "Practising different methods of buying and selling on credit."
+         ],
+         "expected_standards": [
+          "Methods of buying and selling on credit used accordingly."
+         ],
+         "id": "commerce:2.2.1.1"
+        }
+       ],
+       "id": "commerce:2.2.1"
+      }
+     ],
+     "id": "commerce:2.2"
+    },
+    {
+     "code": "2.3",
+     "title": "International trade",
+     "subtopics": [
+      {
+       "code": "2.3.1",
+       "title": "Concept of International Trade",
+       "competences": [
+        {
+         "code": "2.3.1.1",
+         "title": "Demonstrate knowledge of conducting business internationally",
+         "learning_activities": [
+          "Explaining International Trade.",
+          "Describing the importance of International Trade.",
+          "Exploring challenges experienced in international trade (Language, Distance, Currency Conversion…).",
+          "Researching on documents used in International Trade (Indent, Bill of Lading, Bill of Exchange…)",
+          "Investigating the means of payment in International Trade (Banker’s Draft, Electronic Transfer, Documentary Credits…)",
+          "Differentiating balance of trade from balance of payment",
+          "Discussing measures to correct unfavourable balance of trade and unfavourable balance of payment."
+         ],
+         "expected_standards": [
+          "Knowledge of conducting business internationally demonstrated appropriately"
+         ],
+         "id": "commerce:2.3.1.1"
+        }
+       ],
+       "id": "commerce:2.3.1"
+      }
+     ],
+     "id": "commerce:2.3"
+    },
+    {
+     "code": "2.4",
+     "title": "Customs and excise authority",
+     "subtopics": [
+      {
+       "code": "2.4.1",
+       "title": "Zambia Revenue Authority (ZRA)",
+       "competences": [
+        {
+         "code": "2.4.1.1",
+         "title": "Show knowledge on Tax Compliance",
+         "learning_activities": [
+          "Explaining the functions of Zambia Revenue Authority.",
+          "Participating in Tax Compliance"
+         ],
+         "expected_standards": [
+          "Knowledge on tax compliance shown appropriately."
+         ],
+         "id": "commerce:2.4.1.1"
+        }
+       ],
+       "id": "commerce:2.4.1"
+      }
+     ],
+     "id": "commerce:2.4"
+    },
+    {
+     "code": "2.5",
+     "title": "Online business",
+     "subtopics": [
+      {
+       "code": "2.5.1",
+       "title": "Electronic Commerce (E-Commerce)",
+       "competences": [
+        {
+         "code": "2.5.1.1",
+         "title": "Practise Electronic Commerce",
+         "learning_activities": [
+          "Describing E-Commerce (Electronic Payments, Online Retailing, Digital Marketing…)",
+          "Exploring features of Electronic Commerce (Digital platform, virtual store, electronic payment system, internet…)",
+          "Analysing advantages and disadvantages of electronic commerce",
+          "Practising E-commerce activities"
+         ],
+         "expected_standards": [
+          "Electronic Commerce Practised accordingly"
+         ],
+         "id": "commerce:2.5.1.1"
+        }
+       ],
+       "id": "commerce:2.5.1"
+      }
+     ],
+     "id": "commerce:2.5"
+    },
+    {
+     "code": "2.6",
+     "title": "Consumer protection",
+     "subtopics": [
+      {
+       "code": "2.6.1",
+       "title": "Consumer Education and Awareness",
+       "competences": [
+        {
+         "code": "2.6.1.1",
+         "title": "Demonstrate ways of protecting consumers from exploitative tendencies",
+         "learning_activities": [
+          "Describing reasons for protecting consumers (exploitation, harm to health…)",
+          "Interpreting exploitative tendencies (underweight goods, over pricing, misleading price reductions, expired goods…)",
+          "Investigating ways of protecting consumers (Advocacy, Sensitisation, Reporting, Laws and Regulations…)",
+          "Identifying organisations that protect consumers (Zambia Bureau of Standards, Competition Consumer Protection Commission, Government…)",
+          "Practising ways of protection from exploitative tendencies"
+         ],
+         "expected_standards": [
+          "Ways of protecting consumers from exploitative tendencies demonstrated correctly"
+         ],
+         "id": "commerce:2.6.1.1"
+        }
+       ],
+       "id": "commerce:2.6.1"
+      }
+     ],
+     "id": "commerce:2.6"
+    }
+   ]
+  },
+  {
+   "form": 3,
+   "topics": [
+    {
+     "code": "3.1",
+     "title": "Business units",
+     "subtopics": [
+      {
+       "code": "3.1.1",
+       "title": "Types of Business Units",
+       "competences": [
+        {
+         "code": "3.1.1.1",
+         "title": "Demonstrate knowledge of Business Units",
+         "learning_activities": [
+          "Identifying different types of Business Units: Private sector (Sole Trader, Partnership, Cooperatives, Private Limited Companies And Public Limited Companies) Public sector (public corporations)",
+          "Explaining each Business Units in relation to, formation, characteristics, ownership, management, advantages and disadvantages and dissolution"
+         ],
+         "expected_standards": [
+          "Knowledge of different types of Business Units demonstrated accordingly"
+         ],
+         "id": "commerce:3.1.1.1"
+        },
+        {
+         "code": "3.1.1.2",
+         "title": "Demonstrate knowledge of procedures for registering a business",
+         "learning_activities": [
+          "Outlining steps for registering a business",
+          "Discussing the roles of institutions involved in registering a business (Local Authorities, PACRA, ZRA, ZPPA…)",
+          "Practising online and physical business registration"
+         ],
+         "expected_standards": [
+          "Knowledge of procedures for registering a business demonstrated correctly"
+         ],
+         "id": "commerce:3.1.1.2"
+        },
+        {
+         "code": "3.1.1.3",
+         "title": "Describe the roles of statutory bodies in running Business Units",
+         "learning_activities": [
+          "Identifying various statutory bodies (PACRA, NAPSA, ZRA, ZPPA, ZEMA, ZABS…)",
+          "Investigating the roles of various statutory bodies involved in running a business"
+         ],
+         "expected_standards": [
+          "The roles of statutory bodies in running Business Units described accordingly"
+         ],
+         "id": "commerce:3.1.1.3"
+        }
+       ],
+       "id": "commerce:3.1.1"
+      }
+     ],
+     "id": "commerce:3.1"
+    },
+    {
+     "code": "3.2",
+     "title": "Capital markets",
+     "subtopics": [
+      {
+       "code": "3.2.1",
+       "title": "Capital Market Securities",
+       "competences": [
+        {
+         "code": "3.2.1.1",
+         "title": "Practise investing in securities",
+         "learning_activities": [
+          "Explaining capital markets",
+          "Discussing instruments of capital Markets (Shares, Bonds, Debentures, Stocks, Government Bonds)",
+          "Exploring types of securities",
+          "Discussing the benefits of investing in securities",
+          "Describing players on the capital Market (Brokers, Dealers, Banks, Quoted Companies, Investors…)",
+          "Explaining functions of Securities Exchange",
+          "Illustrating the procedure of trading in securities"
+         ],
+         "expected_standards": [
+          "Investing in securities practised accordingly"
+         ],
+         "id": "commerce:3.2.1.1"
+        }
+       ],
+       "id": "commerce:3.2.1"
+      },
+      {
+       "code": "3.2.2",
+       "title": "Regulation of Capital Market",
+       "competences": [
+        {
+         "code": "3.2.2.1",
+         "title": "Demonstrate knowledge on the functions of Securities and Exchange Commission (SEC)",
+         "learning_activities": [
+          "Describing Securities and Exchange Commission",
+          "Explaining the functions of Securities and Exchange Commission"
+         ],
+         "expected_standards": [
+          "Knowledge on the Functions of Securities and Exchange Commission demonstrated appropriately"
+         ],
+         "id": "commerce:3.2.2.1"
+        }
+       ],
+       "id": "commerce:3.2.2"
+      }
+     ],
+     "id": "commerce:3.2"
+    },
+    {
+     "code": "3.3",
+     "title": "Banking and finance",
+     "subtopics": [
+      {
+       "code": "3.3.1",
+       "title": "Banking and non-Banking Institutions",
+       "competences": [
+        {
+         "code": "3.3.1.1",
+         "title": "Demonstrate knowledge of Banking and non- Banking Institutions",
+         "learning_activities": [
+          "Describing types Of Banking Institutions (Commercial Banks, Building Society…)",
+          "Describing non-Banking Institutions (Insurance Companies, Bureau de- Change, Mobile Money Providers, Micro Finance Companies…)"
+         ],
+         "expected_standards": [
+          "Knowledge of Banking and Non- Banking Institutions demonstrated accordingly"
+         ],
+         "id": "commerce:3.3.1.1"
+        }
+       ],
+       "id": "commerce:3.3.1"
+      },
+      {
+       "code": "3.3.2",
+       "title": "Services offered by Banking Institutions",
+       "competences": [
+        {
+         "code": "3.3.2.1",
+         "title": "Use services offered by Banking institutions",
+         "learning_activities": [
+          "Discussing the services offered By Banking Institutions (safeguarding of money, provision of foreign exchange, ATM…)",
+          "Exploring means of payment (Credit Transfer, Direct Debiting, Standing Order, Electronic Fund Transfer…)",
+          "Researching on types of bank accounts offered by banks",
+          "Pairing appropriate scenarios with suitable bank Accounts",
+          "Demonstrating the procedures for opening bank accounts",
+          "Explaining rights of a customer in banking"
+         ],
+         "expected_standards": [
+          "Services offered by Banking Institutions used accordingly"
+         ],
+         "id": "commerce:3.3.2.1"
+        }
+       ],
+       "id": "commerce:3.3.2"
+      },
+      {
+       "code": "3.3.3",
+       "title": "Documents used in Banking",
+       "competences": [
+        {
+         "code": "3.3.3.1",
+         "title": "Demonstrate knowledge of filling in documents used in Banking",
+         "learning_activities": [
+          "Presenting specimen documents used in banking (Deposit Slip, Withdrawal Slip, Cheque)",
+          "Discussing documents used in banking",
+          "Practising filling in documents used in banking"
+         ],
+         "expected_standards": [
+          "Knowledge of filling in documents used in Banking demonstrated accordingly"
+         ],
+         "id": "commerce:3.3.3.1"
+        }
+       ],
+       "id": "commerce:3.3.3"
+      },
+      {
+       "code": "3.3.4",
+       "title": "Trends in Banking",
+       "competences": [
+        {
+         "code": "3.3.4.1",
+         "title": "Use modern trends in Banking",
+         "learning_activities": [
+          "Exploring modern trends in Banking",
+          "Exploring and reviewing different banking apps (Discussing their features benefits …)",
+          "Examining digital finance (Online Banking, Mobile Banking, Digital Wallets, Crypto Currency, Biometric Technology, Personalised Banking…)",
+          "Analysing the challenges in Digital Finance (Internet Jams, Scams, Fraud, Access to Internet…)"
+         ],
+         "expected_standards": [
+          "Modern trends in banking used accordingly"
+         ],
+         "id": "commerce:3.3.4.1"
+        }
+       ],
+       "id": "commerce:3.3.4"
+      },
+      {
+       "code": "3.3.5",
+       "title": "Central Bank (Bank of Zambia)",
+       "competences": [
+        {
+         "code": "3.3.5.1",
+         "title": "Demonstrate knowledge on functions of the Central Bank",
+         "learning_activities": [
+          "Discussing the functions of Central Bank",
+          "Investigating the role of the Central Bank in the processing of electronic payment clearing system"
+         ],
+         "expected_standards": [
+          "Knowledge on functions of the Central Bank demonstrated accordingly"
+         ],
+         "id": "commerce:3.3.5.1"
+        }
+       ],
+       "id": "commerce:3.3.5"
+      }
+     ],
+     "id": "commerce:3.3"
+    },
+    {
+     "code": "3.4",
+     "title": "Insurance",
+     "subtopics": [
+      {
+       "code": "3.4.1",
+       "title": "Purpose of Insurance",
+       "competences": [
+        {
+         "code": "3.4.1.1",
+         "title": "Justify the importance of Insurance",
+         "learning_activities": [
+          "Explaining insurance",
+          "Assessing the importance of Insurance"
+         ],
+         "expected_standards": [
+          "Importance of Insurance justified appropriately"
+         ],
+         "id": "commerce:3.4.1.1"
+        },
+        {
+         "code": "3.4.1.2",
+         "title": "Exhibit knowledge on Insurable and Non- Insurable Risks",
+         "learning_activities": [
+          "Researching On Insurable and Non-Insurable Risks: Insurable risks (Accidents, Fire, Marine…) Non-Insurable Risks (Illegal Acts, Bad Management, Another Person’s Property…)",
+          "Distinguishing Insurable from Non-Insurable Risks"
+         ],
+         "expected_standards": [
+          "Knowledge On Insurable And Non-Insurable Risks exhibited appropriately"
+         ],
+         "id": "commerce:3.4.1.2"
+        }
+       ],
+       "id": "commerce:3.4.1"
+      },
+      {
+       "code": "3.4.2",
+       "title": "Principles of Insurance",
+       "competences": [
+        {
+         "code": "3.4.2.1",
+         "title": "Exhibit knowledge on Principles of Insurance",
+         "learning_activities": [
+          "Identifying the Principles of Insurance (Insurable Interest, Utmost Good Faith, Proximate Cause, Indemnity: Subrogation Contribution)",
+          "Describing Principles of Insurance",
+          "Demonstrating application of the Principles of Insurance"
+         ],
+         "expected_standards": [
+          "Knowledge of Principles of Insurance exhibited accordingly"
+         ],
+         "id": "commerce:3.4.2.1"
+        }
+       ],
+       "id": "commerce:3.4.2"
+      },
+      {
+       "code": "3.4.3",
+       "title": "Insurance Covers",
+       "competences": [
+        {
+         "code": "3.4.3.1",
+         "title": "Take out an Insurance Policy",
+         "learning_activities": [
+          "Describing insurance covers (Life, Accident, Fire, Health, Marine...)",
+          "Outlining the functions of insurance brokers",
+          "Exploring the procedure for taking out an insurance cover",
+          "Demonstrating taking out an insurance cover"
+         ],
+         "expected_standards": [
+          "Insurance Policy taken out accordingly"
+         ],
+         "id": "commerce:3.4.3.1"
+        },
+        {
+         "code": "3.4.3.2",
+         "title": "Exhibit knowledge on the procedure of making an insurance claim",
+         "learning_activities": [
+          "Investigating the procedure for making a claim",
+          "Demonstrating making an insurance claim"
+         ],
+         "expected_standards": [
+          "Knowledge on the procedure for making an insurance claim exhibited correctly"
+         ],
+         "id": "commerce:3.4.3.2"
+        }
+       ],
+       "id": "commerce:3.4.3"
+      },
+      {
+       "code": "3.4.4",
+       "title": "Insurance Regulator (Pensions and Insurance Authority- PIA)",
+       "competences": [
+        {
+         "code": "3.4.4.1",
+         "title": "Demonstrate knowledge of the functions of Insurance Regulator",
+         "learning_activities": [
+          "Describing functions of the Pensions and Insurance Authority (PIA)"
+         ],
+         "expected_standards": [
+          "Knowledge of the functions of Insurance Regulator demonstrated accordingly"
+         ],
+         "id": "commerce:3.4.4.1"
+        }
+       ],
+       "id": "commerce:3.4.4"
+      }
+     ],
+     "id": "commerce:3.4"
+    }
+   ]
+  },
+  {
+   "form": 4,
+   "topics": [
+    {
+     "code": "4.1",
+     "title": "Communication",
+     "subtopics": [
+      {
+       "code": "4.1.1",
+       "title": "Importance of Communication",
+       "competences": [
+        {
+         "code": "4.1.1.1",
+         "title": "Analyse the importance of Communication to trade",
+         "learning_activities": [
+          "Explaining Communication",
+          "Discussing the importance of communication to trade"
+         ],
+         "expected_standards": [
+          "Importance of Communication analysed accordingly"
+         ],
+         "id": "commerce:4.1.1.1"
+        }
+       ],
+       "id": "commerce:4.1.1"
+      },
+      {
+       "code": "4.1.2",
+       "title": "Postal Services",
+       "competences": [
+        {
+         "code": "4.1.2.1",
+         "title": "Use Postal Services",
+         "learning_activities": [
+          "Exploring Postal Services (Post Office Boxes, Private Bags, Express Mail, Courier, Cash On Delivery, Agency Services: Electricity Bills, Water Bills, Road Tax, Transport Services, Money Transfer…)",
+          "Demonstrating the use of Postal Services"
+         ],
+         "expected_standards": [
+          "Postal Services used appropriately"
+         ],
+         "id": "commerce:4.1.2.1"
+        }
+       ],
+       "id": "commerce:4.1.2"
+      },
+      {
+       "code": "4.1.3",
+       "title": "Telecommunication Services",
+       "competences": [
+        {
+         "code": "4.1.3.1",
+         "title": "Use Telecommunication Services",
+         "learning_activities": [
+          "Exploring Telecommunication Services (Telephone Fax, Radio Message, Cellular Phone, Video Conferencing, Conference Calls, Computer, E-Mail, Networking Services)",
+          "Demonstrating the use of Telecommunication services"
+         ],
+         "expected_standards": [
+          "Telecommunication services used appropriately"
+         ],
+         "id": "commerce:4.1.3.1"
+        }
+       ],
+       "id": "commerce:4.1.3"
+      },
+      {
+       "code": "4.1.4",
+       "title": "Regulators of Communication Services (Zambia Information and Communication Technology Authority)",
+       "competences": [
+        {
+         "code": "4.1.4.1",
+         "title": "Practise compliance to Communication Regulations",
+         "learning_activities": [
+          "Identifying regulators of Telecommunication in Zambia (ZICTA)",
+          "Examining functions of communication regulators",
+          "Investigating ZICTA regulations on Postal, Courier and Digital Communication",
+          "Demonstrating compliance to Communication Regulations"
+         ],
+         "expected_standards": [
+          "Compliance to Communication Regulations practised accordingly"
+         ],
+         "id": "commerce:4.1.4.1"
+        }
+       ],
+       "id": "commerce:4.1.4"
+      },
+      {
+       "code": "4.1.5",
+       "title": "Trends in Communication",
+       "competences": [
+        {
+         "code": "4.1.5.1",
+         "title": "User trends in Communication",
+         "learning_activities": [
+          "Researching on trends in Communication (use of Social Media, Computer Hardware (tablets, smart phones, in- touch inter faces…)",
+          "Using trends in communication to facilitate a business transaction"
+         ],
+         "expected_standards": [
+          "Trends in Communication used accordingly"
+         ],
+         "id": "commerce:4.1.5.1"
+        }
+       ],
+       "id": "commerce:4.1.5"
+      }
+     ],
+     "id": "commerce:4.1"
+    },
+    {
+     "code": "4.2",
+     "title": "Transport",
+     "subtopics": [
+      {
+       "code": "4.2.1",
+       "title": "Importance of Transport",
+       "competences": [
+        {
+         "code": "4.2.1.1",
+         "title": "Exhibit knowledge on importance of Transport to trade",
+         "learning_activities": [
+          "Explaining Transport",
+          "Discussing the importance of Transport to trade"
+         ],
+         "expected_standards": [
+          "Knowledge on the importance of Transport to trade exhibited appropriately"
+         ],
+         "id": "commerce:4.2.1.1"
+        }
+       ],
+       "id": "commerce:4.2.1"
+      },
+      {
+       "code": "4.2.2",
+       "title": "Modes of Transport",
+       "competences": [
+        {
+         "code": "4.2.2.1",
+         "title": "Justify modes of Transport to use in trade activities",
+         "learning_activities": [
+          "Identifying modes of transport (Road, Rail, Air, Pipeline, Sea (water))",
+          "Exploring the factors involved in choosing mode of Transport",
+          "Analysing the advantages and disadvantages of each mode of transport",
+          "Evaluating choice of mode of Transport to use in various trade activities"
+         ],
+         "expected_standards": [
+          "Modes of Transport to use in trade activities justified accordingly"
+         ],
+         "id": "commerce:4.2.2.1"
+        }
+       ],
+       "id": "commerce:4.2.2"
+      },
+      {
+       "code": "4.2.3",
+       "title": "Documents used in Transportation",
+       "competences": [
+        {
+         "code": "4.2.3.1",
+         "title": "Utilise documents used in Transportation",
+         "learning_activities": [
+          "Identifying the documents used in TRANSPORT (Tickets, Charter Party, Bill Of Lading, Consignment Note…)",
+          "Discussing the documents used in Transport",
+          "Preparing documents used in transportation"
+         ],
+         "expected_standards": [
+          "Documents used in Transportation utilised accordingly"
+         ],
+         "id": "commerce:4.2.3.1"
+        }
+       ],
+       "id": "commerce:4.2.3"
+      },
+      {
+       "code": "4.2.4",
+       "title": "Containerisation",
+       "competences": [
+        {
+         "code": "4.2.4.1",
+         "title": "Justify the use of containerisation in the Transportation of goods",
+         "learning_activities": [
+          "Outlining the main features of containerisation",
+          "Discussing the importance of containerisation",
+          "Justifying the use of containerisation in the Transportation of goods"
+         ],
+         "expected_standards": [
+          "Use of Containerisation in transportation of goods justified appropriately"
+         ],
+         "id": "commerce:4.2.4.1"
+        }
+       ],
+       "id": "commerce:4.2.4"
+      },
+      {
+       "code": "4.2.5",
+       "title": "Trends in Transport",
+       "competences": [
+        {
+         "code": "4.2.5.1",
+         "title": "Utilise trends in Transportation for trade activities",
+         "learning_activities": [
+          "Analysing trends in Transport (One Stop Border Post, Increased Use Of Courier, Electric Vehicles, Drones, Unmanned Vehicles…)",
+          "Demonstrating use of trends in Transportation for trade activities"
+         ],
+         "expected_standards": [
+          "Trends in Transportation utilised accordingly"
+         ],
+         "id": "commerce:4.2.5.1"
+        }
+       ],
+       "id": "commerce:4.2.5"
+      }
+     ],
+     "id": "commerce:4.2"
+    },
+    {
+     "code": "4.3",
+     "title": "Warehousing",
+     "subtopics": [
+      {
+       "code": "4.3.1",
+       "title": "Importance of Warehousing",
+       "competences": [
+        {
+         "code": "4.3.1.1",
+         "title": "Show understanding of the importance of Warehousing in trade",
+         "learning_activities": [
+          "Explaining warehousing",
+          "Describing the types of Warehouses (Private: Manufacturers, Wholesalers, Retailers Public: Bonded, Warehouses At Public Places…)",
+          "Discussing the importance of Warehousing in trade"
+         ],
+         "expected_standards": [
+          "Knowledge of the importance of Warehousing in trade shown accordingly"
+         ],
+         "id": "commerce:4.3.1.1"
+        }
+       ],
+       "id": "commerce:4.3.1"
+      },
+      {
+       "code": "4.3.2",
+       "title": "Trends in Warehousing",
+       "competences": [
+        {
+         "code": "4.3.2.1",
+         "title": "Use trends in Warehousing for trade activities",
+         "learning_activities": [
+          "Researching trends in Warehousing",
+          "Assessing trends in warehousing (Warehouse Automation, Automated Inventory Tracking Systems…)",
+          "Demonstrating the use of trends in Warehousing for trade activities"
+         ],
+         "expected_standards": [
+          "Trends in Warehousing used for trade activities accordingly"
+         ],
+         "id": "commerce:4.3.2.1"
+        }
+       ],
+       "id": "commerce:4.3.2"
+      }
+     ],
+     "id": "commerce:4.3"
+    },
+    {
+     "code": "4.4",
+     "title": "Advertising",
+     "subtopics": [
+      {
+       "code": "4.4.1",
+       "title": "Importance of Advertising",
+       "competences": [
+        {
+         "code": "4.4.1.1",
+         "title": "Show importance of Advertising in trade",
+         "learning_activities": [
+          "Describing Advertising",
+          "Discussing the importance of Advertising in trade activities",
+          "Justifying the importance of Advertising in trade"
+         ],
+         "expected_standards": [
+          "Knowledge on the importance of Advertising in trade activities shown appropriately"
+         ],
+         "id": "commerce:4.4.1.1"
+        }
+       ],
+       "id": "commerce:4.4.1"
+      },
+      {
+       "code": "4.4.2",
+       "title": "Modes of Advertising",
+       "competences": [
+        {
+         "code": "4.4.2.1",
+         "title": "Choose suitable modes of Advertising",
+         "learning_activities": [
+          "Identifying Advertising modes (Print Media: Newspaper, Flyers, Brochures, Electronic Media, Exhibitions)",
+          "Discussing modes of Advertising and their uses",
+          "Evaluating factors to consider when choosing the mode of Advertising",
+          "Choosing appropriate modes of Advertising for specific products"
+         ],
+         "expected_standards": [
+          "Suitable modes of Advertising chosen accordingly"
+         ],
+         "id": "commerce:4.4.2.1"
+        }
+       ],
+       "id": "commerce:4.4.2"
+      },
+      {
+       "code": "4.4.3",
+       "title": "Types of Advertising",
+       "competences": [
+        {
+         "code": "4.4.3.1",
+         "title": "Apply different types of Advertising in trade",
+         "learning_activities": [
+          "Describing types of Advertising (Informative, Persuasive, Collective, Competitive)",
+          "Applying the different types of Advertising in trade activities"
+         ],
+         "expected_standards": [
+          "Types of Advertising applied in different trade activities accordingly"
+         ],
+         "id": "commerce:4.4.3.1"
+        }
+       ],
+       "id": "commerce:4.4.3"
+      },
+      {
+       "code": "4.4.4",
+       "title": "Methods of Appeal",
+       "competences": [
+        {
+         "code": "4.4.4.1",
+         "title": "Design an advertisement using different methods of appeal",
+         "learning_activities": [
+          "Describing methods of appeal (Romance, Personality, Excellency, Window Display…)",
+          "Analysing the factors to consider when designing an advert",
+          "Preparing an advert using different methods of appeal"
+         ],
+         "expected_standards": [
+          "Advertisement using different methods of appeal designed accordingly"
+         ],
+         "id": "commerce:4.4.4.1"
+        }
+       ],
+       "id": "commerce:4.4.4"
+      },
+      {
+       "code": "4.4.5",
+       "title": "Ethics in Advertising",
+       "competences": [
+        {
+         "code": "4.4.5.1",
+         "title": "Practise ethics in Advertising",
+         "learning_activities": [
+          "Explaining ethics in Advertising",
+          "Identifying ethics in Advertising (Legal, Honest, Decent, Truthful…)",
+          "Discussing the control of Advertising (Government, Associations, Whistle Blowers)",
+          "Demonstrating application of ethics in Advertising"
+         ],
+         "expected_standards": [
+          "Ethics in Advertising practised appropriately"
+         ],
+         "id": "commerce:4.4.5.1"
+        }
+       ],
+       "id": "commerce:4.4.5"
+      },
+      {
+       "code": "4.4.6",
+       "title": "Sales promotion",
+       "competences": [
+        {
+         "code": "4.4.6.1",
+         "title": "Create sales promotions",
+         "learning_activities": [
+          "Identifying sales promotion techniques (Digital Bill Boards, Point of Sale, Loyalty Programs, Loss Leaders, Branding…)",
+          "Discussing sales promotion techniques",
+          "Creating sales promotion"
+         ],
+         "expected_standards": [
+          "Sales promotions created accordingly"
+         ],
+         "id": "commerce:4.4.6.1"
+        }
+       ],
+       "id": "commerce:4.4.6"
+      },
+      {
+       "code": "4.4.7",
+       "title": "Trends in Advertising",
+       "competences": [
+        {
+         "code": "4.4.7.1",
+         "title": "Use trends in Advertising for trade activities",
+         "learning_activities": [
+          "Discussing trends in Advertising (Digital Bill Boards, Content Marketing, Social Media…)",
+          "Using trends in Advertising to showcase various trade activities"
+         ],
+         "expected_standards": [
+          "Trends in Advertising used appropriately"
+         ],
+         "id": "commerce:4.4.7.1"
+        }
+       ],
+       "id": "commerce:4.4.7"
+      }
+     ],
+     "id": "commerce:4.4"
+    }
+   ]
+  }
+ ],
+ "introduction": [
+  {
+   "title": "FORMS 1 – 4",
+   "content": [
+    "- - Developed by The Curriculum Development Centre © Curriculum Development Centre, 2024 All rights reserved. No part of this publication may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording or otherwise without prior written permission of the copyright owner."
+   ]
+  },
+  {
+   "title": "ISBN: 978-9982-00-937-0 (PRINCIPLES OF ACCOUNTS)",
+   "content": [
+    "First Published 2024 by Zambia Educational Publishing House Light Industrial Area Chishango Road P. O. Box 32708 Lusaka, Zambia Printed by:",
+    "Zambia Education Publishing House (ZEPH)"
+   ]
+  },
+  {
+   "title": "VISION",
+   "content": [
+    "Quality, life long education for all which is accessible, inclusive and relevant to individual, national and global needs"
+   ]
+  },
+  {
+   "title": "PREFACE",
+   "content": [
+    "Commerce and Principles of Accounts Syllabi were produced as a result of the curriculum review process carried out by the Ministry of Education under the auspices of the Directorate of Curriculum Development. Broad based consultations involving several stakeholders within and outside the education system were conducted. They identified the gaps and challenges in the 2013 Zambia Education Curriculum Framework and made recommendations which guided the review process and the development of the 2023 Zambia Education Curriculum Framework.",
+    "The syllabi have been reviewed in line with the Competence-Based Curriculum with a view to promoting education that will enhance the acquisition of knowledge, skills, positive attitudes and values necessary for the sustainable development of the nation.",
+    "The syllabi are aimed at imparting the knowledge, skills, values and positive attitudes that are aimed at enabling learners to live and grow into productive and useful members of their communities and the Zambian society. Learners taking the Business and Finance pathway will take both Commerce and Principles of Accounts as prescribed in the 2023 Zambia Education Curriculum Framework (ZECF). The two subjects are designed to promote and support the linkage between the Ordinary Level and Advanced Level.",
+    "The suggested activities are designed to offer learners knowledge, desirable lifelong skills, values and positive attitudes needed for their personal and national development.",
+    "Crosscutting themes and emerging issues such as Entrepreneurship, Climate Change and Financial Education have been incorporated in the syllabi to ensure that children cultivate a mindset, skills, values and positive attitudes that prepare them to live responsible lives and be protected from life threatening vices.",
+    "It is hoped that the syllabi will improve the quality of education provided at secondary school level as defined and recommended in various policy documents.",
+    "Joel Kamoko (Mr.) Permanent Secretary- Educational Services"
+   ]
+  },
+  {
+   "title": "ACKNOWLEDGEMENT",
+   "content": [
+    "Commerce and Principles of Accounts Syllabi presented here are as a result of broad-based consultation involving several stakeholders within and outside the education system.",
+    "The Ministry of Education wishes to express heartfelt gratitude to all those who participated in the development of the syllabi for their valuable contributions.",
+    "Special thanks go to individuals, institutions and organisations that provided the technical and financial input to the successful development of these syllabi.",
+    "These include teachers, lecturers from colleges, public universities and other directorates in the Ministry of Education.",
+    "Lastly, I recognize the commitment and hard work of all my staff at the Curriculum Development Centre in ensuring that the development of these syllabi is successful.",
+    "Charles Ndakala (Dr.) Director – Curriculum Development"
+   ]
+  },
+  {
+   "title": "INTRODUCTION",
+   "content": [
+    "The syllabus for Commerce emphasises on providing learners with basic knowledge, skills and positive values as well as ethical behaviour to be effective participants in the world of business, economics and finance. It covers a wide range of topics including Home and International Trade, Business Units, Entrepreneurship and Personal Financial Management.",
+    "The syllabus for Principles of Accounts equips learners with knowledge, skills and positive values to be able to engage in the world of business and contribute to national development. The subject covers topics such as accounting concepts, business transactions, ledger, subsidiary books, trial balance and financial statements. Thus, equipping learners with knowledge and skills to understand, record financial transactions and prepare financial statements.",
+    "The learning of both Commerce and Principles of Accounts allows the learners to understand and appreciate business and financial management. The topics in the two subjects form basic foundational knowledge for financial literacy and future careers in economics, accounting, finance, business management, marketing and entrepreneurship.",
+    "Structure of the Syllabi The Commerce and Principles of Accounts Syllabi are structured as follows: Topics, Sub-Topics, Specific Competences, Learning Activities and Expected Standards. Some topics may be similar at different levels but different in depth of the content.",
+    "Suggested Teaching Methodologies The Competence Based Curriculum utilises learner-centred approach, which entails that the teaching and learning processes are engaging and interactive in nature. The emphasis in this approach is on what learners are expected to do rather than what they are expected to know. Learner-centred approach ensures that learners develop competences that can contribute to the development of society. In addition Competence Based Curriculum also takes into consideration the learner’s individual needs, pace of learning, experiences in life and abilities. To accommodate this, the teacher must determine the needs of the learners and shape the learning experiences accordingly. Therefore, the teaching methods must be varied but flexible within well-structured sequences of lessons and should include among others:",
+    "• Project-Based Learning: Learners work on real-world projects, applying commercial skills in problem solving",
+    "• Inquiry-Based Learning: Learners explore questions and problems through investigation and research.",
+    "• Collaborative Learning: Learners work in teams, developing communication, teamwork, and leadership skills.",
+    "• Guest Speakers and Educational Talks: Experts share real-world experiences and skills.",
+    "• Blended Learning: Integrating online resources and tools to complement traditional classroom instruction.",
+    "• Interactive Lessons: Engaging learners through discussions, demonstrations, debates and role play",
+    "• Educational/Field trip: Learners are taken on education tours in order to have practical learning experiences that complements classroom instructions Time Allocation Commerce and Principles of Accounts have been allocated 5 periods each per week. One period shall last forty (40) minutes.",
+    "Assessment Overview Assessment will be conducted using Formative and Summative methods as follows:",
+    "a) Class exercise b) Home work c) Class quizzes d) Projects e) School Based Assessments (SBA) f) Tests g) End of Term Examinations h) Final (National) Examination (in Form 4)"
+   ]
+  },
+  {
+   "title": "COMPETENCES DESCRIPTORS",
+   "content": [
+    "Analytical Thinking • Identify career prospects in Commerce",
+    "• Relate specialisation and division of labour to trade",
+    "• Investigate opportunities and challenges of running a wholesale business",
+    "• Analyse ways of financing business",
+    "• Justify choice of modes of transport to use",
+    "• Choose suitable modes of Advertising Citizenship • Demonstrate knowledge of a simple valid Business Contract",
+    "• Demonstrate ways of protecting consumers from exploitative tendencies Collaboration • Practise running a wholesale business",
+    "• Practise running a retail business",
+    "• Demonstrate knowledge of avoiding fraud Communication • Communicate the importance of Commerce",
+    "• Explain ethics in business Creativity and Innovation • Demonstrate the use of factors of production",
+    "• Generate business ideas",
+    "• Design an advertisement using different methods of appeal Critical Thinking • Explore entrepreneurial activities in the communities",
+    "• Prepare documents used in home trade",
+    "• Explore different methods of Investing",
+    "• Practise ethics in Advertising",
+    "• Observe Communication Services Regulations",
+    "• Practise ethics in Advertising Entrepreneurship • Generate business ideas",
+    "• Exhibit Personal Entrepreneurial Characteristics (PECs)",
+    "• Demonstrate understanding of creating a basic business plan",
+    "• Demonstrate knowledge of conducting business Internationally Environmental Sustainability • Practise environmental management strategies in production processes Financial Literacy • Demonstrate knowledge of running a retail business",
+    "• Engage in entrepreneurial activities",
+    "• Demonstrate knowledge of personal financial management",
+    "• Practise different methods of Saving Problem Solving • Communicate the linkage between specialisation and trade",
+    "• Exhibit knowledge of strategies for risk management",
+    "• Demonstrate knowledge of managing debt",
+    "• Use methods of buying and selling on credit Digital literacy • Apply Technological factors of production in production processes"
+   ]
+  }
+ ],
+ "appendices": [
+  {
+   "title": "COMPETENCE DESCRIPTORS",
+   "content": [
+    "Analytical Thinking • Classify types of Accounts",
+    "• Draw up the Statement of Financial Position using the accounting equation method (Assets = Capital + Liabilities)",
+    "• Draw up the Statement of Financial Position using the accounting equation method (Assets = Capital + Liabilities)",
+    "• Draw up the Statement of Financial Position using the accounting equation method (Assets = Capital + Liabilities) Citizenship • Explain the effects of non-adherence to Accounting Ethics Communication • Identify Users of accounting information",
+    "• Outline accounting information Critical Thinking • Apply double entry system in recording business transactions in appropriate accounts",
+    "• Categorise types of Accounts",
+    "• Apply Accounting Concepts in treating adjustments",
+    "• Apply adjustments in financial statements",
+    "• Classify Capital and Revenue Receipts and Expenditure",
+    "• Construct Subscriptions Account",
+    "• Construct Financial Statements using the Conversion Method",
+    "• Calculate missing figures for sales, purchases and other incomes and expenses from available information Entrepreneurship • Demonstrate knowledge of Business Transactions",
+    "• Prepare the Statement of Profit or Loss",
+    "• Describe formation of Partnerships Financial Education • Calculate profit and loss",
+    "• Record Business Transactions in the Subsidiary Books",
+    "• Prepare the Statement of Profit or Loss",
+    "• Prepare the Statement of Profit or Loss",
+    "• Provide for anticipated profits",
+    "• Apply Prudence Concept in dealing with revenues Problem Solving • Apply double entry system in recording business transactions in appropriate accounts Digital Literacy • Describe the use of Electronic Systems in Accounting"
+   ]
+  }
+ ]
+}

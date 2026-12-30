@@ -1,0 +1,2948 @@
+{
+ "subject": "Chemistry",
+ "slug": "chemistry",
+ "level": "Secondary Education, Ordinary Level",
+ "provenance": {
+  "source_file": "CHEMISTRY_SYLLABUS_1__1_.pdf",
+  "sha256": "d78f7fb655825fb3aff99fc53e89dcffa3262684ed78c9c1eb2737449baab1b0",
+  "isbn": "978-9982-00-938-9",
+  "publisher": "Curriculum Development Centre, Ministry of Education, Zambia",
+  "year": 2024,
+  "page_numbers": "PDF page numbers",
+  "verified_against_source": "extracted from this file; not yet proofread by a teacher"
+ },
+ "forms": [
+  {
+   "form": 1,
+   "topics": [
+    {
+     "code": "1.1",
+     "title": "Introduction to chemistry",
+     "subtopics": [
+      {
+       "code": "1.1.1",
+       "title": "Branches of Chemistry",
+       "competences": [
+        {
+         "code": "1.1.1.1",
+         "title": "Demonstrate understanding of chemistry",
+         "learning_activities": [
+          "Describing chemistry as a science that deals with the study of matter and its properties under different conditions",
+          "Investigating the main branches of chemistry such as inorganic chemistry, physical chemistry, organic chemistry, analytical chemistry and biochemistry"
+         ],
+         "expected_standards": [
+          "Understanding of chemistry demonstrated accordingly"
+         ],
+         "source_page": 15,
+         "id": "chemistry:1.1.1.1"
+        }
+       ],
+       "id": "chemistry:1.1.1"
+      },
+      {
+       "code": "1.1.2",
+       "title": "Importance of Chemistry",
+       "competences": [
+        {
+         "code": "1.1.2.1",
+         "title": "Relate the importance of chemistry to everyday life",
+         "learning_activities": [
+          "Exploring the importance of chemistry",
+          "Researching on the role of chemistry in everyday life (personal care products, food, medicine…)",
+          "Evaluating the impact of chemical processes and products on the environment and human health",
+          "Designing solutions to real-world problems using chemistry"
+         ],
+         "expected_standards": [
+          "The importance of chemistry to everyday life related correctly"
+         ],
+         "source_page": 15,
+         "id": "chemistry:1.1.2.1"
+        }
+       ],
+       "id": "chemistry:1.1.2"
+      },
+      {
+       "code": "1.1.3",
+       "title": "Safety and Waste Management in the Laboratory",
+       "competences": [
+        {
+         "code": "1.1.3.1",
+         "title": "Apply laboratory safety",
+         "learning_activities": [
+          "Applying safety practices in the laboratory such as precautions, first aid, storage."
+         ],
+         "expected_standards": [
+          "Laboratory safety applied accordingly"
+         ],
+         "source_page": 15,
+         "id": "chemistry:1.1.3.1"
+        },
+        {
+         "code": "1.1.3.2",
+         "title": "Manage waste in the laboratory",
+         "learning_activities": [
+          "Classifying laboratory waste (chemicals, glassware, paper…)",
+          "Managing laboratory waste (handling, disposal…)"
+         ],
+         "expected_standards": [
+          "Waste in the laboratory managed accordingly"
+         ],
+         "source_page": 15,
+         "id": "chemistry:1.1.3.2"
+        }
+       ],
+       "id": "chemistry:1.1.3"
+      },
+      {
+       "code": "1.1.4",
+       "title": "Apparatus and Equipment in Chemistry",
+       "competences": [
+        {
+         "code": "1.1.4.1",
+         "title": "Use apparatus and equipment in chemistry",
+         "learning_activities": [
+          "Demonstrating the use of various laboratory apparatus and equipment in chemistry related activities"
+         ],
+         "expected_standards": [
+          "Apparatus and equipment in chemistry used accordingly"
+         ],
+         "source_page": 15,
+         "id": "chemistry:1.1.4.1"
+        },
+        {
+         "code": "1.1.4.2",
+         "title": "Measure quantities precisely and accurately",
+         "learning_activities": [
+          "Demonstrating accuracy and precision in measuring quantities such as time, temperature, mass/weight and volume"
+         ],
+         "expected_standards": [
+          "Quantities in chemistry measured precisely and accurately"
+         ],
+         "source_page": 15,
+         "id": "chemistry:1.1.4.2"
+        }
+       ],
+       "id": "chemistry:1.1.4"
+      }
+     ],
+     "id": "chemistry:1.1"
+    },
+    {
+     "code": "1.2",
+     "title": "Matter",
+     "subtopics": [
+      {
+       "code": "1.2.1",
+       "title": "States and Basic units of matter",
+       "competences": [
+        {
+         "code": "1.2.1.1",
+         "title": "Demonstrate understanding of states and basic units of matter",
+         "learning_activities": [
+          "Investigating the states of matter such as solids, liquids, gases, plasma.",
+          "Exploring the basic units of matter (atoms, molecules, ions)"
+         ],
+         "expected_standards": [
+          "Understanding of matter demonstrated correctly"
+         ],
+         "source_page": 16,
+         "id": "chemistry:1.2.1.1"
+        }
+       ],
+       "id": "chemistry:1.2.1"
+      },
+      {
+       "code": "1.2.2",
+       "title": "Kinetic theory of matter",
+       "competences": [
+        {
+         "code": "1.2.2.1",
+         "title": "Demonstrate understanding of the kinetic theory of matter",
+         "learning_activities": [
+          "Exploring the principles of the kinetic theory of matter in terms of temperature and kinetic energy, motion and arrangement of particles, collision, diffusion",
+          "Demonstrating the evidence of kinetic theory such as diffusion, Brownian motion"
+         ],
+         "expected_standards": [
+          "Understanding of the kinetic theory of matter demonstrated correctly"
+         ],
+         "source_page": 16,
+         "id": "chemistry:1.2.2.1"
+        }
+       ],
+       "id": "chemistry:1.2.2"
+      },
+      {
+       "code": "1.2.3",
+       "title": "Heating and Cooling curves of matter",
+       "competences": [
+        {
+         "code": "1.2.3.1",
+         "title": "Construct the heating and cooling curves of matter",
+         "learning_activities": [
+          "Constructing the heating and cooling curves",
+          "Interpreting heating and cooling curves"
+         ],
+         "expected_standards": [
+          "Heating and cooling curves of matter constructed correctly"
+         ],
+         "source_page": 16,
+         "id": "chemistry:1.2.3.1"
+        }
+       ],
+       "id": "chemistry:1.2.3"
+      }
+     ],
+     "id": "chemistry:1.2"
+    },
+    {
+     "code": "1.3",
+     "title": "Elements, compounds and mixtures",
+     "subtopics": [
+      {
+       "code": "1.3.1",
+       "title": "Elements",
+       "competences": [
+        {
+         "code": "1.3.1.1",
+         "title": "Demonstrate understanding of elements in everyday life",
+         "learning_activities": [
+          "Describing an element (substance that consists of only one type of atoms…)",
+          "Classifying substances as elements (metallic and non-metallic elements in everyday life)",
+          "Exploring the diagrammatic representation of elements"
+         ],
+         "expected_standards": [
+          "Understanding of elements in everyday life demonstrated accordingly"
+         ],
+         "source_page": 16,
+         "id": "chemistry:1.3.1.1"
+        }
+       ],
+       "id": "chemistry:1.3.1"
+      },
+      {
+       "code": "1.3.2",
+       "title": "Compounds",
+       "competences": [
+        {
+         "code": "1.3.2.1",
+         "title": "Demonstrate understanding of compounds",
+         "learning_activities": [
+          "Describing a compound (substance made up of two or more elements chemically combined…)",
+          "Exploring various compounds in everyday life",
+          "Exploring the diagrammatic representation of elements, compounds and mixtures",
+          "Analysing the characteristics of compounds"
+         ],
+         "expected_standards": [
+          "Understanding of compounds demonstrated correctly"
+         ],
+         "source_page": 16,
+         "id": "chemistry:1.3.2.1"
+        }
+       ],
+       "id": "chemistry:1.3.2"
+      },
+      {
+       "code": "1.3.3",
+       "title": "Mixtures",
+       "competences": [
+        {
+         "code": "1.3.3.1",
+         "title": "Demonstrate understanding of mixtures",
+         "learning_activities": [
+          "Describing a mixture (substance made up of two or more substances physically combined…)",
+          "Exploring examples of mixtures in everyday life",
+          "Classifying mixtures as homogeneous and heterogeneous",
+          "Exploring the diagrammatic representation of mixtures",
+          "Comparing and contrasting compounds and mixtures"
+         ],
+         "expected_standards": [
+          "Understanding of mixtures demonstrated correctly"
+         ],
+         "source_page": 17,
+         "id": "chemistry:1.3.3.1"
+        }
+       ],
+       "id": "chemistry:1.3.3"
+      },
+      {
+       "code": "1.3.4",
+       "title": "Physical and Chemical changes",
+       "competences": [
+        {
+         "code": "1.3.4.1",
+         "title": "Differentiate physical and chemical changes",
+         "learning_activities": [
+          "Exploring, with examples, the physical and chemical changes",
+          "Comparing and contrasting physical and chemical changes"
+         ],
+         "expected_standards": [
+          "Physical and chemical changes differentiated accordingly"
+         ],
+         "source_page": 17,
+         "id": "chemistry:1.3.4.1"
+        }
+       ],
+       "id": "chemistry:1.3.4"
+      },
+      {
+       "code": "1.3.5",
+       "title": "Criteria of Purity",
+       "competences": [
+        {
+         "code": "1.3.5.1",
+         "title": "Determine the purity of a substance",
+         "learning_activities": [
+          "Determining the purity of a substance (melting point, boiling point, density, refractive index, chromatography and effects of impurities)",
+          "Exploring the importance of pure and impure substances (in food stuff, medicines, drinks, salt on icy-roads, inhaled oxygen…)"
+         ],
+         "expected_standards": [
+          "The purity of a substance determined correctly"
+         ],
+         "source_page": 17,
+         "id": "chemistry:1.3.5.1"
+        }
+       ],
+       "id": "chemistry:1.3.5"
+      },
+      {
+       "code": "1.3.6",
+       "title": "Purification and Separation Techniques",
+       "competences": [
+        {
+         "code": "1.3.6.1",
+         "title": "Separate mixtures into their desired components",
+         "learning_activities": [
+          "Separating mixtures into their components using appropriate techniques (filtration, evaporation, simple distillation, fractional distillation, crystallization, chromatography, separating funnel, centrifugation, sublimation, and decantation)",
+          "Investigating the applications and the effects of separating techniques on the environment"
+         ],
+         "expected_standards": [
+          "Mixtures separated into their desired components accordingly"
+         ],
+         "source_page": 17,
+         "id": "chemistry:1.3.6.1"
+        }
+       ],
+       "id": "chemistry:1.3.6"
+      }
+     ],
+     "id": "chemistry:1.3"
+    },
+    {
+     "code": "1.4",
+     "title": "Atomic structure",
+     "subtopics": [
+      {
+       "code": "1.4.1",
+       "title": "Structure of an Atom",
+       "competences": [
+        {
+         "code": "1.4.1.1",
+         "title": "Demonstrate understanding of an atom and its structure",
+         "learning_activities": [
+          "Exploring atomic models (Bohr, Dalton model…)",
+          "Describing an atom (smallest particle of an element which takes part in a chemical reaction…)",
+          "Describing Bohr Model structure of an atom (nucleus at the center surrounded by electrons)"
+         ],
+         "expected_standards": [
+          "Understanding of an atom and its structure demonstrated correctly"
+         ],
+         "source_page": 18,
+         "id": "chemistry:1.4.1.1"
+        }
+       ],
+       "id": "chemistry:1.4.1"
+      },
+      {
+       "code": "1.4.2",
+       "title": "Properties of the Sub-atomic particles",
+       "competences": [
+        {
+         "code": "1.4.2.1",
+         "title": "Explore the properties of the sub-atomic particles",
+         "learning_activities": [
+          "Identifying subatomic particles (protons, neutrons and electrons)",
+          "Analysing the relative charges and appropriate relative masses of protons, neutrons and electrons (charges: +1, 0, −1; masses: 1, 1, 1/1840)",
+          "Justifying the neutrality of an atom"
+         ],
+         "expected_standards": [
+          "Properties of sub-atomic particles explored accordingly"
+         ],
+         "source_page": 18,
+         "id": "chemistry:1.4.2.1"
+        }
+       ],
+       "id": "chemistry:1.4.2"
+      },
+      {
+       "code": "1.4.3",
+       "title": "Atomic number, Z (proton number) and mass number, A (nucleon number)",
+       "competences": [
+        {
+         "code": "1.4.3.1",
+         "title": "Manipulate the numbers of sub-atomic particles",
+         "learning_activities": [
+          "Describing atomic and mass number in terms of: (a) atomic number as the number of protons in an atom (b) Mass number as the sum of protons and neutrons in an atom",
+          "Formulating expressions relating to numbers of sub-atomic particles: A = Z + N (changing the subject of formula)"
+         ],
+         "expected_standards": [
+          "The numbers of sub-atomic particles manipulated correctly"
+         ],
+         "source_page": 18,
+         "id": "chemistry:1.4.3.1"
+        }
+       ],
+       "id": "chemistry:1.4.3"
+      },
+      {
+       "code": "1.4.4",
+       "title": "Chemical Symbols and Nuclide Notation",
+       "competences": [
+        {
+         "code": "1.4.4.1",
+         "title": "Interpret chemical symbols and nuclide notation",
+         "learning_activities": [
+          "Exploring the chemical symbols of elements (from the English, Latin, Greek names…)",
+          "Interpreting and constructing the nuclide notation of atoms, ᴬ_Z X, where X is the atomic symbol, A is the mass number and Z is the atomic number"
+         ],
+         "expected_standards": [
+          "Chemical symbols and nuclide notation interpreted correctly"
+         ],
+         "source_page": 19,
+         "original_code": "1.5.1.1",
+         "id": "chemistry:1.4.4.1",
+         "aliases": [
+          "chemistry:1.5.1.1"
+         ]
+        }
+       ],
+       "original_code": "1.5.1",
+       "id": "chemistry:1.4.4",
+       "aliases": [
+        "chemistry:1.5.1"
+       ]
+      },
+      {
+       "code": "1.4.5",
+       "title": "Electronic Configuration",
+       "competences": [
+        {
+         "code": "1.4.5.1",
+         "title": "Apply electronic configuration of atoms",
+         "learning_activities": [
+          "Describing the electronic configuration as the arrangement of electrons in the shells of atoms",
+          "Demonstrating the build-up of electrons in shells for the first 20 elements using the formula 2n², taking into consideration the duplet and octet rules, by drawing structures of atoms",
+          "Relating the electronic configurations of the first 20 elements to their positions on the Periodic Table",
+          "Classifying elements as metals or non-metals using their valence electrons and valency",
+          "Applying atomic structure concept to position elements on the periodic table"
+         ],
+         "expected_standards": [
+          "Electronic configuration of atoms applied correctly"
+         ],
+         "source_page": 19,
+         "original_code": "1.5.2.1",
+         "id": "chemistry:1.4.5.1",
+         "aliases": [
+          "chemistry:1.5.2.1"
+         ]
+        }
+       ],
+       "original_code": "1.5.2",
+       "id": "chemistry:1.4.5",
+       "aliases": [
+        "chemistry:1.5.2"
+       ]
+      },
+      {
+       "code": "1.4.6",
+       "title": "Isotopic Nature of Elements",
+       "competences": [
+        {
+         "code": "1.4.6.1",
+         "title": "Determine relative atomic mass of an element from relative isotopic masses",
+         "learning_activities": [
+          "Describing isotopes as atoms of the same element having the same number of protons but different mass numbers (nucleon number)",
+          "Determining the relative atomic mass of an element given the percentage abundances of isotopes, and from mass spectrum."
+         ],
+         "expected_standards": [
+          "Relative atomic mass of an element from relative isotopic masses determined correctly"
+         ],
+         "source_page": 19,
+         "original_code": "1.5.3.1",
+         "id": "chemistry:1.4.6.1",
+         "aliases": [
+          "chemistry:1.5.3.1"
+         ]
+        },
+        {
+         "code": "1.4.6.2",
+         "title": "Manage radioisotopes",
+         "learning_activities": [
+          "Exploring the uses of radioactive isotopes (medical treatment of cancer, industrial use as tracers, in archaeology nuclear energy production)",
+          "Exploring the hazardous nature of radioactive isotopes (health risks, contamination of the environment, nuclear accidents, and mutagens)",
+          "Exploring the safe storage and handling of radioisotopes"
+         ],
+         "expected_standards": [
+          "Radioisotopes managed sustainably"
+         ],
+         "source_page": 20,
+         "original_code": "1.5.3.2",
+         "id": "chemistry:1.4.6.2",
+         "aliases": [
+          "chemistry:1.5.3.2"
+         ]
+        }
+       ],
+       "original_code": "1.5.3",
+       "id": "chemistry:1.4.6",
+       "aliases": [
+        "chemistry:1.5.3"
+       ]
+      }
+     ],
+     "id": "chemistry:1.4"
+    }
+   ]
+  },
+  {
+   "form": 2,
+   "topics": [
+    {
+     "code": "2.1",
+     "title": "Bonding",
+     "subtopics": [
+      {
+       "code": "2.1.1",
+       "title": "Chemical Bonding",
+       "competences": [
+        {
+         "code": "2.1.1.1",
+         "title": "Demonstrate understanding of chemical bonding",
+         "learning_activities": [
+          "Describing chemical bonding (process by which atoms combine chemically to form molecules or compounds)",
+          "Analysing the types of bonding (ionic/electrovalent, covalent, metallic…)"
+         ],
+         "expected_standards": [
+          "Understanding of chemical bonding demonstrated correctly"
+         ],
+         "source_page": 22,
+         "id": "chemistry:2.1.1.1"
+        }
+       ],
+       "id": "chemistry:2.1.1"
+      },
+      {
+       "code": "2.1.2",
+       "title": "Ions",
+       "competences": [
+        {
+         "code": "2.1.2.1",
+         "title": "Demonstrate understanding of ion formation in bonding",
+         "learning_activities": [
+          "Describing an ion (atom or chemically bonded group of atoms that have acquired an overall electrical charge)",
+          "Describing the formation of monoatomic ions as cations by electron loss, anions by electron gain",
+          "Relating the charges of ions to their valencies",
+          "Relating the charges of radicals to their valencies [carbonate (CO₃²⁻), sulphate (SO₄²⁻), ammonium (NH₄⁺), nitrate (NO₃⁻), phosphate (PO₄³⁻)]"
+         ],
+         "expected_standards": [
+          "Understanding of Ion formation in bonding demonstrated accordingly"
+         ],
+         "source_page": 22,
+         "id": "chemistry:2.1.2.1"
+        }
+       ],
+       "id": "chemistry:2.1.2"
+      },
+      {
+       "code": "2.1.3",
+       "title": "Chemical Formulae",
+       "competences": [
+        {
+         "code": "2.1.3.1",
+         "title": "Deduce chemical formulae of compounds",
+         "learning_activities": [
+          "Assigning valencies to elements and group of atoms (radicals)",
+          "Formulating chemical formulae of compounds using: (a) valencies (b) charges"
+         ],
+         "expected_standards": [
+          "Chemical formulae of compounds deduced accordingly"
+         ],
+         "source_page": 22,
+         "id": "chemistry:2.1.3.1"
+        },
+        {
+         "code": "2.1.3.2",
+         "title": "Demonstrate understanding of chemical compounds",
+         "learning_activities": [
+          "Naming of chemical compounds; (a) binary and (b) ternary compounds"
+         ],
+         "expected_standards": [
+          "Understanding of chemical compounds demonstrated accordingly"
+         ],
+         "source_page": 22,
+         "id": "chemistry:2.1.3.2"
+        }
+       ],
+       "id": "chemistry:2.1.3"
+      },
+      {
+       "code": "2.1.4",
+       "title": "Ionic Bonding",
+       "competences": [
+        {
+         "code": "2.1.4.1",
+         "title": "Demonstrate understanding of ionic bonding",
+         "learning_activities": [
+          "Describing ionic bond as an electrostatic force of attraction between cations and anions",
+          "Describing the formation of ionic (electrovalent) compounds",
+          "Explaining the properties of ionic compounds (high melting points/boiling points, high density, conduct electricity in molten state/solution, made of ions, solids at r.t.p…)"
+         ],
+         "expected_standards": [
+          "Understanding of ionic bonding demonstrated correctly"
+         ],
+         "source_page": 23,
+         "id": "chemistry:2.1.4.1"
+        },
+        {
+         "code": "2.1.4.2",
+         "title": "Apply the uses of ionic compounds in our everyday life",
+         "learning_activities": [
+          "Exploring the uses of ionic compounds"
+         ],
+         "expected_standards": [
+          "The uses of ionic compounds in our everyday life applied accordingly"
+         ],
+         "source_page": 23,
+         "id": "chemistry:2.1.4.2"
+        }
+       ],
+       "id": "chemistry:2.1.4"
+      },
+      {
+       "code": "2.1.5",
+       "title": "Covalent Bonding",
+       "competences": [
+        {
+         "code": "2.1.5.1",
+         "title": "Demonstrate understanding of covalent bonding",
+         "learning_activities": [
+          "Describing covalent bond as a shared pair of electrons between non-metal atoms"
+         ],
+         "expected_standards": [
+          "Understanding of covalent bonding demonstrated correctly"
+         ],
+         "source_page": 23,
+         "id": "chemistry:2.1.5.1"
+        },
+        {
+         "code": "2.1.5.2",
+         "title": "Apply the uses of covalent compounds in everyday life",
+         "learning_activities": [
+          "Justifying formation of single, double and triple covalent bonds between atoms (hydrogen (H₂), oxygen (O₂) and nitrogen (N₂) molecules respectively)",
+          "Examining the properties of covalent compounds (low melting points/boiling points, low density, do not conduct electricity in solid/solution form, made of molecules)",
+          "Describing a molecule as a group of covalently bonded atoms which can exist independently.",
+          "Exploring the uses of covalent compounds"
+         ],
+         "expected_standards": [
+          "The uses of covalent compounds applied in everyday life accordingly"
+         ],
+         "source_page": 23,
+         "id": "chemistry:2.1.5.2"
+        }
+       ],
+       "id": "chemistry:2.1.5"
+      },
+      {
+       "code": "2.1.6",
+       "title": "Metallic Bonding",
+       "competences": [
+        {
+         "code": "2.1.6.1",
+         "title": "Demonstrate understanding of metallic bonding",
+         "learning_activities": [
+          "Describing metallic bonding as the electrostatic force of attraction between positively charged ions and the pool of delocalised electrons within a metallic lattice"
+         ],
+         "expected_standards": [
+          "Conceptual understanding of metallic bonding demonstrated correctly"
+         ],
+         "source_page": 24,
+         "id": "chemistry:2.1.6.1"
+        },
+        {
+         "code": "2.1.6.2",
+         "title": "Apply the uses of metallic substances in our everyday life",
+         "learning_activities": [
+          "Exploring the uses of metallic substances",
+          "Justifying the use of specific metallic substances for different applications in everyday life"
+         ],
+         "expected_standards": [
+          "The uses of metallic substances in our everyday life applied correctly"
+         ],
+         "source_page": 24,
+         "id": "chemistry:2.1.6.2"
+        }
+       ],
+       "id": "chemistry:2.1.6"
+      },
+      {
+       "code": "2.1.7",
+       "title": "Structure of Compounds",
+       "competences": [
+        {
+         "code": "2.1.7.1",
+         "title": "Classify compounds into simple and giant structures",
+         "learning_activities": [
+          "Describing structures of simple and giant compounds",
+          "Illustrating structures of simple and giant compounds",
+          "Distinguishing different compounds based on the structures (simple and giant structures - macromolecules and ionic lattices)"
+         ],
+         "expected_standards": [
+          "Compounds classified into simple and giant structures accordingly"
+         ],
+         "source_page": 24,
+         "id": "chemistry:2.1.7.1"
+        }
+       ],
+       "id": "chemistry:2.1.7"
+      }
+     ],
+     "id": "chemistry:2.1"
+    },
+    {
+     "code": "2.2",
+     "title": "Chemical reactions",
+     "subtopics": [
+      {
+       "code": "2.2.1",
+       "title": "Chemical Reactions",
+       "competences": [
+        {
+         "code": "2.2.1.1",
+         "title": "Demonstrate understanding of the principles of chemical reactions",
+         "learning_activities": [
+          "Describing a chemical reaction (process in which a substance(s) undergoes a chemical change to produce a new substance(s))",
+          "Investigating the types of chemical reactions: (a) Direct combination (Synthesis), (b) Decomposition, (c) Single displacement, (d) Double displacement (e) Chain reactions"
+         ],
+         "expected_standards": [
+          "Understanding of the principles of chemical reactions demonstrated correctly"
+         ],
+         "source_page": 24,
+         "id": "chemistry:2.2.1.1"
+        }
+       ],
+       "id": "chemistry:2.2.1"
+      },
+      {
+       "code": "2.2.2",
+       "title": "Chemical Equations",
+       "competences": [
+        {
+         "code": "2.2.2.1",
+         "title": "Construct chemical equations",
+         "learning_activities": [
+          "Describing a chemical equation",
+          "Describing the notation of a chemical equation as reactants forming products (Reactants → Products)",
+          "Constructing word equations from descriptive chemical changes",
+          "Formulating and balancing chemical equations, with state symbols correctly written in lower case in the same line with the species (not as subscripts)",
+          "Constructing net ionic equations from balanced chemical reactions",
+          "Investigating chemical reactions as endothermic or exothermic"
+         ],
+         "expected_standards": [
+          "Chemical equations constructed accordingly"
+         ],
+         "source_page": 24,
+         "id": "chemistry:2.2.2.1"
+        }
+       ],
+       "id": "chemistry:2.2.2"
+      }
+     ],
+     "id": "chemistry:2.2"
+    },
+    {
+     "code": "2.3",
+     "title": "Chemical kinetics",
+     "subtopics": [
+      {
+       "code": "2.3.1",
+       "title": "Rates of Chemical Reactions",
+       "competences": [
+        {
+         "code": "2.3.1.1",
+         "title": "Demonstrate understanding of rates of chemical reactions",
+         "learning_activities": [
+          "Describing the rate of a chemical reaction",
+          "Experimenting on the rates of chemical reactions",
+          "Applying rates of chemical reactions in real life situations"
+         ],
+         "expected_standards": [
+          "Understanding of rates of chemical reactions demonstrated accordingly"
+         ],
+         "source_page": 25,
+         "id": "chemistry:2.3.1.1"
+        },
+        {
+         "code": "2.3.1.2",
+         "title": "Investigate factors that affect the rates of chemical reactions",
+         "learning_activities": [
+          "Exploring the factors that affect the rates of a chemical reaction (temperature, concentration, surface area, pressure, catalyst, light)",
+          "Collecting and interpreting data on the rates of chemical reactions (graphical representations)",
+          "Exploring methods of controlling the rates of chemical reactions (manipulating the factors that affect the rates of chemical reactions)"
+         ],
+         "expected_standards": [
+          "Factors affecting the rates of chemical reactions investigated accordingly"
+         ],
+         "source_page": 25,
+         "id": "chemistry:2.3.1.2"
+        }
+       ],
+       "id": "chemistry:2.3.1"
+      }
+     ],
+     "id": "chemistry:2.3"
+    },
+    {
+     "code": "2.4",
+     "title": "Redox reactions",
+     "subtopics": [
+      {
+       "code": "2.4.1",
+       "title": "Oxidation and Reduction",
+       "competences": [
+        {
+         "code": "2.4.1.1",
+         "title": "Interpret redox reactions",
+         "learning_activities": [
+          "Analysing oxidation and reduction in terms of: (a) Oxygen/hydrogen exchange (b) Electron transfer (c) Oxidation state changes",
+          "Examining a redox reaction (reaction involving both oxidation and reduction)",
+          "Identifying the characteristics of oxidising and reducing agents",
+          "Oxidising agents (identified using potassium iodide solution as a reducing agent in the presence of starch or acidified potassium iodide paper)",
+          "Reducing agents (identified using acidified potassium dichromate or potassium permanganate as oxidizing agents and observe colour changes only)",
+          "Determining oxidation numbers of elements with variable oxidation states",
+          "Deducing a redox reaction using oxidation numbers",
+          "Describing a non-redox reaction (reaction in which there is neither oxidation nor reduction involved)"
+         ],
+         "expected_standards": [
+          "Redox reactions interpreted correctly"
+         ],
+         "source_page": 25,
+         "id": "chemistry:2.4.1.1"
+        }
+       ],
+       "id": "chemistry:2.4.1"
+      }
+     ],
+     "id": "chemistry:2.4"
+    },
+    {
+     "code": "2.5",
+     "title": "Acids, bases and salts",
+     "subtopics": [
+      {
+       "code": "2.5.1",
+       "title": "Composition of Acids, Bases and Salts",
+       "competences": [
+        {
+         "code": "2.5.1.1",
+         "title": "Analyse the composition of acids, bases and salts",
+         "learning_activities": [
+          "Investigating acids, bases, salts (refer to chemical compositions of acids, bases and salts)"
+         ],
+         "expected_standards": [
+          "Composition of acids, bases and salts analysed accordingly"
+         ],
+         "source_page": 26,
+         "id": "chemistry:2.5.1.1"
+        }
+       ],
+       "id": "chemistry:2.5.1"
+      },
+      {
+       "code": "2.5.2",
+       "title": "Acids",
+       "competences": [
+        {
+         "code": "2.5.2.1",
+         "title": "Demonstrate understanding of acids",
+         "learning_activities": [
+          "Classifying acids in terms of: (a) Nature (Organic and inorganic) (b) Strength (Strong and weak)",
+          "Describing basicity of an acid (number of ionisable hydrogens present in a molecule of an acid such as monobasic, dibasic and tribasic)"
+         ],
+         "expected_standards": [
+          "Understanding of acids demonstrated correctly"
+         ],
+         "source_page": 26,
+         "id": "chemistry:2.5.2.1"
+        },
+        {
+         "code": "2.5.2.2",
+         "title": "Analyse the properties of acids",
+         "learning_activities": [
+          "Demonstrating the physical and chemical properties of acids: (a) Physical properties (sour taste, pH less than 7, they are electrolytes, corrosive) (b) Chemical properties (reactions with metals, bases, carbonates/bicarbonates and effects on indicators. (do not use highly reactive metals such as potassium, sodium, Calcium)",
+          "Exploring uses of acids and their environmental impact"
+         ],
+         "expected_standards": [
+          "Properties of acids analysed accordingly"
+         ],
+         "source_page": 27,
+         "id": "chemistry:2.5.2.2"
+        }
+       ],
+       "id": "chemistry:2.5.2"
+      },
+      {
+       "code": "2.5.3",
+       "title": "Bases",
+       "competences": [
+        {
+         "code": "2.5.3.1",
+         "title": "Demonstrate understanding of bases",
+         "learning_activities": [
+          "Classifying bases in terms of solubility and further classifying the soluble ones (alkalis) as strong and weak",
+          "Describing acidicity of a base as the number of hydroxides present in a formula such as monoacidic, diacidic and triacidic"
+         ],
+         "expected_standards": [
+          "Understanding of bases demonstrated correctly"
+         ],
+         "source_page": 27,
+         "id": "chemistry:2.5.3.1"
+        },
+        {
+         "code": "2.5.3.2",
+         "title": "Analyse the properties of bases",
+         "learning_activities": [
+          "Demonstrating the physical and chemical properties of bases: (a) Physical properties (taste, pH greater than 7, texture, electrolytes (alkalis) (b) Chemical properties (reactions with acids and ammonium salts, effects on indicators)",
+          "Exploring the uses of bases and their environmental impact"
+         ],
+         "expected_standards": [
+          "Properties of bases analysed accordingly"
+         ],
+         "source_page": 27,
+         "id": "chemistry:2.5.3.2"
+        }
+       ],
+       "id": "chemistry:2.5.3"
+      },
+      {
+       "code": "2.5.4",
+       "title": "Oxides",
+       "competences": [
+        {
+         "code": "2.5.4.1",
+         "title": "Classify oxides",
+         "learning_activities": [
+          "Describing oxides",
+          "Analysing types of oxides (refer to Acidic oxides, Basic oxides, Amphoteric oxides, Neutral oxides)",
+          "Exploring the uses of oxides"
+         ],
+         "expected_standards": [
+          "Oxides classified correctly"
+         ],
+         "source_page": 27,
+         "id": "chemistry:2.5.4.1"
+        }
+       ],
+       "id": "chemistry:2.5.4"
+      },
+      {
+       "code": "2.5.5",
+       "title": "Acid-Base Indicators",
+       "competences": [
+        {
+         "code": "2.5.5.1",
+         "title": "Apply acid-base indicators to determine the acidity, alkalinity and neutrality of a substance",
+         "learning_activities": [
+          "Describing acid-base indicators",
+          "Investigating types of acid-base indicators",
+          "Determining the acidity, alkalinity and neutrality of a substance using pH meter, litmus paper/solution, methyl orange, phenolphthalein, universal indicator paper/solution",
+          "Making acid-base indicators from locally available resources"
+         ],
+         "expected_standards": [
+          "Acid-base indicators applied to determine acidity, alkalinity and neutrality of a substances accordingly"
+         ],
+         "source_page": 28,
+         "id": "chemistry:2.5.5.1"
+        }
+       ],
+       "id": "chemistry:2.5.5"
+      },
+      {
+       "code": "2.5.6",
+       "title": "Salts",
+       "competences": [
+        {
+         "code": "2.5.6.1",
+         "title": "Prepare and obtain salts",
+         "learning_activities": [
+          "Classifying salts (normal salts, acid salts and basic salts; hydrated and anhydrous salts)",
+          "Preparing soluble salts using appropriate methods with suitable reactants (refer to reaction of acid with alkali (titration); reaction of acid with insoluble base, reaction of acid with metal carbonate, reaction of acid with a reactive metal)",
+          "Preparing insoluble salts by precipitation method(silver chloride, lead (II) sulphate…)",
+          "Obtaining salts from solutions (by evaporation and crystallization)",
+          "Describing water of crystallization",
+          "Discussing the importance of water of crystallization to hydrated salts",
+          "Determining the solubility of salts in water (soluble and insoluble salts)",
+          "Investigating the behaviour of salts with reference to the atmosphere as hygroscopic, efflorescent, deliquescent"
+         ],
+         "expected_standards": [
+          "Salts prepared and obtained accordingly"
+         ],
+         "source_page": 28,
+         "id": "chemistry:2.5.6.1"
+        },
+        {
+         "code": "2.5.6.2",
+         "title": "Analyse the use of salts in real-world scenarios",
+         "learning_activities": [
+          "Investigating on the various uses of salts in different industries, such as: food preservation, medicine, agriculture.",
+          "Analysing the role of salts in products or processes in industries",
+          "Designing a solution using salt to address a real-world problem, such as preserving food, purifying water."
+         ],
+         "expected_standards": [
+          "The use of salts in real world scenarios analysed correctly"
+         ],
+         "source_page": 29,
+         "id": "chemistry:2.5.6.2"
+        }
+       ],
+       "id": "chemistry:2.5.6"
+      },
+      {
+       "code": "2.5.7",
+       "title": "Qualitative Analysis",
+       "competences": [
+        {
+         "code": "2.5.7.1",
+         "title": "Investigate the chemical composition of salts in terms of cations and anions present",
+         "learning_activities": [
+          "Analysing and identifying cations and anions in their aqueous solutions: (a) cations: aluminium (Al³⁺), ammonium (NH₄⁺), calcium (Ca²⁺), copper(II) (Cu²⁺), iron(II) (Fe²⁺), iron(III) (Fe³⁺) and zinc (Zn²⁺), using aqueous sodium hydroxide and aqueous ammonia; (b) anions: carbonate (CO₃²⁻), chloride (Cl⁻), iodide (I⁻), nitrate (NO₃⁻), sulphate (SO₄²⁻)",
+          "Carrying out chemical tests to identify gases such as ammonia (NH₃), carbon dioxide (CO₂), chlorine (Cl₂), hydrogen (H₂), oxygen (O₂), sulphur dioxide (SO₂) and water vapour (H₂O)"
+         ],
+         "expected_standards": [
+          "Chemical composition of salts in terms cations and anions present investigated accordingly"
+         ],
+         "source_page": 29,
+         "id": "chemistry:2.5.7.1"
+        },
+        {
+         "code": "2.5.7.2",
+         "title": "Apply analysis of salts in creation of economical products",
+         "learning_activities": [
+          "Exploring the use of analysis of salts in the creation of economical products",
+          "Designing a new product that uses salts, (new type of food preservative, a salt-based fertiliser…)"
+         ],
+         "expected_standards": [
+          "Analysis of salts used in creation of economical products correctly"
+         ],
+         "source_page": 29,
+         "id": "chemistry:2.5.7.2"
+        }
+       ],
+       "id": "chemistry:2.5.7"
+      }
+     ],
+     "id": "chemistry:2.5"
+    }
+   ]
+  },
+  {
+   "form": 3,
+   "topics": [
+    {
+     "code": "3.1",
+     "title": "Stoichiometry and the mole concept",
+     "subtopics": [
+      {
+       "code": "3.1.1",
+       "title": "Relative Formula Mass/Relative Molecular Mass (RFM/RMM)",
+       "competences": [
+        {
+         "code": "3.1.1.1",
+         "title": "Determine the relative formula mass and relative molecular mass",
+         "learning_activities": [
+          "Describing the relative atomic mass",
+          "Calculating the relative atomic mass of isotopes",
+          "Describing the relative molecular mass",
+          "Determining the relative formula mass and relative molecular mass"
+         ],
+         "expected_standards": [
+          "The relative formula mass and relative molecular mass determined correctly"
+         ],
+         "source_page": 31,
+         "id": "chemistry:3.1.1.1"
+        }
+       ],
+       "id": "chemistry:3.1.1"
+      },
+      {
+       "code": "3.1.2",
+       "title": "Mass Composition/ Percentage Composition",
+       "competences": [
+        {
+         "code": "3.1.2.1",
+         "title": "Apply the concept of mass composition and percentage composition",
+         "learning_activities": [
+          "Determining the mass composition and percentage composition of elements in a compound"
+         ],
+         "expected_standards": [
+          "The mass composition and percentage composition applied correctly"
+         ],
+         "source_page": 31,
+         "id": "chemistry:3.1.2.1"
+        }
+       ],
+       "id": "chemistry:3.1.2"
+      },
+      {
+       "code": "3.1.3",
+       "title": "The Mole",
+       "competences": [
+        {
+         "code": "3.1.3.1",
+         "title": "Determine the number of moles of a given substance",
+         "learning_activities": [
+          "Describing the mole [amount of substance that contains 6.0 × 10²³ (Avogadro’s constant) particles (atoms, ions, molecules, electrons, protons, neutrons)]",
+          "Determining the number of moles using: (a) number of particles in relation to Avogadro’s constant; (b) physical mass (m) and molar mass (MM), n = m/MM; (c) volume (V) and molar volume (Vm) of any gas, n = V/Vm, where Vm = 24 dm³ at r.t.p. and 22.4 dm³ at s.t.p."
+         ],
+         "expected_standards": [
+          "The number of moles determined correctly"
+         ],
+         "source_page": 31,
+         "id": "chemistry:3.1.3.1"
+        }
+       ],
+       "id": "chemistry:3.1.3"
+      },
+      {
+       "code": "3.1.4",
+       "title": "Empirical and Molecular Formula",
+       "competences": [
+        {
+         "code": "3.1.4.1",
+         "title": "Determine empirical and molecular formula",
+         "learning_activities": [
+          "Describing empirical and molecular formula",
+          "Determining the empirical formula of a compound given: (a) the molecular formula using ratios (b) Percentage composition by mass (c) Masses",
+          "Determining the molecular formula from empirical formula using MF = (EF)ₙ"
+         ],
+         "expected_standards": [
+          "Empirical and molecular formula determined correctly"
+         ],
+         "source_page": 32,
+         "id": "chemistry:3.1.4.1"
+        }
+       ],
+       "id": "chemistry:3.1.4"
+      },
+      {
+       "code": "3.1.5",
+       "title": "Concentration of Solutions",
+       "competences": [
+        {
+         "code": "3.1.5.1",
+         "title": "Demonstrate understanding of concentration of solutions",
+         "learning_activities": [
+          "Describing the concentration of a solution in terms of: (a) mass concentration, the mass of a solute per unit volume of solution (g/dm³); (b) mole concentration (molarity, M), the number of moles of solute per unit volume of solution (mol/dm³)",
+          "Applying the dilution law.",
+          "Determining concentration given the amount of solute and volume of a solution and vice versa: M = n/V; mass concentration = mass/volume"
+         ],
+         "expected_standards": [
+          "Understanding of concentration of solutions demonstrated correctly"
+         ],
+         "source_page": 32,
+         "id": "chemistry:3.1.5.1"
+        }
+       ],
+       "id": "chemistry:3.1.5"
+      },
+      {
+       "code": "3.1.6",
+       "title": "Standard Solutions",
+       "competences": [
+        {
+         "code": "3.1.6.1",
+         "title": "Prepare standard solutions",
+         "learning_activities": [
+          "Describing a standard solution",
+          "Preparing standard solutions starting with soluble solids and concentrated solutions, using M₁V₁ = M₂V₂",
+          "Calculating specific gravity (density) and % purity."
+         ],
+         "expected_standards": [
+          "Standard solutions prepared suitably and correctly"
+         ],
+         "source_page": 33,
+         "id": "chemistry:3.1.6.1"
+        }
+       ],
+       "id": "chemistry:3.1.6"
+      },
+      {
+       "code": "3.1.7",
+       "title": "Reacting Quantities",
+       "competences": [
+        {
+         "code": "3.1.7.1",
+         "title": "Carry out calculations involving stoichiometric reacting quantities",
+         "learning_activities": [
+          "Describing reacting quantities",
+          "Carrying out calculations involving stoichiometric reacting quantities (moles, masses, volumes of gases and volumetric analysis (titration))"
+         ],
+         "expected_standards": [
+          "Calculations involving stoichiometric reacting quantities carried out correctly"
+         ],
+         "source_page": 33,
+         "id": "chemistry:3.1.7.1"
+        },
+        {
+         "code": "3.1.7.2",
+         "title": "Determine the number of moles in hydrates",
+         "learning_activities": [
+          "Determining the number of moles (n) in hydrates (X·nH₂O) by: (a) gravimetric analysis (solids); (b) volumetric analysis (liquids)"
+         ],
+         "expected_standards": [
+          "Number of moles in hydrates determined correctly"
+         ],
+         "source_page": 33,
+         "id": "chemistry:3.1.7.2"
+        },
+        {
+         "code": "3.1.7.3",
+         "title": "Determine percentage yield",
+         "learning_activities": [
+          "Determining percentage yield: % yield = (actual yield ÷ theoretical yield) × 100"
+         ],
+         "expected_standards": [
+          "Percentage yield determined correctly"
+         ],
+         "source_page": 33,
+         "id": "chemistry:3.1.7.3"
+        },
+        {
+         "code": "3.1.7.4",
+         "title": "Determine percentage purity",
+         "learning_activities": [
+          "Determining percentage yield and purity: % purity = (amount of component ÷ amount of mixture) × 100"
+         ],
+         "expected_standards": [
+          "Percentage purity determined correctly"
+         ],
+         "source_page": 33,
+         "id": "chemistry:3.1.7.4"
+        }
+       ],
+       "id": "chemistry:3.1.7"
+      },
+      {
+       "code": "3.1.8",
+       "title": "Environmental Stoichiometry",
+       "competences": [
+        {
+         "code": "3.1.8.1",
+         "title": "Solve environmental problems using stoichiometric principles",
+         "learning_activities": [
+          "Exploring the environmental stoichiometry (study of the balance of chemical elements and compounds in the environment in relation to the composition of clean air",
+          "(Nitrogen 78%, oxygen 20%, carbon dioxide 0.03%, rare gases 1%, and water with a variable percentage)",
+          "Exploring the environmental impact of chemical reactions",
+          "Solving environmental problems using stoichiometric principles"
+         ],
+         "expected_standards": [
+          "Stoichiometric principles used to solve environmental problems"
+         ],
+         "source_page": 33,
+         "id": "chemistry:3.1.8.1"
+        },
+        {
+         "code": "3.1.8.2",
+         "title": "Explore the benefits of atom economy",
+         "learning_activities": [
+          "Describing atom economy (the measure of efficiency of chemical reactions or processes): atom economy = (molecular mass of desired products ÷ sum of molecular masses of all reactants) × 100",
+          "Exploring the benefits of atom economy as: (a) Reduced waste and by-product (b) Minimised environmental impact (c) Lower resource consumption"
+         ],
+         "expected_standards": [
+          "The benefits of atom economy explored accordingly"
+         ],
+         "source_page": 34,
+         "id": "chemistry:3.1.8.2"
+        }
+       ],
+       "id": "chemistry:3.1.8"
+      }
+     ],
+     "id": "chemistry:3.1"
+    },
+    {
+     "code": "3.2",
+     "title": "Thermochemistry",
+     "subtopics": [
+      {
+       "code": "3.2.1",
+       "title": "Thermochemical Reactions",
+       "competences": [
+        {
+         "code": "3.2.1.1",
+         "title": "Demonstrate understanding of thermal reactions",
+         "learning_activities": [
+          "Describing thermochemistry (study of heat energy changes associated with chemical reactions and physical changes)",
+          "Investigating characteristics of endothermic and exothermic reactions (enthalpy changes, energy profile diagrams (catalysed and uncatalysed), determine enthalpy changes using bond energies and temperature changes (H = mcΔT) and natural processes such as respiration and photosynthesis)"
+         ],
+         "expected_standards": [
+          "Understanding of thermal reactions demonstrated correctly"
+         ],
+         "source_page": 34,
+         "id": "chemistry:3.2.1.1"
+        },
+        {
+         "code": "3.2.1.2",
+         "title": "Determine the enthalpy change of endothermic and exothermic reactions",
+         "learning_activities": [
+          "Determining enthalpy change (refer to endothermic and exothermic reactions in relation to bond breaking and bond formation or using bond energies and temperature changes)"
+         ],
+         "expected_standards": [
+          "The enthalpy change of endothermic and exothermic reactions determined correctly"
+         ],
+         "source_page": 35,
+         "id": "chemistry:3.2.1.2"
+        }
+       ],
+       "id": "chemistry:3.2.1"
+      },
+      {
+       "code": "3.2.2",
+       "title": "Sources of Energy",
+       "competences": [
+        {
+         "code": "3.2.2.1",
+         "title": "Justify the need to harness alternative sources of energy",
+         "learning_activities": [
+          "Exploring the advantages and disadvantages of sources of energy in terms of safety, cost, renewable and non-renewable, clean and unclean",
+          "Exploring the effects of using energy on the environment such as pollution, greenhouse effects (global warming)"
+         ],
+         "expected_standards": [
+          "The need to harness alternative sources of energy justified accordingly"
+         ],
+         "source_page": 35,
+         "id": "chemistry:3.2.2.1"
+        }
+       ],
+       "id": "chemistry:3.2.2"
+      },
+      {
+       "code": "3.2.3",
+       "title": "Nuclear Energy",
+       "competences": [
+        {
+         "code": "3.2.3.1",
+         "title": "Demonstrate understanding of nuclear energy",
+         "learning_activities": [
+          "Discussing nuclear energy as the energy released from the nucleus of a radioactive atom through fission and fusion",
+          "Analysing case studies of nuclear power plants, including their design, operation, and safety features",
+          "Evaluating the advantages and disadvantages of nuclear energy",
+          "Designing solutions to challenges related to nuclear energy, such as safety concerns or waste disposal"
+         ],
+         "expected_standards": [
+          "Understanding of nuclear energy demonstrated accordingly"
+         ],
+         "source_page": 35,
+         "id": "chemistry:3.2.3.1"
+        },
+        {
+         "code": "3.2.3.2",
+         "title": "Analyse the uses of nuclear energy in our daily life",
+         "learning_activities": [
+          "Analyzing the uses of nuclear energy (medical industry, electricity generation…)"
+         ],
+         "expected_standards": [
+          "The use of nuclear energy in our daily life analysed accordingly"
+         ],
+         "source_page": 36,
+         "id": "chemistry:3.2.3.2"
+        }
+       ],
+       "id": "chemistry:3.2.3"
+      }
+     ],
+     "id": "chemistry:3.2"
+    },
+    {
+     "code": "3.3",
+     "title": "Equilibrium",
+     "subtopics": [
+      {
+       "code": "3.3.1",
+       "title": "Chemical Equilibrium",
+       "competences": [
+        {
+         "code": "3.3.1.1",
+         "title": "Demonstrate understanding of chemical equilibrium",
+         "learning_activities": [
+          "Describing chemical equilibrium (state in a reversible chemical reaction where the rate of the forward reaction is equal to the rate of backward reaction resulting in constant concentrations of the products and reactants over time)"
+         ],
+         "expected_standards": [
+          "Understanding off chemical equilibrium demonstrated correctly."
+         ],
+         "source_page": 36,
+         "id": "chemistry:3.3.1.1"
+        }
+       ],
+       "id": "chemistry:3.3.1"
+      },
+      {
+       "code": "3.3.2",
+       "title": "Reversible Reactions",
+       "competences": [
+        {
+         "code": "3.3.2.1",
+         "title": "Demonstrate reversibility of chemical reactions",
+         "learning_activities": [
+          "Demonstrating the reversibility nature of chemical reactions that proceed in both forward and backwards directions",
+          "Exploring reversibility of chemical reactions",
+          "Demonstrating thermal dissociation of ammonium salts"
+         ],
+         "expected_standards": [
+          "Reversibility of chemical reactions demonstrated correctly"
+         ],
+         "source_page": 36,
+         "id": "chemistry:3.3.2.1"
+        }
+       ],
+       "id": "chemistry:3.3.2"
+      },
+      {
+       "code": "3.3.3",
+       "title": "Dynamic Equilibrium",
+       "competences": [
+        {
+         "code": "3.3.3.1",
+         "title": "Analyse the characteristics of a chemical reaction in a dynamic equilibrium",
+         "learning_activities": [
+          "Describing a dynamic equilibrium",
+          "Exploring the characteristics of a chemical reaction in dynamic equilibrium in terms of: (a) rates of forward and backward reactions are equal (b) The amounts of reactants and products are constant"
+         ],
+         "expected_standards": [
+          "The characteristics of a chemical reaction in a dynamic equilibrium analysed correctly"
+         ],
+         "source_page": 36,
+         "id": "chemistry:3.3.3.1"
+        },
+        {
+         "code": "3.3.3.2",
+         "title": "Evaluate the factors that affect position of dynamic equilibrium",
+         "learning_activities": [
+          "Investigating the factors that affect the position of equilibrium (temperature, concentration, pressure) applying Le Chatelier’s principle. (Refer to Haber process)"
+         ],
+         "expected_standards": [
+          "The factors that affect position of dynamic equilibrium evaluated correctly"
+         ],
+         "source_page": 36,
+         "id": "chemistry:3.3.3.2"
+        }
+       ],
+       "id": "chemistry:3.3.3"
+      }
+     ],
+     "id": "chemistry:3.3"
+    },
+    {
+     "code": "3.4",
+     "title": "Electricity and chemistry",
+     "subtopics": [
+      {
+       "code": "3.4.1",
+       "title": "Electrochemistry",
+       "competences": [
+        {
+         "code": "3.4.1.1",
+         "title": "Demonstrate understanding of electrochemistry",
+         "learning_activities": [
+          "Describing electrochemistry (study of the relationship between electricity and chemical reactions)"
+         ],
+         "expected_standards": [
+          "Understanding of electrochemistry demonstrated correctly"
+         ],
+         "source_page": 37,
+         "id": "chemistry:3.4.1.1"
+        }
+       ],
+       "id": "chemistry:3.4.1"
+      },
+      {
+       "code": "3.4.2",
+       "title": "Conductors and Non-Conductors",
+       "competences": [
+        {
+         "code": "3.4.2.1",
+         "title": "Evaluate the properties and applications of conductors and non-conductors",
+         "learning_activities": [
+          "Investigating electrical conductivity of various materials (metals and non-metals)",
+          "Evaluating the properties and applications of conductors and non-conductors",
+          "Classifying electrical conductivity of various materials (metals and non-metals)",
+          "Researching on real-world applications of conductors and non-conductors (electronics, transportation, medicine…)"
+         ],
+         "expected_standards": [
+          "Properties and applications of conductors and non-conductors evaluated correctly"
+         ],
+         "source_page": 37,
+         "id": "chemistry:3.4.2.1"
+        }
+       ],
+       "id": "chemistry:3.4.2"
+      },
+      {
+       "code": "3.4.3",
+       "title": "Electrolysis",
+       "competences": [
+        {
+         "code": "3.4.3.1",
+         "title": "Demonstrate understanding of electrolytic processes",
+         "learning_activities": [
+          "Describing electrolysis (chemical process that uses electric current to drive a chemical reaction at the electrodes)",
+          "Analysing solutions of compounds as electrolytes and non-electrolytes [(solutions of strong acids, alkalis and salts) and weak electrolytes",
+          "(solutions of weak acids and alkalis) such as ionic compounds in solution/molten and covalent compounds]",
+          "Investigating the electrolytic decomposition of molten binary ionic compounds (lead (II) bromide, aluminium oxide, referring to the half electrode reactions. Metals to be produced at the cathode by reduction and non-metals to be produced at the anode by oxidation",
+          "Deducing the electrode products given a suitable electrolyte and electrodes",
+          "Discussing the electrochemical series as the arrangement of ions in order of their electrode potentials",
+          "Applying the electrochemical series in the preferential discharge of ions in the electrolysis of: (a) dilute sulphuric acid (H₂SO₄); (b) concentrated hydrochloric acid (HCl); (c) copper(II) sulphate (CuSO₄); (d) concentrated sodium chloride/brine (NaCl)"
+         ],
+         "expected_standards": [
+          "Understanding of electrolytic processes demonstrated correctly"
+         ],
+         "source_page": 37,
+         "id": "chemistry:3.4.3.1"
+        }
+       ],
+       "id": "chemistry:3.4.3"
+      },
+      {
+       "code": "3.4.4",
+       "title": "Quantitative Electrolysis (Faraday’s Laws)",
+       "competences": [
+        {
+         "code": "3.4.4.1",
+         "title": "Determine quantities of electrolytic products",
+         "learning_activities": [
+          "Applying Faraday’s Laws to determine the quantities of electrolytic products at the electrodes and the ionic charges"
+         ],
+         "expected_standards": [
+          "Quantities of electrolytic products determined correctly"
+         ],
+         "source_page": 38,
+         "id": "chemistry:3.4.4.1"
+        }
+       ],
+       "id": "chemistry:3.4.4"
+      },
+      {
+       "code": "3.4.5",
+       "title": "Industrial Application of Electrolysis",
+       "competences": [
+        {
+         "code": "3.4.5.1",
+         "title": "Analyse the uses of electrolytic processes in industries",
+         "learning_activities": [
+          "Exploring the application of electrolysis such as extraction of metals (aluminium), electroplating, purification of metals (copper), anodizing, chemical manufacturing (H₂SO₄, NaOH, Cl₂, H₂)"
+         ],
+         "expected_standards": [
+          "Uses of electrolytic processes in industries analysed accordingly"
+         ],
+         "source_page": 39,
+         "id": "chemistry:3.4.5.1"
+        }
+       ],
+       "id": "chemistry:3.4.5"
+      },
+      {
+       "code": "3.4.6",
+       "title": "Chemical Cell",
+       "competences": [
+        {
+         "code": "3.4.6.1",
+         "title": "Construct electrolytic cells",
+         "learning_activities": [
+          "Constructing an electric cell by connecting two different electrodes dipped in suitable electrolyte to produce electricity",
+          "Relating reactivity series of metals to the amount of electricity produced by a simple cell",
+          "Comparing and contrasting simple cells and electrolytic cells in terms of similarities such as oxidation at the anode and reduction at the cathode, and differences such as polarities (charges) and nature of electrodes"
+         ],
+         "expected_standards": [
+          "Electrolytic cells constructed correctly"
+         ],
+         "source_page": 39,
+         "id": "chemistry:3.4.6.1"
+        }
+       ],
+       "id": "chemistry:3.4.6"
+      }
+     ],
+     "id": "chemistry:3.4"
+    },
+    {
+     "code": "3.5",
+     "title": "Periodicity",
+     "subtopics": [
+      {
+       "code": "3.5.1",
+       "title": "Periodic Table",
+       "competences": [
+        {
+         "code": "3.5.1.1",
+         "title": "Demonstrate understanding of Groups and Periods of the Periodic table",
+         "learning_activities": [
+          "Analysing trends in Periods (period 3) and various Groups (I, II and VII) in terms of physical and chemical properties: (a) Physical properties: solubility, melting and boiling points, density, colour, state of matter, atomic size, (b) Chemical properties: reactivity, electropositivity, electronegativity"
+         ],
+         "expected_standards": [
+          "Understanding of Groups and Periods of the Periodic table demonstrated correctly"
+         ],
+         "source_page": 39,
+         "id": "chemistry:3.5.1.1"
+        },
+        {
+         "code": "3.5.1.2",
+         "title": "Apply periodic trends to determine metallic and non-metallic nature of elements",
+         "learning_activities": [
+          "Determining metallic and non-metallic nature using periodic trends"
+         ],
+         "expected_standards": [
+          "The Periodic trends to determine metallic and non-metallic nature of elements applied correctly"
+         ],
+         "source_page": 40,
+         "id": "chemistry:3.5.1.2"
+        },
+        {
+         "code": "3.5.1.3",
+         "title": "Apply periodic trends to predict the properties of newly discovered elements",
+         "learning_activities": [
+          "Researching on the trends of elements in the same group and period as the new element",
+          "Predicting the properties of a new element with a specific atomic number using the periodic trends",
+          "Conducting a collaborative research project to investigate the discovery of new elements and the role of Periodic trends in predicting their properties"
+         ],
+         "expected_standards": [
+          "The Periodic trends applied to predict the properties of newly discovered elements correctly"
+         ],
+         "source_page": 40,
+         "id": "chemistry:3.5.1.3"
+        },
+        {
+         "code": "3.5.1.4",
+         "title": "Analyse the uses of elements in particular groups",
+         "learning_activities": [
+          "Exploring the importance of halogens (fluorine in tooth paste, chlorine in water treatment, antiseptics)",
+          "Exploring the uses of the noble gases in providing an inert atmosphere such as: (i) lighting (argon, neon, krypton) (ii) insulation (argon and krypton) (iii) medical application in anaesthesia (xenon) (iv) welding (argon and helium)"
+         ],
+         "expected_standards": [
+          "The uses of elements in particular Groups analysed accordingly"
+         ],
+         "source_page": 40,
+         "id": "chemistry:3.5.1.4"
+        },
+        {
+         "code": "3.5.1.5",
+         "title": "Design sustainable solutions to reduce the environmental impact of halogen compounds",
+         "learning_activities": [
+          "Examining harmful effects of halogens and their compounds on the environment such as chlorofluorocarbons (CFCs) in ozone layer depletion",
+          "Designing sustainable solutions to reduce the environmental impact of halogen compounds"
+         ],
+         "expected_standards": [
+          "Sustainable solutions to reduce the environmental impact of halogen compounds designed correctly"
+         ],
+         "source_page": 41,
+         "id": "chemistry:3.5.1.5"
+        }
+       ],
+       "id": "chemistry:3.5.1"
+      },
+      {
+       "code": "3.5.2",
+       "title": "Transition Metals",
+       "competences": [
+        {
+         "code": "3.5.2.1",
+         "title": "Investigate properties and uses of transition elements",
+         "learning_activities": [
+          "Exploring the typical properties of transition metals (density, high melting and boiling points, coloured compounds (iron (II) green, iron (III) brown, copper(II) blue), variable valencies and form complex ions)",
+          "Conducting experiments to investigate the properties of transition elements (reactivity or catalytic activity)",
+          "Exploring the uses of transition metals (catalysts, alloys, construction…)"
+         ],
+         "expected_standards": [
+          "Properties and uses of transition elements investigated sustainably Physical and chemical"
+         ],
+         "source_page": 41,
+         "id": "chemistry:3.5.2.1"
+        }
+       ],
+       "id": "chemistry:3.5.2"
+      },
+      {
+       "code": "3.5.3",
+       "title": "Properties of Metals",
+       "competences": [
+        {
+         "code": "3.5.3.1",
+         "title": "Investigate physical and chemical properties of metals",
+         "learning_activities": [
+          "Describing a metal (a pure substance that ionises by losing electrons)",
+          "Investigating physical properties of metals (thermal and electrical conductivity, sonorosity, malleability, ductility, lustre, density, melting and boiling points, tensile strength)",
+          "Investigating chemical properties of metals (reactivity with dilute acids, water/steam, oxygen, displacement reactions with other metals)"
+         ],
+         "expected_standards": [
+          "properties of metals investigated correctly"
+         ],
+         "source_page": 41,
+         "id": "chemistry:3.5.3.1"
+        }
+       ],
+       "id": "chemistry:3.5.3"
+      },
+      {
+       "code": "3.5.4",
+       "title": "Reactivity Series",
+       "competences": [
+        {
+         "code": "3.5.4.1",
+         "title": "Determine the reactivity series of metals",
+         "learning_activities": [
+          "Determining the reactivity series of metals using dilute acids, water/steam, oxygen/air, displacement reactions and simple cells",
+          "Analysing data from experiments involving the reactivity series of metals, including identifying patterns and trends"
+         ],
+         "expected_standards": [
+          "The reactivity series of metals determined correctly"
+         ],
+         "source_page": 42,
+         "id": "chemistry:3.5.4.1"
+        }
+       ],
+       "id": "chemistry:3.5.4"
+      }
+     ],
+     "id": "chemistry:3.5"
+    }
+   ]
+  },
+  {
+   "form": 4,
+   "topics": [
+    {
+     "code": "4.1",
+     "title": "Metallurgy",
+     "subtopics": [
+      {
+       "code": "4.1.1",
+       "title": "Mineral Ores",
+       "competences": [
+        {
+         "code": "4.1.1.1",
+         "title": "Demonstrate understanding of metallurgy",
+         "learning_activities": [
+          "Discussing metallurgy (a science and technology of metals, focusing on their occurrence, properties, extraction, processing and their uses)"
+         ],
+         "expected_standards": [
+          "Understanding of metallurgy correctly demonstrated"
+         ],
+         "source_page": 44,
+         "id": "chemistry:4.1.1.1"
+        },
+        {
+         "code": "4.1.1.2",
+         "title": "Identify different mineral ores in the local environment",
+         "learning_activities": [
+          "Exploring occurrence of mineral ores in the local environment",
+          "Identifying different mineral ores using their physical and chemical properties",
+          "Classifying different mineral ores using their physical and chemical properties",
+          "Researching on the sources of metals (copper, gold, emeralds, nickel, lithium, cobalt, iron, aluminium, zinc, manganese…)"
+         ],
+         "expected_standards": [
+          "Different mineral ores identified in the local environment accordingly"
+         ],
+         "source_page": 44,
+         "id": "chemistry:4.1.1.2"
+        }
+       ],
+       "id": "chemistry:4.1.1"
+      },
+      {
+       "code": "4.1.2",
+       "title": "Extraction of Metals",
+       "competences": [
+        {
+         "code": "4.1.2.1",
+         "title": "Demonstrate understanding of metal extraction",
+         "learning_activities": [
+          "Discussing the sustainable ways of extracting metals: copper, iron, zinc (by chemical reduction) and aluminium (electrolytic reduction)",
+          "Illustrating metal extraction process for a specific ore, including the steps involved and the equipment needed"
+         ],
+         "expected_standards": [
+          "Understanding of metal extraction demonstrated correctly"
+         ],
+         "source_page": 44,
+         "id": "chemistry:4.1.2.1"
+        }
+       ],
+       "id": "chemistry:4.1.2"
+      },
+      {
+       "code": "4.1.3",
+       "title": "Uses of Metals",
+       "competences": [
+        {
+         "code": "4.1.3.1",
+         "title": "Analyse the uses of metals in everyday life",
+         "learning_activities": [
+          "Analysing the various uses of metals in everyday life (construction and building materials: steel, aluminum, copper, transportation; cars, airplanes, bicycles, electronics and technology; copper wiring, aluminum casings, packaging and consumer goods; aluminum cans, steel containers…)",
+          "Developing sustainable metal use practices in a specific context, including strategies for reducing waste and promoting recovering, reusing, recycling."
+         ],
+         "expected_standards": [
+          "Uses of metals in everyday life analysed correctly"
+         ],
+         "source_page": 45,
+         "id": "chemistry:4.1.3.1"
+        },
+        {
+         "code": "4.1.3.2",
+         "title": "Analyse the impact of toxic metals on ecosystems and human health",
+         "learning_activities": [
+          "Investigating the harmful effects of metals (lead poisoning- brain damage, infertility.; sodium ions- raising high blood pressure, Alzheimer’s. mercury- lung, brain, kidney damage…)"
+         ],
+         "expected_standards": [
+          "The impact of toxic metals on ecosystems and human health analysed correctly"
+         ],
+         "source_page": 45,
+         "id": "chemistry:4.1.3.2"
+        }
+       ],
+       "id": "chemistry:4.1.3"
+      },
+      {
+       "code": "4.1.4",
+       "title": "Alloys",
+       "competences": [
+        {
+         "code": "4.1.4.1",
+         "title": "Design an alloy for a specific application",
+         "learning_activities": [
+          "Describing alloys (mixtures of two or more metals and / or non-metals such as brass, bronze, steel)",
+          "Drawing the structural representation of alloys",
+          "(different nuclei positive ions in a sea of delocalised electrons)",
+          "Explaining the advantages of using alloys over pure metals (conductivity, strength, weight, hardness, resistance to corrosion…)",
+          "Relating the uses of alloys to their properties (cutlery, food packaging, aircraft parts…)",
+          "Designing an alloy for a specific application (refer to composition, processing, properties…)"
+         ],
+         "expected_standards": [
+          "An alloy designed for a specific application accordingly"
+         ],
+         "source_page": 45,
+         "id": "chemistry:4.1.4.1"
+        }
+       ],
+       "id": "chemistry:4.1.4"
+      },
+      {
+       "code": "4.1.5",
+       "title": "Corrosion and its Prevention",
+       "competences": [
+        {
+         "code": "4.1.5.1",
+         "title": "Prevent corrosion of metals",
+         "learning_activities": [
+          "Describing corrosion (refer to chemical wearing of metals by oxidation using atmospheric oxygen in presence of moisture)",
+          "Demonstrating corrosion (rusting) of iron",
+          "Relating corrosion to the reactivity of metals",
+          "Applying different methods of preventing corrosion (sacrificial protection, painting, greasing/oiling, alloying and galvanizing…)"
+         ],
+         "expected_standards": [
+          "Corrosion of metals prevented accordingly"
+         ],
+         "source_page": 46,
+         "id": "chemistry:4.1.5.1"
+        }
+       ],
+       "id": "chemistry:4.1.5"
+      }
+     ],
+     "id": "chemistry:4.1"
+    },
+    {
+     "code": "4.2",
+     "title": "Non-metals",
+     "subtopics": [
+      {
+       "code": "4.2.1",
+       "title": "General Properties of Non-Metals",
+       "competences": [
+        {
+         "code": "4.2.1.1",
+         "title": "Investigate the physical and chemical properties of non-metals",
+         "learning_activities": [
+          "Describing non-metals (pure substances that ionise by gaining electrons. exception of hydrogen…)",
+          "Investigating the physical properties of non-metals (density, melting and boiling points, thermal and electrical conductivity, physical states at r.t.p…)",
+          "Investigating the chemical properties of non-metals",
+          "Demonstrating use of the physical and chemical properties of non-metals to solve problems (identifying unknown substances or predicting chemical reactions…)"
+         ],
+         "expected_standards": [
+          "Physical and chemical properties of non-metals investigated accordingly"
+         ],
+         "source_page": 47,
+         "id": "chemistry:4.2.1.1"
+        }
+       ],
+       "id": "chemistry:4.2.1"
+      },
+      {
+       "code": "4.2.2",
+       "title": "Hydrogen",
+       "competences": [
+        {
+         "code": "4.2.2.1",
+         "title": "Prepare hydrogen gas",
+         "learning_activities": [
+          "Preparing, collecting, and testing hydrogen gas in the laboratory (by action of moderately reactive metals with water/steam and dilute acids and collect by upward delivery method, puts out a lighted splint with a ‘pop’ sound)"
+         ],
+         "expected_standards": [
+          "Hydrogen gas prepared correctly"
+         ],
+         "source_page": 47,
+         "id": "chemistry:4.2.2.1"
+        },
+        {
+         "code": "4.2.2.2",
+         "title": "Investigate the industrial manufacture of hydrogen",
+         "learning_activities": [
+          "Demonstrating the physical and chemical properties of hydrogen gas (COWSLIPS)",
+          "Exploring the industrial manufacture of hydrogen (by cracking, electrolysis of water/brine and from natural gas)"
+         ],
+         "expected_standards": [
+          "Industrial manufacture of hydrogen investigated correctly"
+         ],
+         "source_page": 47,
+         "id": "chemistry:4.2.2.2"
+        },
+        {
+         "code": "4.2.2.3",
+         "title": "Analyse the uses of hydrogen gas",
+         "learning_activities": [
+          "Exploring the uses of hydrogen (reducing agent, fuel for rockets, manufacture of ammonia and margarine, welding…)"
+         ],
+         "expected_standards": [
+          "The uses of hydrogen gas analysed correctly"
+         ],
+         "source_page": 48,
+         "id": "chemistry:4.2.2.3"
+        }
+       ],
+       "id": "chemistry:4.2.2"
+      },
+      {
+       "code": "4.2.3",
+       "title": "Oxygen",
+       "competences": [
+        {
+         "code": "4.2.3.1",
+         "title": "Prepare oxygen gas",
+         "learning_activities": [
+          "Preparing, collecting, and testing oxygen gas in the laboratory (catalytic decomposition of hydrogen peroxide and thermal catalytic decomposition of potassium chlorate, collected above water and re-lights the glowing splint…)"
+         ],
+         "expected_standards": [
+          "Oxygen gas prepared correctly"
+         ],
+         "source_page": 48,
+         "id": "chemistry:4.2.3.1"
+        },
+        {
+         "code": "4.2.3.2",
+         "title": "Investigate the industrial manufacture of oxygen",
+         "learning_activities": [
+          "Exploring the industrial manufacture of oxygen by fractional distillation of liquid air"
+         ],
+         "expected_standards": [
+          "Industrial manufacture of oxygen investigated correctly"
+         ],
+         "source_page": 48,
+         "id": "chemistry:4.2.3.2"
+        },
+        {
+         "code": "4.2.3.3",
+         "title": "Investigate the properties and uses of oxygen gas",
+         "learning_activities": [
+          "Analysing the physical and chemical properties of oxygen gas (colour, odour, solubility, combustion…)",
+          "Exploring the uses of oxygen in industrial and natural processes (combustion, welding, in blast furnace, respiration…)"
+         ],
+         "expected_standards": [
+          "Properties and uses of oxygen gas investigated correctly"
+         ],
+         "source_page": 48,
+         "id": "chemistry:4.2.3.3"
+        },
+        {
+         "code": "4.2.3.4",
+         "title": "Practise sustainable ways of protecting the ozone layer",
+         "learning_activities": [
+          "Demonstrating environmental awareness and concern for the impact of human activities on the ozone layer",
+          "Recognising the importance of ozone layer (trapping ultraviolet radiation and dangers of its depletion causing skin cancer and respiratory diseases…)",
+          "Designing solutions to protect the ozone layer"
+         ],
+         "expected_standards": [
+          "Sustainable ways of protecting the ozone layer practised accordingly"
+         ],
+         "source_page": 49,
+         "id": "chemistry:4.2.3.4"
+        }
+       ],
+       "id": "chemistry:4.2.3"
+      },
+      {
+       "code": "4.2.4",
+       "title": "Nitrogen",
+       "competences": [
+        {
+         "code": "4.2.4.1",
+         "title": "Prepare ammonia gas in the laboratory",
+         "learning_activities": [
+          "Preparing, collecting and testing ammonia gas in the laboratory (by action of a base on an ammonium salt and collected by upward delivery method, turn red litmus paper blue)",
+          "Investigating the physical and chemical properties of ammonia in terms of (colour, odour, density/weight, solubility and as reducing agent, a base/alkali, a complexing reagent)"
+         ],
+         "expected_standards": [
+          "Ammonia gas prepared in the laboratory correctly"
+         ],
+         "source_page": 49,
+         "id": "chemistry:4.2.4.1"
+        },
+        {
+         "code": "4.2.4.2",
+         "title": "Investigate the industrial manufacture of nitrogen and its related products",
+         "learning_activities": [
+          "Exploring the industrial manufacture of nitrogen (by fractional distillation of liquid air)",
+          "Exploring the industrial manufacture of ammonia (by Haber process)"
+         ],
+         "expected_standards": [
+          "The industrial manufacture of nitrogen and its related products investigated correctly"
+         ],
+         "source_page": 50,
+         "id": "chemistry:4.2.4.2"
+        },
+        {
+         "code": "4.2.4.3",
+         "title": "Analyse the uses of nitrogen",
+         "learning_activities": [
+          "Exploring the characteristics of nitrogen (non-reactive, insoluble gas…)",
+          "Analysing the uses of nitrogen (used as refrigerant, in food packaging, used in the manufacture of ammonia gas…)"
+         ],
+         "expected_standards": [
+          "The uses of nitrogen analysed correctly."
+         ],
+         "source_page": 50,
+         "id": "chemistry:4.2.4.3"
+        }
+       ],
+       "id": "chemistry:4.2.4"
+      },
+      {
+       "code": "4.2.5",
+       "title": "Chlorine",
+       "competences": [
+        {
+         "code": "4.2.5.1",
+         "title": "Prepare chlorine gas and its associated products",
+         "learning_activities": [
+          "Preparing, collecting and testing chlorine gas (by action of hot concentrated hydrochloric acid on manganese (IV) oxide, collected by downward delivery method, turn damp blue litmus paper red and then bleaches it respectively)",
+          "Investigating the physical and chemical properties of chlorine (colour, odour, density, solubility, poisonous, reactions with iron, non-metals (H₂, S, O₂, P), sulphur dioxide, iron(II) salts and halides)",
+          "Exploring the uses of chlorine (sterilising water, manufacture of polyvinylchloride (PVC), Hydrochloride (HCl), in bleaching agents…)",
+          "Exploring the industrial manufacture of chlorine by electrolysis of brine (NaCl)",
+          "Preparing, collecting and testing hydrogen chloride gas (by action of concentrated sulphuric acid on solid metallic halides, collected by downward delivery method, react with ammonia to form a white smoke respectively)",
+          "Investigating the physical and chemical properties of hydrogen chloride gas (in terms of colour, odour, density, solubility and poisonous, reaction with ammonia and water)",
+          "Preparing hydrochloric acid (by dissolving hydrogen chloride gas in water)",
+          "Exploring the uses of hydrochloric acid (manufacture of fertilisers, metal pickling, water treatment, as a typical acid, household cleaning agent…)"
+         ],
+         "expected_standards": [
+          "Chlorine gas and its associated products prepared correctly"
+         ],
+         "source_page": 50,
+         "id": "chemistry:4.2.5.1"
+        }
+       ],
+       "id": "chemistry:4.2.5"
+      },
+      {
+       "code": "4.2.6",
+       "title": "Sulphur",
+       "competences": [
+        {
+         "code": "4.2.6.1",
+         "title": "Prepare sulphur dioxide",
+         "learning_activities": [
+          "Investigating the formation of sulphur dioxide (combustion of sulphur, fossil fuels…)",
+          "Preparing, collecting and testing sulphur dioxide in the laboratory (by action of warm dilute acids on sulphites, collected by downward delivery, turn acidified potassium dichromate (VI) green/decolourises purple potassium manganate (VII))",
+          "Investigating the physical and chemical properties of sulphur dioxide (in terms of colour, odour, density, solubility, poisonous, reaction with water, action on indicators and as a reducing agent)",
+          "Exploring the uses of sulphur dioxide (food preservatives, bleaching wood pulp for making paper, manufacture of sulphuric acid)",
+          "Investigating the impact of sulphur dioxide on the environment (air pollution, acid rain, damage to infrastructure, climate change, respiratory effects on humans)",
+          "Exploring sustainable ways of reducing emissions of sulphur dioxide (transition to cleaner energy sources, implementation of pollution control technologies, energy efficiency improvement, use of low sulphur fuels, sustainable agriculture practices, public awareness and education)",
+          "Exploring the industrial manufacture of sulphuric acid (contact process)",
+          "Exploring environmental impact of Contact process (air pollution, resource depletion, water pollution, greenhouse gas emissions)",
+          "Investigating sustainable ways of mitigating the environmental impact of contact process (resource efficiency, energy efficiency, emission and pollution control, life cycle assessment, green chemistry)",
+          "Exploring the uses of sulphuric acid (explosives, drying agent, making soap, fertilisers…)"
+         ],
+         "expected_standards": [
+          "Sulphur dioxide prepared correctly"
+         ],
+         "source_page": 52,
+         "id": "chemistry:4.2.6.1"
+        }
+       ],
+       "id": "chemistry:4.2.6"
+      },
+      {
+       "code": "4.2.7",
+       "title": "Carbon",
+       "competences": [
+        {
+         "code": "4.2.7.1",
+         "title": "Explore the nature and uses of carbon and its products",
+         "learning_activities": [
+          "Discussing allotropes of carbon (crystalline -graphite, diamond, non-crystalline - coke, coal, soot, charcoal)",
+          "Exploring the physical properties of allotropes of carbon and their uses",
+          "Investigating the formation and properties of carbon monoxide (by incomplete combustion of carbon and carbon compounds, reduction of carbon dioxide by carbon)"
+         ],
+         "expected_standards": [
+          "The nature and uses of carbon and its products explored correctly"
+         ],
+         "source_page": 54,
+         "id": "chemistry:4.2.7.1"
+        },
+        {
+         "code": "4.2.7.2",
+         "title": "Prepare carbon dioxide",
+         "learning_activities": [
+          "Preparing, collecting and testing carbon dioxide (by reacting dilute acids with carbonates or bicarbonate, collected by downward delivery method/above water form white precipitate with lime water)",
+          "Exploring the physical and chemical properties of carbon dioxide (in terms of color, odour, density, solubility, reaction with lime water/alkalis, water and carbon)",
+          "Exploring the uses of carbon dioxide (fire extinguishers, carbonated drinks, dry ice, baking, photosynthesis)"
+         ],
+         "expected_standards": [
+          "Carbon dioxide prepared correctly"
+         ],
+         "source_page": 54,
+         "id": "chemistry:4.2.7.2"
+        },
+        {
+         "code": "4.2.7.3",
+         "title": "Explore the manufacturing of limestone",
+         "learning_activities": [
+          "Analysing uses of limestone /calcium carbonate (manufacture of lime, cement, glass, iron, tiles…)",
+          "Exploring the manufacture of lime from limestone (by thermal dissociation of limestone)",
+          "Exploring the uses of lime and slaked lime (neutralizing acidic soil, lime as a drying agent for ammonia…)"
+         ],
+         "expected_standards": [
+          "Manufacturing of limestone explored correctly"
+         ],
+         "source_page": 55,
+         "id": "chemistry:4.2.7.3"
+        }
+       ],
+       "id": "chemistry:4.2.7"
+      },
+      {
+       "code": "4.2.8",
+       "title": "Silicon",
+       "competences": [
+        {
+         "code": "4.2.8.1",
+         "title": "Investigate the nature and uses of silicon and its products",
+         "learning_activities": [
+          "Describing silicon as a metalloid",
+          "Exploring the uses of silicon (in semi-conductors, transistors, diodes and capacitors)",
+          "Investigating silicones as macromolecules that exist as oils, waxes or plastics, with a repeating –Si–O– chain structure",
+          "Comparing and contrasting the fire resistance of silicone plastics to carbon-based macromolecules, and the nature of silicones with reference to combustion products: silicones produce silicon dioxide/sand (SiO₂), while organic macromolecules produce carbon dioxide (CO₂)",
+          "Exploring the uses of silicones (silicon chips, artificial hips, breasts, oils, waxes, plastics…)",
+          "Exploring the forms of silicon dioxide (sand, silica, quartz) and their uses (making glass, as fire extinguisher, iron extraction, construction)"
+         ],
+         "expected_standards": [
+          "The nature and uses of silicon and its products investigated accordingly"
+         ],
+         "source_page": 55,
+         "id": "chemistry:4.2.8.1"
+        }
+       ],
+       "id": "chemistry:4.2.8"
+      }
+     ],
+     "id": "chemistry:4.2"
+    },
+    {
+     "code": "4.3",
+     "title": "Organic chemistry",
+     "subtopics": [
+      {
+       "code": "4.3.1",
+       "title": "Introduction to Organic Chemistry",
+       "competences": [
+        {
+         "code": "4.3.1.1",
+         "title": "Demonstrate the understanding of organic chemistry",
+         "learning_activities": [
+          "Describing organic chemistry",
+          "Describing organic compounds",
+          "Exploring the characteristics of homologous series (general molecular formula, functional group, physical and chemical properties, nomenclature)"
+         ],
+         "expected_standards": [
+          "Understanding of organic chemistry demonstrated correctly"
+         ],
+         "source_page": 57,
+         "id": "chemistry:4.3.1.1"
+        }
+       ],
+       "id": "chemistry:4.3.1"
+      },
+      {
+       "code": "4.3.2",
+       "title": "Saturated and Unsaturated Hydrocarbons (Non-Cyclic)",
+       "competences": [
+        {
+         "code": "4.3.2.1",
+         "title": "Evaluate the nature and uses of saturated and unsaturated hydrocarbons",
+         "learning_activities": [
+          "Illustrating the structures of aliphatic alkanes up to ten (10) carbon atoms",
+          "Naming the structures of aliphatic alkanes up to ten (10) carbon atoms (involve concepts of tetravalency and catenation of carbon, use of general formula CₙH₂ₙ₊₂, name by IUPAC system)",
+          "Demonstrating the structures of alkane isomers and their names using models (use ideas of branched and unbranched butane and pentane and nomenclature according to IUPAC system)",
+          "Illustrating and naming the structures of aliphatic alkenes and alkynes up to ten carbon atoms (involve concept of catenation (chain), use general formulae CₙH₂ₙ and CₙH₂ₙ₋₂, named by IUPAC system, names ending ‘-ene’ and ‘-yne’)",
+          "Demonstrating the structures of alkene and alkyne positional isomers and their names (use ideas of branched and unbranched butene/butyne and pentene/pentyne and nomenclature follows IUPAC system)",
+          "Exploring the preparation of alkanes, alkenes and alkynes (refer to methane, ethane and ethyne)",
+          "Exploring the non-apparent reactivity of alkanes as compared to other organic compounds",
+          "Investigating physical and chemical properties of alkanes, alkenes",
+          "Testing for unsaturation (decolourises bromine water rapidly) (Note: Preparation, uses, and properties of alkynes not required…)",
+          "Exploring fractional distillation of petroleum (crude oil)",
+          "Investigating fractions of crude oil and their uses",
+          "Evaluating the environmental impact of fractional distillation of crude oil (refer to air pollution, water pollution, waste management, resource depletion, land use and habitat disruption, climate change…)",
+          "Exploring ways of sustainable production of crude oil (refer to energy efficient distillation process, carbon capture and storage, use of renewable feed stock, recycling and waste management, life cycle assessment)",
+          "Investigating the environmental impact of the combustion of hydrocarbons (air and water pollution, greenhouse gas emissions, climate change, acid rain health impact…)",
+          "Exploring sustainable ways of addressing combustion of hydrocarbons (carbon capture, utilisation and storage, green chemistry, circular economy: recover, reuse, reduce, recycle)",
+          "Exploring sustainable combustion practices"
+         ],
+         "expected_standards": [
+          "The nature and uses of saturated and unsaturated hydrocarbons explored correctly"
+         ],
+         "source_page": 57,
+         "id": "chemistry:4.3.2.1"
+        }
+       ],
+       "id": "chemistry:4.3.2"
+      },
+      {
+       "code": "4.3.3",
+       "title": "Carboxylic Acids and Alcohols",
+       "competences": [
+        {
+         "code": "4.3.3.1",
+         "title": "Demonstrate understanding of carboxylic acids",
+         "learning_activities": [
+          "Illustrating and naming structures of carboxylic acids up to five (5) carbon atoms (involve concept of catenation (chain); use general formula CₙH₂ₙ₊₁COOH)",
+          "Exploring the preparation of carboxylic acids (refer to ethanoic acid by oxidation of ethanol, hydrolysis of esters)",
+          "Investigating physical and chemical properties of carboxylic acids (a. physical properties: density, solubility, state of matter, boiling and melting points, b. chemical properties: reaction with bases, carbonates, metals and alcohols)",
+          "Exploring the uses of carboxylic acids (food flavouring, esterification, soap manufacturing, in drinks…)"
+         ],
+         "expected_standards": [
+          "Understanding of carboxylic acids demonstrated correctly"
+         ],
+         "source_page": 60,
+         "id": "chemistry:4.3.3.1"
+        },
+        {
+         "code": "4.3.3.2",
+         "title": "Explore the preparation of alcohols",
+         "learning_activities": [
+          "Describing alcohols",
+          "Exploring different types of alcohols",
+          "Illustrating the structure of alcohols up to 5 carbon atoms",
+          "Preparing alcohols (refer to ethanol by hydration of ethene, fermentation of sugar and hydrolysis of esters)",
+          "Investigating physical and chemical properties of alcohols (physical properties: density, solubility, state of matter, boiling and melting points; chemical properties: combustion, esterification, dehydration and oxidation)",
+          "Exploring the uses of Alcohols (as a fuel, as solvents, disinfectants, beer and wine, drug manufacturing…)"
+         ],
+         "expected_standards": [
+          "Preparation of alcohol explored correctly"
+         ],
+         "source_page": 61,
+         "id": "chemistry:4.3.3.2"
+        }
+       ],
+       "id": "chemistry:4.3.3"
+      },
+      {
+       "code": "4.3.5",
+       "title": "Alkyl Alkanoates (Esters)",
+       "competences": [
+        {
+         "code": "4.3.5.1",
+         "title": "Demonstrate understanding of Esters",
+         "learning_activities": [
+          "Describing esters",
+          "Illustrating structures of esters up to five (5) carbon atoms (compounds with an ester link whose names end in ‘-oate’; general formula CₘH₂ₘ₊₁COOCₙH₂ₙ₊₁, where m = 0, 1, 2, 3… and n = 1, 2, 3…)",
+          "Naming structures of esters up to five (5) carbon atoms (compounds with an ester link whose names end in ‘-oate’; general formula CₘH₂ₘ₊₁COOCₙH₂ₙ₊₁, where m = 0, 1, 2, 3… and n = 1, 2, 3…)"
+         ],
+         "expected_standards": [
+          "Understanding of esters demonstrated correctly"
+         ],
+         "source_page": 61,
+         "original_code": "4.3.3.1",
+         "id": "chemistry:4.3.5.1",
+         "aliases": [
+          "chemistry:4.3.3.1"
+         ]
+        },
+        {
+         "code": "4.3.5.2",
+         "title": "Prepare Esters (Alkyl Alkanoates) for different uses",
+         "learning_activities": [
+          "Exploring the preparation of esters by esterification",
+          "Investigating physical and chemical properties of esters (Physical properties: density, solubility, state of matter, boiling and melting points; chemical properties: combustion and hydrolysis)",
+          "Exploring the uses of esters: as in (perfumes, flavouring and preservation)"
+         ],
+         "expected_standards": [
+          "Esters for different uses prepared accordingly"
+         ],
+         "source_page": 62,
+         "original_code": "4.3.3.2",
+         "id": "chemistry:4.3.5.2",
+         "aliases": [
+          "chemistry:4.3.3.2"
+         ]
+        }
+       ],
+       "original_code": "4.3.3",
+       "id": "chemistry:4.3.5",
+       "aliases": [
+        "chemistry:4.3.3"
+       ]
+      },
+      {
+       "code": "4.3.4",
+       "title": "Macromolecules (Polymers)",
+       "competences": [
+        {
+         "code": "4.3.4.1",
+         "title": "Demonstrate understanding of macromolecules",
+         "learning_activities": [
+          "Describing macromolecules (giant molecules formed by combination of many small molecules-monomers)",
+          "Exploring macromolecules and their formation (synthetic macromolecules: polyethene, polyvinyl chloride, polypropene, polystyrene, polytetrafluoroethene (PTFE)/Teflon, nylon, terylene; natural macromolecules: fats, starch and proteins)",
+          "Analysing the formation of macromolecules (as addition polymers and condensation polymers)",
+          "Investigating the nature of plastics (as thermal plastics and thermosets)",
+          "Comparing/contrasting the structures of macromolecules (nylon, proteins, terylene, fats)",
+          "Exploring the typical uses of plastics and synthetic fibres (in carrier bags, buckets, pipes, clothing, tents, strings, ropes…)",
+          "Investigating the biodegradability of polymers and their effects on the environment.",
+          "Investigating the hydrolysis of fats, proteins and starch"
+         ],
+         "expected_standards": [
+          "Understanding of macromolecules demonstrated correctly"
+         ],
+         "source_page": 63,
+         "id": "chemistry:4.3.4.1"
+        },
+        {
+         "code": "4.3.4.2",
+         "title": "Make plastics, soaps and glycerine",
+         "learning_activities": [
+          "Demonstrating the formation of soaps (saponification) and glycerine (by alkali and acid hydrolysis respectively)"
+         ],
+         "expected_standards": [
+          "Plastics, soaps and glycerine made correctly"
+         ],
+         "source_page": 64,
+         "id": "chemistry:4.3.4.2"
+        }
+       ],
+       "id": "chemistry:4.3.4"
+      }
+     ],
+     "id": "chemistry:4.3"
+    },
+    {
+     "code": "4.4",
+     "title": "Environmental chemistry",
+     "subtopics": [
+      {
+       "code": "4.4.1",
+       "title": "Chemistry and the Environment",
+       "competences": [
+        {
+         "code": "4.4.1.1",
+         "title": "Analyse the role of chemistry in sustaining the environment",
+         "learning_activities": [
+          "Discussing environmental chemistry (the study of chemical processes in the environment and how humans and biological activities affect them (anthropological activities)",
+          "Researching on the impact of human activities on the environment and the role of chemistry in addressing these issues.",
+          "Analysing the role of chemistry in environmental sustainability"
+         ],
+         "expected_standards": [
+          "The role of chemistry in sustaining the environmental related correctly"
+         ],
+         "source_page": 64,
+         "id": "chemistry:4.4.1.1"
+        }
+       ],
+       "id": "chemistry:4.4.1"
+      },
+      {
+       "code": "4.4.2",
+       "title": "Pollution and Remediation",
+       "competences": [
+        {
+         "code": "4.4.2.1",
+         "title": "Investigate pollution control and mitigation",
+         "learning_activities": [
+          "Investigating types of pollution (air, water, land…)",
+          "Exploring pollution control and mitigation measures (solid management, water and waste treatment, recover, reuse, recycle, reduce .)"
+         ],
+         "expected_standards": [
+          "Pollution control and mitigation investigated accordingly"
+         ],
+         "source_page": 64,
+         "id": "chemistry:4.4.2.1"
+        }
+       ],
+       "id": "chemistry:4.4.2"
+      },
+      {
+       "code": "4.4.3",
+       "title": "Role of Chemistry in Sustainable Agriculture",
+       "competences": [
+        {
+         "code": "4.4.3.1",
+         "title": "Investigate the role of chemistry in sustainable agriculture",
+         "learning_activities": [
+          "Investigating the use of sustainable agricultural practices (green pesticides, integrating bio waste management, crop rotation and inter-cropping techniques, enhancing agroforestry, liming the soil…)"
+         ],
+         "expected_standards": [
+          "The role of chemistry in sustainable agriculture investigated correctly"
+         ],
+         "source_page": 64,
+         "id": "chemistry:4.4.3.1"
+        }
+       ],
+       "id": "chemistry:4.4.3"
+      },
+      {
+       "code": "4.4.4",
+       "title": "Climate Change",
+       "competences": [
+        {
+         "code": "4.4.4.1",
+         "title": "Demonstrate understanding of climate change",
+         "learning_activities": [
+          "Describing climate change (long-term changes in temperatures and weather patterns; (Note: climate change effects are regional specific around the world)"
+         ],
+         "expected_standards": [
+          "Understanding of climate change demonstrated correctly"
+         ],
+         "source_page": 65,
+         "id": "chemistry:4.4.4.1"
+        },
+        {
+         "code": "4.4.4.2",
+         "title": "Investigate causes and effects of climate change",
+         "learning_activities": [
+          "Exploring the causes of climate change (deforestation, industrial processes, burning fossil fuels…)",
+          "Analysing the effects of climate change (depletion of ozone layer, global warming, floods, drought…)",
+          "Designing mitigation measures of climate change (transition to renewable energy sources, enhancing agroforestry…)"
+         ],
+         "expected_standards": [
+          "Causes and effects of climate change investigated correctly"
+         ],
+         "source_page": 65,
+         "id": "chemistry:4.4.4.2"
+        }
+       ],
+       "id": "chemistry:4.4.4"
+      },
+      {
+       "code": "4.4.5",
+       "title": "Water Management",
+       "competences": [
+        {
+         "code": "4.4.5.1",
+         "title": "Demonstrate understanding of water management",
+         "learning_activities": [
+          "Describing water management (the management of water resources under set standard policies and regulations) Analysing the methods of",
+          "water management (water purification, water harvesting and artificial rain, repurposing water…)"
+         ],
+         "expected_standards": [
+          "Understanding of water management demonstrated correctly"
+         ],
+         "source_page": 65,
+         "id": "chemistry:4.4.5.1"
+        }
+       ],
+       "id": "chemistry:4.4.5"
+      }
+     ],
+     "id": "chemistry:4.4"
+    }
+   ]
+  }
+ ],
+ "introduction": [
+  {
+   "title": "VISION",
+   "content": [
+    "VISION",
+    "Quality, life- long education for all which is accessible, inclusive and relevant to individual, national and global needs.",
+    "Ch emistry S yllabus 2024 iv"
+   ],
+   "source_page": 6
+  },
+  {
+   "title": "PREFACE",
+   "content": [
+    "PREFACE",
+    "The Chemistry Syllabus for Forms 1 to 4 is designed to equip learners with a comprehensive understanding of chemistry concepts, fostering a deep appreciation for",
+    "the role of chemistry in everyday life and its applications in various fields. This syllabus aims to develop students' analytical thinking, problem-solving skills, and",
+    "practical laboratory techniques through a structured and progressive learning approach.",
+    "Chemistry, as a central science, bridges the gap between physical and biological sciences, providing insights into the composition, structure, properties, and changes of",
+    "matter. This syllabus emphasises the importance of a hands-on, inquiry-based learning experience, encouraging learners to explore, experiment, and engage in",
+    "scientific reasoning.",
+    "This Chemistry Syllabus aims to create a stimulating and supportive learning environment where learners can develop a profound understanding of chemistry. By",
+    "fostering curiosity, critical thinking, and practical skills, the syllabus prepares learners for further education and careers in science and technology, contributing to their",
+    "overall intellectual and personal growth.",
+    "It is hoped that the Chemistry Syllabus will inspire learners to explore the fascinating world of Chemistry and appreciate its significance in shaping the future.",
+    "Joel Kamoko (Mr.)",
+    "Permanent Secretary- Educational Services",
+    "MINISTRY OF EDUCATION",
+    "Ch emistry S yllabus 2024 v"
+   ],
+   "source_page": 7
+  },
+  {
+   "title": "ACKNOWLEDGEMENT",
+   "content": [
+    "ACKNOWLEDGMENT",
+    "The development of this Ordinary Level Chemistry Syllabus was a collaborative effort, and we would like to extend our sincere gratitude to the individuals, institutions",
+    "and organisations that provided the technical and financial input to the successful development of this syllabus. These include; the Teachers, Lecturers from colleges",
+    "and public universities in Zambia, officers from the Directorate of Secondary Education, Directorate of National Science Centre and the Examinations Council of",
+    "Zambia. Their valuable insights, expertise, and feedback were instrumental in shaping the content, structure, and overall direction of this syllabus. We appreciate their",
+    "dedication, time, and effort in helping the Ministry of Education to design and develop a comprehensive and relevant Chemistry syllabus.",
+    "Last but not the least, the commitment and hard work of all the staff at the Curriculum Development Centre in ensuring that this syllabus comes to reality is recognised.",
+    "Charles Ndakala (Dr.)",
+    "Director – Curriculum Development",
+    "MINISTRY OF EDUCATION",
+    "Ch emistry S yllabus 2024 vi"
+   ],
+   "source_page": 8
+  },
+  {
+   "title": "INTRODUCTION",
+   "content": [
+    "INTRODUCTION",
+    "The Ordinary Level (O Level) Chemistry Syllabus is committed to providing an enriching and supportive educational environment where learners can develop a",
+    "lifelong interest in chemistry. By promoting inquiry, curiosity, and a passion for science, we aim to prepare learners not only for academic success but also for their",
+    "future roles as informed and responsible citizens in a scientifically advanced society.",
+    "We are confident that this chemistry syllabus will inspire and empower learners to achieve their full potential, equipping them with the knowledge and skills necessary",
+    "to navigate and contribute to the world around them. This syllabus is designed to ensure learners develop a deep understanding of chemical principles while also",
+    "acquiring practical skills and competencies needed for further education and careers in science.",
+    "Problem-solving is a critical skill in Science Technology Engineering and Mathematics (STEM) fields, including chemistry. Here are some strategies and techniques to",
+    "enhance problem-solving skills:",
+    "1. Define the Problem: Clearly articulate the problem and identify the key questions.",
+    "2. Gather Information: Collect relevant data and research the topic/subject/task(s).",
+    "3. Identify Key Concepts: Determine the fundamental principles and concepts related to the problem.",
+    "4. Develop a Hypothesis: Formulate a tentative explanation or solution.",
+    "5. Design Experiments: Plan and conduct experiments to test hypotheses.",
+    "6. Analyse Data: Interpret and evaluate the results.",
+    "7. Share findings: Communicate the findings or results.",
+    "The STEM part of chemistry refers to the Scientific, Technological, Engineering, and Mathematical which is composed of:",
+    "Science: Understanding the natural world through observation, experimentation, and evidence-based reasoning.",
+    "• Introduction to Chemistry",
+    "• Matter",
+    "• Elements, Compounds and Mixtures",
+    "• Atomic Structure",
+    "• Bonding",
+    "• Chemical Reactions",
+    "• Acids, Bases and Salts",
+    "• Chemical Kinetics",
+    "• Redox",
+    "• Stoichiometry and Mole Concept",
+    "• Thermochemistry",
+    "Ch emistry S yllabus 2024 vii"
+   ],
+   "source_page": 9
+  },
+  {
+   "title": "INTRODUCTION (continued, page 10)",
+   "content": [
+    "• Chemical Equilibria",
+    "• Electrochemistry",
+    "• Periodicity",
+    "• Metallurgy",
+    "• Non metals",
+    "• Organic Chemistry",
+    "• Environmental Chemistry",
+    "Technology: Apply software and simulations for data analysis and visualisation.",
+    "(a) Instrumental analysis",
+    "• Digital thermometers,",
+    "• Digital balances,",
+    "• Centrifuge,",
+    "• Electric cells,",
+    "• Digital pH meters",
+    "(b) Laboratory techniques",
+    "• Purification methods,",
+    "• Salt preparation,",
+    "• Soap preparation,",
+    "• Gas preparation.",
+    "(c) Chemical processing and manufacturing",
+    "• Manufacture of acids and gases, ,",
+    "• Mineral processing,",
+    "• Chemical waste management,",
+    "• Manufacturing of lime, manufacturing of fertiliser",
+    "Engineering: Designing laboratory equipment and processes.",
+    "(a) Chemical Engineering",
+    "• Chemical production,",
+    "• Considering factors like efficiency, safety and cost."
+   ],
+   "source_page": 10
+  },
+  {
+   "title": "INTRODUCTION (continued, page 11)",
+   "content": [
+    "(b) Environmental Engineering",
+    "• Waste Management,",
+    "• Emissions and Pollution Control,",
+    "• Climate Change Mitigation",
+    "(c) Sustainable Energy",
+    "• Renewable energy sources include solar, wind, hydro, geothermal, and biomass, which are becoming increasingly important as the world transitions to",
+    "a more sustainable energy mix.",
+    "• Reduce greenhouse gas emissions",
+    "Mathematics: Applying mathematical models to chemical reactions and stoichiometry.",
+    "(d) Quantitative Analysis",
+    "• Stoichiometry, chemical kinetics, titration,",
+    "• Mole concept,",
+    "• Calculation of enthalpy change H",
+    "• Quantitative electrolysis",
+    "• Atomic structure and formation of ions",
+    "(e) Statistical Thermodynamics",
+    "• Chemical kinetics",
+    "• Kinetic theory of matter (States of matter and their changes)",
+    "(f) Data Analysis and Visualisation",
+    "• Chromatographic data analysis (e.g.High-Performance Liquid Chromatography)",
+    "• Data visualisation tools (e.g. graphs, charts)",
+    "These STEM aspects of chemistry are crucial for advancing the understanding of chemical principles, developing new technologies, and solving real-world problems.",
+    "Structure of the Syllabus",
+    "The O'Level Chemistry Syllabus is organised into four levels, corresponding to Forms 1 to 4, with each level building upon the knowledge and skills acquired in the",
+    "previous year. The content is segmented into topics, subtopics, learning activities, and expected standards each focusing on specific concepts of chemistry.",
+    "• Form 1: Introduction to Chemistry, Matter, Atomic Structure, Elements, Compounds and Mixtures and Atomic Structures.",
+    "• Form 2: Bonding, Chemical Reactions, Acids, Bases and Salts, Chemical Kinetics and Redox Reactions.",
+    "• Form 3: Stoichiometry and Mole Concept, Thermochemistry, Chemical Equilibria, Electrochemistry and Periodicity.",
+    "• Form 4: Metallurgy, Non-metals, Organic Chemistry and Environmental Chemistry."
+   ],
+   "source_page": 11
+  },
+  {
+   "title": "INTRODUCTION (continued, page 12)",
+   "content": [
+    "Suggested Teaching Methodology",
+    "The effective teaching methodologies in STEM Chemistry include:",
+    "• Conducting experiments : Demonstrate key principles and encourage curiosity among learners.",
+    "• Collaborative learning : Pair learners to work together, promoting peer-to-peer teaching, discussion, and problem-solving.",
+    "• Conceptual learning : Connect chemical concepts to everyday life, industry, or current events, making learning relevant and meaningful.",
+    "• Differentiated instructions : Tailor teaching to meet diverse learning styles, abilities, and interests of different learners.",
+    "• Feedback and reflection : Encourage learners to reflect on their learning, providing constructive feedback to guide improvement.",
+    "• Inquiry-based learning : Encourage learners to explore, investigate, and discover chemical concepts through hands-on experiments and activities.",
+    "• Integration of technology : Use digital tools, simulations, and visualizations to enhance engagement, understanding, and analysis.",
+    "• Problem-based learning : Present real-world problems or case studies or scenarios, requiring learners to apply chemical knowledge to develop",
+    "solutions.",
+    "• Project -based learning : Assign open-ended projects, allowing learners to design, conduct, and present research or applications of chemical",
+    "concepts.",
+    "By implementing these methodologies, a teacher can create an engaging, inclusive, and effective STEM Chemistry learning environment.",
+    "Time Allocation",
+    "The standard minimum learner-teacher contact time for Chemistry at secondary school level is 4 hours per week, translating to Six (6) periods with at least two double",
+    "periods per week. The duration for a single period is 40 minutes. The contact time at Secondary school level is planned in such a way as to give ample time for practical",
+    "activities.",
+    "Assessment",
+    "This assessment shall include a variety of methods to evaluate the competences of learners in terms of knowledge, skills, and general understanding of scientific",
+    "concepts. The assessment will involve both formative and summative. Summative assessment will be used to evaluate learners learning at the end of the O level",
+    "chemistry course to measure learners' achievement against specific competences through final examinations. In order to help teachers and learners identify areas where",
+    "learners need more support or revision, formative assessment will be used to track learner progress and knowledge throughout the teaching and learning process.",
+    "However, assessments shall follow the following pattern:",
+    "• School Based Assessment (SBA) shall comprise of assignments, projects, practical work, research and end of term tests during the period of study and as guided",
+    "by the Examinations Council of Zambia (ECZ). This shall carry 30% of the total marks.",
+    "• Summative assessment shall carry 70% of the total marks.",
+    "The Examinations Council of Zambia shall prepare detailed procedures or guidelines on how SBA will be conducted by the teachers and the management of the",
+    "assessment results. The standardised national examination shall be administered at the end of Form 4 by the Examinations Council of Zambia."
+   ],
+   "source_page": 12
+  },
+  {
+   "title": "INTRODUCTION (continued, page 13)",
+   "content": [
+    "FORM 1"
+   ],
+   "source_page": 13
+  },
+  {
+   "title": "KEY COMPETENCES",
+   "source_page": 14,
+   "content": [
+    "S/N | COMPETENCE | DESCRIPTORS",
+    "",
+    "1 | Analytical Thinking | • Identify patte rns • Compile data, create mental images and address issues • Evaluate solutions",
+    "2 | Collaboration | • Solving puzzle in groups • Play with peers to build relationships • Participate in and express themselves through play activities",
+    "3 | Communication | • Use mathematical/scientific language in different situations • Express oneself using different media and symbols • Ask for feedback",
+    "44 | Critical Thinking | • Ask and answer simple questions • Classify objects accordin g to their attributes • Manipulate different obje cts • Solve simple problems in life • Match different things according a ttributes • Arrange objects according to attributes • Compare similarities or differences between objects • Explore the environment • Differentiate good from bad • Recognize and name items in the environment",
+    "5 | Environmental Sustainability | • Dispose trash in the designated place. • Adhere to best practices in environmental management. • Identify a clean environment. • Identify types of waste in local environment",
+    "6 | Pro blem Solving | • Make connections/link with the inner world or social environment • Use numeracy patterns and relations to solve problems • Manipulate numbers, shapes and symbols to complete a task"
+   ]
+  }
+ ],
+ "appendices": [
+  {
+   "title": "Detailed specifications: apparatus and chemicals (page 66)",
+   "content": [
+    "APPENDIX: DETAILED SPECIFICATIONS -APPARATUS AND CHEMICALS",
+    "ITEM DE SCRIPTION DETAILED SPECIFICATIOS",
+    "1 RUBBER GLOVES (i) GLOVES RUBBER FLOC LINED Nominal",
+    "(PAIRS) (ii) Lengths 300mm ORANGE/YELLOW, GLOVES RUBBER FLOC LINED Nominal Lengths 300mm",
+    "BLACK",
+    "THERMOMETERS (i) Mercury White back, glass with bulb, Partial immersion, Range:-10o C to 110o Cat 1 o C",
+    "2 (ii) Mercury White back, glass with bulb, Partial immersion, Range:-5 o C to 50 o C at 0.2 o C",
+    "(a) 3 THE FUME BOARD Fume Cupboard for monitoring gases during preparations of dangerous gases fitted at the back of each",
+    "chemistry lab",
+    "(b) 4 DENSITY BOTTLES 50MLS Borosilicate glass with capillary stopper",
+    "(c) 5 DENSITY BOTTLES 25MLS Density bottle, borosilicate glass with capillary stopper, unadjusted 25mls",
+    "(d) 6 GLASS JARS Cylindrical glass jar,100mm high, without lid",
+    "(e) 7 MORTARS AND PESTLES Mortars and pestles all porcelain, grinding surfaces unglazed, mortar: 110mm outside diameter, glazed",
+    "(f) 8 BOILING TUBE Test tube (Pyrex) borosilicate glass, heavy glass wall, 25mm diameter to fit bung, rimmed 15x25mm usually",
+    "pack of 12",
+    "(g) 9 TRIPOD STAND AND GAUZES Tripod stand: cast iron triangular top, 200x125mm: Gauze: wire mesh, square, 125x25mm with asbestos centre",
+    "(h) 10 TEST TUBE RACKS Nylon coated wire rack to hold 12 test tube of 16mm",
+    "(i) 11 WATER BATH WITH ACCESSORIES Water Bath, Analogue, 24L- Corrosion resistance tank, Easy to use analogue controls, electronically controlled",
+    "ensuring good temperature stability. The accessory cover should be gable shaped and designed so that any",
+    "condensation runs to the interior walls of the bath.",
+    "(j) 12 REFRIGERATION (i) Laboratory Refrigeration with separation freezing compartment with 150 L lower compartment, 40 L",
+    "upper freezer compartment. Overall dimension (WXLXH)",
+    "(ii) Medicine refrigerator. Overall dimensions (W x D x H) 379x 500x 702 mm, 28 Litres capacity,",
+    "automatic defrosting, CFC free. Storage bin, Adjustable mesh shelves, Lockable door.",
+    "(iii) Spark free laboratory refrigerator, internally free from sources of heat, arc or spark, adjustable thermostat",
+    "with range 0 oC to +8 oC, CFC free, size (W x Lx H) 502 x 508 x 629mm. Separate upper freezer",
+    "compartment with controlled defrost refrigerator section. Lockable doors",
+    "(k) 13 BEAKERS (600ML): GLASS PYREX Ref 100/18 manufactured from Pyrex) borosilicate glass, Complies with ISO 3819, Low form, 600ml graduated",
+    "to 500ml",
+    "(l) 14 BEAKERS (250MLS): Ref 1000/10 manufactured from (Pyrex) borosilicate glass, Complies with ISO 3819, Low form 250mls and",
+    "GLASS PYREX graduated to 25mls.",
+    "CHEMISTRY LABORATORY",
+    "ITEM DESCRIPTION DETAILED SPECIFICATIOS",
+    "(m) 15 BEE HIVE SHELVES Earthenware/ porcelain, cylindrical with nominal diameter of 75mm, holes and spare for fitting tube"
+   ],
+   "source_page": 66
+  },
+  {
+   "title": "Detailed specifications: apparatus and chemicals (page 67)",
+   "content": [
+    "ITEM DE SCRIPTION DETAILED SPECIFICATIOS",
+    "(n) 16 BEAKERS (100MLS): Ref 1000/04 manufacture from Pyrex borosilicate glass, Complies with ISO 3819, Low from, graduated to",
+    "GLASS PYREX 100ml.",
+    "(o) 17 BURETTES Burette, moramber soda- lime glass, 50mls graduated in 0.1mls divisions, with single bore stopcock",
+    "(p) 18 BUCHNER FUNNELS (i) Buchner Type- Polypropylene Two piece construction, autoclavable. Capacity of 40mls, filter paper size",
+    "42.5 mm, filter diameter 55mm.",
+    "(ii) Buchner Type- olyproperlene two piece construction, autoclavable, filter diameter 70 mm",
+    "(iii) Buchner Type- Porcelain, filter diameter 55mm",
+    "Dimensions are nominal",
+    "(q) 19 BUNSEN BURNERS Die- cast base with integral inlet tube 8mm bore flexible gas tubing. Base finish in chemically resistant blue",
+    "acrylic paint. Overall height approx. 124mm. Bunsen burner fitted with control stopcock and pilot flam.",
+    "For use with LPG gas.",
+    "(r) 20 LIEBIG CONDENSER Liebig condenser 14/23 socket and 260mm overall length",
+    "(s) 21 CRUCIBLES Porcelain crucible low from with lid. Capacity: 25mls, diameter 46mm, height 27mm",
+    "(t) 22 CORKS AND RUBBER BUNGS (i) Cork stoppers, no holes, size ranging from 6 x 9 16 mm to 47 x 50 x 32 mm assorted pack",
+    "(ii) Bungs, one – hole stoppers, made of natural rubber, red size diameters (BS 2775)",
+    "(iii) Bungs, one – hole stoppers, made of natural rubber, red mixed pack size ranging from 5x 7 x 16mm to 37",
+    "x 42 x 38mm( BS 2775)",
+    "Bungs, two holes stopper rubber, red with 5mm diameter hole size ranging from 15x 18 x 24mm to 57 x 49 mm",
+    "pack (BS2775)",
+    "(u) 23 CHROMATOGRAPHY PAPER (4CM) Preferred “Whatman brand”4cm",
+    "(v) 24 EVAPORATING DISHES Porcelain, type Round Bottom shallow form with spout, Capacity of 50ml- 70mm diameter x 28mm height.",
+    "(w) 25 INDICATOR BOTTLES Clear glass with plastic stopper, vinyl teat and graduated pipette. 100ml capacity with 1x 0.5ml",
+    "(x) 26 MEASURING CYLINDER CYLINDER PP CLASS B WITH MOULDED GRADUATIONS AND SPOUT 100ML",
+    "(y) 27 MEASURING CYLINDER CYLINDER PP CLASS B WITH MOULDED GRADUATIONS AND SPOUT 500ML",
+    "(i) Polypropylene, bulb class B, graduated in 0.2mls divisions",
+    "(ii) Borosilicate (Pyrex) graduated in 0.2ml divisions",
+    "(z) 28 PROTECTIVE GOGGLES Single lens- clear polycarbonate lens to BS E166 1B, soft PVC Frame with adjustable elastic headband and clear",
+    "wide angles lens."
+   ],
+   "source_page": 67
+  },
+  {
+   "title": "Detailed specifications: apparatus and chemicals (page 68)",
+   "content": [
+    "ITEM DE SCRIPTION DETAILED SPECIFICATIOS",
+    "(aa) 29 R EAGENT BOTTLES 250ML GLASS B orosilicate (Pyrex 1516 series or equivalent),250ml, graduated 1ml divisions, wide mouth, can be used up to 140 c,",
+    "(i) With Polyprolene screw cap and clear pouring ring.",
+    "(ii) With pipette stoppers",
+    "(iii) With Screw top soda glass stopper",
+    "(bb) 30 ELECTRONIC BALANCE ( Portable electronic balance 2000g x 1 g with 146x 133mm pan, mains adaptor, container of 100ml and 3 Alkaline",
+    "ANALYTICAL BALANCE) size AA",
+    "(cc) 31 TEST TUBES 25MMX 150MM (i) Borosilicate ( Pyrex), medium wall, rimmed size 150mm tall, 25mm diameter",
+    "(i) Borosilicate (Pyrex) Glass, light wall rimmed 125mm tall, 16mm diameter",
+    "(dd) 32 THISTLE FUNNELS Glass with plain stem, Stem length of 25omm diameter of 6mm",
+    "(ee) 33 TEST TUBES 16MM X 125MM (ii) Borosilicate (Pyrex) Glass, medium wall rimmed 125mm tall, 16mm diameter",
+    "(iii) Soda lime glass, light wall rimmed 125mm tall, 16mm diameter",
+    "(ff) 34 TUBING RED RUBBER Tubing natural red rubber 6.5mm bore x 1.5mm wall coil of 10 metres.",
+    "(gg) 35 TROUGH Staining trough black polyacetal with push fit lid 100x 85 x 55 mm",
+    "(hh) 36 HOFFMANN VOLTAMMETER Hoffman voltammeter for determination of chemical composition by electrolysis Glass unit two connecting limbs,",
+    "each of capacity 50mls, graduated limbs to 50 x 0.2mls, reservoir tube and funned shaped bulb with a stop cock",
+    "at the top of each limb, overall length of approximately 650mm, carbon (110mm) and platinum (13x10mm)",
+    "electrodes mounted in rubber stoppers for insertion into open ends of voltammeter limbs. For use on 12 Volts d.c",
+    "supply. Accessories to include a set of mounts to support limbs, a stand, base and rod of minimum length 600mm,",
+    "crocodile clips to accept 4mm plugs.",
+    "(ii) 37 VOLUMETRIC FLASK 2000ML Made of borosilicate glass with polyethylene stopper and enamel graduations and inscriptions. 2000ml with",
+    "stopper 14/23",
+    "(jj) 38 VOLUMETRIC FLASK 1000ML Made of borosilicate glass with polyethylene stopper and blue enamel graduations and inscriptions. 1000ml",
+    "stopper 24/29. Pyrex",
+    "(kk) 39 VOLUMETRIC FLASK 500ML Made of borosilicate glass with polyethylene stopper and blue enamel graduations and inscriptions. 500ml stopper",
+    "19/26",
+    "(ll) 40 MEASURING CYLINDER Cylinder pp class b with moulded graduations and spout 50ml",
+    "(mm) 41 MEASURING CYLINDER Cylinder pp class b with moulded graduations and spout 25ml",
+    "(nn) 42 MEASURING CYLINDER Cylinder pp class b with moulded graduations and spout 10ml",
+    "(oo) 43 FLASK Erlenmeyer flask borosilicate (Pyrex) glass, conical, graduated 25ml wide neck, to fit bung 27",
+    "(pp) 44 ANTI ACID COATS (i) Lab coats type white unisex press- stud front with pockets small. Medium and large.",
+    "(ii) Lab coats white cotton drill unisex press-stud front with pockets small, medium and large.",
+    "(qq) 45 ANT ACID AOPRONS Rubber, rib Fronted size 1000mm in length",
+    "(rr) 46 CHEMICAL BEAM BALANCE Sliding weight, bench mounting with flat steel platform approximately 430 x 380mm, Heavy- duty model. 25kg",
+    "x 5g",
+    "(ss) 47 TRIPLE BEAM BALANCE Triple beam balance capacity 2610g readability 0.1g with three beams, graduated 0 o 500g x 100g, 0 to 100 g x",
+    "10g, 0 to 10g x 0.1g with a flat stainless steel pan. 150mm diameter. Magnetically damped beam movement."
+   ],
+   "source_page": 68
+  },
+  {
+   "title": "Detailed specifications: apparatus and chemicals (page 69)",
+   "content": [
+    "IT EM DESC RIPTION DETAILED SPECIFICATIOS",
+    "(tt) 48 SIMPLE BUT CHART BALANCE Weighing scale, mechanical with large easy to read dial. 10Kg x 50g readability. Robust all- steel construction",
+    "with a dish like pan size of approximately 400 x 280mm in stainless steel.",
+    "(uu) 49 DISPEMSING MONARCH TYPE Compact pharmaceutical dispensing balance non crown stamped or ce verified 500mg- 100g",
+    "BALNCE",
+    "(vv) 50 CLAMP RETORT Clamp natural finish cork/rubber lined interlocking jaws and 8mmdiameter rod for articles up to 80 mm",
+    "(ww) 51 CLAMP BOSS Boss head alloy with blue plastic headed nickel plated screws, straight to fit 127 mm retort stand rod and to",
+    "hold flat objects",
+    "(xx) 52 CLAMP STAND Stands for retort and bosses with bases",
+    "(yy) 53 ACETIC ACID 17.4m Concentration in 2.5l soda lime glass bottles 6.4M Concentration in 2.5L soda glass bottles",
+    "(zz) 54 ALUMINIUM CARBONATE (BASIC) Packed in Small Size Containers of 500g"
+   ],
+   "source_page": 69
+  },
+  {
+   "title": "Detailed specifications: apparatus and chemicals (page 70)",
+   "content": [
+    "ITEM DE SCRIPTION DETAILED SPECIFICATIOS",
+    "(aaa) 55 ALUMIMIUM FOIL Rolls of foil of 90m long and 500mm wide, regular",
+    "(bbb) 56 ALUMINIUM AMMONIUM SULPHATE Packed in small Size Containers of 500g",
+    "(ccc) 57 ALLUMINIUM CHLORIDE Packed in Smaller Size Containers of 500g for school use",
+    "(ANHYDROUS)",
+    "(ddd) 58 ALLUMINIUM POTASIUM SULPHATE Granular, Packed in smaller Size Containers of 500g for school use.",
+    "(eee) 59 ALLUMINIUM SULPHATE Crystal, Packed in smaller Size Containers of 500g",
+    "(fff) 60 AMMONIA (LIQUID) S.G.0.19 ANALAR (i) Ammonia Liquid in 2.5l soda lime glass bottles",
+    "(ii) 15M Concentration Ammonia (Ammonium Hydroxide) in 2.5L soda lime bottles",
+    "(ggg) 61 AMMONIUM (CHLORIDE) Granular, Packed in Smaller Size Containers of 500g for School Use",
+    "(hhh) 62 AMMONIA FERROUS SULPHATE Crystals, Packed in Smaller Containers of 500g for School Use",
+    "(AMMONIUM SULPHATE/IRON II",
+    "AMMONIUM SULPHATE)",
+    "(iii) 63 AMMONIA FERRIC SULPHATE Crystals, Packed in Smaller Size Containers of500g for School Use",
+    "(AMMONIUM SULPHATE/ IRON III",
+    "AMMONIUM SULPHATE)",
+    "(jjj) AMMONIUM SULPHATE Granular, Packed in Smaller Size Containers of 500g for School Use",
+    "(kkk) 65 AMONIUM NITRATE Crystals, Packed in Bottles of 500g for School Use",
+    "(lll) 66 BARRIUM CHLORIDE Crystals, Packed in Smaller Size containers of 500g for School Use",
+    "(mmm) 67 CALCIUM METAL Turnings (98.8% pure) Packed in 100g bottles",
+    "(nnn) 68 CALCIUM HYDROXIDE Powder, Packed in Smaller Size bottles of 500g for school use",
+    "(ooo) 69 CALCIUM NITRATE Crystals, Packed in Smaller Size Containers of 500g for school use",
+    "(ppp) 70 CALCIUM OXIDE (i) Lumps, Packed in Smaller Size Containers of 500g for school use",
+    "(ii) Powder, packed in bottles of 500g",
+    "(qqq) 71 CARBON TETRACHHLORIDE Packed in 2.5l",
+    "(rrr) 72 CHLOROFORM Packed in 500ml in soda lime glass bottles.",
+    "(sss) 73 COBALT NITRATE Crystals Packed in small size containers of 500g",
+    "(ttt) 74 COPPER METAL (i) Foil 0.05mm thick, packed in 100g containers",
+    "(ii) Metal packed in Containers of 500g",
+    "(uuu) 75 COPPER CHLORIDE ( CUPRIC) (i) Crystals packed in Containers of 500g",
+    "(vvv) 76 COPPER NITRATE (CUPRIC) CRYSTALS Crystals packed in containers of 500g for school use",
+    "(www) 77 COPPER (CUPRIC) CRYSTALS Crystals packed in Smaller Size Containers of 500g",
+    "(xxx) 78 ETHYL ALCOHOL (INDUSTRIAL) (i) Packed in 2.5L in soda lime glass bottles",
+    "(yyy) 79 FORMIC ACID Packed in 500mls in soda lime glass bottles",
+    "(zzz) 80 HYDROCHLORIC ACID (i) 12M concentration packed in 2.5l in soda lime glass bottles",
+    "(ii) 6M concentration packed in 2.5L soda lime glass bottles"
+   ],
+   "source_page": 70
+  },
+  {
+   "title": "Detailed specifications: apparatus and chemicals (page 71)",
+   "content": [
+    "I TEM DE SCRIPTION DETAILED SPECIFICATIOS",
+    "(aaaa) 81 IRON METAL (i) Filings (Fine Form) Packed in 500g bottles",
+    "(ii) Powder packed in 500g bottles",
+    "(iii) Mesh packed in 500g bottles",
+    "(bbbb) FERROUS SULPHATE Crystals packed in 500g containers",
+    "(cccc) FERROUS SULPHATE Shots (small Balls) packed in 500g in bottles",
+    "(dddd) LEAD ACETATE Flakes, Packed in 500g in bottles",
+    "(eeee) LEAD CARBONATE (BASIC) Powder, packed in 500g in bottles",
+    "(ffff) LEAD NITRATE Crystals, Packed in 500g in smaller containers for school use",
+    "(gggg) LITMUS PAPER (i) Litmus blue, Test paper, Whatman, book of 20 leaves",
+    "(ii) Litmus re, Test paper, Whatman, book of 20 leaves",
+    "(iii) Litmus neutral, strips, 100 strips in a container",
+    "(hhhh) LITMUS POWDER Indicating powder, packed in 25g in bottles",
+    "(iiii) MAGNESIUM RIBBON Roll of Ribbon of 0.15mm x 3.2 mm x 36.6m about 25g each",
+    "(jjjj) METHANOL Liquid, packed in iL in soda lime glass bottles",
+    "(kkkk) METHYLATED Liquid, packed in 2.5l in soda glass bottles",
+    "SPIRIT(COLOURED)",
+    "(llll) METHYL INDICATORS (SOLID) (i) Methyl orange packed in 100g container",
+    "(ii) Methyl red packed in 100g containers",
+    "(iii) Methyl violet packed in 100g containers",
+    "(iv) Methyl blue packed in 100g containers",
+    "(mmmm) NITRIC ACID (i) 16M concentration (27%) in 2.5 in soda lime glass bottles",
+    "(ii) 6M concentration (32%) in 2.5l in soda lime glass bottles",
+    "(nnnn) POTASSIUM CARBONATE Anhydrous, packed in 500g in small containers",
+    "(oooo) POTASSIUM DICHROMATE Crystals, packed in 500g in bottles",
+    "(pppp) POTASSIUM CHROMATE Crystals, packed in 500g in bottles",
+    "(qqqq) POTASSIUM NITRATE Crystals, packed in 500g in bottles",
+    "(rrrr) POTASSIUM PERMANGATE Crystals, packed in 500g in bottles",
+    "(ssss) SILVER NITRATE (i) Crystals, packed in 100g in bottles",
+    "(tttt) SODIUM CARBONATE Granular, packed in 500g in bottles",
+    "(ANHYDROUS)",
+    "(uuuu) SODIUM HYDROGEN Crystals, packed in 500g in bottles",
+    "CARBONATE",
+    "(vvvv) SODIUM HYDROXIDE PELLETS (i) Pellets, packed in 500g in bottles",
+    "(ii) Pellets, Packed in 2.5kg in bottles",
+    "(wwww) POTASSIUM IODINE (i) Solution, 0.1M concentration packed in 2.5L in bottles",
+    "(ii) Test Paper (100 papers)"
+   ],
+   "source_page": 71
+  },
+  {
+   "title": "Detailed specifications: apparatus and chemicals (page 72)",
+   "content": [
+    "IT EM DESCRIP TION D ETAILED SPECIFICATIOS",
+    "(xxxx) A LUMINIUM NITRATE Crystals, packed in 500g in bottles",
+    "(yyyy) S ULPHURIC ACID (i) 18M concentration packed in 2.5L in soda lime glass bottles",
+    "(ii) 0.5M concentration packed in 2.5L in soda lime bottles",
+    "(iii) 1M concentration packed in 2.5L in soda lime glass bottles",
+    "(iv) 3M concentration, packed in 2.5L",
+    "(zzzz) H YDROGEN PEROXIDE 30 volume concentration on 500 ml in soda lime bottles",
+    "(aaaaa) M ANGANESE DIOXIDE Powder in 500g in bottles",
+    "(bbbbb) P OTASSIUM BROMIDE C rystals, packed in 500g in bottles",
+    "(ccccc) P OTASSIUM CHLORATE G ranular, packed in 500g in bottles",
+    "(ddddd) P OTASSIUM HYDROXIDE Pellets, packed in 500g in bottles",
+    "(eeeee) C ALCIUM CHLORIDE Flakes, packed in 500g in bottles",
+    "(fffff) C ALCIUM CARBONATE M arble chips in 500g bottles",
+    "(ggggg) Z INC (METAL) Shots (Small balls) packed in 500g in bottles",
+    "(hhhhh) Z INC SULPHATE Crystals in 500g in bottles",
+    "(iiiii) S ODIUM SULPHATE Crystals, packed in 500g in bottles",
+    "(jjjjj) F ERRIC CHLORIDE Lumps, in 500g in bottles",
+    "(kkkkk) B ARIUM HYDROXIDE Crystals, packed in 500g in bottles",
+    "(lllll) B ROMINE Liquid packed in 100ml in brown bottles",
+    "(mmmmm) A MMONIUM HYDROXIDE 15M Concentration Ammonium Hydroxide packed in 2.5 Soda lime",
+    "(nnnnn) A MMONIUM MOLYBDATE Crystals packed in 100g in bottles",
+    "(ooooo) A MMONIUM PHOSPHATE (DIBASIC) Crystals packed in 500g in bottles",
+    "(ppppp) P OTTASIUM NITRATE Crystal packed in 500g in bottles",
+    "(qqqqq) P OTASSIUM SULPHATE Crystals packed in 500g in bottles",
+    "(rrrrr) B ENEDICTS’S QUANTITATIVE Liquid packed in 2.5Litre in soda lime bottles",
+    "SOLUTION",
+    "(sssss) B ROMOTHYMOL BLUE INDICATOR Powder in 5g in bottles"
+   ],
+   "source_page": 72
+  },
+  {
+   "title": "REFERENCES",
+   "content": [
+    "REFERENCES",
+    "Ministry of Education, Curriculum Development Centre, Chemistry Syllabus (2013), Lusaka, Zambia.",
+    "Ministry of Education, Curriculum Development Centre, Environmental Health and Pollution Management Education Framework (2023)., Lusaka: Zambia",
+    "Ministry of Finance and National Development, (2022). Eighth National Development Plan, Republic of Zambia",
+    "Ministry of Education, Zambia Education Curriculum Framework (2023), Lusaka, Zambia."
+   ],
+   "source_page": 73
+  }
+ ]
+}

@@ -1,0 +1,1623 @@
+{
+ "subject": "Computer Science",
+ "slug": "computer-science",
+ "level": "Secondary Education, Ordinary Level",
+ "provenance": {
+  "source_file": null,
+  "isbn": "978-9982-54-005-7",
+  "verified_against_source": "no: source PDF not supplied for this pass"
+ },
+ "forms": [
+  {
+   "form": 1,
+   "topics": [
+    {
+     "code": "1.1",
+     "title": "Fundamentals of computing",
+     "subtopics": [
+      {
+       "code": "1.1.1",
+       "title": "Computer Basics",
+       "competences": [
+        {
+         "code": "1.1.1.1",
+         "title": "Demonstrate understanding of essential computer software and hardware",
+         "learning_activities": [
+          "Discussing history and evolution of computers",
+          "Classifying types of computers",
+          "Analyzing components of computer hardware",
+          "Classifying types of software",
+          "Operating essential computer software and hardware"
+         ],
+         "expected_standards": [
+          "Understanding of essential computer hardware and software components demonstrated correctly"
+         ],
+         "id": "computer-science:1.1.1.1"
+        }
+       ],
+       "id": "computer-science:1.1.1"
+      },
+      {
+       "code": "1.1.2",
+       "title": "Operating system and file management",
+       "competences": [
+        {
+         "code": "1.1.2.1",
+         "title": "Demonstrate proper management of operating system and files",
+         "learning_activities": [
+          "Discussing functions of an operating system",
+          "Demonstrating proper handling of operating system",
+          "Installing and updating the operating system",
+          "Applying file management tasks such as copying, pasting, renaming and deleting.",
+          "Organizing files and folders using appropriate naming convention and directories structures",
+          "Utilizing search functions to locate files and programs efficiently."
+         ],
+         "expected_standards": [
+          "Proper management of operating system and files demonstrated correctly"
+         ],
+         "id": "computer-science:1.1.2.1"
+        }
+       ],
+       "id": "computer-science:1.1.2"
+      },
+      {
+       "code": "1.1.3",
+       "title": "Application Software",
+       "competences": [
+        {
+         "code": "1.1.3.1",
+         "title": "Operate Commonly used application software",
+         "learning_activities": [
+          "Discussing application software and their functions",
+          "Identifying commonly used application software",
+          "Demonstrating installation of application software (VLC, Chrome, Adobe...)"
+         ],
+         "expected_standards": [
+          "Commonly used application software appropriately operated."
+         ],
+         "id": "computer-science:1.1.3.1"
+        }
+       ],
+       "id": "computer-science:1.1.3"
+      },
+      {
+       "code": "1.1.4",
+       "title": "Basic troubleshooting",
+       "competences": [
+        {
+         "code": "1.1.4.1",
+         "title": "Diagnose and resolve common computer problems",
+         "learning_activities": [
+          "Analyzing computer error messages",
+          "Isolating common computer problems",
+          "Accessing help resources such as built-in system guides to resolve technical issues",
+          "Resolving identified problems",
+          "Recovering lost data or from corrupted/damaged storage devices"
+         ],
+         "expected_standards": [
+          "Common computer problems effectively resolved."
+         ],
+         "id": "computer-science:1.1.4.1"
+        }
+       ],
+       "id": "computer-science:1.1.4"
+      }
+     ],
+     "id": "computer-science:1.1"
+    },
+    {
+     "code": "1.2",
+     "title": "Productivity tools: word processing",
+     "subtopics": [
+      {
+       "code": "1.2.1",
+       "title": "Word Processing",
+       "competences": [
+        {
+         "code": "1.2.1.1",
+         "title": "Create Documents using Word Processing Software",
+         "learning_activities": [
+          "Exploring the word processing interface.",
+          "Describing the basic functions of word processing application.",
+          "Demonstrating correct typing skills",
+          "Creating and formatting documents using text editing features such as font styles, paragraph alignment and spacing.",
+          "Inserting and manipulating visual elements like tables images and charts within a table.",
+          "Applying templates to design professional documents",
+          "Utilizing tools for reviewing and editing documents",
+          "Importing/ Exporting documents in different formats"
+         ],
+         "expected_standards": [
+          "Documents successfully created using word processing software"
+         ],
+         "id": "computer-science:1.2.1.1"
+        }
+       ],
+       "id": "computer-science:1.2.1"
+      }
+     ],
+     "id": "computer-science:1.2"
+    },
+    {
+     "code": "1.3",
+     "title": "Data representation",
+     "subtopics": [
+      {
+       "code": "1.3.1",
+       "title": "Number Systems",
+       "competences": [
+        {
+         "code": "1.3.1.1",
+         "title": "Application of number systems in computing",
+         "learning_activities": [
+          "Discussing the basic concepts of the number systems including (binary, Decimal)",
+          "Exploring the role of number systems in computer systems",
+          "Converting of number systems",
+          "Analyzing binary coded to understand its representation in real-world application",
+          "Demonstrating the use of binary numbers in programming and hardware configurations."
+         ],
+         "expected_standards": [
+          "Number Systems correctly applied in computing"
+         ],
+         "id": "computer-science:1.3.1.1"
+        }
+       ],
+       "id": "computer-science:1.3.1"
+      }
+     ],
+     "id": "computer-science:1.3"
+    },
+    {
+     "code": "1.4",
+     "title": "Computer networks",
+     "subtopics": [
+      {
+       "code": "1.4.1",
+       "title": "Network Design and Implementation",
+       "competences": [
+        {
+         "code": "1.4.1.1",
+         "title": "Configure and Install Networks",
+         "learning_activities": [
+          "Discuss Basic concepts of computer networks",
+          "Identifying basic networking devices and software",
+          "Discussing types of connections",
+          "Configure a local area network (LAN) using basic networking devices such as routers and switches",
+          "Implementing basic network sharing setting for networking devices such as printers, files, folders … across the network"
+         ],
+         "expected_standards": [
+          "Computer networks correctly configured and installed"
+         ],
+         "id": "computer-science:1.4.1.1"
+        }
+       ],
+       "id": "computer-science:1.4.1"
+      }
+     ],
+     "id": "computer-science:1.4"
+    },
+    {
+     "code": "1.5",
+     "title": "Cybersecurity",
+     "subtopics": [
+      {
+       "code": "1.5.1",
+       "title": "Fundamentals of Cyber Security",
+       "competences": [
+        {
+         "code": "1.5.1.1",
+         "title": "Apply online safety and security measures",
+         "learning_activities": [
+          "Discussing terminologies and key concepts in cyber- security",
+          "Identifying different types of cyber threats such as hacking, phishing, social engineering attacks…",
+          "Detecting potential cyber threats using monitoring tools and logs",
+          "Describing the importance of cyber security in the digital world.",
+          "Implementing strong password policies and multifactor authentication to protect user accounts"
+         ],
+         "expected_standards": [
+          "Online Safety and Security measures successfully applied"
+         ],
+         "id": "computer-science:1.5.1.1"
+        }
+       ],
+       "id": "computer-science:1.5.1"
+      }
+     ],
+     "id": "computer-science:1.5"
+    },
+    {
+     "code": "1.6",
+     "title": "Data processing",
+     "subtopics": [
+      {
+       "code": "1.6.1",
+       "title": "Data collection and cleaning",
+       "competences": [
+        {
+         "code": "1.6.1.1",
+         "title": "Collect and clean data",
+         "learning_activities": [
+          "Discussing key concepts of data processing and cleaning",
+          "Exploring types of data in computing",
+          "Identifying data processing techniques",
+          "Discussing tools for capturing and cleaning data",
+          "Collecting data from multiple sources",
+          "Demonstrating how to clean and validate data",
+          "Designing visualization to present processed data (ms power BI, tableau, google data studio …)",
+          "Developing testing protocols to ensure accuracy and consistence of processed data"
+         ],
+         "expected_standards": [
+          "Data effectively collected and cleaned"
+         ],
+         "id": "computer-science:1.6.1.1"
+        }
+       ],
+       "id": "computer-science:1.6.1"
+      }
+     ],
+     "id": "computer-science:1.6"
+    },
+    {
+     "code": "1.7",
+     "title": "Web design",
+     "subtopics": [
+      {
+       "code": "1.7.1",
+       "title": "Fundamentals of Web Design",
+       "competences": [
+        {
+         "code": "1.7.1.1",
+         "title": "Design and Structure Web Pages using web design tools",
+         "learning_activities": [
+          "Discussing the key concepts of Web Design",
+          "Identifying the components of a web page",
+          "Describing the roles of (HTML, CSS, and JavaScripts …) in creating and designing web pages",
+          "Designing and structuring simple web pages using HTML5 and semantic tags"
+         ],
+         "expected_standards": [
+          "Simple web pages and structures successfully implemented"
+         ],
+         "id": "computer-science:1.7.1.1"
+        }
+       ],
+       "id": "computer-science:1.7.1"
+      }
+     ],
+     "id": "computer-science:1.7"
+    },
+    {
+     "code": "1.8",
+     "title": "Digital citizenship",
+     "subtopics": [
+      {
+       "code": "1.8.1",
+       "title": "Digital Ethics",
+       "competences": [
+        {
+         "code": "1.8.1.1",
+         "title": "Demonstrate Ethical Behavior in a Digital Environment",
+         "learning_activities": [
+          "Discussing digital citizenship.",
+          "Demonstrating respectful communication in online interaction",
+          "Distinguish between fact, opinion, and bias in digital content",
+          "Demonstrate how to balance screen time with offline activities to maintain physical and mental well-being.",
+          "demonstrating a culture of inclusion, respect and fairness in online communities"
+         ],
+         "expected_standards": [
+          "Ethical Behavior in Digital Environment Demonstrated Appropriately"
+         ],
+         "id": "computer-science:1.8.1.1"
+        }
+       ],
+       "id": "computer-science:1.8.1"
+      }
+     ],
+     "id": "computer-science:1.8"
+    },
+    {
+     "code": "1.9",
+     "title": "Databases",
+     "subtopics": [
+      {
+       "code": "1.9.1",
+       "title": "Introduction to Databases",
+       "competences": [
+        {
+         "code": "1.9.1.1",
+         "title": "Create and manage databases",
+         "learning_activities": [
+          "Defining databases",
+          "Discussing the key concepts of databases such as tables, records, fields and keys.",
+          "Differentiate types of databases",
+          "Describing the types of database models",
+          "Identifying popular DBMS software (access, oracle, maria db …)",
+          "Create tables and define their structures using database tools."
+         ],
+         "expected_standards": [
+          "Databases successfully created and managed"
+         ],
+         "id": "computer-science:1.9.1.1"
+        }
+       ],
+       "id": "computer-science:1.9.1"
+      }
+     ],
+     "id": "computer-science:1.9"
+    },
+    {
+     "code": "1.10",
+     "title": "Artificial intelligence",
+     "subtopics": [
+      {
+       "code": "1.10.1",
+       "title": "Fundamentals of Artificial Intelligence (AI)",
+       "competences": [
+        {
+         "code": "1.10.1.1",
+         "title": "Design Artificial Intelligence (AI) Models",
+         "learning_activities": [
+          "Defining AI",
+          "Discussing the core concepts of AI including machine learning, deep learning and natural language processing",
+          "Identifying the problems to be solved",
+          "Determining objectives of the model.",
+          "Collecting and preparing datasets for creating AI models",
+          "Using simple machine learning to create AI models."
+         ],
+         "expected_standards": [
+          "Artificial Intelligence (AI) Models designed."
+         ],
+         "id": "computer-science:1.10.1.1"
+        }
+       ],
+       "id": "computer-science:1.10.1"
+      }
+     ],
+     "id": "computer-science:1.10"
+    },
+    {
+     "code": "1.11",
+     "title": "Internet of things (IoT)",
+     "subtopics": [
+      {
+       "code": "1.11.1",
+       "title": "Basic Components of Internet of Things (IoT)",
+       "competences": [
+        {
+         "code": "1.11.1.1",
+         "title": "Demonstrate understanding of IoT components",
+         "learning_activities": [
+          "Discussing the concepts of IoT",
+          "Identifying key components of IoT systems, such as sensors, actuators, microcontrollers and communication modules."
+         ],
+         "expected_standards": [
+          "Understanding of IoT components demonstrated appropriately."
+         ],
+         "id": "computer-science:1.11.1.1"
+        }
+       ],
+       "id": "computer-science:1.11.1"
+      }
+     ],
+     "id": "computer-science:1.11"
+    },
+    {
+     "code": "1.12",
+     "title": "Logic gates",
+     "subtopics": [
+      {
+       "code": "1.12.1",
+       "title": "Introduction to Logic Gates",
+       "competences": [
+        {
+         "code": "1.12.1.1",
+         "title": "Create Digital Control systems",
+         "learning_activities": [
+          "Discussing the concept of logic gates and their role in digital circuits",
+          "Identifying types of logic gates and their symbols",
+          "Analyzing combinational and sequential logic gates",
+          "Working with Truth Tables",
+          "Creating a simple digital control system such as alarm system, traffic lights…"
+         ],
+         "expected_standards": [
+          "Digital control systems successfully created"
+         ],
+         "id": "computer-science:1.12.1.1"
+        }
+       ],
+       "id": "computer-science:1.12.1"
+      }
+     ],
+     "id": "computer-science:1.12"
+    }
+   ]
+  },
+  {
+   "form": 2,
+   "topics": [
+    {
+     "code": "2.1",
+     "title": "Productivity tools",
+     "subtopics": [
+      {
+       "code": "2.1.1",
+       "title": "Spreadsheets",
+       "competences": [
+        {
+         "code": "2.1.1.1",
+         "title": "Use spreadsheet for data entry and analysis",
+         "learning_activities": [
+          "Discussing the basic components of spreadsheets interface (rows, cells, shortcuts…)",
+          "Exploring the uses and benefits of spreadsheets in our daily lives",
+          "Performing arithmetic operations using basic formulas and functions",
+          "Filtering and sorting data to identify trends, patterns, or specific values.",
+          "Performing statistical analysis using functions (countif, average, median …)",
+          "Creating charts to visualize data",
+          "Protecting cells, sheets, workbooks",
+          "Sharing spreadsheets using collaborative tools such as cloud-based tools",
+          "Creating and applying macros",
+          "Developing financial models, using (what-if …) scenarios"
+         ],
+         "expected_standards": [
+          "Entered and analyzed data correctly using spreadsheet."
+         ],
+         "id": "computer-science:2.1.1.1"
+        }
+       ],
+       "id": "computer-science:2.1.1"
+      }
+     ],
+     "id": "computer-science:2.1"
+    },
+    {
+     "code": "2.2",
+     "title": "Data representation",
+     "subtopics": [
+      {
+       "code": "2.2.1",
+       "title": "Number Systems",
+       "competences": [
+        {
+         "code": "2.2.1.1",
+         "title": "Apply Number System Operations",
+         "learning_activities": [
+          "Discussing concepts of Hexadecimal and Octal number systems",
+          "Converting numbers between systems",
+          "Converting text using ASCII"
+         ],
+         "expected_standards": [
+          "Number System Operations applied accordingly"
+         ],
+         "id": "computer-science:2.2.1.1"
+        }
+       ],
+       "id": "computer-science:2.2.1"
+      }
+     ],
+     "id": "computer-science:2.2"
+    },
+    {
+     "code": "2.3",
+     "title": "Introduction to programming",
+     "subtopics": [
+      {
+       "code": "2.3.1",
+       "title": "Block based programming",
+       "competences": [
+        {
+         "code": "2.3.1.1",
+         "title": "Construct programs using block-based software",
+         "learning_activities": [
+          "Exploring different types of block-based programming software (Scratch …)",
+          "Describing the key features of block-based programming, such as drag-drop blocks and visual works",
+          "Identifying basic programming constructs, including loops, conditions, variables and events in block-based platforms.",
+          "Constructing simple programs by sequencing blocks to create specific outcomes including the use of loops, conditions, variables and events in block-based platforms."
+         ],
+         "expected_standards": [
+          "Block-based programs constructed correctly."
+         ],
+         "id": "computer-science:2.3.1.1"
+        }
+       ],
+       "id": "computer-science:2.3.1"
+      }
+     ],
+     "id": "computer-science:2.3"
+    },
+    {
+     "code": "2.4",
+     "title": "Networking",
+     "subtopics": [
+      {
+       "code": "2.4.1",
+       "title": "Network Topologies",
+       "competences": [
+        {
+         "code": "2.4.1.1",
+         "title": "Develop and Configure Network Topologies",
+         "learning_activities": [
+          "Discussing different types of Network topologies",
+          "Analyzing roles of network topology",
+          "Create network cables (Ethernet, UTP, STP, FTP…)",
+          "Designing network topologies.",
+          "Creating and configuring network topologies."
+         ],
+         "expected_standards": [
+          "Network topologies developed and Configured correctly"
+         ],
+         "id": "computer-science:2.4.1.1"
+        }
+       ],
+       "id": "computer-science:2.4.1"
+      }
+     ],
+     "id": "computer-science:2.4"
+    },
+    {
+     "code": "2.5",
+     "title": "Cyber security",
+     "subtopics": [
+      {
+       "code": "2.5.1",
+       "title": "Introduction to cybersecurity",
+       "competences": [
+        {
+         "code": "2.5.1.1",
+         "title": "Utilize cybersecurity tools and technologies",
+         "learning_activities": [
+          "Discussing cyber security and its importance in digital systems",
+          "Investigating cyber vulnerabilities in operating system, software and hardware",
+          "Using cyber security tools and technologies",
+          "Developing policies to protect data, devices and networks from cyber threats."
+         ],
+         "expected_standards": [
+          "Cybersecurity tools and technologies utilized accordingly"
+         ],
+         "id": "computer-science:2.5.1.1"
+        }
+       ],
+       "id": "computer-science:2.5.1"
+      }
+     ],
+     "id": "computer-science:2.5"
+    },
+    {
+     "code": "2.6",
+     "title": "Algorithms",
+     "subtopics": [
+      {
+       "code": "2.6.1",
+       "title": "Fundamentals of Algorithms",
+       "competences": [
+        {
+         "code": "2.6.1.1",
+         "title": "Design Algorithms",
+         "learning_activities": [
+          "Identifying different types of algorithms",
+          "Discussing characteristics of algorithms",
+          "Designing flow charts and pseudocode",
+          "Using different types of algorithms design techniques"
+         ],
+         "expected_standards": [
+          "Algorithms designed correctly"
+         ],
+         "id": "computer-science:2.6.1.1"
+        }
+       ],
+       "id": "computer-science:2.6.1"
+      }
+     ],
+     "id": "computer-science:2.6"
+    },
+    {
+     "code": "2.7",
+     "title": "Web development",
+     "subtopics": [
+      {
+       "code": "2.7.1",
+       "title": "Cascading Style Sheets (CSS)",
+       "competences": [
+        {
+         "code": "2.7.1.1",
+         "title": "Apply CSS concepts to websites",
+         "learning_activities": [
+          "Defining Cascading Style Sheets (CSS) and explain their purpose in web design.",
+          "Identifying the different types of CSS: inline, internal, and external.",
+          "Describing the basic structure of a CSS rule, including selectors, properties, and value",
+          "Using different CSS elements",
+          "Using text properties to style fonts, including font-family, font-size, and color.",
+          "Applying background properties, such as background-color, background-image, and background-repeat.",
+          "Styling borders and spacing using properties like border, margin, and padding"
+         ],
+         "expected_standards": [
+          "CSS concepts applied to websites correctly"
+         ],
+         "id": "computer-science:2.7.1.1"
+        }
+       ],
+       "id": "computer-science:2.7.1"
+      }
+     ],
+     "id": "computer-science:2.7"
+    },
+    {
+     "code": "2.8",
+     "title": "Database",
+     "subtopics": [
+      {
+       "code": "2.8.1",
+       "title": "Database Design and Creation",
+       "competences": [
+        {
+         "code": "2.8.1.1",
+         "title": "Design and create databases using SQL",
+         "learning_activities": [
+          "Discussing Structured Query Language (SQL) concepts.",
+          "Writing SQL scripts to create and modify database structures"
+         ],
+         "expected_standards": [
+          "Databases designed and created using SQL correctly"
+         ],
+         "id": "computer-science:2.8.1.1"
+        }
+       ],
+       "id": "computer-science:2.8.1"
+      }
+     ],
+     "id": "computer-science:2.8"
+    },
+    {
+     "code": "2.9",
+     "title": "Artificial intelligence (ai)",
+     "subtopics": [
+      {
+       "code": "2.9.1",
+       "title": "AI Models",
+       "competences": [
+        {
+         "code": "2.9.1.1",
+         "title": "Develop AI Models",
+         "learning_activities": [
+          "Exploring the problems to be solved",
+          "Selecting suitable models",
+          "Designing and Developing the model",
+          "Evaluating the models"
+         ],
+         "expected_standards": [
+          "AI models developed successfully"
+         ],
+         "id": "computer-science:2.9.1.1"
+        }
+       ],
+       "id": "computer-science:2.9.1"
+      }
+     ],
+     "id": "computer-science:2.9"
+    },
+    {
+     "code": "2.10",
+     "title": "Internet of things",
+     "subtopics": [
+      {
+       "code": "2.10.1",
+       "title": "IoT Model Development",
+       "competences": [
+        {
+         "code": "2.10.1.1",
+         "title": "Develop an IoT Model",
+         "learning_activities": [
+          "Discussing different development platforms",
+          "Exploring the user interfaces",
+          "Creating codes for IoTs",
+          "Connecting IoT devices using wireless communication protocols like wifi, Bluetooth, Zigbee, or LoRaWAN.",
+          "Building a basic IoT system using sensors, microcontrollers (Arduino, Raspberry Pi), actuators, LEDs"
+         ],
+         "expected_standards": [
+          "IoT Model developed accordingly."
+         ],
+         "id": "computer-science:2.10.1.1"
+        }
+       ],
+       "id": "computer-science:2.10.1"
+      }
+     ],
+     "id": "computer-science:2.10"
+    },
+    {
+     "code": "2.11",
+     "title": "Robotics",
+     "subtopics": [
+      {
+       "code": "2.11.1",
+       "title": "Fundamentals of Robotics",
+       "competences": [
+        {
+         "code": "2.11.1.1",
+         "title": "Design Simple Robots",
+         "learning_activities": [
+          "Discussing the basic concepts of Robotics including ethical use of robots.",
+          "Classifying types of robots",
+          "Identifying the core components of a robot mechanism in robotics",
+          "Designing a basic robotic system considering functionality, form, and purpose"
+         ],
+         "expected_standards": [
+          "Simple Robots correctly designed"
+         ],
+         "id": "computer-science:2.11.1.1"
+        }
+       ],
+       "id": "computer-science:2.11.1"
+      }
+     ],
+     "id": "computer-science:2.11"
+    }
+   ]
+  },
+  {
+   "form": 3,
+   "topics": [
+    {
+     "code": "3.1",
+     "title": "Productivity tools: presentation",
+     "subtopics": [
+      {
+       "code": "3.1.1",
+       "title": "Presentation Software",
+       "competences": [
+        {
+         "code": "3.1.1.1",
+         "title": "Design and Create Presentations",
+         "learning_activities": [
+          "Exploring presentation software",
+          "Identifying different types of presentation software",
+          "Exploring the presentation software",
+          "Creating presentations using templates and themes",
+          "Applying design principals",
+          "Designing and laying-out presentations",
+          "Embed hyperlinks and other advanced interactive elements."
+         ],
+         "expected_standards": [
+          "Presentations designed and created correctly."
+         ],
+         "id": "computer-science:3.1.1.1"
+        }
+       ],
+       "id": "computer-science:3.1.1"
+      },
+      {
+       "code": "3.1.2",
+       "title": "Desktop Publishing software",
+       "competences": [
+        {
+         "code": "3.1.2.1",
+         "title": "Create and Format publications",
+         "learning_activities": [
+          "Discussing and identifying different types of publishing software (MS publisher, Adobe, Canva …)",
+          "Exploring the interface for publishing software",
+          "Design and laying-out canvas or pages",
+          "Creating and formatting publications"
+         ],
+         "expected_standards": [
+          "Publications Created and Formatted correctly."
+         ],
+         "id": "computer-science:3.1.2.1"
+        }
+       ],
+       "id": "computer-science:3.1.2"
+      }
+     ],
+     "id": "computer-science:3.1"
+    },
+    {
+     "code": "3.2",
+     "title": "Logic gates",
+     "subtopics": [
+      {
+       "code": "3.2.1",
+       "title": "Application of Logic Gates",
+       "competences": [
+        {
+         "code": "3.2.1.1",
+         "title": "Design Digital Circuits",
+         "learning_activities": [
+          "Simulating logic gate circuits using digital design software (Academo, digital works, circuit verse …)",
+          "Analyzing the output of logic circuits for various inputs",
+          "Implementing Boolean expressions using logic gates",
+          "Integrating logic gates into microcontroller-based systems for automation",
+          "Designing sequential circuits for time dependent applications (timers, counters …)"
+         ],
+         "expected_standards": [
+          "Digital circuits designed correctly."
+         ],
+         "id": "computer-science:3.2.1.1"
+        }
+       ],
+       "id": "computer-science:3.2.1"
+      }
+     ],
+     "id": "computer-science:3.2"
+    },
+    {
+     "code": "3.3",
+     "title": "Networking",
+     "subtopics": [
+      {
+       "code": "3.3.1",
+       "title": "The Internet",
+       "competences": [
+        {
+         "code": "3.3.1.1",
+         "title": "Create and Share Content online",
+         "learning_activities": [
+          "Exploring the internet and its key components (search engines, servers, clients …)",
+          "Discussing internet services",
+          "Setting up accounts on different platforms for professional and personal use.",
+          "Engaging in video conferencing and webinars using platforms such as zoom, google meet …",
+          "Creating and sharing online content using different internet platforms."
+         ],
+         "expected_standards": [
+          "Online content created and shared appropriately"
+         ],
+         "id": "computer-science:3.3.1.1"
+        }
+       ],
+       "id": "computer-science:3.3.1"
+      }
+     ],
+     "id": "computer-science:3.3"
+    },
+    {
+     "code": "3.4",
+     "title": "Cybersecurity",
+     "subtopics": [
+      {
+       "code": "3.4.1",
+       "title": "Data Protection and Privacy",
+       "competences": [
+        {
+         "code": "3.4.1.1",
+         "title": "Mitigate and Respond to Cyber Threats",
+         "learning_activities": [
+          "Discussing data protection laws (GDPR, CCPA …) in handling user information.",
+          "Analysing the impact of online actions on personal and professional reputation",
+          "Applying encryption techniques to secure sensitive data during storage and transmission (symmetric and asymmetric encryption).",
+          "Employing Virtual Private Networks (VPNs) to secure remote connection.",
+          "Develop security policies and guidelines to ensure compliance with the best practices"
+         ],
+         "expected_standards": [
+          "Cyber threats Mitigated and Responded to correctly."
+         ],
+         "id": "computer-science:3.4.1.1"
+        }
+       ],
+       "id": "computer-science:3.4.1"
+      }
+     ],
+     "id": "computer-science:3.4"
+    },
+    {
+     "code": "3.5",
+     "title": "Programming",
+     "subtopics": [
+      {
+       "code": "3.5.1",
+       "title": "Python Programming",
+       "competences": [
+        {
+         "code": "3.5.1.1",
+         "title": "Use Python to Code programs",
+         "learning_activities": [
+          "Identifying various Integrated Development Environments (IDEs) (Jupiter, PyCharm …)",
+          "Exploring python syntax and control structures",
+          "Creating simple programs (games…)"
+         ],
+         "expected_standards": [
+          "Python used to code programs correctly"
+         ],
+         "id": "computer-science:3.5.1.1"
+        }
+       ],
+       "id": "computer-science:3.5.1"
+      },
+      {
+       "code": "3.5.2",
+       "title": "Coding in Python",
+       "competences": [
+        {
+         "code": "3.5.2.1",
+         "title": "Develop Practical Python Applications",
+         "learning_activities": [
+          "Installing and configuring python, IDEs (PyCharm, VS-Codes, Jupyter…)",
+          "Writing Python scripts using conditional statements (if, else, else if …) to manage decision- making in programs",
+          "Creating python projects (task automation, data analysis, web development…)"
+         ],
+         "expected_standards": [
+          "Practical Python Applications Developed accordingly."
+         ],
+         "id": "computer-science:3.5.2.1"
+        }
+       ],
+       "id": "computer-science:3.5.2"
+      }
+     ],
+     "id": "computer-science:3.5"
+    },
+    {
+     "code": "3.6",
+     "title": "Web development",
+     "subtopics": [
+      {
+       "code": "3.6.1",
+       "title": "Web Interactivity",
+       "competences": [
+        {
+         "code": "3.6.1.1",
+         "title": "Develop Dynamic Interactive Web Pages",
+         "learning_activities": [
+          "Discussing Concepts of Java Script",
+          "Discussing the role of JavaScript in Web Development",
+          "Analyzing JavaScript and other web technologies",
+          "Integrate Object Oriented Programming (OOP) principles in Java Script",
+          "Creating animations using JavaScript and CSS transitions"
+         ],
+         "expected_standards": [
+          "Dynamic Interactive Web Pages developed accordingly"
+         ],
+         "id": "computer-science:3.6.1.1"
+        }
+       ],
+       "id": "computer-science:3.6.1"
+      }
+     ],
+     "id": "computer-science:3.6"
+    },
+    {
+     "code": "3.7",
+     "title": "Database",
+     "subtopics": [
+      {
+       "code": "3.7.1",
+       "title": "Database Management",
+       "competences": [
+        {
+         "code": "3.7.1.1",
+         "title": "Manage Databases",
+         "learning_activities": [
+          "Discussing key components of database management",
+          "Configure user roles and permissions to control access to database resources",
+          "Upgrade and migrate databases to newer versions or platforms",
+          "Identifying and resolving database querying issues",
+          "Applying the first, second, and third normal forms (1NF, 2NF, 3NF) to organize data.",
+          "Analyzing well-designed and poorly designed database",
+          "Integrate database with programming languages (python, Java, PHP…)"
+         ],
+         "expected_standards": [
+          "Database managed correctly."
+         ],
+         "id": "computer-science:3.7.1.1"
+        }
+       ],
+       "id": "computer-science:3.7.1"
+      }
+     ],
+     "id": "computer-science:3.7"
+    },
+    {
+     "code": "3.8",
+     "title": "Artificial intelligence",
+     "subtopics": [
+      {
+       "code": "3.8.1",
+       "title": "AI Models",
+       "competences": [
+        {
+         "code": "3.8.1.1",
+         "title": "Deploy AI Models",
+         "learning_activities": [
+          "Discussing deployment tools",
+          "Training and testing models",
+          "Deploying models",
+          "Monitoring and maintaining models"
+         ],
+         "expected_standards": [
+          "AI models deployed correctly"
+         ],
+         "id": "computer-science:3.8.1.1"
+        }
+       ],
+       "id": "computer-science:3.8.1"
+      }
+     ],
+     "id": "computer-science:3.8"
+    },
+    {
+     "code": "3.9",
+     "title": "Internet of things (IoT)",
+     "subtopics": [
+      {
+       "code": "3.9.1",
+       "title": "Application of Internet of Things (IoT)",
+       "competences": [
+        {
+         "code": "3.9.1.1",
+         "title": "Create IoT solutions",
+         "learning_activities": [
+          "Developing IoT dashboards to visualize sensor data in real time",
+          "Exploring real-world IoT application (Transportation, education, healthcare, agriculture, smart homes…)",
+          "Developing IoT solutions for a chosen sector (Transportation, education, healthcare, agriculture, smart homes…)"
+         ],
+         "expected_standards": [
+          "IoT solutions Created accordingly."
+         ],
+         "id": "computer-science:3.9.1.1"
+        }
+       ],
+       "id": "computer-science:3.9.1"
+      }
+     ],
+     "id": "computer-science:3.9"
+    },
+    {
+     "code": "3.10",
+     "title": "Mobile application",
+     "subtopics": [
+      {
+       "code": "3.10.1",
+       "title": "Introduction to Mobile Applications",
+       "competences": [
+        {
+         "code": "3.10.1.1",
+         "title": "Create Mobile Applications",
+         "learning_activities": [
+          "Exploring mobile application and explaining its use in daily life.",
+          "Discussing native, web, and hybrid mobile applications.",
+          "Identifying core features of mobile applications",
+          "Discussing common tools and programming languages used in app development",
+          "Analyzing common security risks in mobile applications (malware, data breaches ...).",
+          "Describe strategies for protecting personal data when using mobile apps.",
+          "Creating Mobile Apps"
+         ],
+         "expected_standards": [
+          "Mobile Applications Created Correctly."
+         ],
+         "id": "computer-science:3.10.1.1"
+        }
+       ],
+       "id": "computer-science:3.10.1"
+      }
+     ],
+     "id": "computer-science:3.10"
+    },
+    {
+     "code": "3.11",
+     "title": "Cloud computing",
+     "subtopics": [
+      {
+       "code": "3.11.1",
+       "title": "Fundamentals of Cloud computing",
+       "competences": [
+        {
+         "code": "3.11.1.1",
+         "title": "Develop and Manage cloud computing models",
+         "learning_activities": [
+          "Defining the key concepts of cloud computing",
+          "Discussing the benefits and challenges of cloud computing for business and individuals",
+          "Designing cloud computing models",
+          "Developing cloud computing models",
+          "Managing three main cloud services using modeling tools such as AWS -EC2, google cloud tool, Microsoft 360, Azure…"
+         ],
+         "expected_standards": [
+          "Cloud computing models correctly developed and managed"
+         ],
+         "id": "computer-science:3.11.1.1"
+        }
+       ],
+       "id": "computer-science:3.11.1"
+      }
+     ],
+     "id": "computer-science:3.11"
+    },
+    {
+     "code": "3.12",
+     "title": "Robotics",
+     "subtopics": [
+      {
+       "code": "3.12.1",
+       "title": "Mechanical and Electronic Systems",
+       "competences": [
+        {
+         "code": "3.12.1.1",
+         "title": "Implement control systems",
+         "learning_activities": [
+          "Designing robotic structures using CAD Software.",
+          "Installing and aligning robotic motors and gears",
+          "Setting up power supply systems for robots",
+          "Testing electronic circuits to ensure proper functioning of robotic components",
+          "Writing programs to control movement using languages (python, C++…)",
+          "Combining mechanical, electronic and software components into a functional robotic system",
+          "Integrating robotics with internet of things (IoT) systems for remote monitoring.",
+          "Inspecting robotic systems to identify and address potential issues"
+         ],
+         "expected_standards": [
+          "Control systems implemented accordingly."
+         ],
+         "id": "computer-science:3.12.1.1"
+        }
+       ],
+       "id": "computer-science:3.12.1"
+      }
+     ],
+     "id": "computer-science:3.12"
+    }
+   ]
+  },
+  {
+   "form": 4,
+   "topics": [
+    {
+     "code": "4.1",
+     "title": "Computer systems",
+     "subtopics": [
+      {
+       "code": "4.1.1",
+       "title": "Fundamentals of Computer Systems",
+       "competences": [
+        {
+         "code": "4.1.1.1",
+         "title": "Demonstrate understanding of computer systems",
+         "learning_activities": [
+          "Discussing the key components of computer systems",
+          "Exploring different types of computer systems and their functions (expert system, batch processing system, control system …)"
+         ],
+         "expected_standards": [
+          "Understanding of computer systems demonstrated accordingly"
+         ],
+         "id": "computer-science:4.1.1.1"
+        }
+       ],
+       "id": "computer-science:4.1.1"
+      }
+     ],
+     "id": "computer-science:4.1"
+    },
+    {
+     "code": "4.2",
+     "title": "Productivity tools: databases",
+     "subtopics": [
+      {
+       "code": "4.2.1",
+       "title": "Database Management Systems",
+       "competences": [
+        {
+         "code": "4.2.1.1",
+         "title": "Create and Manage Databases",
+         "learning_activities": [
+          "Discussing the purpose and functions of a database management system (DBMS)",
+          "Identifying common DBMS software (MS Access …)",
+          "Installing and configuring DBMS software (MS Access …)",
+          "Creating databases",
+          "Inserting, updating, and deleting data in tables"
+         ],
+         "expected_standards": [
+          "Databases created and managed accordingly."
+         ],
+         "id": "computer-science:4.2.1.1"
+        }
+       ],
+       "id": "computer-science:4.2.1"
+      }
+     ],
+     "id": "computer-science:4.2"
+    },
+    {
+     "code": "4.3",
+     "title": "Computer networking",
+     "subtopics": [
+      {
+       "code": "4.3.1",
+       "title": "Network Design and Configurations",
+       "competences": [
+        {
+         "code": "4.3.1.1",
+         "title": "Design and Configure Computer Networks",
+         "learning_activities": [
+          "Discussing key networking concepts including OSI layers and TCP/IP models.",
+          "Explaining the role of DNS, IP addressing and MAC addressing in networking.",
+          "Discussing key networking protocols (TCP, UDP, HTTP, FTP, DHCP …)",
+          "Implementing VLANs to segment network traffic for efficiency and security",
+          "Designing Subnets to optimize IP address allocation using subnet mask.",
+          "Configuring IP addresses (static and dynamic) on devices",
+          "Configuring Virtual Private Networks (VPNs)",
+          "Setting up Quality of Service (QoS) to prioritize specific network traffic.",
+          "Implementing encryption protocols such WPA3 for wireless networks"
+         ],
+         "expected_standards": [
+          "Computer Networks correctly designed and configured"
+         ],
+         "id": "computer-science:4.3.1.1"
+        }
+       ],
+       "id": "computer-science:4.3.1"
+      }
+     ],
+     "id": "computer-science:4.3"
+    },
+    {
+     "code": "4.4",
+     "title": "Programming",
+     "subtopics": [
+      {
+       "code": "4.4.1",
+       "title": "Programming C++",
+       "competences": [
+        {
+         "code": "4.4.1.1",
+         "title": "Develop C++ programs",
+         "learning_activities": [
+          "Discussing the main concepts of C++ programming languages",
+          "Describing the structures of C++ program (headers, functions, main() …)",
+          "Discussing tools used to create C++ programming languages",
+          "Writing simple programs using basic syntax and structures in C++",
+          "Creating programs that uses loops",
+          "Developing programs that uses arrays and strings for data storage and manipulations",
+          "Defining Classes and objects in C++ to encapsulate data and behavior",
+          "Applying techniques to identify and fix errors",
+          "Writing C++ programs for object oriented applications like simulations and GUIs."
+         ],
+         "expected_standards": [
+          "C++ Programs developed accordingly."
+         ],
+         "id": "computer-science:4.4.1.1"
+        }
+       ],
+       "id": "computer-science:4.4.1"
+      }
+     ],
+     "id": "computer-science:4.4"
+    },
+    {
+     "code": "4.5",
+     "title": "Mobile application development",
+     "subtopics": [
+      {
+       "code": "4.5.1",
+       "title": "Mobile Application Design",
+       "competences": [
+        {
+         "code": "4.5.1.1",
+         "title": "Develop mobile applications",
+         "learning_activities": [
+          "Setting up and Designing environments using tools (android studio, Xcode, VS-Code …)",
+          "Writing codes to implement app functionality using programming languages (java, kotlin …)",
+          "Design and building responsive app interfaces that adapts to screen sizes and orientations.",
+          "Integrating device features (GPS, Camera, and sensors into mobile apps…)",
+          "Building offline capabilities using catching or local databases"
+         ],
+         "expected_standards": [
+          "Mobile applications developed accordingly."
+         ],
+         "id": "computer-science:4.5.1.1"
+        }
+       ],
+       "id": "computer-science:4.5.1"
+      }
+     ],
+     "id": "computer-science:4.5"
+    },
+    {
+     "code": "4.6",
+     "title": "Emerging technologies",
+     "subtopics": [
+      {
+       "code": "4.6.1",
+       "title": "Fundamentals of Emerging Technologies",
+       "competences": [
+        {
+         "code": "4.6.1.1",
+         "title": "Demonstrate understanding of Emerging Technologies",
+         "learning_activities": [
+          "Exploring emerging technologies and their role in transforming industries",
+          "Identifying key emerging technologies (AI, IoT, AR, VR…)",
+          "Applying Emerging Technologies into industries",
+          "Discussing the potential impact of emerging technologies on society, economy, and daily life.",
+          "Discussing the concept of 3D printing and its role in manufacturing and design."
+         ],
+         "expected_standards": [
+          "Understanding of Emerging Technologies demonstrated appropriately"
+         ],
+         "id": "computer-science:4.6.1.1"
+        }
+       ],
+       "id": "computer-science:4.6.1"
+      }
+     ],
+     "id": "computer-science:4.6"
+    },
+    {
+     "code": "4.7",
+     "title": "Cloud computing",
+     "subtopics": [
+      {
+       "code": "4.7.1",
+       "title": "Cloud Deployment",
+       "competences": [
+        {
+         "code": "4.7.1.1",
+         "title": "Deploy Cloud Platforms",
+         "learning_activities": [
+          "Launching cloud-based application and services including databases, storage and computer resources (DynamoDB, Firestore, Azure…)",
+          "Designing cloud-native application using micro services architecture."
+         ],
+         "expected_standards": [
+          "Cloud platforms deployed correctly"
+         ],
+         "id": "computer-science:4.7.1.1"
+        }
+       ],
+       "id": "computer-science:4.7.1"
+      }
+     ],
+     "id": "computer-science:4.7"
+    }
+   ]
+  }
+ ],
+ "introduction": [
+  {
+   "title": "FORM 1 – 4",
+   "content": [
+    "9 789982 540057 Printed by Zambia Educational Publishing House - -"
+   ]
+  },
+  {
+   "title": "LUSAKA",
+   "content": [
+    "Republic of Zambia"
+   ]
+  },
+  {
+   "title": "FORM 1-4",
+   "content": [
+    "- - Developed by The Curriculum Development Centre © Curriculum Development Centre 2024.",
+    "All rights reserved. No parts of this publication may be reproduced, stored in a retrieval system or transmitted by electronic, mechanical, photocopying, recording or other means, without the prior permission of the Curriculum Development Centre"
+   ]
+  },
+  {
+   "title": "ISBN: 978-9982-54-005-7",
+   "content": [
+    "First Published 2024 by Zambia Educational Publishing House Light Industrial Area Chishango Road P. O. Box 32708 Lusaka, Zambia Printed by:",
+    "Zambia Educational Publishing House (ZEPH)"
+   ]
+  },
+  {
+   "title": "VISION",
+   "content": [
+    "Quality, life long education for all which is accessible, inclusive and relevant to individual, national and global needs value systems."
+   ]
+  },
+  {
+   "title": "PREFACE",
+   "content": [
+    "It is with great enthusiasm and a profound sense of responsibility that I introduce this specialized Computer Science curriculum, designed for our secondary schools. As the Minister of Education, I am acutely aware of the pivotal role that technology plays in our rapidly evolving world. It is imperative that we equip our learners with the skills and knowledge necessary to thrive in the digital age.",
+    "The inclusion of Computer Science as a subject in our selected secondary schools marks a significant milestone in our education system. This initiative is driven by the recognition that computational thinking and digital literacy are essential competencies for the 21st century. Our aim is to foster a generation of innovators, problem-solvers, and critical thinkers who are adept at navigating and shaping the technological landscape.",
+    "This curriculum has been meticulously crafted to provide a comprehensive introduction to the principles and practices of Computer Science. Learners will delve into topics such as programming, data structures, algorithms, and cybersecurity. Additionally, they will explore the ethical and societal implications of technology, ensuring they become not only skilled technicians but also responsible digital citizens.",
+    "Our educators have been specially trained to deliver this curriculum, and our schools are equipped with the necessary resources to provide a stimulating and supportive learning environment. The interactive and hands-on nature of the course is designed to engage learners and spark their curiosity, encouraging them to pursue further studies and careers in the field of technology.",
+    "I am confident that this initiative will significantly enhance the quality of education in our schools and better prepare our learners for the challenges and opportunities of the future. I urge all learners to embrace this subject with enthusiasm and dedication, and I encourage parents and guardians to support their children's journey into the world of Computer Science.",
+    "Together, let us pave the way for a brighter, more technologically adept future for our nation.",
+    "Yours sincerely, Joel Kamoko (Mr.) Permanent Secretary – Educational Services"
+   ]
+  },
+  {
+   "title": "ACKNOWLEDGEMENT",
+   "content": [
+    "The development and introduction of the Computer Science curriculum for secondary schools represents a collaborative effort, and I am honored to acknowledge the contributions of all those involved in this significant undertaking. As the Director for Curriculum Development, I extend my deepest gratitude to everyone who has played a role in bringing this initiative to fruition.",
+    "First and foremost, I would like to express my sincere appreciation to the Minister of Education for their visionary leadership and unwavering support. Their commitment to enhancing the quality of education and preparing our learners for the future has been the driving force behind this project.",
+    "I am deeply grateful to the members of the Curriculum Development Committee, whose expertise and dedication have been instrumental in shaping this curriculum. Their extensive knowledge in the field of Computer Science and their commitment to educational excellence have ensured that this curriculum is both comprehensive and forward-thinking.",
+    "Special thanks are due to our team of educators and subject matter experts, who have worked tirelessly to design and refine the course content. Their insights and practical experience have been invaluable in creating a curriculum that is both engaging and relevant to our learners.",
+    "We also owe a debt of gratitude to our partner institutions and organizations, whose collaboration has provided essential resources and support. Their contributions have enabled us to equip our schools with the necessary tools and technology to deliver this curriculum effectively.",
+    "Furthermore, I would like to acknowledge the feedback and support from the pilot schools and their communities. The insights gained from their experiences have been crucial in fine-tuning the curriculum to meet the needs of our learners.",
+    "Finally, I extend my heartfelt thanks to the learners, parents, and guardians for their enthusiasm and support. It is your dedication to learning and your trust in our education system that inspire us to continually strive for excellence.",
+    "Together, we have embarked on a journey to empower our learners with the knowledge and skills needed to thrive in the digital age. I am confident that this curriculum will not only enhance their educational experience but also open doors to exciting opportunities in the world of technology.",
+    "Thank you all for your invaluable contributions and support.",
+    "Sincerely, Charles Ndakala (Dr.) Director - Curriculum Development"
+   ]
+  },
+  {
+   "title": "INTRODUCTION",
+   "content": [
+    "The Computer Science curriculum for secondary schools has been developed to equip learners with essential skills and knowledge in the field of technology.",
+    "Recognizing the growing importance of digital literacy, this subject is designed to foster critical thinking, problem-solving, and creativity through a comprehensive exploration of computing principles and practices. While optional, this course is available to selected schools, providing learners with the opportunity to delve into the world of Computer Science and prepare for future technological advancements.",
+    "Rationale Teaching computer science at the secondary school level is supported by several key rationales:",
+    "1. Digital Literacy: In an increasingly digital and technology-driven world, computer science education provides learners with essential digital literacy skills.",
+    "Understanding the fundamentals of computing, programming, and technology empowers learners to navigate and participate in a technology-driven society.",
+    "2. Problem-Solving Skills: Computer science encourages the development of critical thinking and problem-solving skills. Programming and algorithmic thinking require learners to break down complex problems into manageable components, analyze them, and develop systematic solutions.",
+    "3. Preparation for the Future Workforce: As technology continues to advance, there is a growing demand for individuals with computer science skills in the workforce. Teaching computer science at the secondary level prepares learners for future careers in technology-related fields, which are diverse and ever- expanding.",
+    "4. Promotion of Creativity: Computer science fosters creativity by enabling learners to design and create their own digital solutions. Programming allows learners to express their creativity through the development of software, games, applications, and more.",
+    "5. Understanding Technology's Impact: Computer science education goes beyond coding; it includes understanding the societal impact of technology.",
+    "Learners learn about ethical considerations, privacy issues, and the broader implications of technological advancements on society.",
+    "6. Innovation and Entrepreneurship: Computer science education equips learners with the skills needed to innovate and create new technologies. It also fosters an entrepreneurial mindset, encouraging learners to explore and develop their own tech-based ideas and solutions.",
+    "7. Global Competitiveness: In a globalized world, proficiency in computer science enhances a country's competitiveness. Countries with a strong emphasis on computer science education are better positioned to excel in technology-driven industries and contribute to innovation on a global scale.",
+    "8. Cross-Disciplinary Learning: Computer science is not limited to its own domain; it intersects with various other disciplines. Integrating computer science into secondary education provides opportunities for cross-disciplinary learning, where learners can apply computational thinking to solve problems in different subject areas.",
+    "9. Equity and Inclusion: Offering computer science education at the secondary level promotes equity by ensuring that learners from diverse backgrounds have access to the skills and knowledge necessary for participation in the digital age. This helps bridge the digital divide and fosters inclusivity in the tech industry.",
+    "10. Preparation for Advanced Studies: For learners interested in pursuing higher education in computer science or related fields, exposure to computer science at the secondary level provides a solid foundation. It helps learners make informed decisions about their academic and career paths.",
+    "In summary, teaching computer science at the secondary school level is essential for equipping learners with the skills, knowledge, and mindset needed to thrive in a technology-driven world and contribute meaningfully to society.",
+    "Structure of the Syllabus The syllabus is structured to provide a balanced blend of theoretical knowledge and practical skills. It is divided into the following key modules:",
+    "o Foundations of Computer Science: Introduction to basic concepts, history of computing, and the evolution of technology.",
+    "o Programming: Learning programming languages and developing coding skills, with a focus on problem-solving and algorithmic thinking.",
+    "o Data Structures and Algorithms: Understanding how data is organized, processed, and optimized for efficient computation.",
+    "o Systems and Networks: Exploring computer hardware, software, and networking principles, including the fundamentals of operating systems and network configurations.",
+    "o Cybersecurity: Basics of protecting information and systems from digital threats, covering topics like encryption, threat detection, and secure communication.",
+    "o Ethical and Societal Implications: Discussing the impact of technology on society, ethical considerations in computing, and responsible digital citizenship.",
+    "o Web Technologies: Introduction to web development, including HTML, CSS and JavaScript o Mobile Application Development: Fundamentals of creating mobile applications, focusing on user interface design, platform-specific development, and app testing.",
+    "o Artificial Intelligence (AI) and Machine Learning: Introduction to AI concepts, machine learning algorithms, and their applications in real-world scenarios.",
+    "o Internet of Things (IoT): Exploring IoT systems, devices, and their applications, including data management and communication protocols.",
+    "o Cloud Computing: Understanding cloud services, deployment models (IaaS, PaaS, SaaS), and cloud security practices.",
+    "o Database Management: Principles of database design, SQL query writing, and data management techniques, including relational and non- relational databases.",
+    "o Robotics: Introduction to robotics, covering the basics of robot design, programming, and the integration of sensors and actuators.",
+    "o Emerging Technologies: Exploration of the latest trends and advancements in technology, such as blockchain, quantum computing, and augmented/virtual reality.",
+    "Teaching Methodology The teaching methodology emphasizes interactive and learner-centered learning approaches, including:",
+    "1. Project-Based Learning (PBL):",
+    "o Design hands-on projects that require learners to apply programming and problem-solving skills.",
+    "o Projects could include developing software applications, games, or websites.",
+    "2. Collaborative Coding:",
+    "o Encourage collaborative coding exercises where learners work together on coding challenges.",
+    "o Use version control systems to facilitate teamwork and code collaboration.",
+    "3. Flipped Classroom:",
+    "o Provide instructional content, such as tutorials outside of class.",
+    "o Use class time for hands-on activities, coding practice, and addressing learner questions.",
+    "4. Interactive Coding Platforms:",
+    "o Utilize online platforms that allow learners to practice coding in an interactive and engaging environment.",
+    "o Platforms can provide instant feedback and track learner progress.",
+    "5. Real-World Applications:",
+    "o Integrate real-world scenarios and case studies into lessons.",
+    "o Show how computer science is applied in various industries and professions.",
+    "6. Guest Speakers and Industry Exposure:",
+    "o Invite guest speakers from the tech industry to share insights and experiences.",
+    "o Arrange field trips or virtual visits to tech companies to expose learners to industry practices.",
+    "Time Allocation The course is designed to be flexible, allowing schools to integrate it into their existing schedules. Recommended time allocation is:",
+    "o Weekly Classes: Three double periods per week, each period lasting 40 minutes.",
+    "o Practical Sessions: Additional laboratory or computer lab sessions of two triple periods to reinforce learning through hands-on experience.",
+    "o Project Work: Dedicated time for learners to work on individual or group projects running from form 2 to form 4.",
+    "Assessment Assessment in the Computer Science curriculum is designed to evaluate both theoretical understanding and practical skills. Assessment methods include:",
+    "The following is an assessment overview for computer science 1. Project Assessments:",
+    "o Evaluate learners based on the completion and quality of their programming projects.",
+    "o Consider creativity, functionality, and adherence to best practices.",
+    "o Assessment of individual and group projects based on creativity, functionality, and presentation.",
+    "2. Coding Assignments and Tests:",
+    "o Regular coding assignments and tests to assess learners' understanding of programming concepts and syntax.",
+    "o Assess both correctness and efficiency of code.",
+    "3. Problem-Solving Exercises:",
+    "o Assess learners' ability to apply computational thinking and problem-solving skills to new challenges.",
+    "o Include open-ended questions that require critical thinking.",
+    "o Regular quizzes, assignments, and class participation.",
+    "4. Class Participation and Collaboration:",
+    "o Assess engagement in class discussions, collaboration on coding exercises, and willingness to share knowledge with peers.",
+    "5. Portfolio Assessment:",
+    "o Have learners maintain a portfolio showcasing their coding projects, solutions, and reflections on their learning journey.",
+    "6. Final Project Presentation:",
+    "o Culminate the course with a final project presentation where learners demonstrate their skills, explain their project choices, and answer questions.",
+    "7. Peer Review:",
+    "o Incorporate peer review in coding projects, encouraging learners to provide constructive feedback on each other's work.",
+    "8. Written Examinations:",
+    "o Assess theoretical knowledge through written examinations covering topics such as algorithms, data structures, and computer science concepts.",
+    "o Hands-on tests and exams to evaluate programming and problem-solving skills.",
+    "o Final Examination: A comprehensive written final examination covering all modules of the syllabus.",
+    "Alternative to Practical Examinations For schools that may not have adequate computers for all learners, alternative assessment methods can be employed to ensure that practical skills are still evaluated effectively. These alternatives include:",
+    "Simulation Software Utilize simulation software that mimics real-world computing environments, allowing learners to practice coding, data management, and other COMPUTER SCIENCE skills on fewer computers or even on personal devices outside of school.",
+    "Paper-Based Practical Tasks Design paper-based practical tasks where learners outline step-by-step processes for solving problems using Computer Science tools. These tasks can include writing code snippets, designing network diagrams, or planning data management strategies.",
+    "Project-Based Assessments Assign project-based assessments where learners work on theoretical projects that require them to plan and design Computer Science solutions.",
+    "These projects can be assessed based on their understanding of concepts, problem-solving approaches, and creativity.",
+    "Oral Examinations Conduct oral examinations where learners explain how they would perform certain practical tasks. This can include describing coding logic, explaining how to secure a network, or detailing steps for data analysis.",
+    "Peer Reviews and Group Work Encourage peer reviews and group work to leverage collaborative learning. Learners can present their work to classmates, who then provide feedback based on set criteria. This method promotes understanding through teaching and discussion.",
+    "Use of Computer Science Labs in Shifts If a limited number of computers are available, organize learners into shifts to ensure each learner gets adequate hands-on time. This can be supplemented with guided instruction during non-computer times.",
+    "Portfolio Assessments Have learners compile a portfolio of their work throughout the course. This portfolio can include written assignments, project plans, and reflections on their learning process. It provides a comprehensive view of their understanding and progress.",
+    "By implementing these alternatives, schools can ensure that all learners are assessed fairly and comprehensively, even in environments with limited resources.",
+    "These methods aim to maintain the integrity and effectiveness of the Computer Science curriculum while providing equitable opportunities for all learners."
+   ]
+  },
+  {
+   "title": "KEY COMPETENCES TO BE DEVELOPED",
+   "content": [
+    "The following is a summary of the key competences achieved at the end of the four-year Ordinary Level Computer Science course:",
+    "Competence Descriptor Technical Proficiency Comprehensive understanding of computer components and their functions, and ability to perform basic and advanced troubleshooting and maintenance.",
+    "Programming Skills Proficiency in writing, debugging, and optimizing programs using various programming languages, including Scratch, Python, and JavaScript, with an understanding of object- oriented programming concepts.",
+    "Data Structure Skills Ability to create, manipulate, and apply basic and advanced data structures, such as arrays, linked lists, stacks, queues, dictionaries, sets, and trees, in problem-solving.",
+    "Algorithmic Thinking Competence in designing, implementing, and analyzing both basic and advanced algorithms, including sorting, searching, recursion, and dynamic programming, with a focus on optimization and complexity analysis.",
+    "Web Development Skills Proficiency in designing and developing web pages using HTML, CSS, and JavaScript, including the ability to create responsive designs and interactive web elements.",
+    "Database Management Skills Comprehensive understanding of database concepts, ability to perform basic and advanced SQL queries, design and normalize database schemas, and develop database-driven applications.",
+    "Networking Knowledge Knowledge of basic and advanced networking concepts, components, protocols, and configurations, with the ability to set up, manage, and troubleshoot computer networks.",
+    "Cybersecurity Awareness Understanding of fundamental and advanced cybersecurity principles, ability to identify and mitigate various cyber threats, implement network security measures, and apply cybersecurity frameworks.",
+    "Digital Citizenship Awareness of ethical and responsible use of technology, understanding of digital footprints and online privacy management, and promotion of safe and responsible digital behavior.",
+    "Application Software Skills Proficiency in using word processing and spreadsheet software for various tasks, including creating and formatting documents, using advanced spreadsheet functions, and developing database-driven applications.",
+    "Critical Thinking and Problem-Solving Enhanced problem-solving skills through algorithmic thinking, data structure manipulation, and practical application of programming concepts to solve complex problems.",
+    "Competence Descriptor Collaboration and Communication Improved teamwork and communication skills through collaborative projects, peer reviews, and presentations, fostering an environment of cooperative learning and knowledge sharing.",
+    "Ethical and Societal Awareness Awareness of the ethical implications of technology use and its societal impact, promoting the responsible and informed use of ICT.",
+    "The table provides a clear overview of the key competences that learners will achieve upon completing the four-year course, equipping them with a well-rounded skill set for further education and careers in computer science and related fields."
+   ]
+  }
+ ],
+ "appendices": [
+  {
+   "title": "SUMMARY OF KEY COMPETENCES FOR FORM 4",
+   "content": [
+    "Competence Descriptor Computer System Demonstrate understanding of different types of computer systems, including expert systems, satellite navigation systems, Configuring multi-user environments, connecting computers to a domain or workgroup for centralized management, installing virtual machines to run multiple operating systems on a single computer Productivity tools: Databases Demonstrate the ability to create, manage, and secure a relational database by organizing data into tables, records, and fields, performing basic database operations such as adding, modifying, and deleting records, and ensuring data integrity and security through proper querying, filtering, and access control measures.",
+    "Computer Networking Demonstrate the ability to explain and apply networking concepts such as OSI layers and TCP/IP models, VLANs for network segmentation, VPNs for secure remote access, QoS for performance optimization, and network security protocols like HTTPS and SSL/TLS, while also performing basic troubleshooting to diagnose network issues.",
+    "Programming Demonstrate proficiency in Writing simple programs using basic syntax and structures in C and C++, creating programs that uses loops, developing programs that uses arrays and strings for data storage and manipulations, defining Classes and objects in C and C++ to encapsulate data and behavior, applying techniques to identify and fix errors Web Design Demonstrate the ability to Configure a domain name to point to the web hosting server using DNS settings, setting up a web hosting account using control panel tools like cPannel or file manager, configuring hosting services, managing domain name services Databases Demonstrate proficiency in identifying scenarios where databases are used in industries, designing a database schema to manage catalogs, orders, and customer data for an online store, developing a database in banking and financial system, develop databases in healthcare, education, transport industries… Mobile Application Development Demonstrate the ability to differentiate between User Interface (UI) and User Experience (UX) in mobile applications, design wireframes and prototypes applying UI/UX principles, implement data storage techniques such as local and cloud storage, understand networking including API integration, build apps using multi-platform frameworks like Flutter or React Native, evaluate multi-platform development advantages and challenges, and effectively debug mobile applications while documenting the process.",
+    "Emerging Technologies Demonstrate the ability to identify, explain, and apply emerging technologies such as AR, VR, and 3D printing across various industries, understanding their impact on society and the economy.",
+    "This comprehensive syllabus and summary ensure that learners develop a robust set of competences across the four years, preparing them for further studies and careers in computer science and related fields."
+   ]
+  },
+  {
+   "title": "APPENDICES",
+   "content": [
+    "Topic Form 1 Form 2 Form 3 Form 4 Fundamentals in Computer Basics. Operating Computing system and file management, Application Software, Ba sic trouble shooting Computer Systems Fundamentals of Computer Systems Functions and Benefits of Different Types of Computer Systems.",
+    "Productivity Tools Word Processing. Spreadsheets. Presentations.",
+    "Functions of a word Basic Operations in Creating and Designing processing application. Spreadsheets. Slides.",
+    "Text in a document. Formulas and Functions. Using Multimedia Insert and manipulate objects Data Organization and Elements in in a document. Analysis. Presentations.",
+    "Text alignment, paragraph Charts and Graphs. Presentation Delivery.",
+    "spacing, and indentation Spreadsheet Security and Techniques Collaborating Proofreading tools. Sharing. on Presentations.",
+    "Microsoft Publisher.",
+    "Creating a New Publication.",
+    "Working with Text Boxes.",
+    "Inserting and Formatting Images.",
+    "Creating and Formatting Shapes.",
+    "Working with Templates and Page Design.",
+    "Create and Edit Tables.",
+    "Working with Master Pages.",
+    "Topic Form 1 Form 2 Form 3 Form 4 Preparing a Publication for Print or Digital Distribution.",
+    "Data Representation Fundamentals of data Convention of number representation systems. ( Octal, Convention of number Hexadecimal) systems ( Decimal, Binary). Implement Number Analyzing binary coded to System Operations in understand its representation Programing Languages in real-world application Representing text using Demonstrating the use of ASCII binary numbers in programming and hardware configurations Computer Networks Network Design and Network Topologies. The Internet Network Design and Configurations.",
+    "Implementation Implement and Create and Share Content Introduction to Virtual Local Area Configure Network online Networks (VLANs).",
+    "Topologies, Introduction to VPNs.",
+    "Create network cables Quality of Service (QoS).",
+    "such as Ethernet, UTP, Introduction to Network Security STP,FTP Protocols Cyber Security Fundamentals of Cyber Protect Data, Devices Prevent and Respond to Security and Networks from Cyber Threats.",
+    "Cyber Threats. Analyse the impact of Identifying common online actions on cyber vulnerabilities in personal and professional operating system, reputation.",
+    "software and hardware Applying encryption Ethical Hacking and techniques to secure Penetration Testing. sensitive data during storage and transmission Topic Form 1 Form 2 Form 3 Form 4 such as symmetric and asymmetric encryption.",
+    "Data processing Data collection and cleaning Algorithms Fundamental of Algorithms.",
+    "Understanding Flowcharts and Pseudocode.",
+    "Applying Algorithms to Solve Problems.",
+    "Refining Algorithms.",
+    "Programming Introduction to Introduction to Python Programming in C ++.",
+    "programing Block based Programming Concepts. Describing the structures of C++ programing Environment Setup. program such as headers, functions, Such as Scratch Coding in Python. main().",
+    "Build Practical Python Writing simple programs using basic Applications syntax and structures in C++ Web Design Fundamentals of Web Design Introduction to CSS. Introduction to JavaScript Applying CSS to and Its Role in Web websites. Development.",
+    "Using different CSS JavaScript Syntax and elements. Basic Operations.",
+    "Working with Variables, Data Types, and Operators.",
+    "Control Structures: Loops and Conditionals.",
+    "Basic DOM Manipulation.",
+    "Digital Citizenship Digital Ethics Topic Form 1 Form 2 Form 3 Form 4 Strategies to Prevent Unethical Practices.",
+    "Privacy and Intellectual Property Online.",
+    "Database Introduction to Databases. Database Design and Database Management Key concepts of Databases. Creation using SQL. Implement and Maintain Database Terminologies. Writing SQL scripts to Databases create and modify Upgrade and migrate database structures databases to newer Creating databases using versions or platforms.",
+    "SQL Integrate database with programming languages such as python, Java, PHP Artificial Intelligence fundamentals of Artificial Design and Develop AI Natural Language (AI) Intelligence (AI) Models Processing (NLP) and Computer Vision.",
+    "AI in Robotics and Healthcare.",
+    "Introduction to AI Programming.",
+    "Deep Learning and AI in Big Data.",
+    "Reinforcement Learning and AI in Autonomous Vehicles.",
+    "Ethical Challenges in AI.",
+    "Internet Of Things (IoT) Basic Components of Internet Discussing different Introduction to Internet of of Things (IoT) development platforms Things (IoT).",
+    "Exploring the user IoT Communication interfaces Protocols.",
+    "Creating codes for IoTs IoT in Real World.",
+    "Topic Form 1 Form 2 Form 3 Form 4 Mobile Applications Introduction to Mobile Mobile Application Design for Applications. deployment Create mobile Design and Build mobile applications applications Cloud Computing Fundamentals of Cloud Cloud Deployment and Operations.",
+    "computing, Designing cloud-native application Develop and Manage using micro services architecture.",
+    "cloud computing models Building APIs for cloud-based services to integrate with other systems.",
+    "Cloud Providers and Setting Up Cloud Accounts.",
+    "Logic Gates Definition and Purpose of Logic Gates.",
+    "Types of Logic Gates: AND,"
+   ]
+  },
+  {
+   "title": "OR, NOT, NAND, NOR.",
+   "content": [
+    "Truth Tables and Logical Expressions for Basic Gates.",
+    "Combining Logic Gates to Create Circuits.",
+    "Practical Applications of Logic Gates.",
+    "Robotics Fundamentals of Mechanical and Robotics. Electronic Systems.",
+    "Discussing the basic Implement control concepts of Robotics systems such as PID including ethical use of controllers to manage robots, robot actions.",
+    "Emerging Technologies Introduction to Emerging Technologies.",
+    "Hardware Recommendations Laptop, Smartphone, Printer, • Minimum: 4 cores (Core i3 and above), 1.6 Gigahertz (GHz) or faster, 64 -bit.",
+    "scanner, Tablets, Headphones, • Recommended: (8 cores or more), 2 GHz or higher, 64-bit.",
+    "Network tool kit, microcontrollers and Microphones (Processor) RAM and Speed • Recommended: 8 GB and above.",
+    "• Recommended: 2GB or higher for Smart phones",
+    "• Speed 1.6HGhz or Higher Hard disk space/ SSD • Minimum: 120 GB and above.",
+    "• Minimum 16 GB for Smart phones Topic Form 1 Form 2 Form 3 Form 4 Augmented Reality (AR) and Virtual Reality (VR).",
+    "Introduction to 3D Printing Identify and Apply Emerging Technologies into industries"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1283 @@
+{
+ "subject": "Principles of Accounts",
+ "slug": "principles-of-accounts",
+ "level": "Secondary Education, Ordinary Level",
+ "provenance": {
+  "source_file": null,
+  "isbn": "978-9982-00-937-0",
+  "verified_against_source": "no: source PDF not supplied for this pass"
+ },
+ "forms": [
+  {
+   "form": 1,
+   "topics": [
+    {
+     "code": "1.1",
+     "title": "Principles of accounts",
+     "subtopics": [
+      {
+       "code": "1.1.1",
+       "title": "Introduction to Principles of Accounts",
+       "competences": [
+        {
+         "code": "1.1.1.1",
+         "title": "Demonstrate Knowledge of Principles of Accounts",
+         "learning_activities": [
+          "Explaining Accounting",
+          "Explaining Principles of Accounts",
+          "Defining book keeping",
+          "Stating the importance of Principles of Accounts",
+          "Identifying Career prospects (Accountant, Accounts Clerk, Cashier, Auditor, Finance Manager, Book Keeper, Bursar, Financial Controller …)"
+         ],
+         "expected_standards": [
+          "Knowledge of Principles of Accounts demonstrated correctly"
+         ],
+         "id": "principles-of-accounts:1.1.1.1"
+        }
+       ],
+       "id": "principles-of-accounts:1.1.1"
+      },
+      {
+       "code": "1.1.2",
+       "title": "Users of Accounting Information",
+       "competences": [
+        {
+         "code": "1.1.2.1",
+         "title": "Describe Users of Accounting Information",
+         "learning_activities": [
+          "Explaining Accounting Information (Income Statement/Statement of Profit or Loss, Statements of Financial Position/Balance Sheet, List of Payables and receivables…)",
+          "Describing users of Accounting Information (Internal: Business Owners, Shareholders, Employees, Internal Auditors, External: Customers, Suppliers, Potential Shareholders, The General Public, Lenders, Employees, Government, External Auditors…)"
+         ],
+         "expected_standards": [
+          "Users of Accounting Information described correctly"
+         ],
+         "id": "principles-of-accounts:1.1.2.1"
+        }
+       ],
+       "id": "principles-of-accounts:1.1.2"
+      },
+      {
+       "code": "1.1.3",
+       "title": "Accounting Terminologies",
+       "competences": [
+        {
+         "code": "1.1.3.1",
+         "title": "Use Accounting Terminologies",
+         "learning_activities": [
+          "Outlining the Accounting Terminologies (Business, Business Transaction, Accounts Payable, Accounts Receivables, Inventory, Assets, Liabilities…)",
+          "Explaining each of the Accounting Terminologies",
+          "Matching text with Accounting Terminologies"
+         ],
+         "expected_standards": [
+          "Knowledge of Accounting Terminologies used correctly"
+         ],
+         "id": "principles-of-accounts:1.1.3.1"
+        }
+       ],
+       "id": "principles-of-accounts:1.1.3"
+      },
+      {
+       "code": "1.1.4",
+       "title": "Accounting",
+       "competences": [
+        {
+         "code": "1.1.4.1",
+         "title": "Apply Accounting Concepts in recording Business Transactions",
+         "learning_activities": [
+          "Outlining Accounting Concepts (Going concern, Accruals/Matching, Consistency, Prudence, Business entity, Realization, Cost, Objectivity, Materiality, Duality, Substance over form, Periodical)",
+          "Interpreting the Accounting Concepts in relation to business transactions"
+         ],
+         "expected_standards": [
+          "Accounting Concepts in understanding Business transactions applied correctly"
+         ],
+         "id": "principles-of-accounts:1.1.4.1"
+        }
+       ],
+       "id": "principles-of-accounts:1.1.4"
+      }
+     ],
+     "id": "principles-of-accounts:1.1"
+    },
+    {
+     "code": "1.2",
+     "title": "Ethics",
+     "subtopics": [
+      {
+       "code": "1.2.1",
+       "title": "Ethics in Accountancy",
+       "competences": [
+        {
+         "code": "1.2.1.1",
+         "title": "Apply Ethics in Accountancy",
+         "learning_activities": [
+          "Identifying Ethics in Accountancy (Integrity, Honest, Discipline, Trustworthy, Accountability)",
+          "Explaining the Ethics in Accountancy",
+          "Determining the effects of non-adherence to Accounting Ethics",
+          "Illustrating Ethics in Accountancy"
+         ],
+         "expected_standards": [
+          "Ethics in Accountancy applied correctly"
+         ],
+         "id": "principles-of-accounts:1.2.1.1"
+        },
+        {
+         "code": "1.2.1.2",
+         "title": "Demonstrate understanding of the roles of the Accountancy Regulatory body in Zambia",
+         "learning_activities": [
+          "Describing roles of ZICA in the regulation of the accounting profession"
+         ],
+         "expected_standards": [
+          "Regulatory roles of ZICA demonstrated accordingly"
+         ],
+         "id": "principles-of-accounts:1.2.1.2"
+        }
+       ],
+       "id": "principles-of-accounts:1.2.1"
+      }
+     ],
+     "id": "principles-of-accounts:1.2"
+    },
+    {
+     "code": "1.3",
+     "title": "Business transactions",
+     "subtopics": [
+      {
+       "code": "1.3.1",
+       "title": "Types of Business Transactions",
+       "competences": [
+        {
+         "code": "1.3.1.1",
+         "title": "Demonstrate knowledge of Business Transactions",
+         "learning_activities": [
+          "Explaining the meaning of Business Transaction",
+          "Identifying types of Business Transactions (Cash, Credit and Barter)",
+          "Explaining types of Business Transactions",
+          "Classifying types of Business Transactions",
+          "Constructing business transactions"
+         ],
+         "expected_standards": [
+          "Knowledge of Business Transactions demonstrated appropriately"
+         ],
+         "id": "principles-of-accounts:1.3.1.1"
+        }
+       ],
+       "id": "principles-of-accounts:1.3.1"
+      },
+      {
+       "code": "1.3.2",
+       "title": "Accounting Equation",
+       "competences": [
+        {
+         "code": "1.3.2.1",
+         "title": "Use Accounting Equation to determine the financial position of a business",
+         "learning_activities": [
+          "Explaining the accounting equation",
+          "Explaining Capital, Assets and Liabilities",
+          "Illustrating effects of transactions on the Accounting Equation",
+          "Applying Accounting Equation to determine the financial position of a business"
+         ],
+         "expected_standards": [
+          "Accounting Equation to determine the business financial position used correctly"
+         ],
+         "id": "principles-of-accounts:1.3.2.1"
+        }
+       ],
+       "id": "principles-of-accounts:1.3.2"
+      }
+     ],
+     "id": "principles-of-accounts:1.3"
+    },
+    {
+     "code": "1.4",
+     "title": "The ledger",
+     "subtopics": [
+      {
+       "code": "1.4.1",
+       "title": "Classes of Accounts",
+       "competences": [
+        {
+         "code": "1.4.1.1",
+         "title": "Classify Ledger Accounts",
+         "learning_activities": [
+          "Explaining the Ledger",
+          "Describing a Ledger Account",
+          "Identifying classes of Accounts (Nominal, Real and Personal)",
+          "Explaining classes of Accounts",
+          "Discussing the importance of classes of Ledger Accounts in recording business transactions",
+          "Categorising classes of Accounts"
+         ],
+         "expected_standards": [
+          "Classes of Ledger Accounts classified correctly"
+         ],
+         "id": "principles-of-accounts:1.4.1.1"
+        }
+       ],
+       "id": "principles-of-accounts:1.4.1"
+      },
+      {
+       "code": "1.4.2",
+       "title": "Principle of Double Entry",
+       "competences": [
+        {
+         "code": "1.4.2.1",
+         "title": "Apply double entry system in recording business transactions",
+         "learning_activities": [
+          "Explaining double entry",
+          "Outlining steps in recording business transactions",
+          "Recording Business Transactions using double entry system in appropriate ledger accounts"
+         ],
+         "expected_standards": [
+          "Double entry system applied in recording business transactions correctly"
+         ],
+         "id": "principles-of-accounts:1.4.2.1"
+        },
+        {
+         "code": "1.4.2.2",
+         "title": "Balance off ledger accounts",
+         "learning_activities": [
+          "Outlining the steps in balancing off a ledger account",
+          "Balancing off ledger accounts"
+         ],
+         "expected_standards": [
+          "Knowledge of balancing off Ledger accounts demonstrated correctly"
+         ],
+         "id": "principles-of-accounts:1.4.2.2"
+        }
+       ],
+       "id": "principles-of-accounts:1.4.2"
+      },
+      {
+       "code": "1.4.3",
+       "title": "Types of Ledgers",
+       "competences": [
+        {
+         "code": "1.4.3.1",
+         "title": "Record Business Transactions in the appropriate Ledger",
+         "learning_activities": [
+          "Identifying the types of Ledgers (General/Nominal, Payables/Purchases, Receivables/Sales, Private)",
+          "Explaining the types of Ledgers",
+          "Classifying Accounts according to the appropriate Ledgers",
+          "Entering Business Transactions in the appropriate Ledger"
+         ],
+         "expected_standards": [
+          "Business Transactions recorded in the appropriate Ledger correctly"
+         ],
+         "id": "principles-of-accounts:1.4.3.1"
+        }
+       ],
+       "id": "principles-of-accounts:1.4.3"
+      }
+     ],
+     "id": "principles-of-accounts:1.4"
+    },
+    {
+     "code": "1.5",
+     "title": "Books of prime entry",
+     "subtopics": [
+      {
+       "code": "1.5.1",
+       "title": "Types of Books of Prime Entry",
+       "competences": [
+        {
+         "code": "1.5.1.1",
+         "title": "Record Business Transactions in the Books of Prime Entry",
+         "learning_activities": [
+          "Identifying Books of Prime Entry (Purchases Day Book, Purchases Returns Day Book, Sales Day Book, Sales Returns Day Book, Returns Inwards Day Book…)",
+          "Explaining Books of Prime Entry",
+          "Stating the source documents for each Day Book (Original Invoice, Duplicate Debit Note/Original Credit Note, Duplicate Invoice, Original Debit Note/Duplicate Credit Note)",
+          "Entering Business Transactions in the Subsidiary Books (format for Day Books - Date, Details, Source Document Number, Subtotal, Total Amount)",
+          "Posting Transactions to the ledger",
+          "Extracting the Trial Balance (after Trial Balance has been taught)"
+         ],
+         "expected_standards": [
+          "Business Transactions recorded in the Books of Prime Entry correctly"
+         ],
+         "id": "principles-of-accounts:1.5.1.1"
+        }
+       ],
+       "id": "principles-of-accounts:1.5.1"
+      }
+     ],
+     "id": "principles-of-accounts:1.5"
+    }
+   ]
+  },
+  {
+   "form": 2,
+   "topics": [
+    {
+     "code": "2.1",
+     "title": "Books of prime entry",
+     "subtopics": [
+      {
+       "code": "2.1.1",
+       "title": "Types of Books of Prime Entry",
+       "competences": [
+        {
+         "code": "2.1.1.1",
+         "title": "Record Business Transactions in the Books of Prime Entry",
+         "learning_activities": [
+          "Identifying Books of Prime Entry [Cash Book (One Column, Two Column, Three Column and Petty Cash), General Journal]",
+          "Explaining Books of Prime Entry",
+          "Stating the source documents for each Book of Prime Entry (Original/Duplicate Receipts/Tax Invoice, Cheque stab, Petty Cash Voucher, Tickets, Cash Sale Slip, Deposit slip, Bank Statement)",
+          "Recording Business Transactions in the Books of Prime Entry"
+         ],
+         "expected_standards": [
+          "Business Transactions recorded in the Books of Prime Entry correctly"
+         ],
+         "id": "principles-of-accounts:2.1.1.1"
+        },
+        {
+         "code": "2.1.1.2",
+         "title": "Post Business Transactions to the Ledger",
+         "learning_activities": [
+          "Posting Business Transactions from Book of prime entry to the Ledger",
+          "Extracting the Trial Balance from the Ledger"
+         ],
+         "expected_standards": [
+          "Business Transactions posted to the Ledger correctly"
+         ],
+         "id": "principles-of-accounts:2.1.1.2"
+        }
+       ],
+       "id": "principles-of-accounts:2.1.1"
+      }
+     ],
+     "id": "principles-of-accounts:2.1"
+    },
+    {
+     "code": "2.2",
+     "title": "Trial balance",
+     "subtopics": [
+      {
+       "code": "2.2.1",
+       "title": "Extracting the Trial Balance",
+       "competences": [
+        {
+         "code": "2.2.1.1",
+         "title": "Prepare the Trial Balance",
+         "learning_activities": [
+          "Explaining Trial Balance",
+          "Outlining the purpose of the Trial Balance",
+          "Extracting the Trial Balance from the Ledger Accounts balances",
+          "Preparing the Trial Balance from a list of balances"
+         ],
+         "expected_standards": [
+          "Trial Balance prepared correctly"
+         ],
+         "id": "principles-of-accounts:2.2.1.1"
+        }
+       ],
+       "id": "principles-of-accounts:2.2.1"
+      }
+     ],
+     "id": "principles-of-accounts:2.2"
+    },
+    {
+     "code": "2.3",
+     "title": "Capital and revenue receipts and expenditure",
+     "subtopics": [
+      {
+       "code": "2.3.1",
+       "title": "Capital and Revenue Receipts and Expenditure",
+       "competences": [
+        {
+         "code": "2.3.1.1",
+         "title": "Classify Capital and Revenue Receipts and Expenditure",
+         "learning_activities": [
+          "Explaining Capital and Revenue Receipts and Expenditure",
+          "Identifying Capital and Revenue Receipts and Expenditure items",
+          "Distinguishing between Capital and Revenue Expenditure",
+          "Distinguishing between Capital and Revenue Receipts",
+          "Categorising Capital and Revenue Receipts and Expenditure"
+         ],
+         "expected_standards": [
+          "Capital and Revenue Receipts and Expenditure classified correctly"
+         ],
+         "id": "principles-of-accounts:2.3.1.1"
+        }
+       ],
+       "id": "principles-of-accounts:2.3.1"
+      }
+     ],
+     "id": "principles-of-accounts:2.3"
+    },
+    {
+     "code": "2.4",
+     "title": "Financial statements of a sole trader",
+     "subtopics": [
+      {
+       "code": "2.4.1",
+       "title": "Statement of Profit or Loss (Income Statement)",
+       "competences": [
+        {
+         "code": "2.4.1.1",
+         "title": "Prepare the Statement of Profit or Loss",
+         "learning_activities": [
+          "Explaining the Statement of Profit or Loss",
+          "Describing the Statement of Profit or Loss items",
+          "Outlining the lay out of the Statement of Profit or Loss",
+          "Calculating Net Sales, Net Purchases, Cost of Sales, Cost of Goods Sold, Gross Profit/Loss and Net Profit/Loss",
+          "Preparing the Statement of Profit or Loss (Income Statement)"
+         ],
+         "expected_standards": [
+          "Statement of Profit or Loss prepared correctly"
+         ],
+         "id": "principles-of-accounts:2.4.1.1"
+        }
+       ],
+       "id": "principles-of-accounts:2.4.1"
+      },
+      {
+       "code": "2.4.2",
+       "title": "Statement of Financial Position (Balance Sheet)",
+       "competences": [
+        {
+         "code": "2.4.2.1",
+         "title": "Prepare the Statement of Financial Position/Balance Sheet",
+         "learning_activities": [
+          "Explaining the Statement of Financial Position (Balance Sheet)",
+          "Describing the Statement of Financial Position (Balance Sheet) items",
+          "Calculating capitals (Working Capital, Owner’s Fund, Capital Employed…)",
+          "Drawing up the Statement of Financial Position (Balance Sheet) using the accounting equation method (Assets = Capital + Liabilities)"
+         ],
+         "expected_standards": [
+          "Statement of Financial Position prepared correctly"
+         ],
+         "id": "principles-of-accounts:2.4.2.1"
+        }
+       ],
+       "id": "principles-of-accounts:2.4.2"
+      }
+     ],
+     "id": "principles-of-accounts:2.4"
+    },
+    {
+     "code": "2.5",
+     "title": "Introduction to accounting ratios",
+     "subtopics": [
+      {
+       "code": "2.5.1",
+       "title": "Accounting Ratios",
+       "competences": [
+        {
+         "code": "2.5.1.1",
+         "title": "Calculate Accounting Ratios",
+         "learning_activities": [
+          "Explaining the accounting ratios (Profitability [Return on Capital Employed, Return on Capital Invested, Gross Profit Ratio, Net Profit Ratio and Expenses Ratio], Liquidity [Acid Test Ratio and Current Ratio]; and Efficiency [Stock Turnover, Trade Receivable days, Trade Payable days and Assets Turnover])",
+          "Computing the accounting ratios"
+         ],
+         "expected_standards": [
+          "Accounting Ratios calculated correctly"
+         ],
+         "id": "principles-of-accounts:2.5.1.1"
+        }
+       ],
+       "id": "principles-of-accounts:2.5.1"
+      }
+     ],
+     "id": "principles-of-accounts:2.5"
+    }
+   ]
+  },
+  {
+   "form": 3,
+   "topics": [
+    {
+     "code": "3.1",
+     "title": "Adjustments to financial statements",
+     "subtopics": [
+      {
+       "code": "3.1.1",
+       "title": "Introduction to adjustments to Financial Statements",
+       "competences": [
+        {
+         "code": "3.1.1.1",
+         "title": "Justify adjustments to Financial Statements",
+         "learning_activities": [
+          "Explaining adjustments to Financial Statements",
+          "Outlining types of adjustments (Accrued expenses and Incomes, Prepaid expenses and incomes, Bad debts, Bad debts recovered, Provision for Doubtful debts…)",
+          "Describing the importance of adjustments to Financial Statements"
+         ],
+         "expected_standards": [
+          "Adjustments to Financial Statements justified correctly"
+         ],
+         "id": "principles-of-accounts:3.1.1.1"
+        }
+       ],
+       "id": "principles-of-accounts:3.1.1"
+      },
+      {
+       "code": "3.1.2",
+       "title": "Accruals and Prepayments",
+       "competences": [
+        {
+         "code": "3.1.2.1",
+         "title": "Show treatment of Accrued Expenses and Incomes in Financial Statements",
+         "learning_activities": [
+          "Explaining accrued expenses and incomes",
+          "Preparing Ledger accounts for accrued expenses and Incomes",
+          "Calculating Accrued Expenses and Incomes",
+          "Recording Accrued Expenses and Incomes in the Financial Statements"
+         ],
+         "expected_standards": [
+          "Treatment of Accrued Expenses and Incomes in Financial Statements shown correctly"
+         ],
+         "id": "principles-of-accounts:3.1.2.1"
+        },
+        {
+         "code": "3.1.2.2",
+         "title": "Show treatment of Prepaid Expenses and Incomes in Financial Statements",
+         "learning_activities": [
+          "Explaining Prepaid Expenses and Incomes",
+          "Preparing Ledger accounts for prepaid Expenses and Incomes",
+          "Calculating Prepaid Expenses and Incomes",
+          "Recording Prepaid Expenses and Incomes in the Financial Statements"
+         ],
+         "expected_standards": [
+          "Treatment of Prepaid Expenses and Incomes in Financial Statements shown correctly"
+         ],
+         "id": "principles-of-accounts:3.1.2.2"
+        }
+       ],
+       "id": "principles-of-accounts:3.1.2"
+      },
+      {
+       "code": "3.1.3",
+       "title": "Bad Debts",
+       "competences": [
+        {
+         "code": "3.1.3.1",
+         "title": "Show treatment of Bad Debts in Financial Statements",
+         "learning_activities": [
+          "Explaining Bad Debts",
+          "Discussing reasons for Bad Debts",
+          "Calculating Bad Debts",
+          "Preparing Ledger accounts for Bad Debts",
+          "Recording Bad Debts in Financial Statements"
+         ],
+         "expected_standards": [
+          "Treatment of Bad Debts in Financial Statements shown correctly"
+         ],
+         "id": "principles-of-accounts:3.1.3.1"
+        }
+       ],
+       "id": "principles-of-accounts:3.1.3"
+      },
+      {
+       "code": "3.1.4",
+       "title": "Bad Debts Recovered",
+       "competences": [
+        {
+         "code": "3.1.4.1",
+         "title": "Show treatment of Bad Debts Recovered in Financial Statements",
+         "learning_activities": [
+          "Explaining Bad Debts Recovered",
+          "Calculating Bad Debts Recovered",
+          "Preparing Ledger Accounts for Bad Debts Recovered",
+          "Recording Bad Debts Recovered in Financial Statements"
+         ],
+         "expected_standards": [
+          "Bad Debts Recovered shown in Financial Statements correctly"
+         ],
+         "id": "principles-of-accounts:3.1.4.1"
+        }
+       ],
+       "id": "principles-of-accounts:3.1.4"
+      },
+      {
+       "code": "3.1.5",
+       "title": "Allowance (Provision) for Doubtful Debts",
+       "competences": [
+        {
+         "code": "3.1.5.1",
+         "title": "Show treatment of Allowance for Doubtful Debts in Financial Statements",
+         "learning_activities": [
+          "Explaining Doubtful Debts",
+          "Explaining Allowance for Doubtful Debts",
+          "Calculating Allowance for Doubtful Debts (create, increase/decrease)",
+          "Preparing Ledger Accounts for Allowance for Doubtful Debts",
+          "Recording Allowance for Doubtful Debts in Financial Statements"
+         ],
+         "expected_standards": [
+          "Treatment of Allowance for Doubtful Debts shown in Financial Statements correctly"
+         ],
+         "id": "principles-of-accounts:3.1.5.1"
+        }
+       ],
+       "id": "principles-of-accounts:3.1.5"
+      },
+      {
+       "code": "3.1.6",
+       "title": "Financial Statements with Adjustments",
+       "competences": [
+        {
+         "code": "3.1.6.1",
+         "title": "Prepare adjusted Financial Statements",
+         "learning_activities": [
+          "Calculating the amount of adjustments (Accrued Expenses and Incomes, Prepaid Expenses and Incomes, Bad Debts, Bad Debts Recovered, Provision for Bad/Doubtful Debts)",
+          "Applying Adjustments to Financial Statements"
+         ],
+         "expected_standards": [
+          "Adjusted Financial Statements prepared correctly"
+         ],
+         "id": "principles-of-accounts:3.1.6.1"
+        }
+       ],
+       "id": "principles-of-accounts:3.1.6"
+      }
+     ],
+     "id": "principles-of-accounts:3.1"
+    },
+    {
+     "code": "3.2",
+     "title": "Bank reconciliation",
+     "subtopics": [
+      {
+       "code": "3.2.1",
+       "title": "Revised Cash book",
+       "competences": [
+        {
+         "code": "3.2.1.1",
+         "title": "Prepare Revised Cash Book",
+         "learning_activities": [
+          "Explaining bank reconciliation",
+          "Discussing reasons for differences between Cash Book Balance and Bank Statement Balance",
+          "Outlining steps in Bank Reconciliation",
+          "Identifying items needed to prepare Revised Cash Book",
+          "Revising the Cash Book"
+         ],
+         "expected_standards": [
+          "Revised Cash Book prepared correctly"
+         ],
+         "id": "principles-of-accounts:3.2.1.1"
+        }
+       ],
+       "id": "principles-of-accounts:3.2.1"
+      },
+      {
+       "code": "3.2.2",
+       "title": "Bank Reconciliation Statement",
+       "competences": [
+        {
+         "code": "3.2.2.1",
+         "title": "Prepare Bank Reconciliation Statement",
+         "learning_activities": [
+          "Identifying items needed to prepare Bank Reconciliation Statement",
+          "Drawing up Bank Reconciliation Statement (with favourable or unfavourable balances) starting with either Revised Cash Book Balance or Balance as per Bank Statement"
+         ],
+         "expected_standards": [
+          "Bank Reconciliation Statement prepared correctly"
+         ],
+         "id": "principles-of-accounts:3.2.2.1"
+        }
+       ],
+       "id": "principles-of-accounts:3.2.2"
+      }
+     ],
+     "id": "principles-of-accounts:3.2"
+    },
+    {
+     "code": "3.3",
+     "title": "Limitations of the trial balance",
+     "subtopics": [
+      {
+       "code": "3.3.1",
+       "title": "Errors not revealed by the Trial Balance",
+       "competences": [
+        {
+         "code": "3.3.1.1",
+         "title": "Correct errors not revealed by the Trial Balance",
+         "learning_activities": [
+          "Identifying errors not revealed by the Trial Balance (Original entry, Compensation, Commission, Principle, Omission, Complete Reversal)",
+          "Describing errors not revealed by the Trial",
+          "Preparing Journal entries to correct errors not revealed by the Trial Balance"
+         ],
+         "expected_standards": [
+          "Errors not revealed by the Trial Balance corrected accordingly"
+         ],
+         "id": "principles-of-accounts:3.3.1.1"
+        }
+       ],
+       "id": "principles-of-accounts:3.3.1"
+      },
+      {
+       "code": "3.3.2",
+       "title": "Errors revealed by the Trial Balance",
+       "competences": [
+        {
+         "code": "3.3.2.1",
+         "title": "Correct errors revealed by the Trial Balance",
+         "learning_activities": [
+          "Describing errors revealed by the Trial Balance (under casting, over casting, Single entry…)",
+          "Making Journal entries to correct errors revealed by the Trial Balance"
+         ],
+         "expected_standards": [
+          "Errors revealed by the Trial Balance corrected accordingly"
+         ],
+         "id": "principles-of-accounts:3.3.2.1"
+        }
+       ],
+       "id": "principles-of-accounts:3.3.2"
+      },
+      {
+       "code": "3.3.3",
+       "title": "Suspense Account",
+       "competences": [
+        {
+         "code": "3.3.3.1",
+         "title": "Prepare Suspense Account",
+         "learning_activities": [
+          "Explaining Suspense Account",
+          "Drawing up Suspense Account to correct errors revealed by the Trial Balance"
+         ],
+         "expected_standards": [
+          "Suspense Account prepared correctly"
+         ],
+         "id": "principles-of-accounts:3.3.3.1"
+        }
+       ],
+       "id": "principles-of-accounts:3.3.3"
+      }
+     ],
+     "id": "principles-of-accounts:3.3"
+    },
+    {
+     "code": "3.4",
+     "title": "Control accounts",
+     "subtopics": [
+      {
+       "code": "3.4.1",
+       "title": "Types of Control Accounts",
+       "competences": [
+        {
+         "code": "3.4.1.1",
+         "title": "Prepare Control Accounts",
+         "learning_activities": [
+          "Explaining Control Accounts",
+          "Identifying types of Control Accounts (Sales/Receivables Ledger Control Account, Purchases/Payables Ledger Control Account)",
+          "Outlining sources of information for Control Accounts",
+          "Calculating Opening and Closing balances for Control Accounts",
+          "Calculating missing figures for Sales and Purchases",
+          "Drawing up Control Accounts"
+         ],
+         "expected_standards": [
+          "Control Accounts prepared correctly"
+         ],
+         "id": "principles-of-accounts:3.4.1.1"
+        }
+       ],
+       "id": "principles-of-accounts:3.4.1"
+      }
+     ],
+     "id": "principles-of-accounts:3.4"
+    },
+    {
+     "code": "3.5",
+     "title": "Adjustments to financial statements",
+     "subtopics": [
+      {
+       "code": "3.5.1",
+       "title": "Depreciation of Non-Current Assets",
+       "competences": [
+        {
+         "code": "3.5.1.1",
+         "title": "Demonstrate understanding of the effects of Depreciation of Non-Current Assets",
+         "learning_activities": [
+          "Explaining Depreciation",
+          "Outlining causes of Depreciation of Non-Current Assets",
+          "Discussing the effects of Depreciation of Non-Current Assets"
+         ],
+         "expected_standards": [
+          "Depreciation of Non- Current Assets demonstrated correctly"
+         ],
+         "id": "principles-of-accounts:3.5.1.1"
+        }
+       ],
+       "id": "principles-of-accounts:3.5.1"
+      },
+      {
+       "code": "3.5.2",
+       "title": "Calculating Depreciation",
+       "competences": [
+        {
+         "code": "3.5.2.1",
+         "title": "Use different methods to calculate Depreciation",
+         "learning_activities": [
+          "Identifying Methods of calculating Depreciation (Straight Line/Fixed /Equal Instalment, Reducing/Diminishing Balance and Revaluation)",
+          "Describing Methods of Depreciation",
+          "Computing Depreciation"
+         ],
+         "expected_standards": [
+          "Depreciation using different methods calculated correctly"
+         ],
+         "id": "principles-of-accounts:3.5.2.1"
+        },
+        {
+         "code": "3.5.2.2",
+         "title": "Show the Allowance/Provision for Depreciation of Non- Current Assets in Financial Statements",
+         "learning_activities": [
+          "Preparing Ledger Accounts of Non-Current Assets at cost",
+          "Preparing the Provision/Allowance for Depreciation Account",
+          "Showing Allowance for Depreciation of Non-Current Assets in Financial Statements"
+         ],
+         "expected_standards": [
+          "Allowance for Depreciation of Non-Current Assets shown in Financial Statements correctly"
+         ],
+         "id": "principles-of-accounts:3.5.2.2"
+        }
+       ],
+       "id": "principles-of-accounts:3.5.2"
+      }
+     ],
+     "id": "principles-of-accounts:3.5"
+    }
+   ]
+  },
+  {
+   "form": 4,
+   "topics": [
+    {
+     "code": "4.1",
+     "title": "Accounts of non- profit making organisations/club accounts",
+     "subtopics": [
+      {
+       "code": "4.1.1",
+       "title": "Non-Profit Making Organisations",
+       "competences": [
+        {
+         "code": "4.1.1.1",
+         "title": "Describe Non-Profit Making Organisations",
+         "learning_activities": [
+          "Explaining Non-Profit Making Organisations",
+          "Identifying Non-Profit Making Organisations (Churches, Clubs/Societies …)",
+          "Discussing differences between profit and Non-Profit Making Organisations",
+          "Outlining sources of Income of Non-Profit Making Organisations",
+          "Identifying Accounts and Financial Statements of Non- Profit Making Organisations (Receipts and Payments Account, Income and Expenditure Account, Statement of Financial Position/Balance Sheet)"
+         ],
+         "expected_standards": [
+          "Non-Profit Making Organisations described correctly"
+         ],
+         "id": "principles-of-accounts:4.1.1.1"
+        }
+       ],
+       "id": "principles-of-accounts:4.1.1"
+      },
+      {
+       "code": "4.1.2",
+       "title": "Receipts and Payments Account",
+       "competences": [
+        {
+         "code": "4.1.2.1",
+         "title": "Prepare Receipts and Payments Account",
+         "learning_activities": [
+          "Explaining Receipts and Payments Account",
+          "Drawing up Receipts and Payments Account (Computing Bank Balance)"
+         ],
+         "expected_standards": [
+          "Receipts and Payments Account prepared correctly"
+         ],
+         "id": "principles-of-accounts:4.1.2.1"
+        }
+       ],
+       "id": "principles-of-accounts:4.1.2"
+      },
+      {
+       "code": "4.1.3",
+       "title": "Income and Expenditure Account",
+       "competences": [
+        {
+         "code": "4.1.3.1",
+         "title": "Prepare Income and Expenditure Account",
+         "learning_activities": [
+          "Explaining Income and Expenditure Account",
+          "Calculating missing figures for Sales, Purchases and other Incomes and Expenses",
+          "Drawing up a Statement of Profit or Loss to calculate Profit/Loss from trading ventures",
+          "Constructing Subscriptions Account",
+          "Preparing Income and Expenditure Account to determine Surplus/Deficit"
+         ],
+         "expected_standards": [
+          "Income and Expenditure Account prepared correctly"
+         ],
+         "id": "principles-of-accounts:4.1.3.1"
+        }
+       ],
+       "id": "principles-of-accounts:4.1.3"
+      },
+      {
+       "code": "4.1.4",
+       "title": "Statement of Financial Position",
+       "competences": [
+        {
+         "code": "4.1.4.1",
+         "title": "Prepare Statement of Financial Position",
+         "learning_activities": [
+          "Explaining Accumulated fund",
+          "Calculating Accumulated Fund",
+          "Preparing Statement of Financial Position"
+         ],
+         "expected_standards": [
+          "Statement of Financial Position prepared correctly"
+         ],
+         "id": "principles-of-accounts:4.1.4.1"
+        }
+       ],
+       "id": "principles-of-accounts:4.1.4"
+      }
+     ],
+     "id": "principles-of-accounts:4.1"
+    },
+    {
+     "code": "4.2",
+     "title": "Partnership accounts",
+     "subtopics": [
+      {
+       "code": "4.2.1",
+       "title": "Formation of Partnership",
+       "competences": [
+        {
+         "code": "4.2.1.1",
+         "title": "Show knowledge on formation of Partnership",
+         "learning_activities": [
+          "Defining Partnership",
+          "Explaining formation of Partnerships (Partnership Deed, Partnership Act, 1890)"
+         ],
+         "expected_standards": [
+          "Knowledge on formation of Partnership shown accordingly"
+         ],
+         "id": "principles-of-accounts:4.2.1.1"
+        }
+       ],
+       "id": "principles-of-accounts:4.2.1"
+      },
+      {
+       "code": "4.2.2",
+       "title": "Statement of Profit or Loss and Appropriation",
+       "competences": [
+        {
+         "code": "4.2.2.1",
+         "title": "Prepare Statement of Profit or Loss and Appropriation",
+         "learning_activities": [
+          "Identifying Partnership Statements and Accounts (Statement of Profit or Loss and Appropriation, Capital Accounts, Current Accounts, Statement of Financial Position/Balance Sheet)",
+          "Explaining Statement of Profit or Loss and Appropriation",
+          "Drawing up Statement of Profit or Loss and Appropriation"
+         ],
+         "expected_standards": [
+          "Statement of Profit or Loss and Appropriation prepared correctly"
+         ],
+         "id": "principles-of-accounts:4.2.2.1"
+        }
+       ],
+       "id": "principles-of-accounts:4.2.2"
+      },
+      {
+       "code": "4.2.3",
+       "title": "Statement of Financial Position",
+       "competences": [
+        {
+         "code": "4.2.3.1",
+         "title": "Prepare Partnership Statement of Financial Position",
+         "learning_activities": [
+          "Explaining Capital Accounts, Current Accounts and Statement of Financial Position",
+          "Drawing up Capital and Current Accounts",
+          "Preparing Partnership Statement of Financial Position"
+         ],
+         "expected_standards": [
+          "Statement of Financial Position for Partnerships prepared correctly"
+         ],
+         "id": "principles-of-accounts:4.2.3.1"
+        }
+       ],
+       "id": "principles-of-accounts:4.2.3"
+      }
+     ],
+     "id": "principles-of-accounts:4.2"
+    },
+    {
+     "code": "4.3",
+     "title": "Incomplete records and single entry",
+     "subtopics": [
+      {
+       "code": "4.3.1",
+       "title": "Introduction to Incomplete Records and Single Entry",
+       "competences": [
+        {
+         "code": "4.3.1.1",
+         "title": "Demonstrate knowledge on Incomplete Records and Single Entry",
+         "learning_activities": [
+          "Explaining the meaning of Single Entry and Incomplete Records",
+          "Discussing differences between Single and Double Entry Systems"
+         ],
+         "expected_standards": [
+          "Knowledge on Incomplete Records and Single Entry demonstrated accordingly"
+         ],
+         "id": "principles-of-accounts:4.3.1.1"
+        },
+        {
+         "code": "4.3.1.2",
+         "title": "Prepare Financial Statements using Net Worth Method",
+         "learning_activities": [
+          "Explaining Increase and Decrease in Net Worth",
+          "Calculating Opening and Closing capitals using Statements of Affairs",
+          "Preparing Statement of Profit or Loss",
+          "Preparing Statements of Affairs"
+         ],
+         "expected_standards": [
+          "Financial Statements using the Net Worth Method prepared correctly"
+         ],
+         "id": "principles-of-accounts:4.3.1.2"
+        },
+        {
+         "code": "4.3.1.3",
+         "title": "Construct Financial Statements using the Conversion Method",
+         "learning_activities": [
+          "Calculating missing figures (Incomes, Expenses, Sales, Purchases...)",
+          "Preparing Statement of Profit or Loss",
+          "Preparing Statement of Financial Position"
+         ],
+         "expected_standards": [
+          "Financial Statements using the Conversion Method constructed correctly"
+         ],
+         "id": "principles-of-accounts:4.3.1.3"
+        }
+       ],
+       "id": "principles-of-accounts:4.3.1"
+      }
+     ],
+     "id": "principles-of-accounts:4.3"
+    },
+    {
+     "code": "4.4",
+     "title": "Manufacturing accounts",
+     "subtopics": [
+      {
+       "code": "4.4.1",
+       "title": "Manufacturing Costs",
+       "competences": [
+        {
+         "code": "4.4.1.1",
+         "title": "Classify Manufacturing Costs",
+         "learning_activities": [
+          "Explaining Manufacturing",
+          "Explaining Manufacturing costs",
+          "Classifying Manufacturing Costs (Direct, Indirect)"
+         ],
+         "expected_standards": [
+          "Manufacturing Costs classified correctly"
+         ],
+         "id": "principles-of-accounts:4.4.1.1"
+        }
+       ],
+       "id": "principles-of-accounts:4.4.1"
+      },
+      {
+       "code": "4.4.2",
+       "title": "Types of Inventory/Stocks",
+       "competences": [
+        {
+         "code": "4.4.2.1",
+         "title": "Exhibit knowledge on types of Inventories",
+         "learning_activities": [
+          "Identifying different types of Inventories in Manufacturing Firms (Raw Materials, Finished Goods, Work in Progress)",
+          "Explaining types of Inventories in Manufacturing"
+         ],
+         "expected_standards": [
+          "Knowledge on types of inventories exhibited correctly"
+         ],
+         "id": "principles-of-accounts:4.4.2.1"
+        }
+       ],
+       "id": "principles-of-accounts:4.4.2"
+      },
+      {
+       "code": "4.4.3",
+       "title": "Manufacturing Account",
+       "competences": [
+        {
+         "code": "4.4.3.1",
+         "title": "Draw up the Manufacturing Account",
+         "learning_activities": [
+          "Identifying the Financial Statements of Manufacturing Firms (Manufacturing Accounts, Statement of Profit or Loss, Statement of Financial Position)",
+          "Calculating Prime Cost",
+          "Calculating Total Overhead Cost",
+          "Calculating Total Cost of Production",
+          "Preparing Manufacturing Account (excluding Manufacturing profit)"
+         ],
+         "expected_standards": [
+          "Manufacturing Accounts drawn up correctly"
+         ],
+         "id": "principles-of-accounts:4.4.3.1"
+        }
+       ],
+       "id": "principles-of-accounts:4.4.3"
+      },
+      {
+       "code": "4.4.4",
+       "title": "Financial Statements",
+       "competences": [
+        {
+         "code": "4.4.4.1",
+         "title": "Prepare Financial Statements of Manufacturing Firms",
+         "learning_activities": [
+          "Preparing Statement of Profit or Loss (excluding purchase of finished goods)",
+          "Drawing up Statement of Financial Position"
+         ],
+         "expected_standards": [
+          "Financial Statements of Manufacturing Firms prepared correctly"
+         ],
+         "id": "principles-of-accounts:4.4.4.1"
+        }
+       ],
+       "id": "principles-of-accounts:4.4.4"
+      }
+     ],
+     "id": "principles-of-accounts:4.4"
+    },
+    {
+     "code": "4.5",
+     "title": "Data processing systems in accounting",
+     "subtopics": [
+      {
+       "code": "4.5.1",
+       "title": "Manual Systems",
+       "competences": [
+        {
+         "code": "4.5.1.1",
+         "title": "Demonstrate knowledge of Manual Accounting Systems",
+         "learning_activities": [
+          "Describing data processing terms (Barcoding, Management Information Systems, Electronic Point of Sale…)",
+          "Explaining methods of processing data",
+          "Explaining characteristics of Manual Methods",
+          "Discussing advantages and disadvantages of Manual Accounting Systems"
+         ],
+         "expected_standards": [
+          "Knowledge of Manual Accounting Systems demonstrated accordingly"
+         ],
+         "id": "principles-of-accounts:4.5.1.1"
+        }
+       ],
+       "id": "principles-of-accounts:4.5.1"
+      },
+      {
+       "code": "4.5.2",
+       "title": "Electronic Systems",
+       "competences": [
+        {
+         "code": "4.5.2.1",
+         "title": "Explain Electronic Accounting Systems",
+         "learning_activities": [
+          "Outlining characteristics of Electronic Systems",
+          "Discussing advantages and disadvantages of Electronic Systems",
+          "Describing the use of Electronic Systems in accounting (Inventory Control, Payroll Management, Cash Management…)",
+          "Comparing Manual and Electronic Methods of processing data in accounting"
+         ],
+         "expected_standards": [
+          "Knowledge of Electronic Accounting Systems explained appropriately"
+         ],
+         "id": "principles-of-accounts:4.5.2.1"
+        }
+       ],
+       "id": "principles-of-accounts:4.5.2"
+      }
+     ],
+     "id": "principles-of-accounts:4.5"
+    }
+   ]
+  }
+ ],
+ "introduction": [
+  {
+   "title": "FORMS 1 – 4",
+   "content": [
+    "- - Developed by The Curriculum Development Centre © Curriculum Development Centre, 2024 All rights reserved. No part of this publication may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording or otherwise without prior written permission of the copyright owner."
+   ]
+  },
+  {
+   "title": "ISBN: 978-9982-00-937-0 (PRINCIPLES OF ACCOUNTS)",
+   "content": [
+    "First Published 2024 by Zambia Educational Publishing House Light Industrial Area Chishango Road P. O. Box 32708 Lusaka, Zambia Printed by:",
+    "Zambia Education Publishing House (ZEPH)"
+   ]
+  },
+  {
+   "title": "VISION",
+   "content": [
+    "Quality, life long education for all which is accessible, inclusive and relevant to individual, national and global needs"
+   ]
+  },
+  {
+   "title": "PREFACE",
+   "content": [
+    "Commerce and Principles of Accounts Syllabi were produced as a result of the curriculum review process carried out by the Ministry of Education under the auspices of the Directorate of Curriculum Development. Broad based consultations involving several stakeholders within and outside the education system were conducted. They identified the gaps and challenges in the 2013 Zambia Education Curriculum Framework and made recommendations which guided the review process and the development of the 2023 Zambia Education Curriculum Framework.",
+    "The syllabi have been reviewed in line with the Competence-Based Curriculum with a view to promoting education that will enhance the acquisition of knowledge, skills, positive attitudes and values necessary for the sustainable development of the nation.",
+    "The syllabi are aimed at imparting the knowledge, skills, values and positive attitudes that are aimed at enabling learners to live and grow into productive and useful members of their communities and the Zambian society. Learners taking the Business and Finance pathway will take both Commerce and Principles of Accounts as prescribed in the 2023 Zambia Education Curriculum Framework (ZECF). The two subjects are designed to promote and support the linkage between the Ordinary Level and Advanced Level.",
+    "The suggested activities are designed to offer learners knowledge, desirable lifelong skills, values and positive attitudes needed for their personal and national development.",
+    "Crosscutting themes and emerging issues such as Entrepreneurship, Climate Change and Financial Education have been incorporated in the syllabi to ensure that children cultivate a mindset, skills, values and positive attitudes that prepare them to live responsible lives and be protected from life threatening vices.",
+    "It is hoped that the syllabi will improve the quality of education provided at secondary school level as defined and recommended in various policy documents.",
+    "Joel Kamoko (Mr.) Permanent Secretary- Educational Services"
+   ]
+  },
+  {
+   "title": "ACKNOWLEDGEMENT",
+   "content": [
+    "Commerce and Principles of Accounts Syllabi presented here are as a result of broad-based consultation involving several stakeholders within and outside the education system.",
+    "The Ministry of Education wishes to express heartfelt gratitude to all those who participated in the development of the syllabi for their valuable contributions.",
+    "Special thanks go to individuals, institutions and organisations that provided the technical and financial input to the successful development of these syllabi.",
+    "These include teachers, lecturers from colleges, public universities and other directorates in the Ministry of Education.",
+    "Lastly, I recognize the commitment and hard work of all my staff at the Curriculum Development Centre in ensuring that the development of these syllabi is successful.",
+    "Charles Ndakala (Dr.) Director – Curriculum Development"
+   ]
+  },
+  {
+   "title": "INTRODUCTION",
+   "content": [
+    "The syllabus for Commerce emphasises on providing learners with basic knowledge, skills and positive values as well as ethical behaviour to be effective participants in the world of business, economics and finance. It covers a wide range of topics including Home and International Trade, Business Units, Entrepreneurship and Personal Financial Management.",
+    "The syllabus for Principles of Accounts equips learners with knowledge, skills and positive values to be able to engage in the world of business and contribute to national development. The subject covers topics such as accounting concepts, business transactions, ledger, subsidiary books, trial balance and financial statements. Thus, equipping learners with knowledge and skills to understand, record financial transactions and prepare financial statements.",
+    "The learning of both Commerce and Principles of Accounts allows the learners to understand and appreciate business and financial management. The topics in the two subjects form basic foundational knowledge for financial literacy and future careers in economics, accounting, finance, business management, marketing and entrepreneurship.",
+    "Structure of the Syllabi The Commerce and Principles of Accounts Syllabi are structured as follows: Topics, Sub-Topics, Specific Competences, Learning Activities and Expected Standards. Some topics may be similar at different levels but different in depth of the content.",
+    "Suggested Teaching Methodologies The Competence Based Curriculum utilises learner-centred approach, which entails that the teaching and learning processes are engaging and interactive in nature. The emphasis in this approach is on what learners are expected to do rather than what they are expected to know. Learner-centred approach ensures that learners develop competences that can contribute to the development of society. In addition Competence Based Curriculum also takes into consideration the learner’s individual needs, pace of learning, experiences in life and abilities. To accommodate this, the teacher must determine the needs of the learners and shape the learning experiences accordingly. Therefore, the teaching methods must be varied but flexible within well-structured sequences of lessons and should include among others:",
+    "• Project-Based Learning: Learners work on real-world projects, applying commercial skills in problem solving",
+    "• Inquiry-Based Learning: Learners explore questions and problems through investigation and research.",
+    "• Collaborative Learning: Learners work in teams, developing communication, teamwork, and leadership skills.",
+    "• Guest Speakers and Educational Talks: Experts share real-world experiences and skills.",
+    "• Blended Learning: Integrating online resources and tools to complement traditional classroom instruction.",
+    "• Interactive Lessons: Engaging learners through discussions, demonstrations, debates and role play",
+    "• Educational/Field trip: Learners are taken on education tours in order to have practical learning experiences that complements classroom instructions Time Allocation Commerce and Principles of Accounts have been allocated 5 periods each per week. One period shall last forty (40) minutes.",
+    "Assessment Overview Assessment will be conducted using Formative and Summative methods as follows:",
+    "a) Class exercise b) Home work c) Class quizzes d) Projects e) School Based Assessments (SBA) f) Tests g) End of Term Examinations h) Final (National) Examination (in Form 4)"
+   ]
+  },
+  {
+   "title": "COMPETENCES DESCRIPTORS",
+   "content": [
+    "Analytical Thinking • Identify career prospects in Commerce",
+    "• Relate specialisation and division of labour to trade",
+    "• Investigate opportunities and challenges of running a wholesale business",
+    "• Analyse ways of financing business",
+    "• Justify choice of modes of transport to use",
+    "• Choose suitable modes of Advertising Citizenship • Demonstrate knowledge of a simple valid Business Contract",
+    "• Demonstrate ways of protecting consumers from exploitative tendencies Collaboration • Practise running a wholesale business",
+    "• Practise running a retail business",
+    "• Demonstrate knowledge of avoiding fraud Communication • Communicate the importance of Commerce",
+    "• Explain ethics in business Creativity and Innovation • Demonstrate the use of factors of production",
+    "• Generate business ideas",
+    "• Design an advertisement using different methods of appeal Critical Thinking • Explore entrepreneurial activities in the communities",
+    "• Prepare documents used in home trade",
+    "• Explore different methods of Investing",
+    "• Practise ethics in Advertising",
+    "• Observe Communication Services Regulations",
+    "• Practise ethics in Advertising Entrepreneurship • Generate business ideas",
+    "• Exhibit Personal Entrepreneurial Characteristics (PECs)",
+    "• Demonstrate understanding of creating a basic business plan",
+    "• Demonstrate knowledge of conducting business Internationally Environmental Sustainability • Practise environmental management strategies in production processes Financial Literacy • Demonstrate knowledge of running a retail business",
+    "• Engage in entrepreneurial activities",
+    "• Demonstrate knowledge of personal financial management",
+    "• Practise different methods of Saving Problem Solving • Communicate the linkage between specialisation and trade",
+    "• Exhibit knowledge of strategies for risk management",
+    "• Demonstrate knowledge of managing debt",
+    "• Use methods of buying and selling on credit Digital literacy • Apply Technological factors of production in production processes"
+   ]
+  }
+ ],
+ "appendices": []
+}

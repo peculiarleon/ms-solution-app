@@ -1,0 +1,1774 @@
+{
+ "subject": "Physics",
+ "slug": "physics",
+ "level": "Secondary Education, Ordinary Level",
+ "provenance": {
+  "source_file": null,
+  "isbn": "978-9982-00-945-2",
+  "verified_against_source": "no: source PDF not supplied for this pass"
+ },
+ "forms": [
+  {
+   "form": 1,
+   "topics": [
+    {
+     "code": "1.1",
+     "title": "Introduction to physics",
+     "subtopics": [
+      {
+       "code": "1.1.1",
+       "title": "Safety Rules (Laboratory Safety)",
+       "competences": [
+        {
+         "code": "1.1.1.1",
+         "title": "Practise laboratory safety rules",
+         "learning_activities": [
+          "Practising laboratory safety protocols (using safety protocol simulation or role play, solving laboratory safety related puzzles to escape within certain time limits…)",
+          "Identifying potential hazards and taking necessary precautions (scavenger hunt)",
+          "Using personal protective equipment (PPE)",
+          "Creating posters to communicate safety information",
+          "Demonstrating emergency response skills",
+          "Administering first aid"
+         ],
+         "expected_standards": [
+          "Safety laboratory rules practised correctly"
+         ],
+         "id": "physics:1.1.1.1"
+        }
+       ],
+       "id": "physics:1.1.1"
+      },
+      {
+       "code": "1.1.2",
+       "title": "Waste Management",
+       "competences": [
+        {
+         "code": "1.1.2.1",
+         "title": "Practise waste management principles",
+         "learning_activities": [
+          "Identifying waste materials in the Physics laboratory",
+          "Classifying waste materials according to physical state, properties, source and material type"
+         ],
+         "expected_standards": [
+          "Principles of waste management practised correctly"
+         ],
+         "id": "physics:1.1.2.1"
+        }
+       ],
+       "id": "physics:1.1.2"
+      },
+      {
+       "code": "1.1.3",
+       "title": "Apparatus in Physics",
+       "competences": [
+        {
+         "code": "1.1.3.1",
+         "title": "Use apparatus in Physics",
+         "learning_activities": [
+          "Identifying apparatus in Physics",
+          "Using apparatus in Physics",
+          "Improvising apparatus in Physics"
+         ],
+         "expected_standards": [
+          "Apparatus in Physics used correctly"
+         ],
+         "id": "physics:1.1.3.1"
+        }
+       ],
+       "id": "physics:1.1.3"
+      },
+      {
+       "code": "1.1.4",
+       "title": "Fundamental Concepts of Physics",
+       "competences": [
+        {
+         "code": "1.1.4.1",
+         "title": "Demonstrate curiosity and inquiry when exploring fundamental concepts of physics",
+         "learning_activities": [
+          "Recognising what physics is and its fundamental concepts such as motion, forces, energy, momentum, work and efficiency, waves and vibrations, and electricity and magnetism...",
+          "Classifying branches of Physics (mechanics, thermodynamics, electricity and magnetism, atomic physics, electronics, geophysics…)",
+          "Exploring the scientific methods of learning Physics (observation, experimentation, data analysis, interpretation, scientific reporting and presentation…)"
+         ],
+         "expected_standards": [
+          "Curiosity and inquiry when exploring the fundamental concepts of Physics demonstrated correctly."
+         ],
+         "id": "physics:1.1.4.1"
+        }
+       ],
+       "id": "physics:1.1.4"
+      },
+      {
+       "code": "1.1.5",
+       "title": "Application of Physics",
+       "competences": [
+        {
+         "code": "1.1.5.1",
+         "title": "Relate the concepts of physics to everyday life",
+         "learning_activities": [
+          "Identifying applications of Physics in everyday life (engineering, medicine, agriculture…)",
+          "Demonstrating the application of Physics in everyday life measuring mass, charging the phone…)"
+         ],
+         "expected_standards": [
+          "Concepts of physics related to everyday life accordingly"
+         ],
+         "id": "physics:1.1.5.1"
+        }
+       ],
+       "id": "physics:1.1.5"
+      }
+     ],
+     "id": "physics:1.1"
+    },
+    {
+     "code": "1.2",
+     "title": "General physics",
+     "subtopics": [
+      {
+       "code": "1.2.1",
+       "title": "Basic Principles of Scientific Investigations",
+       "competences": [
+        {
+         "code": "1.2.1.1",
+         "title": "Apply principles of scientific investigations",
+         "learning_activities": [
+          "Designing an experiment that involves basic scientific principles (Observation, Measurement, Data analysis, Report writing, Experimentation, Objectivity, Curiosity…)",
+          "Writing scientific reports to disseminate scientific ideas"
+         ],
+         "expected_standards": [
+          "Basic principles of scientific investigation applied appropriately"
+         ],
+         "id": "physics:1.2.1.1"
+        }
+       ],
+       "id": "physics:1.2.1"
+      },
+      {
+       "code": "1.2.2",
+       "title": "Physical Quantities",
+       "competences": [
+        {
+         "code": "1.2.2.1",
+         "title": "Classify physical quantities as basic and derived",
+         "learning_activities": [
+          "Identifying basic quantities and their units (including SI units)",
+          "Discussing derived quantities and their units (including SI units)",
+          "Applying prefixes, multiples, submultiples on basic and derived units",
+          "Using scientific notations",
+          "Using significant figures in numerical problems",
+          "Converting basic and derived units (converting from higher unit to lower or vice versa)"
+         ],
+         "expected_standards": [
+          "Physical quantities classified as basic and derived correctly"
+         ],
+         "id": "physics:1.2.2.1"
+        }
+       ],
+       "id": "physics:1.2.2"
+      },
+      {
+       "code": "1.2.3",
+       "title": "Precision and Accuracy",
+       "competences": [
+        {
+         "code": "1.2.3.1",
+         "title": "Demonstrate precision and accuracy in measurements",
+         "learning_activities": [
+          "Measuring length with precision and accuracy using appropriate instruments (metre rule, calipers and micrometer screw gauge…)",
+          "Determining the area with precision and accuracy using appropriate apparatus and instruments",
+          "Measuring volume of liquids, regular and irregular solids with precision and accuracy using appropriate instruments",
+          "Measuring mass of gases, liquids and solids with precision and accuracy using appropriate instruments",
+          "Determining density of gases, liquids and solids with precision and accuracy using appropriate instruments",
+          "Measuring time with precision and accuracy (using stop watches, simple pendulum ...)",
+          "Experimenting on the factors that affect the period of the simple pendulum",
+          "Measuring weight with precision and accuracy using a spring balance",
+          "Carrying out experiments on measurements to demonstrate precision errors (random, instrumental, methodical) and accuracy errors (systematic, gross, instrumental and relative)"
+         ],
+         "expected_standards": [
+          "Precision and accuracy in measurements demonstrated correctly"
+         ],
+         "id": "physics:1.2.3.1"
+        }
+       ],
+       "id": "physics:1.2.3"
+      },
+      {
+       "code": "1.2.4",
+       "title": "Equilibrium",
+       "competences": [
+        {
+         "code": "1.2.4.1",
+         "title": "Apply equilibrium concepts to design systems to solve real world problems",
+         "learning_activities": [
+          "Locating the center of mass",
+          "Designing systems in equilibrium to demonstrate stable, unstable and neutral equilibrium",
+          "Analysing equilibrium in real world situations (structures such us bridges, cars, furniture …)"
+         ],
+         "expected_standards": [
+          "Equilibrium concepts in daily life applied correctly"
+         ],
+         "id": "physics:1.2.4.1"
+        }
+       ],
+       "id": "physics:1.2.4"
+      }
+     ],
+     "id": "physics:1.2"
+    },
+    {
+     "code": "1.3",
+     "title": "Elementary astronomy",
+     "subtopics": [
+      {
+       "code": "1.3.1",
+       "title": "The Universe",
+       "competences": [
+        {
+         "code": "1.3.1.1",
+         "title": "Construct astronomical models to demonstrate conceptual understanding of elementary astronomy",
+         "learning_activities": [
+          "Creating a scale model or diagram of planets and their relative sizes and positions",
+          "Simulating astronomical events like eclipse or planetary motion using computer software",
+          "Simulating space exploration using virtual reality",
+          "Using astronomical tools (binoculars, telescopes, drones, spectroscope, and satellites…) to view the solar system, planets or celestial bodies"
+         ],
+         "expected_standards": [
+          "Astronomical models to demonstrate conceptual understanding of elementary astronomy constructed accordingly"
+         ],
+         "id": "physics:1.3.1.1"
+        }
+       ],
+       "id": "physics:1.3.1"
+      }
+     ],
+     "id": "physics:1.3"
+    },
+    {
+     "code": "1.4",
+     "title": "Geophysics",
+     "subtopics": [
+      {
+       "code": "1.4.1",
+       "title": "Structure and Composition of the Earth",
+       "competences": [
+        {
+         "code": "1.4.1.1",
+         "title": "Demonstrate an understanding of the Earth",
+         "learning_activities": [
+          "Exploring the structure and composition of the earth to layered structure, density and gravity seismic waves, thermal gradient, magnetic fields, temperature gradient and radiative transfer",
+          "Collecting and analyzing rock samples to understand the earths’ composition",
+          "Constructing a scale model of the earth’s layers including the crust, mantle, outer and inner core"
+         ],
+         "expected_standards": [
+          "Understanding of the Earth demonstrated accordingly"
+         ],
+         "id": "physics:1.4.1.1"
+        }
+       ],
+       "id": "physics:1.4.1"
+      },
+      {
+       "code": "1.4.2",
+       "title": "Structure and Composition of the Earth’s Atmosphere",
+       "competences": [
+        {
+         "code": "1.4.2.1",
+         "title": "Analyse the structure and composition of the earth’s atmosphere",
+         "learning_activities": [
+          "Analysing the structure and composition of the earth’s atmosphere in relation to humidity and phase transition thermal gradient, temperature and altitude gradient, and radiative transfer",
+          "Making a scale model of the atmospheric layers including the troposphere, stratosphere, mesosphere, thermosphere and exosphere"
+         ],
+         "expected_standards": [
+          "The structure and composition of the earth’s atmosphere analysed accordingly"
+         ],
+         "id": "physics:1.4.2.1"
+        }
+       ],
+       "id": "physics:1.4.2"
+      }
+     ],
+     "id": "physics:1.4"
+    },
+    {
+     "code": "1.5",
+     "title": "Mechanics 1",
+     "subtopics": [
+      {
+       "code": "1.5.1",
+       "title": "Scalar and Vector Quantities",
+       "competences": [
+        {
+         "code": "1.5.1.1",
+         "title": "Apply the concepts of scalar and vector quantities in everyday life",
+         "learning_activities": [
+          "Distinguishing scalar from vector quantities",
+          "Analysing scalar from vector quantities",
+          "Constructing vector diagrams representing physical quantities and relationships",
+          "Determining resultant vectors using mathematical operation such as addition, subtraction, Pythagoras and Parallelogram rule: F_R = F_1 + F_2 F_R = F_1 − F_2 (F_R = √(F_1² + F_2²))",
+          "Applying graphical methods to determine resultant vectors in everyday life"
+         ],
+         "expected_standards": [
+          "Concepts of scalar and vector quantities in daily life applied correctly"
+         ],
+         "id": "physics:1.5.1.1"
+        }
+       ],
+       "id": "physics:1.5.1"
+      },
+      {
+       "code": "1.5.2",
+       "title": "Linear Motion",
+       "competences": [
+        {
+         "code": "1.5.2.1",
+         "title": "Apply concepts of linear motion in real life situations",
+         "learning_activities": [
+          "Distinguish the terms used in mechanics such as distance, displacement, speed, velocity, and acceleration",
+          "Determining distance, displacement, time, speed, velocity and acceleration of moving objects using tools like rulers, sensors, ticker tape and stopwatches",
+          "Deriving the basic equations of uniformly accelerated motion; v = u + at v² = u² + 2as s = ut + (1/2)at² s = ((u + v)/2)t",
+          "Using the equations of uniformly accelerated motion to solve numerical problems",
+          "Plotting linear motion graphs (distance-time, velocity-time, acceleration-time)",
+          "Calculating thinking distance, breaking distance, and reaction time on different real-life scenarios"
+         ],
+         "expected_standards": [
+          "Concepts of linear motion applied in real life situations accordingly"
+         ],
+         "id": "physics:1.5.2.1"
+        },
+        {
+         "code": "1.5.2.2",
+         "title": "Apply concepts of falling bodies in real life situations",
+         "learning_activities": [
+          "Experimenting the motion of falling bodies in a uniform gravitational field with and without air resistance (qualitatively including terminal velocity)",
+          "Determining the numerical value of ‘g’ experimentally",
+          "Solving problems on free fall using equations: v = u + gt v² = u² + 2gs s = ut + (1/2)gt²"
+         ],
+         "expected_standards": [
+          "Concepts of falling bodies in real life situation applied"
+         ],
+         "id": "physics:1.5.2.2"
+        }
+       ],
+       "id": "physics:1.5.2"
+      },
+      {
+       "code": "1.5.3",
+       "title": "Forces",
+       "competences": [
+        {
+         "code": "1.5.3.1",
+         "title": "Apply force-body interaction concepts",
+         "learning_activities": [
+          "Investigating the effect of a force on a body (shape and size, motion, and direction)",
+          "Describing the inertia law",
+          "Describing the relationship between force and acceleration",
+          "Demonstrating the effect of friction on the motion of a body",
+          "Demonstrating the relationship between mass and acceleration",
+          "Solving problems involving force (F= ma)",
+          "Verifying Hooke’s law using an (∝) F e experiment"
+         ],
+         "expected_standards": [
+          "Force-body interaction concepts applied accordingly"
+         ],
+         "id": "physics:1.5.3.1"
+        }
+       ],
+       "id": "physics:1.5.3"
+      },
+      {
+       "code": "1.5.4",
+       "title": "Circular Motion",
+       "competences": [
+        {
+         "code": "1.5.4.1",
+         "title": "Apply circular motion concepts to solve problems and make predictions",
+         "learning_activities": [
+          "Describing motion in a circular path due to centripetal force",
+          "Showing that F = m(v²/r) Is derived from F=ma c where ac= centripetal acceleration (v²/r)",
+          "Solving problems involving circular motion (centripetal and centrifugal force)",
+          "Demonstrating how circular motion is applied in real life situations (satellite orbits, banked roads….)"
+         ],
+         "expected_standards": [
+          "Circular motion concepts applied to solve problems and make predictions correctly"
+         ],
+         "id": "physics:1.5.4.1"
+        }
+       ],
+       "id": "physics:1.5.4"
+      },
+      {
+       "code": "1.5.5",
+       "title": "Moment of a Force",
+       "competences": [
+        {
+         "code": "1.5.5.1",
+         "title": "Create a tool that applies moment of a force in solving problems in everyday life",
+         "learning_activities": [
+          "Demonstrating the concept of moment of a force using a lever",
+          "Exploring how forces and distance M = Fd affect moment of force",
+          "Solving real life problems involving moment of a force.",
+          "Designing tools that apply moment of a force (a lever, …)"
+         ],
+         "expected_standards": [
+          "A tool that applies moment of a force in solving problems in everyday life created accordingly"
+         ],
+         "id": "physics:1.5.5.1"
+        }
+       ],
+       "id": "physics:1.5.5"
+      },
+      {
+       "code": "1.5.6",
+       "title": "Equilibrium",
+       "competences": [
+        {
+         "code": "1.5.6.1",
+         "title": "Apply equilibrium concepts to solve real world problems",
+         "learning_activities": [
+          "Locating the center of mass",
+          "Applying principle of moments as a condition for equilibrium (for a system to be in equilibrium the sum of the clockwise moments about a point is equal to the sum of the anticlockwise moment about the same point",
+          "Designing systems in equilibrium to demonstrate stable, unstable and neutral equilibrium",
+          "Analysing equilibrium in real world situations (structures such us bridges, cars, furniture …)"
+         ],
+         "expected_standards": [
+          "Equilibrium concept to solve real world problems applied accordingly"
+         ],
+         "id": "physics:1.5.6.1"
+        }
+       ],
+       "id": "physics:1.5.6"
+      }
+     ],
+     "id": "physics:1.5"
+    }
+   ]
+  },
+  {
+   "form": 2,
+   "topics": [
+    {
+     "code": "2.1",
+     "title": "Mechanics 2",
+     "subtopics": [
+      {
+       "code": "2.1.1",
+       "title": "Work, Energy, and Power",
+       "competences": [
+        {
+         "code": "2.1.1.1",
+         "title": "Create a system that applies work, energy, and power concepts",
+         "learning_activities": [
+          "Developing a system that maximises the mechanical energy (a simple pendulum, inclined plane, and water tank…)",
+          "Determining the work done on an object by a force",
+          "Investigating the relationship between force and displacement through experimenting W = Fs",
+          "Conducting experiments to measure and calculate mechanical energy (kinetic and potential) in different systems E_P = mgh E_K = (1/2)mv²",
+          "Demonstrating the law of conservation of energy in mechanical energy",
+          "Exploring how machines can change the amount of mechanical energy required to perform a task, such as cranes",
+          "Calculating the efficiency of energy conversion using the appropriate formula η = (energy output / energy input) × 100%",
+          "Solving mathematical problems involving power developed by mechanical energy systems",
+          "Calculating the efficiency of power using the appropriate formula η = (power output / power input) × 100%"
+         ],
+         "expected_standards": [
+          "A system that applies work, energy, and power concepts created accordingly"
+         ],
+         "id": "physics:2.1.1.1"
+        }
+       ],
+       "id": "physics:2.1.1"
+      },
+      {
+       "code": "2.1.2",
+       "title": "Linear Momentum",
+       "competences": [
+        {
+         "code": "2.1.2.1",
+         "title": "Apply the principle of linear momentum in everyday life",
+         "learning_activities": [
+          "Exploring linear momentum in real world scenarios (sport, transportation, car accidents analyses, safety features built in cars and engineering…)",
+          "Exploring the concept of momentum",
+          "Solving numerical problems involving linear momentum P = m_1u_1 + m_2u_2",
+          "Demonstrating the law of conservation of momentum (elastic and inelastic collision) m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2",
+          "Demonstrating an understanding the effects and consequences of excessive speeding"
+         ],
+         "expected_standards": [
+          "The principle of linear momentum in everyday life applied correctly"
+         ],
+         "id": "physics:2.1.2.1"
+        }
+       ],
+       "id": "physics:2.1.2"
+      },
+      {
+       "code": "2.1.3",
+       "title": "Simple Machines",
+       "competences": [
+        {
+         "code": "2.1.3.1",
+         "title": "Build simple machines to solve real life problems",
+         "learning_activities": [
+          "Building simple machines to solve real life problems",
+          "Demonstrating the application of the various types of simple machines (lever, pulley, inclined plane/wedge, screw, wheel and axle, and gears)",
+          "Determining Mechanical Advantage (MA), and Velocity Ratio (VR) of a simple machine; MA = load / effort VR = distance moved by effort / distance moved by load",
+          "Deriving the formula for efficiency of a simple machine as η = (MA/VR) × 100% ."
+         ],
+         "expected_standards": [
+          "Simple machines built to solve real life problems accordingly"
+         ],
+         "id": "physics:2.1.3.1"
+        }
+       ],
+       "id": "physics:2.1.3"
+      },
+      {
+       "code": "2.1.4",
+       "title": "Pressure",
+       "competences": [
+        {
+         "code": "2.1.4.1",
+         "title": "Apply the principles of pressure to solve real-life problems",
+         "learning_activities": [
+          "Describing pressure and assigning its associated units",
+          "Establishing the relationship between force and area",
+          "Measuring pressure using pressure sensors (manometer, barometer and other appropriate instruments)",
+          "Determining pressure using the relationship between force and area P = F/A",
+          "Deriving the equation for pressure in p = ρhg fluids (Pascal’s Law);",
+          "Calculating pressure in liquids and gas P = ρgh",
+          "Exploring factors affecting pressure in liquids (density (ρ), height (h) and gravity (g))",
+          "Conducting an experiment to demonstrate principles of up thrust and floatation (Archimedes principle)",
+          "Conducting an experiment to demonstrate principles of up thrust and floatation (Archimedes principle)",
+          "Creating a model that uses the principle of pressure (hydraulic press/brake and car jack, simple manometer, a mercury barometer...)"
+         ],
+         "expected_standards": [
+          "The principles of pressure to solve real-life problems applied accordingly"
+         ],
+         "id": "physics:2.1.4.1"
+        }
+       ],
+       "id": "physics:2.1.4"
+      }
+     ],
+     "id": "physics:2.1"
+    },
+    {
+     "code": "2.2",
+     "title": "Thermal physics",
+     "subtopics": [
+      {
+       "code": "2.2.1",
+       "title": "Simple Kinetic Theory of Matter",
+       "competences": [
+        {
+         "code": "2.2.1.1",
+         "title": "Analyse the impact of simple kinetic theory of matter on technological innovations",
+         "learning_activities": [
+          "Describing the kinetic theory of matter",
+          "Exploring the molecular model of matter",
+          "Demonstrating kinetic theory of matter such as Brownian motion, diffusion, evaporation, cooling effect of evaporation",
+          "Developing an innovation on simple kinetic theory of matter to solve a real- world problem (gas leak detector, thermal insulators, refrigeration system…)"
+         ],
+         "expected_standards": [
+          "The impact of simple kinetic theory of matter on technological innovation analysed correctly"
+         ],
+         "id": "physics:2.2.1.1"
+        }
+       ],
+       "id": "physics:2.2.1"
+      },
+      {
+       "code": "2.2.2",
+       "title": "Measurement of Temperature",
+       "competences": [
+        {
+         "code": "2.2.2.1",
+         "title": "Measure temperature using appropriate instruments",
+         "learning_activities": [
+          "Measuring temperature using appropriate instruments",
+          "Interpreting temperature data from various sources (experiments...)",
+          "Recognising various types of thermometers: (liquid in glass, thermocouple, thermo scanners (infrared scanners)",
+          "Determining the boiling and melting points of different substances",
+          "Experimenting on the effects of pressure and impurities on the boiling and melting points of substances",
+          "Calibrating unmarked thermometer",
+          "Experimenting on the physical properties that change with temperature (volume, density, electrical resistance, gas pressure…)",
+          "Experimenting on suitability of alcohol and mercury for use in liquid-in-glass thermometers",
+          "Exploring the relationship between Celsius and kelvin scales"
+         ],
+         "expected_standards": [
+          "Temperature measured using appropriate instruments accordingly"
+         ],
+         "id": "physics:2.2.2.1"
+        }
+       ],
+       "id": "physics:2.2.2"
+      },
+      {
+       "code": "2.2.3",
+       "title": "Expansion of Solids, Liquids and Gases",
+       "competences": [
+        {
+         "code": "2.2.3.1",
+         "title": "Demonstrate expansion of solids, liquids and gases",
+         "learning_activities": [
+          "Demonstrating thermal expansion of solids, liquids (including anomalous expansion of water) and gases",
+          "Demonstrating that various solids, liquids and gasses expand at different rates",
+          "Determining the boiling and melting points of different substances",
+          "Experimenting on the effects of pressure and impurities on the boiling and melting points of substances",
+          "Demonstrating the use of equations on gas laws to solve numerical problems (Boyle’s Law, Charles’ Law and Gay Lussac’s and Ideal gas equation P_1V_1 = P_2V_2 V_1/T_1 = V_2/T_2 P_1V_1/T_1 = P_2V_2/T_2"
+         ],
+         "expected_standards": [
+          "Expansion of solids, liquids and gases demonstrated correctly"
+         ],
+         "id": "physics:2.2.3.1"
+        }
+       ],
+       "id": "physics:2.2.3"
+      },
+      {
+       "code": "2.2.4",
+       "title": "The Internal Combustion Engine",
+       "competences": [
+        {
+         "code": "2.2.4.1",
+         "title": "Demonstrate how various internal combustion engines operate (four stroke engine)",
+         "learning_activities": [
+          "Recognising different types of internal combustion engines in terms of spark ignition, compression ignition, rotary…..",
+          "Exploring the operation of the internal combustion engine",
+          "Creating a model of an internal combustion engine",
+          "Comparing efficiency of diesel and petrol engine",
+          "Exploring emerging engine technologies such as hybrid, homogeneous charge compression ignition……"
+         ],
+         "expected_standards": [
+          "The operations of various internal combustion engine demonstrated correctly"
+         ],
+         "id": "physics:2.2.4.1"
+        }
+       ],
+       "id": "physics:2.2.4"
+      },
+      {
+       "code": "2.2.5",
+       "title": "Heat Transfer",
+       "competences": [
+        {
+         "code": "2.2.5.1",
+         "title": "Apply the concepts of heat transfer",
+         "learning_activities": [
+          "Describing heat transfer",
+          "Demonstrating heat transfer by conduction, convection and radiation",
+          "Applying heat transfer in everyday life such as food warmers, flasks, textile industry, refrigerators, sea and land breeze, heating elements, car radiators...",
+          "Exploring the relationship between kinetic theory and heat transfer",
+          "Demonstrating the use of bad and good conductors of heat",
+          "Distinguishing good from bad absorbers/emitters of radiant energy",
+          "Demonstrating greenhouse effects"
+         ],
+         "expected_standards": [
+          "The concepts of heat transfer applied created accordingly"
+         ],
+         "id": "physics:2.2.5.1"
+        }
+       ],
+       "id": "physics:2.2.5"
+      },
+      {
+       "code": "2.2.6",
+       "title": "Measurement of Heat",
+       "competences": [
+        {
+         "code": "2.2.6.1",
+         "title": "Solve practical and numerical problems involving measurement of heat",
+         "learning_activities": [
+          "Exploring terms used in the measurement of heat (heat capacity, specific heat capacity, latent heat of fusion/vaporisation…)",
+          "Solving practical and numerical problems involving measurement of heat in everyday life",
+          "Exploring the differences between temperature and heat energy",
+          "Measuring heat capacity (c = H/ΔT) and specific heat capacity (c = H/(mΔT)) of solids and liquids",
+          "Determining the latent heat of fusion (H = mL_f) and latent heat of vaporisation (H = mL_v) of substances"
+         ],
+         "expected_standards": [
+          "Practical and numerical problems involving measurement of heat solved correctly"
+         ],
+         "id": "physics:2.2.6.1"
+        }
+       ],
+       "id": "physics:2.2.6"
+      }
+     ],
+     "id": "physics:2.2"
+    },
+    {
+     "code": "2.3",
+     "title": "Wave motion",
+     "subtopics": [
+      {
+       "code": "2.3.1",
+       "title": "Longitudinal and Transverse Waves",
+       "competences": [
+        {
+         "code": "2.3.1.1",
+         "title": "Solve practical and numerical problems involving wave motion",
+         "learning_activities": [
+          "Describing the terms associated with waves (amplitude (A), wavelength, period (T), frequency (f), wave front...",
+          "Distinguishing between longitudinal and transverse waves",
+          "Solving numerical problems involving wave motion",
+          "Creating a device that generates waves to demonstrate longitudinal and transverse waves"
+         ],
+         "expected_standards": [
+          "Practical and numerical problems involving wave motion solved accordingly"
+         ],
+         "id": "physics:2.3.1.1"
+        }
+       ],
+       "id": "physics:2.3.1"
+      },
+      {
+       "code": "2.3.2",
+       "title": "Electromagnetic Spectrum",
+       "competences": [
+        {
+         "code": "2.3.2.1",
+         "title": "Interpret information related to electromagnetic waves",
+         "learning_activities": [
+          "Describing the electromagnetic spectrum",
+          "Illustrating an electromagnetic spectrum with all types of electromagnetic waves",
+          "Exploring properties of electromagnetic waves",
+          "Exploring the sources, and uses of electromagnetic waves",
+          "Recognising the methods of detection of each of the components of the electromagnetic spectrum",
+          "Exploring the harmful effects of each of the electromagnetic waves",
+          "Practising safety precautions against harmful effects of each of the electromagnetic waves"
+         ],
+         "expected_standards": [
+          "Information related to electromagnetic waves interpreted correctly"
+         ],
+         "id": "physics:2.3.2.1"
+        }
+       ],
+       "id": "physics:2.3.2"
+      }
+     ],
+     "id": "physics:2.3"
+    },
+    {
+     "code": "2.4",
+     "title": "Sound",
+     "subtopics": [
+      {
+       "code": "2.4.1",
+       "title": "Properties and Application of Sound",
+       "competences": [
+        {
+         "code": "2.4.1.1",
+         "title": "Manipulate devices to demonstrate fundamental properties of sound",
+         "learning_activities": [
+          "Identifying vibrating parts in the production of sound by various sources (guitar, xylophone, tuning fork, piano, whistle, drums, ruler ...)",
+          "Experimenting on the transmission of sound in solids, liquids and gasses",
+          "Measuring sound using different instruments (oscilloscope, sound level meter…)",
+          "Demonstrating rarefaction and compression in sound waves using slinky spring",
+          "Conducting experiments to determine the speed of sound in air (direct, echo, computer based)",
+          "Discussing properties of sound (frequency, wavelength, period, speed, amplitude, timbre, pitch, loudness intensity, reflection, refraction, interference, diffraction)",
+          "Simulating the properties of sound using software (refer to timbre, pitch, intensity, reflection, refraction, interference, diffraction)",
+          "Explaining factors that influence quality of sound (overtones and wave form of a note)",
+          "Categorising types of sound based on; (frequency, source, medium of transmission, perception, physical properties, directionality…)",
+          "Discussing application of sound (music and entertainment, communication, ultrasound, technology, infrasonic, sonar technology for navigation, industrial application, non-destructive testing…)",
+          "Researching the health and environmental impact of sound pollution and intervention measure"
+         ],
+         "expected_standards": [
+          "Devices to demonstrate fundamental properties of sound manipulated accordingly"
+         ],
+         "id": "physics:2.4.1.1"
+        }
+       ],
+       "id": "physics:2.4.1"
+      }
+     ],
+     "id": "physics:2.4"
+    }
+   ]
+  },
+  {
+   "form": 3,
+   "topics": [
+    {
+     "code": "3.1",
+     "title": "Light",
+     "subtopics": [
+      {
+       "code": "3.1.1",
+       "title": "Rectilinear Propagation of Light",
+       "competences": [
+        {
+         "code": "3.1.1.1",
+         "title": "Apply the concept of rectilinear propagation of light",
+         "learning_activities": [
+          "Demonstrating rectilinear propagation of light using a source of light (laser, mirrors, screen) to trace the path of light rays",
+          "Analyzing shadows (eclipses) using various light sources and objects",
+          "Exploring the behavior of rectilinear propagation of light using software or applications",
+          "Researching on the application of rectilinear propagation of light (optical instrument, medical imaging and laser surgery)",
+          "Creating a pinhole camera to show how light travels in a straight line"
+         ],
+         "expected_standards": [
+          "The concept of rectilinear propagation of light applied accordingly"
+         ],
+         "id": "physics:3.1.1.1"
+        }
+       ],
+       "id": "physics:3.1.1"
+      },
+      {
+       "code": "3.1.2",
+       "title": "Reflection of Light",
+       "competences": [
+        {
+         "code": "3.1.2.1",
+         "title": "Apply the concept of reflection of light",
+         "learning_activities": [
+          "Describing the concepts of reflection of light and its associated terms",
+          "Creating a mirror maze to explore reflection and optical illusion",
+          "Exploring images of plane, concave, and convex mirrors, and other reflecting surfaces (regular and irregular)",
+          "Carrying out experiments to verify the laws of reflection",
+          "Utilising simulation or applications to model reflection to adjust angles and observe changes",
+          "Solving problems involving reflection, including mirror arrangement and image formation:",
+          "Using formula: (a) Law of reflection î = r̂ (b) Mirror equation 1 1 1 = + f v u (c) Magnification equation v M = u (d) Number of images when two mirrors are at an angle. ⎡3600 ⎤ n = ⎢ −1⎥ ⎣ θ ⎦",
+          "Designing and building a periscope using mirrors and tubes",
+          "Creating a kaleidoscope to demonstrate reflection symmetry"
+         ],
+         "expected_standards": [
+          "The concept of reflection of light applied accordingly"
+         ],
+         "id": "physics:3.1.2.1"
+        }
+       ],
+       "id": "physics:3.1.2"
+      },
+      {
+       "code": "3.1.3",
+       "title": "Refraction of Light",
+       "competences": [
+        {
+         "code": "3.1.3.1",
+         "title": "Apply the concept of refraction of light",
+         "learning_activities": [
+          "Describing the concept of refraction of light and its associated terms",
+          "Creating optical illusions (mirage, apparent depth using refraction…)",
+          "Carrying out an experiment to verify the laws of refraction (Snell’s law) using glass block, optical pins or laser beam, water and air n = sine î / sine r̂",
+          "Investigating dispersion and refraction using a prism",
+          "Demonstrating critical angle and total internal reflection using prisms and glass blocks",
+          "Solving numerical problems on critical angle using the formula 1 sin C = n",
+          "Exploring how the concept of refraction is applied (refer to; telescopes, optical fibre, cameras, microscopes, endoscope...)"
+         ],
+         "expected_standards": [
+          "The concept of refraction of light applied accordingly"
+         ],
+         "id": "physics:3.1.3.1"
+        }
+       ],
+       "id": "physics:3.1.3"
+      },
+      {
+       "code": "3.1.4",
+       "title": "Lenses",
+       "competences": [
+        {
+         "code": "3.1.4.1",
+         "title": "Demonstrate understanding of lenses",
+         "learning_activities": [
+          "Describing lenses and their associated terms",
+          "Investigating the action of converging and diverging thin lenses",
+          "Exploring thin lenses and light sources to create ray diagrams, demonstrating image formation",
+          "Applying the lens equation to calculate focal length, image distance, object distance and power of the lens. Formula 1/f = 1/u + 1/v P = 1/f,",
+          "Designing systems of thin lenses such as telescope and microscope and test its performance",
+          "Exploring how lenses create real and virtual images, and calculating magnification using the formula v M = u",
+          "Exploring computer simulations on thin lenses",
+          "Researching on thin lenses and applications in everyday life such as in correcting defects in vision, LCD, cameras …"
+         ],
+         "expected_standards": [
+          "Understanding of lenses demonstrated accordingly"
+         ],
+         "id": "physics:3.1.4.1"
+        }
+       ],
+       "id": "physics:3.1.4"
+      }
+     ],
+     "id": "physics:3.1"
+    },
+    {
+     "code": "3.2",
+     "title": "Static electricity",
+     "subtopics": [
+      {
+       "code": "3.2.1",
+       "title": "Introduction to Static Electricity",
+       "competences": [
+        {
+         "code": "3.2.1.1",
+         "title": "Design experiments to investigate static electricity",
+         "learning_activities": [
+          "Carrying out experiments with suitable materials (Perspex, polythene...) to verify the law of static electricity",
+          "Generating static electricity by rubbing (friction, triboelectrification), induction and conduction (contact)",
+          "Investigating how heat causes static electricity using a heat gun or a lamp",
+          "Investigating how humidity causes static electricity",
+          "Demonstrating how an object can be charged or discharged by induction.",
+          "Discussing how lightning is formed",
+          "Testing how different materials conduct or insulate static electricity",
+          "Creating a patterns of static electric field lines around a charged object",
+          "Exploring how distance affects the strength of electrostatic forces",
+          "Demonstrating how contact and separation of materials can transfer electrons and create static electricity",
+          "Researching on real world application of charging and discharging methods",
+          "Simulating charging and discharging methods using software or application"
+         ],
+         "expected_standards": [
+          "Experiments to investigate static electricity designed accordingly"
+         ],
+         "id": "physics:3.2.1.1"
+        },
+        {
+         "code": "3.2.1.2",
+         "title": "Install a lightning arrester",
+         "learning_activities": [
+          "Describing a lightning arrester/conductor",
+          "Simulating the danger of static electricity",
+          "Discussing the importance of grounding and earthling",
+          "Proposing safety procedures for working with electrostatic charge",
+          "Analysing real world cases of electrostatic accidents"
+         ],
+         "expected_standards": [
+          "A lightning arrestor installed correctly"
+         ],
+         "id": "physics:3.2.1.2"
+        }
+       ],
+       "id": "physics:3.2.1"
+      }
+     ],
+     "id": "physics:3.2"
+    },
+    {
+     "code": "3.3",
+     "title": "Current electricity",
+     "subtopics": [
+      {
+       "code": "3.3.1",
+       "title": "Electric Charge, Current and Potential Difference",
+       "competences": [
+        {
+         "code": "3.3.1.1",
+         "title": "Construct a simple electric circuit",
+         "learning_activities": [
+          "Describing the terms associated with current electricity (charge, current, potential difference…)",
+          "Constructing a simple electric circuit and use it to explain electric charge, current, and potential difference",
+          "Distinguishing between direction of flow of electrons and conventional current",
+          "Measuring voltage (V), and current (I) in series and parallel electric circuits",
+          "Calculating effective resistance (R) in series (R_T = R_1 + R_2 + R_3 + −− R_N) and parallel (1/R_T = 1/R_1 + 1/R_2 + 1/R_3 + −− + 1/R_N) electric circuits.",
+          "Investigating factors that affect resistance of a wire such as (temperature (T), cross section area (A), length (l) and type of material",
+          "Calculating resistivity (ρ) R = ρ(l/A)"
+         ],
+         "expected_standards": [
+          "A simple electric circuit constructed accordingly"
+         ],
+         "id": "physics:3.3.1.1"
+        }
+       ],
+       "id": "physics:3.3.1"
+      },
+      {
+       "code": "3.3.2",
+       "title": "Electric Cells",
+       "competences": [
+        {
+         "code": "3.3.2.1",
+         "title": "Apply electric cell technology to solve problems",
+         "original_code": "3.2.1.1",
+         "learning_activities": [
+          "Developing a sustainable energy solution",
+          "Exploring the structure of electric cells",
+          "Exploring electric cells as a fundamental component of energy storage systems",
+          "Demonstrating charging and discharging of accumulators (batteries, capacitors…)",
+          "Investigating internal resistance (r) of a cell E = IR + Ir or E = V + V_r",
+          "Exploring environmental implications that electric cells bring about such as battery disposal and energy consumption"
+         ],
+         "expected_standards": [
+          "Electric cell technology to solve problems applied accordingly"
+         ],
+         "id": "physics:3.3.2.1",
+         "aliases": [
+          "physics:3.2.1.1"
+         ]
+        }
+       ],
+       "id": "physics:3.3.2"
+      },
+      {
+       "code": "3.3.3",
+       "title": "Ohm’s Law",
+       "competences": [
+        {
+         "code": "3.3.3.1",
+         "title": "Construct an electrical circuit system to apply the concept of ohms’ law",
+         "learning_activities": [
+          "Investigating the relationship between voltage and current",
+          "Creating an electrical circuit system where the concept of ohms’ law is applied",
+          "Verifying Ohm’s law using Ohmic conductors",
+          "Analysing the properties of non-Ohmic conductors",
+          "Solving numerical problems involving Ohm's Law (V = IR)"
+         ],
+         "expected_standards": [
+          "An electrical circuit system to apply the concept of ohms’ law constructed correctly"
+         ],
+         "id": "physics:3.3.3.1"
+        }
+       ],
+       "id": "physics:3.3.3"
+      },
+      {
+       "code": "3.3.4",
+       "title": "Electric Energy and Power",
+       "competences": [
+        {
+         "code": "3.3.4.1",
+         "title": "Solve practical and numerical problems involving electrical energy and power",
+         "learning_activities": [
+          "Describing electric power and energy and its associated units",
+          "Constructing electrical energy efficient systems (inductor stove…)",
+          "Calculating power P = VI and energy E = VIt consumption",
+          "Costing electrical energy in kilowatt- hour (kWh)"
+         ],
+         "expected_standards": [
+          "Electrical energy efficient systems constructed accordingly"
+         ],
+         "id": "physics:3.3.4.1"
+        }
+       ],
+       "id": "physics:3.3.4"
+      },
+      {
+       "code": "3.3.5",
+       "title": "Electric Safety",
+       "competences": [
+        {
+         "code": "3.3.5.1",
+         "title": "Develop a domestic electric circuit, considering safety and efficiency",
+         "learning_activities": [
+          "Developing a domestic electric circuit, considering safety and efficiency",
+          "Demonstrating uses of fuse and circuit breakers to automatically interrupt the circuit in case of over current or short circuit",
+          "Insulating to prevent accidental contact with live wires or components",
+          "Exploring the importance of earthing metal cases and double insulation",
+          "Demonstrating how surge protectors protect electrical devices against voltage surges and sparks",
+          "Demonstrating adherence to set safety guidelines and regulations on electrical appliances"
+         ],
+         "expected_standards": [
+          "A domestic electric circuit, considering safety and efficiency developed accordingly"
+         ],
+         "id": "physics:3.3.5.1"
+        }
+       ],
+       "id": "physics:3.3.5"
+      }
+     ],
+     "id": "physics:3.3"
+    },
+    {
+     "code": "3.4",
+     "title": "Magnetism",
+     "subtopics": [
+      {
+       "code": "3.4.1",
+       "title": "Phenomenon of Magnetism",
+       "competences": [
+        {
+         "code": "3.4.1.1",
+         "title": "Demonstrate understanding of the phenomenon of magnetism",
+         "learning_activities": [
+          "Demonstrating the properties of magnets",
+          "Exploring the domain theory",
+          "Demonstrating induced magnetism in steel and iron",
+          "Carrying out experiments with suitable materials to plot magnetic field lines",
+          "Creating permanent and temporary magnets by stroking (touching) and using electricity",
+          "Demagnetising a magnet using electrical, heating or mechanical method",
+          "Demonstrating the use of magnetic keepers and magnetic screening",
+          "Designing an innovation that demonstrates the use of magnets"
+         ],
+         "expected_standards": [
+          "Understanding of the phenomenon of magnetism demonstrated accordingly"
+         ],
+         "id": "physics:3.4.1.1"
+        }
+       ],
+       "id": "physics:3.4.1"
+      }
+     ],
+     "id": "physics:3.4"
+    },
+    {
+     "code": "3.5",
+     "title": "Electromagnetism",
+     "subtopics": [
+      {
+       "code": "3.5.1",
+       "title": "Magnetic effect of Electric Current",
+       "competences": [
+        {
+         "code": "3.5.1.1",
+         "title": "Apply magnetic effect of electric current to solve problems",
+         "learning_activities": [
+          "Demonstrating the magnetic field patterns of electric currents including the direction (refer to; the right-hand grip rule, Corkscrew rule …)",
+          "Creating a system that uses the magnetic effect of an electric current (electric bell, relay switches …)",
+          "Demonstrating the behaviour of an electric current in a magnetic field (apply Fleming’s left-hand rule)",
+          "Demonstrating the nature of forces between parallel currents",
+          "Investigating the effects of magnetic fields on human health and environment",
+          "Designing innovative solutions to real- world problems involving the magnetic effect of electric that uses the application of current-carrying conductor placed in the magnetic field (DC motor, galvanometers, ammeters …)"
+         ],
+         "expected_standards": [
+          "Magnetic effect of electric current applied to solve problems accordingly"
+         ],
+         "id": "physics:3.5.1.1"
+        }
+       ],
+       "id": "physics:3.5.1"
+      }
+     ],
+     "id": "physics:3.5"
+    },
+    {
+     "code": "3.6",
+     "title": "Electromagnetic induction",
+     "subtopics": [
+      {
+       "code": "3.6.1",
+       "title": "Introduction to Electromagnetic Induction",
+       "competences": [
+        {
+         "code": "3.6.1.1",
+         "title": "Create a system that applies Faraday’s law of electromagnetic induction",
+         "learning_activities": [
+          "Demonstrating Faraday’s law of electromagnetic induction",
+          "Demonstrating factors that affect the magnitude of induced current",
+          "Demonstrating the direction of the induced current using Lenz’s and Fleming’s right hand rules"
+         ],
+         "expected_standards": [
+          "A system that applies Faraday’s law of electromagnetic induction created correctly"
+         ],
+         "id": "physics:3.6.1.1"
+        }
+       ],
+       "id": "physics:3.6.1"
+      },
+      {
+       "code": "3.6.2",
+       "title": "The Simple AC and DC Generators",
+       "competences": [
+        {
+         "code": "3.6.2.1",
+         "title": "Create simple AC and DC generators",
+         "learning_activities": [
+          "Creating a simple generator using a magnet, coil",
+          "Researching on how Electric Vehicles (EVs) apply electromagnetic induction.",
+          "Exploring the benefits of EVs compared to traditional fossil fuel propelled vehicles",
+          "Researching on the efficiency of EVs compared to traditional fossil fuel propelled vehicles"
+         ],
+         "expected_standards": [
+          "Simple AC and DC generators created accordingly"
+         ],
+         "id": "physics:3.6.2.1"
+        }
+       ],
+       "id": "physics:3.6.2"
+      },
+      {
+       "code": "3.6.3",
+       "title": "Transformers",
+       "competences": [
+        {
+         "code": "3.6.3.1",
+         "title": "Solve practical and numeric problems involving transformers",
+         "learning_activities": [
+          "Demonstrating mutual induction",
+          "Demonstrating the operation of an iron core transformer",
+          "Solving problems involving transformers V_P/V_S = N_P/N_S V P I P =V S I S (for ideal transformer)",
+          "Calculating the efficiency of a transformer η = (power output / power input) × 100%",
+          "Demonstrating the effects of improper management of transformers",
+          "Building a simple and efficient iron core transformer"
+         ],
+         "expected_standards": [
+          "Practical and numerical problems involving transformers solved correctly"
+         ],
+         "id": "physics:3.6.3.1"
+        }
+       ],
+       "id": "physics:3.6.3"
+      },
+      {
+       "code": "3.6.4",
+       "title": "Electrical Energy Transmission",
+       "competences": [
+        {
+         "code": "3.6.4.1",
+         "title": "Explore the transmission of electrical energy",
+         "learning_activities": [
+          "Discussing electric energy transmission considering factors such as voltage, current and distance",
+          "Exploring the structure and function of transmission lines",
+          "Investigating different types of transmission systems and technologies (overhead, underground, submarine…)"
+         ],
+         "expected_standards": [
+          "Transmission of electrical energy explored accordingly"
+         ],
+         "id": "physics:3.6.4.1"
+        }
+       ],
+       "id": "physics:3.6.4"
+      }
+     ],
+     "id": "physics:3.6"
+    }
+   ]
+  },
+  {
+   "form": 4,
+   "topics": [
+    {
+     "code": "4.1",
+     "title": "Basic electronics",
+     "subtopics": [
+      {
+       "code": "4.1.1",
+       "title": "Introduction to Basic Electronics",
+       "competences": [
+        {
+         "code": "4.1.1.1",
+         "title": "Construct a system that applies the concept of thermionic emission",
+         "learning_activities": [
+          "Demonstrating thermionic emission",
+          "Investigating properties of cathode rays",
+          "Distinguishing between direction of flow of electrons and conventional current",
+          "Exploring the application of electron beams in cathode ray tubes, x-ray machines…",
+          "Describing the basic structure and action of the cathode ray oscilloscope (CRO)",
+          "Solving numerical problems on CRO (voltage, period and frequency)",
+          "Constructing a system that applies the concept of thermionic emission"
+         ],
+         "expected_standards": [
+          "A system that applies the concept of thermionic emission in its operations constructed accordingly"
+         ],
+         "id": "physics:4.1.1.1"
+        }
+       ],
+       "id": "physics:4.1.1"
+      },
+      {
+       "code": "4.1.2",
+       "title": "Circuit Components",
+       "competences": [
+        {
+         "code": "4.1.2.1",
+         "title": "Design an electronic circuit",
+         "learning_activities": [
+          "Identifying circuit components (resistors, capacitors, thermistors, diodes, transistors, reed switches, relay switches, inductor, integrated circuits...)",
+          "Determining resistor values using standard colour codes",
+          "Demonstrating the action and application of a variable potential divider",
+          "Demonstrating the process of rectification (forward and reverse bias of a diode)",
+          "Demonstrating the action of electronic switching: Light sensitive switch (light dependant resistor, temperature sensitive switch…)",
+          "Investigating the charging and discharging of capacitors and their roles in electronic equipment",
+          "Designing an electronic circuit (robot system: traffic control lights…)"
+         ],
+         "expected_standards": [
+          "Electronic circuit designed accordingly"
+         ],
+         "id": "physics:4.1.2.1"
+        }
+       ],
+       "id": "physics:4.1.2"
+      },
+      {
+       "code": "4.1.3",
+       "title": "Digital Electronic System",
+       "competences": [
+        {
+         "code": "4.1.3.1",
+         "title": "Create an electronic system",
+         "learning_activities": [
+          "Making circuits to demonstrate the operation of the logic gates",
+          "Demonstrating the action of a bipolar transistor",
+          "Discussing types of logic gates (AND, OR, NOT, NOR, and NAND)",
+          "Deriving truth tables of logic gates",
+          "Describing the use of bistable and astable circuits",
+          "Creating an electronic system using breadboards, printed circuits boards (PCBs) or any other suitable materials"
+         ],
+         "expected_standards": [
+          "An electronic system created accordingly"
+         ],
+         "id": "physics:4.1.3.1"
+        }
+       ],
+       "id": "physics:4.1.3"
+      },
+      {
+       "code": "4.1.4",
+       "title": "Electronic Waste Management",
+       "competences": [
+        {
+         "code": "4.1.4.1",
+         "title": "Practise sustainable ways of electronic waste management",
+         "learning_activities": [
+          "Investigating effects of electronic waste in our environment",
+          "Analysing the current electronic waste management practices",
+          "Practising sustainable electronic waste (e-waste) management ways (prevention/elimination, reuse, recycle, recovery, reduce, and disposal)"
+         ],
+         "expected_standards": [
+          "Sustainable ways of electronic waste management practised accordingly"
+         ],
+         "id": "physics:4.1.4.1"
+        }
+       ],
+       "id": "physics:4.1.4"
+      }
+     ],
+     "id": "physics:4.1"
+    },
+    {
+     "code": "4.2",
+     "title": "Communication system",
+     "subtopics": [
+      {
+       "code": "4.2.1",
+       "title": "Communication System",
+       "competences": [
+        {
+         "code": "4.2.1.1",
+         "title": "Create a communication system",
+         "learning_activities": [
+          "Describing the principles of communication systems (analogue and digital, optical, wireless…)",
+          "Analysing stages in communication (message (signal), encoding, channel selection, message transmission and noise mitigation, decoding, feedback to the sender).",
+          "Investigating signal propagation techniques (amplification, modulation and demodulation, error correction, diversity, repeater…)",
+          "Demonstrating factors that affect signal propagation (distance, frequency, medium, noise interference, attenuation)",
+          "Investigating the use of communication systems in the real-world (weather monitoring, medical imaging, earthquake monitoring, tsunami warning systems, data lodging, telecommunication transmission, media…)",
+          "Creating a communication system using a transmitter, receiver and channel"
+         ],
+         "expected_standards": [
+          "A communication system created accordingly"
+         ],
+         "id": "physics:4.2.1.1"
+        }
+       ],
+       "id": "physics:4.2.1"
+      },
+      {
+       "code": "4.2.2",
+       "title": "Renewable Energy Systems",
+       "original_code": "4.2.1",
+       "competences": [
+        {
+         "code": "4.2.2.1",
+         "title": "Explore renewable energy systems",
+         "original_code": "4.2.1.1",
+         "learning_activities": [
+          "Exploring renewable energy systems (wind, solar, hydro power, biomass….)",
+          "Applying knowledge of renewable energy systems to improve energy efficiency in buildings and industries",
+          "Exploring the contributions of"
+         ],
+         "expected_standards": [
+          "Renewable energy systems explored accordingly"
+         ],
+         "id": "physics:4.2.2.1",
+         "aliases": [
+          "physics:4.2.1.1"
+         ]
+        }
+       ],
+       "id": "physics:4.2.2",
+       "aliases": [
+        "physics:4.2.1"
+       ]
+      }
+     ],
+     "id": "physics:4.2"
+    },
+    {
+     "code": "4.3",
+     "title": "Atomic physics",
+     "subtopics": [
+      {
+       "code": "4.3.1",
+       "title": "Nuclear Atom",
+       "competences": [
+        {
+         "code": "4.3.1.1",
+         "title": "Demonstrate understanding of a nuclear atom",
+         "learning_activities": [
+          "Exploring the basic structure of an atom including a nucleus composed of protons and neutrons, surrounded by electrons in orbit",
+          "Recognising the concepts of atomic number, mass number, and how these relate to the identity of elements",
+          "Demonstrating the strong forces that hold protons and neutrons together in the nucleus",
+          "Exploring the role of electrostatic force and how it acts between protons in the nucleus, leading to potential instability in certain nuclei",
+          "Creating a model of nuclear atom"
+         ],
+         "expected_standards": [
+          "Understanding of a nuclear atom demonstrated accordingly"
+         ],
+         "id": "physics:4.3.1.1"
+        }
+       ],
+       "id": "physics:4.3.1"
+      },
+      {
+       "code": "4.3.2",
+       "title": "Radioactivity",
+       "competences": [
+        {
+         "code": "4.3.2.1",
+         "title": "Demonstrate understanding of the nature, characteristics, detection and application of radiations",
+         "learning_activities": [
+          "Simulating radioactive decay by using computer software",
+          "Simulating nuclear fusion and fission by using computer software",
+          "Exploring the nature of radioactivity",
+          "Discussing characteristics of the three types of radiation",
+          "Detecting radiations using instruments such as Geiger Muller Counter, Scintillation Counter and Ionisation Chamber",
+          "Explaining the origin and effects of background radiation.",
+          "Explaining radioactive decay (alpha, beta and gamma)",
+          "Solving numerical problems on radioactivity using the equations N_t/N_o = (1/2)^(t/T) N_t/N_o = e^(−λt)",
+          "Determining half-life of radioactive materials (numerically and graphically)"
+         ],
+         "expected_standards": [
+          "Understanding of the nature, characteristics, detection and application of radiations demonstrated accordingly"
+         ],
+         "id": "physics:4.3.2.1"
+        },
+        {
+         "code": "4.3.2.2",
+         "title": "Explore the applications of radioactive substances",
+         "learning_activities": [
+          "Discussing the applications of radioactive substances",
+          "Researching on precautions to take when handling radioactive substances",
+          "Discussing the effects of radioactive substances on health and the environment",
+          "Investigating nuclear waste management practices which safeguard the environment from radioactive contamination such as Zambia Environmental Management Agency (ZEMA) regulations, Radiation Protection Authority (RPA) regulations, International Atomic Energy Agency (IAEA) regulations, testing the local environment regularly, conduction of environmental impact assessment…"
+         ],
+         "expected_standards": [
+          "Applications of radioactive substances explored accordingly"
+         ],
+         "id": "physics:4.3.2.2"
+        },
+        {
+         "code": "4.3.2.3",
+         "title": "Analysing innovative solutions for effective nuclear waste management",
+         "learning_activities": [
+          "Designing innovative solutions for effective nuclear waste management such as (Collaboration and knowledge sharing, waste to energy conversion technology, recycling nuclear waste…)"
+         ],
+         "expected_standards": [
+          "Innovative solutions for effective nuclear waste management analysed accordingly"
+         ],
+         "id": "physics:4.3.2.3"
+        }
+       ],
+       "id": "physics:4.3.2"
+      }
+     ],
+     "id": "physics:4.3"
+    },
+    {
+     "code": "4.4",
+     "title": "Renewable energy system",
+     "subtopics": [],
+     "needs_review": true,
+     "id": "physics:4.4"
+    }
+   ]
+  }
+ ],
+ "introduction": [
+  {
+   "title": "MINISTRY OF EDUCATION",
+   "content": [
+    "- - Developed by The Curriculum Development Centre Ministry of Education"
+   ]
+  },
+  {
+   "title": "FORM 1 - 4",
+   "content": [
+    "9 789982 009452 Printed by Zambia Educational Publishing House - -"
+   ]
+  },
+  {
+   "title": "LUSAKA",
+   "content": [
+    "Republic of Zambia"
+   ]
+  },
+  {
+   "title": "FORM 1 – 4",
+   "content": [
+    "- - Developed by The Curriculum Development Centre © Curriculum Development Centre, 2024 All rights reserved. No part of this publication may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording or otherwise without prior written permission of the copyright owner."
+   ]
+  },
+  {
+   "title": "ISBN: 978-9982-00-945-2",
+   "content": [
+    "First Published 2024 by Zambia Educational Publishing House Light Industrial Area Chishango Road P. O. Box 32708 Lusaka, Zambia Printed by:",
+    "Zambia Educational Publishing House (ZEPH)"
+   ]
+  },
+  {
+   "title": "VISION",
+   "content": [
+    "Quality, life long education for all which is accessible, inclusive and relevant to individual, national and global needs"
+   ]
+  },
+  {
+   "title": "PREFACE",
+   "content": [
+    "for the role of Physics in everyday life and its applications in various fields. This syllabus aims to develop a solid foundation in Physics and cultivate critical thinking, analytical skills, and problem-solving skills. Subsequently, it will help link Physics concepts to real-world problems and emerging technologies through the engagement of learners in hands-on, hearts-on and minds-on practical activities and simulations to reinforce theoretical understanding.",
+    "In addition, the syllabus intends to create a stimulating and supportive learning environment where learners can develop a profound understanding of the subject. By fostering curiosity, critical thinking, and practical skills, the syllabus will prepare learners for further education and careers in Science, Technology, Engineering and Mathematics (STEM), thereby contributing to their overall intellectual and personal growth.",
+    "It is hoped that the syllabus will inspire learners to explore the fascinating world of Physics and appreciate its significance in shaping the future.",
+    "Joel Kamoko (Mr.) Permanent Secretary- Educational Services"
+   ]
+  },
+  {
+   "title": "ACKNOWLEDGEMENT",
+   "content": [
+    "This syllabus is designed to provide the topics for Physics considered necessary to be offered at Ordinary Secondary Education Level. This is with a view to provide guidance to the teaching and learning of this unique, yet exiting blend of concepts from Physics for teachers and other experts in the field.",
+    "Many thanks go to individuals, institutions and organizations that provided the technical and financial input to the successful development of this syllabus.",
+    "These include; teachers, lecturers from colleges, public universities in Zambia. Sincere gratitude also goes to the Directorate of Secondary Education and National Science Centre in the Ministry of Education for their support and collaboration during the consultation period.",
+    "Last but not the least, the commitment and hard work of all the staff at the Curriculum Development Centre in ensuring that this syllabus comes to reality is recognised.",
+    "Charles Ndakala (Dr.) Director – Curriculum Development"
+   ]
+  },
+  {
+   "title": "INTRODUCTION",
+   "content": [
+    "The O-level Physics syllabus covers the introductory part of the fundamental principles and concepts of Physics. This syllabus aims at developing an understanding of the natural world, fostering critical thinking, problem-solving, and analytical skills. It provides a solid foundation for further studies in Physics and related subjects. This syllabus is committed to providing an enriching and supportive educational environment where learners can advance a lifelong interest in the subject. By promoting inquiry, curiosity, and a passion for science, the syllabus aims to prepare learners not only for academic success, but also for their future roles as informed and responsible citizens in a scientifically advanced society.",
+    "It is expected that this Physics syllabus, once implemented successfully, will inspire and empower learners to achieve their full potential, equipping them with the knowledge and skills necessary to navigate and contribute to the world around them. The syllabus is designed to ensure learners develop a deep understanding of physics principles while equipping them with the practical skills and competencies needed for further education and careers in science.",
+    "This O-level syllabus incorporates an interdisciplinary approach that integrates Science, Technology, Engineering, and Mathematics (STEM) to develop innovative solutions and critical thinking. The STEM aspect of Physics composed of:",
+    "Scientific: Understanding the natural world through observation, experimentation, and evidence-based reasoning.",
+    "• Observing and measuring physical phenomena",
+    "• Formulating hypotheses and theories",
+    "• Testing and validating models through experimentation",
+    "• Analysing and interpreting data Technological: Applying physics principles to develop innovative solutions, tools, and technologies.",
+    "• Applying physics principles to develop innovative solutions",
+    "• Designing and building instruments, devices, and systems",
+    "• Using computational tools and simulations",
+    "• Developing new materials and technologies Engineering: Designing, optimising, and troubleshooting systems, structures, and processes using physics-based models and simulations.",
+    "• Designing, optimising, and troubleshooting systems",
+    "• Applying physics-based models and simulations",
+    "• Developing and testing prototypes",
+    "• Ensuring safety, efficiency, and effectiveness Mathematical: Use mathematical contexts to describe, analyse, and predict physical phenomena, from classical mechanics to quantum mechanics.",
+    "• Developing and applying mathematical contexts",
+    "• Describing and analysing physical systems using equations",
+    "• Modeling and simulating complex phenomena",
+    "• Interpreting and predicting results These STEM aspects of Physics drive innovation, from medical imaging to space exploration, and continue to shape our understanding of the world around us."
+   ]
+  },
+  {
+   "title": "STRUCTURE OF THE SYLLABUS",
+   "content": [
+    "year. The content is divided into topics, each focusing on specific concepts of Physics.",
+    "• Form 1: Introduction to Physics, General Physics, Elementary Astronomy, Geophysics, Mechanics I",
+    "• Form 2: Mechanics II, Thermal Physics, Wave Motion and Sound",
+    "• Form 3: Light, Static Electricity, Current Electricity, Magnetism, Electromagnetism, Electromagnetic Induction",
+    "• Form 4: Basic Electronics, Electronic Communication Systems, Atomic Physics, Renewable Energy"
+   ]
+  },
+  {
+   "title": "SUGGESTED TEACHING METHODOLOGY",
+   "content": [
+    "The effective teaching methodologies in STEM physics include:",
+    "• Conducting experiments: Demonstrate key principles and encourage curiosity among learners",
+    "• Collaborative learning: Pair learners to work together, promoting peer-to-peer teaching, discussion, and problem-solving.",
+    "• Conceptual learning: Connect science concepts to everyday life, industry, or current events, making learning relevant and meaningful.",
+    "• Differentiated instructions: Tailor teaching to meet diverse learning styles, abilities, and interests of different learners.",
+    "• Feedback and Reflection: Encourage learners to reflect on their learning, providing constructive feedback to guide improvement.",
+    "• Inquiry-based learning: encourage learners to explore, investigate, and discover Physics concepts through hands-on experiments and activities.",
+    "• Integration of Technology: Use digital tools, simulations, and visualisations to enhance engagement, understanding, and analysis.",
+    "• Problem-based learning: Present real-world problems or case studies, requiring students to apply Physics principles to develop solutions.",
+    "• Project-based learning: Assign open-ended projects, allowing learners to design, conduct, and present research or applications of Physics concepts.",
+    "By implementing these methodologies, a teacher can create an engaging, inclusive, and effective STEM Physics learning environment."
+   ]
+  },
+  {
+   "title": "TIME ALLOCATION",
+   "content": [
+    "The standard minimum teacher-learner contact time for Physics at Ordinary Secondary School Level is 4 hours per week, translating into Six (6) periods.",
+    "The duration for a single period is 40 minutes. The contact time is planned in such a way as to give ample time for practical activities."
+   ]
+  },
+  {
+   "title": "ASSESSMENT",
+   "content": [
+    "The assessment shall include a variety of methods to evaluate the competences of learners in terms of knowledge, skills, and general understanding of scientific concepts. The assessment will involve both formative and summative. Summative assessment will be used to evaluate learners’ learning at the end of the Ordinary level Physics course through Final Examinations. On the other hand, formative assessment will be used to track learner progress in terms of knowledge, skills, values and attitudes throughout the teaching and learning process.",
+    "Both formative and summative assessments shall follow the following pattern:",
+    "• School Based Assessment (SBA) shall comprise of assignments, projects, practical work, research and end of term tests during the period of study and as guided by the Examinations Council of Zambia (ECZ). This shall carry 30% of the total marks.",
+    "• Summative assessment shall carry 70% of the total marks.",
+    "The Examinations Council of Zambia (ECZ) shall prepare detailed guidelines on how SBA will be conducted by the teachers and the management of the assessment results. The standardised national examination shall be administered at the end of Form 4 by the Examinations Council of Zambia."
+   ]
+  },
+  {
+   "title": "KEY COMPETENCES",
+   "content": [
+    "In Physics the following key competences are the fundamental abilities and qualities that will enable individual learners to:",
+    "• Manage their own learning and knowledge",
+    "• Interact with others and solve problems",
+    "• Contribute to society and the economy",
+    "• Adapt to change and navigate through emerging issues in the environment"
+   ]
+  },
+  {
+   "title": "COMPETENCE DESCRIPTORS",
+   "content": [
+    "Analytical Thinking • Identify patterns",
+    "• Compile data, create mental images and address issues",
+    "• Evaluate solutions Collaboration • Solving puzzle in groups",
+    "• Play with peers to build relationships",
+    "• Participate in and express themselves through play activities Communication • Use mathematical/scientific language in different situations",
+    "• Express oneself using different media and symbols",
+    "• Ask for feedback Critical Thinking • Ask and answer simple questions",
+    "• Classify objects according to their attributes",
+    "• Manipulate different objects",
+    "• Solve simple problems in life"
+   ]
+  },
+  {
+   "title": "FORM 1",
+   "content": [
+    "• Match different things according attributes",
+    "• Arrange objects according to attributes",
+    "• Compare similarities or differences between objects",
+    "• Explore the environment",
+    "• Differentiate good from bad",
+    "• Recognize and name items in the environment Environmental Sustainability • Dispose trash in the designated place.",
+    "• Adhere to best practices in environmental management.",
+    "• Identify a clean environment.",
+    "• Identify types of waste in local environment Problem Solving • Make connections/link with the inner world or social environment",
+    "• Use numeracy patterns and relations to solve problems",
+    "• Manipulate numbers, shapes and symbols to complete a task"
+   ]
+  },
+  {
+   "title": "COMPETENCE DESCRIPTORS",
+   "content": [
+    "Analytical Thinking • Identify patterns",
+    "• Compile data, create mental images and address issues",
+    "• Evaluate solutions Collaboration • Solving puzzle in groups",
+    "• Play with peers to build relationships",
+    "• Participate in and express themselves through play activities Communication • Use mathematical/scientific language in different situations",
+    "• Express oneself using different media and symbols",
+    "• Ask for feedback Critical Thinking • Ask and answer simple questions",
+    "• Classify objects according to their attributes",
+    "• Manipulate different objects",
+    "• Solve simple problems in life"
+   ]
+  },
+  {
+   "title": "FORM 1",
+   "content": [
+    "• Match different things according attributes",
+    "• Arrange objects according to attributes",
+    "• Compare similarities or differences between objects",
+    "• Explore the environment",
+    "• Differentiate good from bad",
+    "• Recognize and name items in the environment Environmental Sustainability • Dispose trash in the designated place.",
+    "• Adhere to best practices in environmental management.",
+    "• Identify a clean environment.",
+    "• Identify types of waste in local environment Problem Solving • Make connections/link with the inner world or social environment",
+    "• Use numeracy patterns and relations to solve problems",
+    "• Manipulate numbers, shapes and symbols to complete a task"
+   ]
+  }
+ ],
+ "appendices": [
+  {
+   "title": "1.0 Measurements and Mechanics",
+   "content": [
+    "Vernier callipers, micrometer screw gauges, measuring cylinders, metre rules, displacement cans, beakers, conical flasks, different masses such as 50g, 100g, 200g, 1kg, ticker tape timers, pipettes, burettes, spring balances, beam balances, capillary tubes and pulleys."
+   ]
+  },
+  {
+   "title": "2.0 Thermal physics",
+   "content": [
+    "Mercury barometers, clinical and laboratory thermometer, six’s maximum and minimum thermometers, manometers, calorimeter, thermos flasks, thermocouple thermometers and hypsometer."
+   ]
+  },
+  {
+   "title": "3.0 Light",
+   "content": [
+    "Plane mirrors, converging and diverging lenses, rectangular and triangular prisms, optical pins, colour discs, colour filters, optical camera, light ray boxes, coloured bulbs, projectors such as slide projectors and film projectors."
+   ]
+  },
+  {
+   "title": "4.0 Sound",
+   "content": [
+    "Sonometers, turning forks, stop watches, stop clocks, sources of sound such as guitars and drums."
+   ]
+  },
+  {
+   "title": "5.0 Magnetism",
+   "content": [
+    "Bar magnets, horseshoe magnets, iron and steel bars, iron filings and plotting compasses."
+   ]
+  },
+  {
+   "title": "6.0 Wave motion",
+   "content": [
+    "Ripple tanks, springs and spiral springs, ropes and strings."
+   ]
+  },
+  {
+   "title": "7.0 Electric current/static electricity",
+   "content": [
+    "Ammeters, voltmeters, rheostats, capacitors, connecting wires, lead-acid accumulators, dry cells, resistors, tapping keys, switches, fuses, semi-conductors, semi- conductor diodes, electric bells, resistance wires, ebonite and polythene rods, three-pin-plugs, electric bulbs, switch boards and gold leaf electroscopes."
+   ]
+  },
+  {
+   "title": "8.0 Basic electronics",
+   "content": [
+    "Cathode ray tubes, maltese cross tube, resistors, light dependant rays (LDRs), thermistors, diodes, capacitors, transistors, TV sets, radios, electronics teaching kits and computers."
+   ]
+  },
+  {
+   "title": "9.0 Nuclear physics",
+   "content": [
+    "Geiger muller tube, time scales, rate metres, cloud chambers, bubble chamber alpha emitting radioactive sources and extra high tension (EHT) power supply unit."
+   ]
+  },
+  {
+   "title": "KEY QUANTITIES, SYMBOLS AND UNITS.",
+   "content": [
+    "Quantity Symbols Unit Mass m kg Length l m Time t s Electric current I A Thermodynamic temperature T K Amount of substance n mol Distance d m Displacement s, x m Area An m2 Volume V m3 Density ρ kgm-3 Speed u, v ms-1 Velocity u, v ms-1 Acceleration and ms-2 Acceleration of free-fall g ms-2 Force F N Weight W N Momentum P Ns Work W J Energy E, U, W J potential energy Ep J Kinetic energy Ek J KEY QUANTITIES, SYMBOLS AND UNITS. Heat energy Q J Change of internal-energy ∆U J Quantity Symbols Unit Power P W Mass m kg Pressure P Pa Length l m Torque T Nm Time t s Gravitational constant G Nkg-2ms2 Electric current I A Period T s Thermodynamic temperature T K Frequency f Hz Amount of substance n mol Wave length λ m Distance d m Speed of electromagnetic-waves c ms-1 Displacement s, x m Avogadro constant number N mol-1 A Area An m2 Celsius temperature θ oC Volume V m3 Half - life t½ s Density ρ kgm-3 Decay constant λ s-1 Speed u, v ms-1 Specific heat capacity c JK-1KG-1 Velocity u, v ms-1 Electromotive force E V Acceleration and ms-2 Resistance R Ω Acceleration of free-fall g ms-2 Resistivity ρ Ωm Force F N Weight W N Momentum P Ns Work W J Energy E, U, W J potential energy Ep J Kinetic energy Ek J"
+   ]
+  },
+  {
+   "title": "DATA AND FORMULAE",
+   "content": [
+    "Speed of light in free space C = 3.00 x 108 ms-1 Elementary charge e = 1.60 x 10-19_coulomb The Planck constant h = 6.63 x 10-34 Js Molar gas constant R = 8.31 JK-1 mol-1 The Avogadro constant N = 6.02 x 1023 mol-1 A Gravitational constant G = 6.67 x 10-11 Nm2kg2 Acceleration of free fall g = 9.81 ms-2 The Boltzmann constant k = 1.38 x 10-23 JK-1 Uniformly accelerated motion s = ut + ½ at2 Or v2 = u2 + 2as Work done on/by a gas W = P∆V gravitational potential E = mgh p Energy in motion E=mc2 Refractive index n = sin i sin r Resistors in series R = R + R + R + ...",
+    "1 2 3 Resistors in parallel 1 = 1 + 1 + 1 + ...... +"
+   ]
+  },
+  {
+   "title": "R R R R",
+   "content": [
+    "1 2 3 Electric potential V = Q/4 ɛ r ππππ Capacitors in series 1 = 1 + 1 + 1 +...."
+   ],
+   "needs_review": true
+  },
+  {
+   "title": "C C C C",
+   "content": [
+    "1 2 3 DATA AND FORMULAE Capacitors in parallel C = C 1 + C 2 + C 3 + Speed of light in free space C = 3.00 x 108 ms-1 pressure of an ideal gas P = 1 NMC3 3 V Elementary charge e = 1.60 x 10-19_coulomb The Planck constant h = 6.63 x 10-34 Js alternating current/voltage X = x sin wt o Molar gas constant R = 8.31 JK-1 mol-1 hydrostatic pressure P = ρgh energy of charged capacitor w = ½QV The Avogadro constant N = 6.02 x 1023 mol-1 A radio-active decay x = x exp (-λt) o Gravitational constant G = 6.67 x 10-11 Nm2kg2 Acceleration of free fall g = 9.81 ms-2 Decay constant λ = 0.693 The Boltzmann constant k = 1.38 x 10-23 JK-1 t½ Uniformly accelerated motion s = ut + ½ at2 Or v2 = u2 + 2as Work done on/by a gas W = P∆V gravitational potential E p = mgh Energy in motion E=mc2 Refractive index n = sin i sin r Resistors in series R = R + R + R + ...",
+    "1 2 3 Resistors in parallel 1 = 1 + 1 + 1 + ...... +"
+   ],
+   "needs_review": true
+  },
+  {
+   "title": "R R R R",
+   "content": [
+    "1 2 3 Electric potential V = Q/4 ɛ r ππππ Capacitors in series 1 = 1 + 1 + 1 +...."
+   ],
+   "needs_review": true
+  },
+  {
+   "title": "C C C C",
+   "content": [
+    "1 2 3"
+   ],
+   "needs_review": true
+  },
+  {
+   "title": "REFERENCES",
+   "content": [
+    "Duncan, T. (1987) GCSE Physics (2nd edition), Hodder Education Duncan, T. (2001) GCSE physics (4th edition), Hodder Education Ministry of Education, Curriculum Development Centre, Environmental Health and Pollution Management Education Framework (2023). Lusaka: Zambia Ministry of Education, Curriculum Development Centre, Physics Syllabus (2013), Lusaka, Zambia.",
+    "Ministry of Education, Zambia Education Curriculum Framework (2023), Lusaka, Zambia.",
+    "Ministry of Finance and National Development, (2022). Eighth National Development Plan, Republic of Zambia Ngalande, D. (2016) Success Ahead Science (1st edition), Oxford Pople, S. (1982) Explaining Physics (1st edition), Oxford University Press Pople, S. (2007) Complete Physics for IGCSE (2nd edition), Oxford Wilkinson, J. (1993) Essentials of Physics (1st edition), Macmillan"
+   ]
+  }
+ ]
+}

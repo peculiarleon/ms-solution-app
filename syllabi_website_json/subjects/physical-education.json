@@ -1,0 +1,2152 @@
+{
+ "subject": "Physical Education",
+ "slug": "physical-education",
+ "level": "Secondary Education, Ordinary Level",
+ "provenance": {
+  "source_file": null,
+  "isbn": "9982-00-926-6",
+  "verified_against_source": "no: source PDF not supplied for this pass"
+ },
+ "forms": [
+  {
+   "form": 1,
+   "topics": [
+    {
+     "code": "1.1",
+     "title": "History of physical education and sport",
+     "subtopics": [
+      {
+       "code": "1.1.1",
+       "title": "Physical Education and Sport",
+       "competences": [
+        {
+         "code": "1.1.1.1",
+         "title": "Demonstrate understanding of the importance of Physical Education and Sport",
+         "learning_activities": [
+          "Defining Physical Education and Sport.",
+          "Comparing and contrasting Physical Education from Sport.",
+          "Discussing the importance of Physical Education and Sports. (Social, physical, mental, economic, emotional, moral aspects…).",
+          "Debating on Physical Education and Sport. (Physical Education is more important than sports…)."
+         ],
+         "expected_standards": [
+          "Understanding of the importance of Physical Education and sport demonstrated accordingly."
+         ],
+         "id": "physical-education:1.1.1.1"
+        }
+       ],
+       "id": "physical-education:1.1.1"
+      },
+      {
+       "code": "1.1.2",
+       "title": "Career opportunities in Physical Education and Sport",
+       "competences": [
+        {
+         "code": "1.1.2.1",
+         "title": "Choose career opportunities in Physical Education and sport",
+         "learning_activities": [
+          "Identifying career opportunities in Physical Education and Sport. (Teaching, Coaching, Refereeing, Sports Physiotherapy, Professional athletes…).",
+          "Discussing various career opportunities in Physical Education and Sport.",
+          "Choosing career opportunities in Physical Education and sport."
+         ],
+         "expected_standards": [
+          "Career opportunities in Physical Education in Sport chosen correctly."
+         ],
+         "id": "physical-education:1.1.2.1"
+        }
+       ],
+       "id": "physical-education:1.1.2"
+      },
+      {
+       "code": "1.1.3",
+       "title": "Historical background of Physical Education and Sport in Zambia",
+       "competences": [
+        {
+         "code": "1.1.3.1",
+         "title": "Outline the historical background of Physical Education and Sport in Zambia",
+         "learning_activities": [
+          "Outlining the historical background of Physical Education and Sport in Zambia. (Pre- independence, Independence, post- independence)."
+         ],
+         "expected_standards": [
+          "Historical background of Physical Education and Sports outlined in Zambia accordingly."
+         ],
+         "id": "physical-education:1.1.3.1"
+        }
+       ],
+       "id": "physical-education:1.1.3"
+      }
+     ],
+     "id": "physical-education:1.1"
+    },
+    {
+     "code": "1.2",
+     "title": "Physical education and health",
+     "subtopics": [
+      {
+       "code": "1.2.1",
+       "title": "First-aid",
+       "competences": [
+        {
+         "code": "1.2.1.1",
+         "title": "Perform first-aid and safety activities",
+         "learning_activities": [
+          "Discussing first-aid and its aims. (Prevent, Preserve, Promote, Reduce… First- aid kit scavenger hunt…).",
+          "Identifying the basic contents of a first-aid kit. (Bandages, scissors, GV paint…) (Bandage relay race, Injury diagnosis response matching…).",
+          "Performing a variety of first-aid and safety activities (CPR, RICE routine, DRABC…)."
+         ],
+         "expected_standards": [
+          "First-aid and safety activities performed accordingly"
+         ],
+         "id": "physical-education:1.2.1.1"
+        }
+       ],
+       "id": "physical-education:1.2.1"
+      },
+      {
+       "code": "1.2.2",
+       "title": "Environmental Protection",
+       "competences": [
+        {
+         "code": "1.2.2.1",
+         "title": "Demonstrate understanding of environmental protection in Physical Education and Sport",
+         "learning_activities": [
+          "Stating the importance of environmental protection in Physical Education and Sport. (Avoiding injuries, reduce pollution, promote fair-play…).",
+          "Demonstrating environmental protection through Physical Education and Sport. (Planting trees, Reduce, Reuse and Recycle, calculating carbon foot prints…) ."
+         ],
+         "expected_standards": [
+          "Understanding of Environmental protection in Physical Education and sport demonstrated correctly"
+         ],
+         "id": "physical-education:1.2.2.1"
+        }
+       ],
+       "id": "physical-education:1.2.2"
+      }
+     ],
+     "id": "physical-education:1.2"
+    },
+    {
+     "code": "1.3",
+     "title": "Sports facilities and equipment",
+     "subtopics": [
+      {
+       "code": "1.3.1",
+       "title": "Sports Facility and Equipment in schools",
+       "competences": [
+        {
+         "code": "1.3.1.1",
+         "title": "Create sports facilities and equipment",
+         "learning_activities": [
+          "Designing sports facilities and equipment in schools. (Courts, pitches, marking of running tracks, making goal posts…). (Balls, skipping ropes, hurdles…).",
+          "Making sports facility and equipment in schools. (Courts, pitches, running tracks, goal posts…). (Balls, skipping ropes, hurdles…)."
+         ],
+         "expected_standards": [
+          "Sports facilities and equipment created accordingly"
+         ],
+         "id": "physical-education:1.3.1.1"
+        }
+       ],
+       "id": "physical-education:1.3.1"
+      },
+      {
+       "code": "1.3.2",
+       "title": "Management and Maintenance of sports facilities and equipment",
+       "competences": [
+        {
+         "code": "1.3.2.1",
+         "title": "Manage and maintain sports facilities and equipment",
+         "learning_activities": [
+          "Demonstrating skills of managing sports facilities and equipment (Regular maintenance and inspection, efficient scheduling, inventory management, user training and protocols, emergency preparedness...)",
+          "Demonstrating skills of maintaining sports facilities and equipment. (Disinfection of sports equipment, regular cleaning, repairing, storage…)regular cleaning, repairing, storage…)"
+         ],
+         "expected_standards": [
+          "Sports facilities and equipment managed and maintained safety accordingly"
+         ],
+         "id": "physical-education:1.3.2.1"
+        }
+       ],
+       "id": "physical-education:1.3.2"
+      }
+     ],
+     "id": "physical-education:1.3"
+    },
+    {
+     "code": "1.4",
+     "title": "Movements and perceptual motor learning",
+     "subtopics": [
+      {
+       "code": "1.4.1",
+       "title": "Movement patterns and formations",
+       "competences": [
+        {
+         "code": "1.4.1.1",
+         "title": "Perform movement patterns and formations",
+         "learning_activities": [
+          "Performing a series of movement patterns and formations. (Semi-circle, V-formation, S-formation…)"
+         ],
+         "expected_standards": [
+          "Movement patterns and formations performed correctly"
+         ],
+         "id": "physical-education:1.4.1.1"
+        }
+       ],
+       "id": "physical-education:1.4.1"
+      },
+      {
+       "code": "1.4.2",
+       "title": "Movement exploration",
+       "competences": [
+        {
+         "code": "1.4.2.1",
+         "title": "Perform combination of movement patterns",
+         "learning_activities": [
+          "Performing a combination of movement patterns. (Flexion, abduction, adduction…).",
+          "Performing elements of training. (Warm-up, main activity and cool down)."
+         ],
+         "expected_standards": [
+          "Combination of movement patterns performed correctly."
+         ],
+         "id": "physical-education:1.4.2.1"
+        }
+       ],
+       "id": "physical-education:1.4.2"
+      },
+      {
+       "code": "1.4.3",
+       "title": "Perceptual motor learning activities",
+       "competences": [
+        {
+         "code": "1.4.3.1",
+         "title": "Perform perceptual motor learning activities",
+         "learning_activities": [
+          "Performing various perceptual motor learning activities. (Locomotor, Non-locomotor, Balancing and Manipulative)."
+         ],
+         "expected_standards": [
+          "Perceptual motor learning activities performed correctly."
+         ],
+         "id": "physical-education:1.4.3.1"
+        }
+       ],
+       "id": "physical-education:1.4.3"
+      }
+     ],
+     "id": "physical-education:1.4"
+    },
+    {
+     "code": "1.5",
+     "title": "Fitness activities",
+     "subtopics": [
+      {
+       "code": "1.5.1",
+       "title": "Health related components",
+       "competences": [
+        {
+         "code": "1.5.1.1",
+         "title": "Perform health related activities",
+         "learning_activities": [
+          "Identifying health- related activities (Endurance, body composition. Flexibility, muscular strength…).",
+          "Discussing the benefits of health-related activities. (Physical Health, mental and emotional health, health promotion and disease prevention…)",
+          "Performing various health related activities. (Endurance, body composition, flexibility, strength…). (Jogging, tag of war, stretching Routine…)."
+         ],
+         "expected_standards": [
+          "Health related activities performed correctly."
+         ],
+         "id": "physical-education:1.5.1.1"
+        }
+       ],
+       "id": "physical-education:1.5.1"
+      },
+      {
+       "code": "1.5.2",
+       "title": "Isotonic Activities",
+       "competences": [
+        {
+         "code": "1.5.2.1",
+         "title": "Perform isotonic activities",
+         "learning_activities": [
+          "Describing the characteristics of isotonic activities. (Muscle contraction, joint movement, constant tension, dynamic movement)",
+          "Explaining the benefits of isotonic activities. (Reduce stress, better body posture, increased muscle strength…).",
+          "Performing various isotonic exercises. (Walking, climbing stairs, Push-up…)."
+         ],
+         "expected_standards": [
+          "Isotonic activities performed correctly."
+         ],
+         "id": "physical-education:1.5.2.1"
+        }
+       ],
+       "id": "physical-education:1.5.2"
+      },
+      {
+       "code": "1.5.3",
+       "title": "Isometric Activities",
+       "competences": [
+        {
+         "code": "1.5.3.1",
+         "title": "Perform isometric activities",
+         "learning_activities": [
+          "Describing the characteristics of isometric activities. (Muscle contraction, no joint movement, constant tension, static movement)",
+          "Explaining the benefits of isometric activities. (Injury rehabilitation, muscle endurance…).",
+          "Performing various isometric activities. (Pushing the wall, crouch position, scrum…)."
+         ],
+         "expected_standards": [
+          "Isometric activities performed correctly."
+         ],
+         "id": "physical-education:1.5.3.1"
+        }
+       ],
+       "id": "physical-education:1.5.3"
+      }
+     ],
+     "id": "physical-education:1.5"
+    },
+    {
+     "code": "1.6",
+     "title": "Gymnastics",
+     "subtopics": [
+      {
+       "code": "1.6.1",
+       "title": "Gymnastic and Safety Rules",
+       "competences": [
+        {
+         "code": "1.6.1.1",
+         "title": "Perform tumbling and stunts activities",
+         "learning_activities": [
+          "Discussing the importance of gymnastics. (Flexibility, endurance, agility…)",
+          "Applying safety rules of gymnastic activities. (Spotting, tuck-in your chin, for all rolls, inspecting equipment, follow instructions…).",
+          "Performing tumbling and stunts activities. (Traveling, static and rotational)."
+         ],
+         "expected_standards": [
+          "Tumbling and stunts activities performed properly."
+         ],
+         "id": "physical-education:1.6.1.1"
+        }
+       ],
+       "id": "physical-education:1.6.1"
+      }
+     ],
+     "id": "physical-education:1.6"
+    },
+    {
+     "code": "1.7",
+     "title": "Recreational games and activities",
+     "subtopics": [
+      {
+       "code": "1.7.1",
+       "title": "Aerobics",
+       "competences": [
+        {
+         "code": "1.7.1.1",
+         "title": "Perform step and rhythmic patterns of aerobics",
+         "learning_activities": [
+          "Demonstrating step and rhythmic patterns of aerobics. (Rhythmic patterns and steps, legs and arms stretch, sidekicks, neck, roll…)."
+         ],
+         "expected_standards": [
+          "Step and rhythmic patterns of aerobics performed accurately."
+         ],
+         "id": "physical-education:1.7.1.1"
+        }
+       ],
+       "id": "physical-education:1.7.1"
+      },
+      {
+       "code": "1.7.2",
+       "title": "Traditional games",
+       "competences": [
+        {
+         "code": "1.7.2.1",
+         "title": "Perform traditional games",
+         "learning_activities": [
+          "Performing traditional games. (Jumping games, Rhythmic, Manipulative, breaking-through…)."
+         ],
+         "expected_standards": [
+          "Traditional games performed correctly."
+         ],
+         "id": "physical-education:1.7.2.1"
+        }
+       ],
+       "id": "physical-education:1.7.2"
+      }
+     ],
+     "id": "physical-education:1.7"
+    },
+    {
+     "code": "1.8",
+     "title": "Swimming",
+     "subtopics": [
+      {
+       "code": "1.8.1",
+       "title": "Water safety",
+       "competences": [
+        {
+         "code": "1.8.1.1",
+         "title": "Apply water safety practices",
+         "learning_activities": [
+          "Creating simulated water safety scenario. (Mock pool emergency …).",
+          "Researching and presenting about different water safety topics. (Rip currents, pool safety, water-borne illnesses…).",
+          "Demonstrating water safety practices. (Use of life jacket, walking safely, hygiene, depth of the pool, Life-saving practices: breath ing, …)."
+         ],
+         "expected_standards": [
+          "Water safety practices applied correctly."
+         ],
+         "id": "physical-education:1.8.1.1"
+        }
+       ],
+       "id": "physical-education:1.8.1"
+      },
+      {
+       "code": "1.8.2",
+       "title": "Pool",
+       "competences": [
+        {
+         "code": "1.8.2.1",
+         "title": "Practice pool hygiene",
+         "learning_activities": [
+          "Practicing pool hygiene. (Avoid spitting, taking a shower before getting into the pool, avoid urinating /or defaecation…).",
+          "Debating on pool hygiene practices. (Pool cleaning and maintenance…)."
+         ],
+         "expected_standards": [
+          "Pool hygiene practiced effectively."
+         ],
+         "id": "physical-education:1.8.2.1"
+        }
+       ],
+       "id": "physical-education:1.8.2"
+      }
+     ],
+     "id": "physical-education:1.8"
+    },
+    {
+     "code": "1.9",
+     "title": "Sports skills development",
+     "subtopics": [
+      {
+       "code": "1.9.1",
+       "title": "Athletics",
+       "competences": [
+        {
+         "code": "1.9.1.1",
+         "title": "Perform skills in track events",
+         "learning_activities": [
+          "Performing skills in track events. (Sprints, middle- distance, relays…)."
+         ],
+         "expected_standards": [
+          "Skills in track events performed properly."
+         ],
+         "id": "physical-education:1.9.1.1"
+        }
+       ],
+       "id": "physical-education:1.9.1"
+      },
+      {
+       "code": "1.9.2",
+       "title": "Ball games",
+       "competences": [
+        {
+         "code": "1.9.2.1",
+         "title": "Perform skills in Football and Netball games",
+         "learning_activities": [
+          "Performing basic skills in Football and Netball games. (Dribbling, shooting, catching, passing, marking…)."
+         ],
+         "expected_standards": [
+          "Skills in Football and Netball games Performed correctly."
+         ],
+         "id": "physical-education:1.9.2.1"
+        }
+       ],
+       "id": "physical-education:1.9.2"
+      },
+      {
+       "code": "1.9.3",
+       "title": "Board games",
+       "competences": [
+        {
+         "code": "1.9.3.1",
+         "title": "Perform skills in Chess and Draught",
+         "learning_activities": [
+          "Performing basic skills in Chess and Draught. (Castling, en passant, basic algebraic notation…)."
+         ],
+         "expected_standards": [
+          "Skills in Chess and Draught Performed correctly."
+         ],
+         "id": "physical-education:1.9.3.1"
+        }
+       ],
+       "id": "physical-education:1.9.3"
+      },
+      {
+       "code": "1.9.4",
+       "title": "Racquet games",
+       "competences": [
+        {
+         "code": "1.9.4.1",
+         "title": "Perform skills in Badminton",
+         "learning_activities": [
+          "Performing basic skills in Badminton. (Grip of the racquet, strokes, footwork…)"
+         ],
+         "expected_standards": [
+          "Skills in Badminton performed correctly."
+         ],
+         "id": "physical-education:1.9.4.1"
+        }
+       ],
+       "id": "physical-education:1.9.4"
+      }
+     ],
+     "id": "physical-education:1.9"
+    },
+    {
+     "code": "1.10",
+     "title": "Anatomy and physiology",
+     "subtopics": [
+      {
+       "code": "1.10.1",
+       "title": "Human skeletal system",
+       "competences": [
+        {
+         "code": "1.10.1.1",
+         "title": "Analyse the human skeletal system",
+         "learning_activities": [
+          "Identifying the framework of the human skeletal system and its functions. (Axial and appendicular skeleton).",
+          "Identifying the types of joints. (Freely moveable, slightly Moveable, immoveable).",
+          "Examining the types of joints."
+         ],
+         "expected_standards": [
+          "Human skeletal system analysed correctly"
+         ],
+         "id": "physical-education:1.10.1.1"
+        }
+       ],
+       "id": "physical-education:1.10.1"
+      }
+     ],
+     "id": "physical-education:1.10"
+    },
+    {
+     "code": "1.11",
+     "title": "Sports biomechanics",
+     "subtopics": [
+      {
+       "code": "1.11.1",
+       "title": "Forces",
+       "competences": [
+        {
+         "code": "1.11.1.1",
+         "title": "Illustrate forces in sporting activities",
+         "learning_activities": [
+          "Demonstrating forces in sporting activities. (Friction, gravity, weight…).",
+          "Calculating simple forces in relation to sporting activities (F=ma /or mg)."
+         ],
+         "expected_standards": [
+          "Forces in sporting activities illustrated correctly"
+         ],
+         "id": "physical-education:1.11.1.1"
+        }
+       ],
+       "id": "physical-education:1.11.1"
+      },
+      {
+       "code": "1.11.2",
+       "title": "Speed",
+       "competences": [
+        {
+         "code": "1.11.2.1",
+         "title": "Illustrate Speed in sporting activities",
+         "learning_activities": [
+          "Demonstrating Speed in sporting activities. (Moving objects…).",
+          "Calculating speed in relation to sporting activities. (S= d). t"
+         ],
+         "expected_standards": [
+          "Speed in sporting activities illustrated correctly"
+         ],
+         "id": "physical-education:1.11.2.1"
+        }
+       ],
+       "id": "physical-education:1.11.2"
+      }
+     ],
+     "id": "physical-education:1.11"
+    },
+    {
+     "code": "1.12",
+     "title": "Entrepreneurship",
+     "subtopics": [
+      {
+       "code": "1.12.1",
+       "title": "Sports Entrepreneurship",
+       "competences": [
+        {
+         "code": "1.12.1.1",
+         "title": "Analyse entrepreneurship roles in sports",
+         "learning_activities": [
+          "Discussing sports entrepreneurship.",
+          "Analysing the roles of entrepreneurship in the sports industry. (Financial literacy, business portfolio…)."
+         ],
+         "expected_standards": [
+          "Entrepreneurship roles in sports analysed correctly"
+         ],
+         "id": "physical-education:1.12.1.1"
+        }
+       ],
+       "id": "physical-education:1.12.1"
+      },
+      {
+       "code": "1.12.2",
+       "title": "Sports Industry",
+       "competences": [
+        {
+         "code": "1.12.2.1",
+         "title": "Exhibit knowledge of sectors in sports industry",
+         "learning_activities": [
+          "Discussing various sectors within the sports industry. (Professional sports teams, sports media, sports equipment, sports Nutrition…)."
+         ],
+         "expected_standards": [
+          "Knowledge of sectors in sports industry exhibited."
+         ],
+         "id": "physical-education:1.12.2.1"
+        }
+       ],
+       "id": "physical-education:1.12.2"
+      }
+     ],
+     "id": "physical-education:1.12"
+    }
+   ]
+  },
+  {
+   "form": 2,
+   "topics": [
+    {
+     "code": "2.1",
+     "title": "History of physical education and sport",
+     "subtopics": [
+      {
+       "code": "2.1.1",
+       "title": "History of Physical Education in ancient Greece",
+       "competences": [
+        {
+         "code": "2.1.1.1",
+         "title": "Exhibit knowledge of the history of Physical Education in ancient Greece",
+         "learning_activities": [
+          "Discussing the history of Physical Education in ancient Greece."
+         ],
+         "expected_standards": [
+          "Knowledge of the history of Physical Education in ancient Greece exhibited accordingly ."
+         ],
+         "id": "physical-education:2.1.1.1"
+        }
+       ],
+       "id": "physical-education:2.1.1"
+      },
+      {
+       "code": "2.1.2",
+       "title": "Beliefs and origin of Olympic Games",
+       "competences": [
+        {
+         "code": "2.1.2.1",
+         "title": "Demonstrate understanding of the beliefs and the origin of Olympic Games",
+         "learning_activities": [
+          "Discussing the beliefs and the origin of Olympic Games. (Meaning of Olympic symbols, types of Olympic games…)."
+         ],
+         "expected_standards": [
+          "Understanding of the beliefs and the origin of Olympic Games demonstrated accordingly ."
+         ],
+         "id": "physical-education:2.1.2.1"
+        }
+       ],
+       "id": "physical-education:2.1.2"
+      }
+     ],
+     "id": "physical-education:2.1"
+    },
+    {
+     "code": "2.2",
+     "title": "Physical education and health",
+     "subtopics": [
+      {
+       "code": "2.2.1",
+       "title": "First-aid",
+       "competences": [
+        {
+         "code": "2.2.1.1",
+         "title": "Exhibit knowledge on the types of sports injuries",
+         "learning_activities": [
+          "Discussing the types of sports injuries. (Chronic and acute)."
+         ],
+         "expected_standards": [
+          "Knowledge on the types of sports injuries exhibited accordingly"
+         ],
+         "id": "physical-education:2.2.1.1"
+        },
+        {
+         "code": "2.2.1.2",
+         "title": "Exhibit knowledge on causes and prevention of sports injuries",
+         "learning_activities": [
+          "Outlining the causes of injuries (Over stretching, not warming, poor training practices…).",
+          "Stating Prevention measures in sport (Warming up, adequate training, following the rules, execute technique correctly…)."
+         ],
+         "expected_standards": [
+          "Knowledge on causes and prevention of sports injuries exhibited accordingly"
+         ],
+         "id": "physical-education:2.2.1.2"
+        }
+       ],
+       "id": "physical-education:2.2.1"
+      },
+      {
+       "code": "2.2.2",
+       "title": "Reproductive Health Skill related components",
+       "competences": [
+        {
+         "code": "2.2.2.1",
+         "title": "Demonstrate knowledge of reproductive health",
+         "learning_activities": [
+          "Discussing basic elements of reproductive health. (Puberty, menstrual cycle…)"
+         ],
+         "expected_standards": [
+          "Knowledge of reproductive health demonstrated correctly"
+         ],
+         "id": "physical-education:2.2.2.1"
+        },
+        {
+         "code": "2.2.2.2",
+         "title": "Explore ways in which HIV and AIDS can be transmitted during sports and games",
+         "learning_activities": [
+          "Illustrating ways in which HIV and AIDS can be transmitted during sports and games. (Open wounds and blood contact, shared needles…).",
+          "Practising ways in which games and sports can be used as a tool to prevent the transmission of HIV and AIDS."
+         ],
+         "expected_standards": [
+          "Ways in which HIV and AIDS can be transmitted during sports and games explored correctly ."
+         ],
+         "id": "physical-education:2.2.2.2"
+        },
+        {
+         "code": "2.2.2.3",
+         "title": "Perform skill related activities",
+         "original_code": "2.3.1.1",
+         "learning_activities": [
+          "Identifying skill-related activities (Speed, Agility, reaction time…).",
+          "Discussing the benefits of skill-related activities.",
+          "Performing various skill- related activities. (Cone drills, push-ups, shuttle runs…)."
+         ],
+         "expected_standards": [
+          "Skill-related activities performed properly ."
+         ],
+         "id": "physical-education:2.2.2.3",
+         "aliases": [
+          "physical-education:2.3.1.1"
+         ]
+        }
+       ],
+       "id": "physical-education:2.2.2"
+      }
+     ],
+     "id": "physical-education:2.2"
+    },
+    {
+     "code": "2.3",
+     "title": "Fitness activities",
+     "subtopics": [],
+     "needs_review": true,
+     "id": "physical-education:2.3"
+    },
+    {
+     "code": "2.4",
+     "title": "Gymnastics",
+     "subtopics": [
+      {
+       "code": "2.4.1",
+       "title": "Complex gymnastics",
+       "competences": [
+        {
+         "code": "2.4.1.1",
+         "title": "Perform stunts on Apparatus",
+         "learning_activities": [
+          "Performing stunts on apparatus . (Vaults…)"
+         ],
+         "expected_standards": [
+          "Stunts on apparatus performed correctly ."
+         ],
+         "id": "physical-education:2.4.1.1"
+        }
+       ],
+       "id": "physical-education:2.4.1"
+      }
+     ],
+     "id": "physical-education:2.4"
+    },
+    {
+     "code": "2.5",
+     "title": "Recreational games and activities",
+     "subtopics": [
+      {
+       "code": "2.5.1",
+       "title": "Traditional games",
+       "competences": [
+        {
+         "code": "2.5.1.1",
+         "title": "Perform traditional games",
+         "learning_activities": [
+          "Performing traditional games. (Chasing, running, jumping and tapping, knowledge testing, target game, secretive…)"
+         ],
+         "expected_standards": [
+          "Traditional games performed accordingly"
+         ],
+         "id": "physical-education:2.5.1.1"
+        }
+       ],
+       "id": "physical-education:2.5.1"
+      }
+     ],
+     "id": "physical-education:2.5"
+    },
+    {
+     "code": "2.6",
+     "title": "Organisation and management of games and sports events",
+     "subtopics": [
+      {
+       "code": "2.6.1",
+       "title": "The Sports Structure in Zambia",
+       "competences": [
+        {
+         "code": "2.6.1.1",
+         "title": "Design a model of the sports structure in Zambia",
+         "learning_activities": [
+          "Describing the sports structure in Zambia . (Ministry of Youth Sports and Arts, NSCZ, NOCZ…) .",
+          "Describe the sports structure in Zambia."
+         ],
+         "expected_standards": [
+          "Model of the sports structure in Zambia designed accordingly"
+         ],
+         "id": "physical-education:2.6.1.1"
+        }
+       ],
+       "id": "physical-education:2.6.1"
+      },
+      {
+       "code": "2.6.2",
+       "title": "Sports associations in Zambia",
+       "competences": [
+        {
+         "code": "2.6.2.1",
+         "title": "Demonstrate understanding of Sports associations in Zambia",
+         "learning_activities": [
+          "Discussing the Sports associations in Zambia (FAZ, ZAVA, ZTTA…)",
+          "Researching on key sports associations in Zambia.",
+          "Making presentations on sports associations in Zambia."
+         ],
+         "expected_standards": [
+          "Understanding of sports associations in Zambia demonstrate correctly"
+         ],
+         "id": "physical-education:2.6.2.1"
+        }
+       ],
+       "id": "physical-education:2.6.2"
+      },
+      {
+       "code": "2.6.3",
+       "title": "International Sports bodies",
+       "competences": [
+        {
+         "code": "2.6.3.1",
+         "title": "Demonstrate knowledge of International Sports Bodies",
+         "learning_activities": [
+          "Discussing international sports bodies (FIFA, FINA, IOC, FIBA…).",
+          "Comparing and contrasting different international sports bodies in the world."
+         ],
+         "expected_standards": [
+          "Knowledge international sports bodies demonstrated accordingly"
+         ],
+         "id": "physical-education:2.6.3.1"
+        }
+       ],
+       "id": "physical-education:2.6.3"
+      }
+     ],
+     "id": "physical-education:2.6"
+    },
+    {
+     "code": "2.7",
+     "title": "Swimming",
+     "subtopics": [
+      {
+       "code": "2.7.1",
+       "title": "Strokes",
+       "competences": [
+        {
+         "code": "2.7.1.1",
+         "title": "Perform different swimming strokes",
+         "learning_activities": [
+          "Identifying different swimming strokes. (Back stroke, free style…).",
+          "Demonstrating various swimming drills. (Floating, kicking drills, arm circles, streamlining…).",
+          "Performing different swimming strokes ."
+         ],
+         "expected_standards": [
+          "Different swimming strokes performed accordingly."
+         ],
+         "id": "physical-education:2.7.1.1"
+        }
+       ],
+       "id": "physical-education:2.7.1"
+      },
+      {
+       "code": "2.7.2",
+       "title": "Basic competitive swimming and diving",
+       "competences": [
+        {
+         "code": "2.7.2.1",
+         "title": "Apply competitive swimming and diving skills",
+         "learning_activities": [
+          "Demonstrating competitive swimming and diving skills. (Reverse, forward…)."
+         ],
+         "expected_standards": [
+          "Competitive swimming and diving skills applied correctly."
+         ],
+         "id": "physical-education:2.7.2.1"
+        }
+       ],
+       "id": "physical-education:2.7.2"
+      },
+      {
+       "code": "2.7.3",
+       "title": "Survival skills in swimming",
+       "competences": [
+        {
+         "code": "2.7.3.1",
+         "title": "Apply survival skills in swimming",
+         "learning_activities": [
+          "Performing survival skills in swimming. (Advanced rescue operations, rules…)."
+         ],
+         "expected_standards": [
+          "Survival skills in swimming applied correctly."
+         ],
+         "id": "physical-education:2.7.3.1"
+        }
+       ],
+       "id": "physical-education:2.7.3"
+      }
+     ],
+     "id": "physical-education:2.7"
+    },
+    {
+     "code": "2.8",
+     "title": "Sports skills development",
+     "subtopics": [
+      {
+       "code": "2.8.1",
+       "title": "Athletics",
+       "competences": [
+        {
+         "code": "2.8.1.1",
+         "title": "Perform field events",
+         "learning_activities": [
+          "Performing field events (Jumps…)."
+         ],
+         "expected_standards": [
+          "Field events performed accordingly ."
+         ],
+         "id": "physical-education:2.8.1.1"
+        }
+       ],
+       "id": "physical-education:2.8.1"
+      },
+      {
+       "code": "2.8.2",
+       "title": "Ball games",
+       "competences": [
+        {
+         "code": "2.8.2.1",
+         "title": "Use skills in Volleyball and Handball",
+         "learning_activities": [
+          "Performing skills in Volleyball (Spiking, tossing, serving, blocking…)",
+          "Performing skills in Handball (passing, shooting, dribbling...)"
+         ],
+         "expected_standards": [
+          "Skills in Volleyball and Handball used properly ."
+         ],
+         "id": "physical-education:2.8.2.1"
+        }
+       ],
+       "id": "physical-education:2.8.2"
+      },
+      {
+       "code": "2.8.3",
+       "title": "Board games",
+       "competences": [
+        {
+         "code": "2.8.3.1",
+         "title": "Utilise skills in Ludo and Snakes and Ladders",
+         "learning_activities": [
+          "Performing skills in Ludo and Snakes and Ladder."
+         ],
+         "expected_standards": [
+          "Skills in Ludo and Snakes and Ladders utilised properly ."
+         ],
+         "id": "physical-education:2.8.3.1"
+        }
+       ],
+       "id": "physical-education:2.8.3"
+      },
+      {
+       "code": "2.8.4",
+       "title": "Racquet games",
+       "competences": [
+        {
+         "code": "2.8.4.1",
+         "title": "Use skills in Table and Lawn Tennis",
+         "learning_activities": [
+          "Performing skills in Table and Lawn Tennis."
+         ],
+         "expected_standards": [
+          "Skills in Table and Lawn Tennis used properly ."
+         ],
+         "id": "physical-education:2.8.4.1"
+        }
+       ],
+       "id": "physical-education:2.8.4"
+      }
+     ],
+     "id": "physical-education:2.8"
+    },
+    {
+     "code": "2.9",
+     "title": "Anatomy and physiology",
+     "subtopics": [
+      {
+       "code": "2.9.1",
+       "title": "Human muscular system",
+       "competences": [
+        {
+         "code": "2.9.1.1",
+         "title": "Demonstrate Knowledge of muscular system",
+         "learning_activities": [
+          "Identifying the muscular system (Skeletal, smooth, cardiac muscles…)",
+          "Discussing the functions the muscular system (movement of bones, stability…)"
+         ],
+         "expected_standards": [
+          "Knowledge of muscular system demonstrated correctly ."
+         ],
+         "id": "physical-education:2.9.1.1"
+        }
+       ],
+       "id": "physical-education:2.9.1"
+      }
+     ],
+     "id": "physical-education:2.9"
+    },
+    {
+     "code": "2.10",
+     "title": "Sports biomechanics",
+     "subtopics": [
+      {
+       "code": "2.10.1",
+       "title": "Lever System",
+       "competences": [
+        {
+         "code": "2.10.1.1",
+         "title": "Apply the lever system in physical activities and sports",
+         "learning_activities": [
+          "Applying the lever system in physical activities and sports. (1st, 2nd and 3rd classes) 1st class- Elbow Joint: Bicep (effort) – Elbow (Fulcrum) – Forearm (Load).",
+          "Analyse the principle of moments",
+          "Calculating the principle of moments (F d =F d) 1 1 2 2"
+         ],
+         "expected_standards": [
+          "Lever system in physical activities and sports applied appropriately ."
+         ],
+         "id": "physical-education:2.10.1.1"
+        }
+       ],
+       "id": "physical-education:2.10.1"
+      }
+     ],
+     "id": "physical-education:2.10"
+    },
+    {
+     "code": "2.11",
+     "title": "Entrepreneurship in sports",
+     "subtopics": [
+      {
+       "code": "2.11.1",
+       "title": "Sport Marketing",
+       "competences": [
+        {
+         "code": "2.11.1.1",
+         "title": "Apply marketing skills",
+         "learning_activities": [
+          "Applying sports marketing skills. (Business planning, marketing, finance, operations management…)"
+         ],
+         "expected_standards": [
+          "Sports marketing skills applied properly."
+         ],
+         "id": "physical-education:2.11.1.1"
+        }
+       ],
+       "id": "physical-education:2.11.1"
+      },
+      {
+       "code": "2.11.2",
+       "title": "Sport Branding",
+       "competences": [
+        {
+         "code": "2.11.2.1",
+         "title": "Align specific features of branding in the sports industry",
+         "learning_activities": [
+          "Aligning specific features of branding in the sports industry. (Brand identity, Consistence…)."
+         ],
+         "expected_standards": [
+          "Specific features of branding in the sports industry aligned correctly."
+         ],
+         "id": "physical-education:2.11.2.1"
+        }
+       ],
+       "id": "physical-education:2.11.2"
+      }
+     ],
+     "id": "physical-education:2.11"
+    }
+   ]
+  },
+  {
+   "form": 3,
+   "topics": [
+    {
+     "code": "3.1",
+     "title": "Physical education and health",
+     "subtopics": [
+      {
+       "code": "3.1.1",
+       "title": "Drug and Substance abuse in sports",
+       "competences": [
+        {
+         "code": "3.1.1.1",
+         "title": "Develop awareness of the effects of drug abuse",
+         "learning_activities": [
+          "Identifying the types of performance enhancing drug s. (Stimulant, depressants…).",
+          "Discussing the effects of performance enhancing drug s.",
+          "Role-playing /or debating on the harmfulness of doping ."
+         ],
+         "expected_standards": [
+          "Awareness of the effects of drug abuse developed accordingly."
+         ],
+         "id": "physical-education:3.1.1.1"
+        }
+       ],
+       "id": "physical-education:3.1.1"
+      }
+     ],
+     "id": "physical-education:3.1"
+    },
+    {
+     "code": "3.2",
+     "title": "Fitness activities",
+     "subtopics": [
+      {
+       "code": "3.2.1",
+       "title": "Methods of training",
+       "competences": [
+        {
+         "code": "3.2.1.1",
+         "title": "Use methods of training",
+         "learning_activities": [
+          "Identifying different methods of training. (Circuit, Continuous, Fartlek, Interval, Plyometric…).",
+          "Discussing different methods of training. (Features, benefits…).",
+          "Performing different methods of training ."
+         ],
+         "expected_standards": [
+          "Methods of training us ed correctly. ."
+         ],
+         "id": "physical-education:3.2.1.1"
+        }
+       ],
+       "id": "physical-education:3.2.1"
+      }
+     ],
+     "id": "physical-education:3.2"
+    },
+    {
+     "code": "3.3",
+     "title": "Gymnastics",
+     "subtopics": [
+      {
+       "code": "3.3.1",
+       "title": "Complex Gymnastics",
+       "competences": [
+        {
+         "code": "3.3.1.1",
+         "title": "Demonstrate complex floor agilities and stunts on apparatus",
+         "learning_activities": [
+          "Performing complex floor agilities and stunts on apparatus . (Hand walk, Hand stand, High-dive, forward roll…)."
+         ],
+         "expected_standards": [
+          "Complex floor agilities and stunts on apparatus demonstrated correctly ."
+         ],
+         "id": "physical-education:3.3.1.1"
+        }
+       ],
+       "id": "physical-education:3.3.1"
+      }
+     ],
+     "id": "physical-education:3.3"
+    },
+    {
+     "code": "3.4",
+     "title": "Combative activities",
+     "subtopics": [
+      {
+       "code": "3.4.1",
+       "title": "Free combative activities",
+       "competences": [
+        {
+         "code": "3.4.1.1",
+         "title": "Perform free combative activities",
+         "learning_activities": [
+          "Identifying free combative activities (Karate, judo, wrestling…).",
+          "Performing free combative activities."
+         ],
+         "expected_standards": [
+          "Free combative activities performed accordingly ."
+         ],
+         "id": "physical-education:3.4.1.1"
+        }
+       ],
+       "id": "physical-education:3.4.1"
+      }
+     ],
+     "id": "physical-education:3.4"
+    },
+    {
+     "code": "3.5",
+     "title": "Organisation and management of games and sports events",
+     "subtopics": [
+      {
+       "code": "3.5.1",
+       "title": "Organising Events",
+       "competences": [
+        {
+         "code": "3.5.1.1",
+         "title": "Organize games and sports events",
+         "learning_activities": [
+          "Organising games and sports events. (Formation of different committees…)."
+         ],
+         "expected_standards": [
+          "Games and sports events organized accordingly ."
+         ],
+         "id": "physical-education:3.5.1.1"
+        }
+       ],
+       "id": "physical-education:3.5.1"
+      },
+      {
+       "code": "3.5.2",
+       "title": "Resource mobilisation",
+       "competences": [
+        {
+         "code": "3.5.2.1",
+         "title": "Mobilise resources for games and sports competitions",
+         "learning_activities": [
+          "Identifying different fundraising ventures",
+          "Discussing types of resources (Human, material…).",
+          "Engaging in fundraising activities (sports exhibitions, collecting funds from spectators…)",
+          "Mobilising resources for games and sports competitions. (Human, material…)."
+         ],
+         "expected_standards": [
+          "Resources for games and sports competitions mobilised accordingly ."
+         ],
+         "id": "physical-education:3.5.2.1"
+        }
+       ],
+       "id": "physical-education:3.5.2"
+      },
+      {
+       "code": "3.5.3",
+       "title": "Partnership and Sponsorship",
+       "competences": [
+        {
+         "code": "3.5.3.1",
+         "title": "Engage stakeholders in resource mobilisation",
+         "learning_activities": [
+          "Identifying possible sponsors for sports events.",
+          "Engaging stakeholders in sponsoring sports events ."
+         ],
+         "expected_standards": [
+          "Stakeholders in resource mobilisation engaged accordingly"
+         ],
+         "id": "physical-education:3.5.3.1"
+        }
+       ],
+       "id": "physical-education:3.5.3"
+      },
+      {
+       "code": "3.5.4",
+       "title": "Volunteering in sports",
+       "competences": [
+        {
+         "code": "3.5.4.1",
+         "title": "Participate in voluntary sports activities",
+         "learning_activities": [
+          "Identifying voluntary sports activities in school and community",
+          "Participating in school and community sports activities voluntarily"
+         ],
+         "expected_standards": [
+          "Voluntary sport s activities participated in accordingly"
+         ],
+         "id": "physical-education:3.5.4.1"
+        }
+       ],
+       "id": "physical-education:3.5.4"
+      }
+     ],
+     "id": "physical-education:3.5"
+    },
+    {
+     "code": "3.6",
+     "title": "Sports nutrition",
+     "subtopics": [
+      {
+       "code": "3.6.1",
+       "title": "Nutrition and sports",
+       "competences": [
+        {
+         "code": "3.6.1.1",
+         "title": "Analyse types of nutrients and their functions",
+         "learning_activities": [
+          "Identifying types of nutrients and their functions (Macro, micro).",
+          "Analysing nutrients required by athletes. ."
+         ],
+         "expected_standards": [
+          "Types of nutrients and their functions analysed correctly"
+         ],
+         "id": "physical-education:3.6.1.1"
+        }
+       ],
+       "id": "physical-education:3.6.1"
+      },
+      {
+       "code": "3.6.2",
+       "title": "Diet in sports",
+       "competences": [
+        {
+         "code": "3.6.2.1",
+         "title": "Plan a diet for a sports person",
+         "learning_activities": [
+          "Planning a diet for a sports person.",
+          "Practising good eating habits by observing balanced diet."
+         ],
+         "expected_standards": [
+          "Diet for a sports person planned accordingly"
+         ],
+         "id": "physical-education:3.6.2.1"
+        }
+       ],
+       "id": "physical-education:3.6.2"
+      }
+     ],
+     "id": "physical-education:3.6"
+    },
+    {
+     "code": "3.7",
+     "title": "Sports skills development",
+     "subtopics": [
+      {
+       "code": "3.7.1",
+       "title": "Athletics",
+       "competences": [
+        {
+         "code": "3.7.1.1",
+         "title": "Utilise skills in field events",
+         "learning_activities": [
+          "Performing field events. (Throws…)."
+         ],
+         "expected_standards": [
+          "Skills in field events utilised appropriately."
+         ],
+         "id": "physical-education:3.7.1.1"
+        }
+       ],
+       "id": "physical-education:3.7.1"
+      },
+      {
+       "code": "3.7.2",
+       "title": "Ball games",
+       "competences": [
+        {
+         "code": "3.7.2.1",
+         "title": "Practise skills in Basketball and baseball",
+         "learning_activities": [
+          "Practising basic skills in Basketball and baseball."
+         ],
+         "expected_standards": [
+          "Skills in Basketball and baseball practiced appropriately."
+         ],
+         "id": "physical-education:3.7.2.1"
+        }
+       ],
+       "id": "physical-education:3.7.2"
+      },
+      {
+       "code": "3.7.3",
+       "title": "Board games",
+       "competences": [
+        {
+         "code": "3.7.3.1",
+         "title": "Use skills in Scrabble and Monopoly",
+         "learning_activities": [
+          "Describing the game of scrabble and monopoly",
+          "Performing basic skills in Scrabble and Monopoly."
+         ],
+         "expected_standards": [
+          "Skills in Scrabble and Monopoly used properly."
+         ],
+         "id": "physical-education:3.7.3.1"
+        }
+       ],
+       "id": "physical-education:3.7.3"
+      },
+      {
+       "code": "3.7.4",
+       "title": "Racquet games",
+       "competences": [
+        {
+         "code": "3.7.4.1",
+         "title": "Demonstrate skills in Squash",
+         "learning_activities": [
+          "Explaining the game of squash",
+          "Performing basic skills in Squash."
+         ],
+         "expected_standards": [
+          "Skills in Squash demonstrated accordingly ."
+         ],
+         "id": "physical-education:3.7.4.1"
+        }
+       ],
+       "id": "physical-education:3.7.4"
+      },
+      {
+       "code": "3.7.5",
+       "title": "Sports participation",
+       "competences": [
+        {
+         "code": "3.7.5.1",
+         "title": "Research on the factors affecting sports participation",
+         "learning_activities": [
+          "Researching on the factors affecting sports participation. (Gender, age, culture…)",
+          "Comparing female participation in sports to that of males. (Similarities, differences)."
+         ],
+         "expected_standards": [
+          "Factors affecting sports participation researched appropriately ."
+         ],
+         "id": "physical-education:3.7.5.1"
+        },
+        {
+         "code": "3.7.5.2",
+         "title": "Develop a solid foundation in motivation and goal setting",
+         "learning_activities": [
+          "Developing a solid foundation of motivation in sporting activities (Intrinsic-(self) and extrinsic-awards, outdoor activities, public acknowledgement…).",
+          "Setting goals in sports that are SMART (specific, measurable, attainable, realistic, time- bound)"
+         ],
+         "expected_standards": [
+          "Solid foundation in motivation and goal setting developed correctly ."
+         ],
+         "id": "physical-education:3.7.5.2"
+        }
+       ],
+       "id": "physical-education:3.7.5"
+      }
+     ],
+     "id": "physical-education:3.7"
+    },
+    {
+     "code": "3.8",
+     "title": "Anatomy and physiology",
+     "subtopics": [
+      {
+       "code": "3.8.1",
+       "title": "Human respiratory system",
+       "competences": [
+        {
+         "code": "3.8.1.1",
+         "title": "Demonstrate knowledge of the respiratory system",
+         "learning_activities": [
+          "Discussing the functions of the respiratory system in relation to sporting activities",
+          "Drawing and labelling the structure of the respiratory system.",
+          "Designing sports programs that align with respiratory demands of specific activities (Aerobic and anaerobic)."
+         ],
+         "expected_standards": [
+          "Knowledge of the respiratory system demonstrated correctly ."
+         ],
+         "id": "physical-education:3.8.1.1"
+        }
+       ],
+       "id": "physical-education:3.8.1"
+      }
+     ],
+     "id": "physical-education:3.8"
+    },
+    {
+     "code": "3.9",
+     "title": "Sports biomechanics",
+     "subtopics": [
+      {
+       "code": "3.9.1",
+       "title": "Energy and movement",
+       "competences": [
+        {
+         "code": "3.9.1.1",
+         "title": "Demonstrate understanding of the body energy sources during exercise",
+         "learning_activities": [
+          "Describing the body energy sources during exercise. (Aerobic respiration and anaerobic)."
+         ],
+         "expected_standards": [
+          "Understanding of the body energy sources during exercise demonstrated fully ."
+         ],
+         "id": "physical-education:3.9.1.1"
+        }
+       ],
+       "id": "physical-education:3.9.1"
+      }
+     ],
+     "id": "physical-education:3.9"
+    },
+    {
+     "code": "3.10",
+     "title": "Orienteering",
+     "subtopics": [
+      {
+       "code": "3.10.1",
+       "title": "Sports orienteering",
+       "competences": [
+        {
+         "code": "3.10.1.1",
+         "title": "Locate places",
+         "learning_activities": [
+          "Practising using maps and coordinates (four and six grid reference systems) to locate specific places",
+          "Identifying and locate major landmarks around the world (Deserts, costal, mountains, forests…)",
+          "Researching on the challenges of locating places due to climate change (Rising temperatures. Changing weather patterns, increased risks of natural disasters…)"
+         ],
+         "expected_standards": [
+          "Places located accordingly"
+         ],
+         "id": "physical-education:3.10.1.1"
+        }
+       ],
+       "id": "physical-education:3.10.1"
+      }
+     ],
+     "id": "physical-education:3.10"
+    },
+    {
+     "code": "3.11",
+     "title": "Entrepreneurship in sports",
+     "subtopics": [
+      {
+       "code": "3.11.1",
+       "title": "Sport Technology and innovation",
+       "competences": [
+        {
+         "code": "3.11.1.1",
+         "title": "Use technology and innovative approaches in sports",
+         "learning_activities": [
+          "Identifying devices used in sports technology and innovation (Wearable devices, data analytics, virtual reality…).",
+          "Developing innovative solutions to challenges in sports technology (Making devices, facilities and equipment- technology…)",
+          "Utilising sports technology devices to access information.",
+          "Creating sports tech- shops (Sale of sports gadgets)"
+         ],
+         "expected_standards": [
+          "Technology and innovative approaches used in sports correctly."
+         ],
+         "id": "physical-education:3.11.1.1"
+        }
+       ],
+       "id": "physical-education:3.11.1"
+      }
+     ],
+     "id": "physical-education:3.11"
+    }
+   ]
+  },
+  {
+   "form": 4,
+   "topics": [
+    {
+     "code": "4.1",
+     "title": "Facilities and equipment",
+     "subtopics": [
+      {
+       "code": "4.1.1",
+       "title": "Sports facilities and equipment",
+       "competences": [
+        {
+         "code": "4.1.1.1",
+         "title": "Design indoor and outdoor sports facilities and equipment",
+         "learning_activities": [
+          "Identifying indoor and outdoor sports facilities and equipment (Swimming pools, sports halls…). (Pitches, route planning in cross- Country…).",
+          "Discussing indoor and outdoor sports facilities and equipment.",
+          "Designing indoor and outdoor sports facilities and equipment ."
+         ],
+         "expected_standards": [
+          "Indoor and outdoor sports facilities and equipment designed correctly."
+         ],
+         "id": "physical-education:4.1.1.1"
+        },
+        {
+         "code": "4.1.1.2",
+         "title": "Use public and private sports centres for practise",
+         "learning_activities": [
+          "Comparing and contrasting public and private sports centres of excellence.",
+          "Practicing sporting activities at sports centres of excellence of their choice:"
+         ],
+         "expected_standards": [
+          "Public and private sports centres used for practise accordingly."
+         ],
+         "id": "physical-education:4.1.1.2"
+        }
+       ],
+       "id": "physical-education:4.1.1"
+      }
+     ],
+     "id": "physical-education:4.1"
+    },
+    {
+     "code": "4.2",
+     "title": "Fitness activities",
+     "subtopics": [
+      {
+       "code": "4.2.1",
+       "title": "Principles of Training",
+       "competences": [
+        {
+         "code": "4.2.1.1",
+         "title": "Use the principles of training in physical activities",
+         "learning_activities": [
+          "Demonstrating the principles of training. (Specificity, Progression, Overload, Reversibility, Tedium…)"
+         ],
+         "expected_standards": [
+          "Principles of training in physical activities used properly."
+         ],
+         "id": "physical-education:4.2.1.1"
+        }
+       ],
+       "id": "physical-education:4.2.1"
+      },
+      {
+       "code": "4.2.2",
+       "title": "Sports Body Types",
+       "competences": [
+        {
+         "code": "4.2.2.1",
+         "title": "Demonstrate knowledge on the characteristics of different body types",
+         "learning_activities": [
+          "Categorising body types relating to athletic performance and sports participation. (Endomorph, Ectomorph, Mesomorph)"
+         ],
+         "expected_standards": [
+          "Knowledge on the characteristics of different body types demonstrated accordingly."
+         ],
+         "id": "physical-education:4.2.2.1"
+        }
+       ],
+       "id": "physical-education:4.2.2"
+      }
+     ],
+     "id": "physical-education:4.2"
+    },
+    {
+     "code": "4.3",
+     "title": "Organisation and management of games and sports events",
+     "subtopics": [
+      {
+       "code": "4.3.1",
+       "title": "Tournaments",
+       "competences": [
+        {
+         "code": "4.3.1.1",
+         "title": "Organise tournaments",
+         "learning_activities": [
+          "Identifying types of tournaments (Knock-out, league, combination and challenge tournaments).",
+          "Organising various tournaments."
+         ],
+         "expected_standards": [
+          "Tournaments organised correctly."
+         ],
+         "id": "physical-education:4.3.1.1"
+        }
+       ],
+       "id": "physical-education:4.3.1"
+      },
+      {
+       "code": "4.3.2",
+       "title": "Officiating",
+       "competences": [
+        {
+         "code": "4.3.2.1",
+         "title": "Apply sporting rules and laws in officiating games",
+         "learning_activities": [
+          "Discussing sporting rules and laws in sports officiating. (Ball games, board games, racquet games athletics, aquatics…).",
+          "Applying various rules and laws in games and sport."
+         ],
+         "expected_standards": [
+          "Sporting rules and laws in officiating games applied"
+         ],
+         "id": "physical-education:4.3.2.1"
+        }
+       ],
+       "id": "physical-education:4.3.2"
+      }
+     ],
+     "id": "physical-education:4.3"
+    },
+    {
+     "code": "4.4",
+     "title": "Sports skills development",
+     "subtopics": [
+      {
+       "code": "4.4.1",
+       "title": "Athletics",
+       "competences": [
+        {
+         "code": "4.4.1.1",
+         "title": "Utilise sporting skills in track events",
+         "learning_activities": [
+          "Performing sporting skills in track events. (Long distance and hurdles…)"
+         ],
+         "expected_standards": [
+          "Sporting skills in track events utilised properly."
+         ],
+         "id": "physical-education:4.4.1.1"
+        }
+       ],
+       "id": "physical-education:4.4.1"
+      },
+      {
+       "code": "4.4.2",
+       "title": "Ball games",
+       "competences": [
+        {
+         "code": "4.4.2.1",
+         "title": "Perform sporting skills in Rugby",
+         "learning_activities": [
+          "Performing basic skills in Rugby."
+         ],
+         "expected_standards": [
+          "Sporting skills in Rugby performed properly."
+         ],
+         "id": "physical-education:4.4.2.1"
+        }
+       ],
+       "id": "physical-education:4.4.2"
+      },
+      {
+       "code": "4.4.3",
+       "title": "Billiard games",
+       "competences": [
+        {
+         "code": "4.4.3.1",
+         "title": "Perform sporting skills in snooker and Pool",
+         "learning_activities": [
+          "Performing basic skills in snooker and Pool."
+         ],
+         "expected_standards": [
+          "Sporting skills in snooker and Pool performed correctly."
+         ],
+         "id": "physical-education:4.4.3.1"
+        }
+       ],
+       "id": "physical-education:4.4.3"
+      },
+      {
+       "code": "4.4.4",
+       "title": "Target games",
+       "competences": [
+        {
+         "code": "4.4.4.1",
+         "title": "Perform sporting skills in darts",
+         "learning_activities": [
+          "Performing basic skills in darts. (Set-up, pull-back, release and follow- through)."
+         ],
+         "expected_standards": [
+          "Sporting skills in darts performed properly ."
+         ],
+         "id": "physical-education:4.4.4.1"
+        }
+       ],
+       "id": "physical-education:4.4.4"
+      },
+      {
+       "code": "4.4.5",
+       "title": "Sports hooliganism",
+       "competences": [
+        {
+         "code": "4.4.5.1",
+         "title": "Demonstrate knowledge on sports hooliganism",
+         "learning_activities": [
+          "Discussing factors of hooliganism in sports. (Lower working-athletes, a large crowd, alcohol, rivalries between teams, and the intensity of the match and between the players…).",
+          "Organising sensitization programs on the dangers of hooliganism in sports."
+         ],
+         "expected_standards": [
+          "Knowledge on sports hooliganism demonstrated accordingly ."
+         ],
+         "id": "physical-education:4.4.5.1"
+        }
+       ],
+       "id": "physical-education:4.4.5"
+      },
+      {
+       "code": "4.4.6",
+       "title": "Modified Sports",
+       "competences": [
+        {
+         "code": "4.4.6.1",
+         "title": "Apply sporting rules of modified games and sporting activities",
+         "learning_activities": [
+          "Applying the rules of modified games and sporting activities. (Skill drills, small sided games, target based games, peer coaching…)."
+         ],
+         "expected_standards": [
+          "Sporting rules of modified games and sporting activities applied correctly ."
+         ],
+         "id": "physical-education:4.4.6.1"
+        }
+       ],
+       "id": "physical-education:4.4.6"
+      }
+     ],
+     "id": "physical-education:4.4"
+    },
+    {
+     "code": "4.5",
+     "title": "Anatomy and physiology",
+     "subtopics": [
+      {
+       "code": "4.5.1",
+       "title": "Human Circulatory System",
+       "competences": [
+        {
+         "code": "4.5.1.1",
+         "title": "Perform aerobic activities",
+         "learning_activities": [
+          "Drawing and labelling the structure of the Circulatory system.",
+          "Discussing the functions of the circulatory system in relation to sporting activities.",
+          "Performing aerobic activities. (Shuttle runs, jogging, swimming…)."
+         ],
+         "expected_standards": [
+          "Aerobic activities performed appropriately"
+         ],
+         "id": "physical-education:4.5.1.1"
+        }
+       ],
+       "id": "physical-education:4.5.1"
+      }
+     ],
+     "id": "physical-education:4.5"
+    },
+    {
+     "code": "4.6",
+     "title": "Sports biomechanics",
+     "subtopics": [
+      {
+       "code": "4.6.1",
+       "title": "Newton’s laws of motion",
+       "competences": [
+        {
+         "code": "4.6.1.1",
+         "title": "Apply Newton’s laws of motion in sporting activities",
+         "learning_activities": [
+          "Demonstrating Newton’s laws of motion. (1st, 2nd and 3rd laws of motion).",
+          "Applying Newton’s laws of motion to solve problems involving forces, acceleration and friction in relation to sports."
+         ],
+         "expected_standards": [
+          "Newton’s laws of motion in sporting activities applied precisely."
+         ],
+         "id": "physical-education:4.6.1.1"
+        }
+       ],
+       "id": "physical-education:4.6.1"
+      }
+     ],
+     "id": "physical-education:4.6"
+    },
+    {
+     "code": "4.7",
+     "title": "Orienteering",
+     "subtopics": [
+      {
+       "code": "4.7.1",
+       "title": "Environment terrains",
+       "competences": [
+        {
+         "code": "4.7.1.1",
+         "title": "Adapt to different environmental terrains",
+         "learning_activities": [
+          "Manipulating various environmental terrains. (Mountainous, rocky, forests, sandy, swampy, weather/climate…)."
+         ],
+         "expected_standards": [
+          "Different environmental terrains adapted accordingly"
+         ],
+         "id": "physical-education:4.7.1.1"
+        }
+       ],
+       "id": "physical-education:4.7.1"
+      },
+      {
+       "code": "4.7.2",
+       "title": "Safety",
+       "competences": [
+        {
+         "code": "4.7.2.1",
+         "title": "Practise safety",
+         "learning_activities": [
+          "Practising safety procedures in orienteering . (Pre, during and post orienteering events)."
+         ],
+         "expected_standards": [
+          "Safety practiced correctly."
+         ],
+         "id": "physical-education:4.7.2.1"
+        }
+       ],
+       "id": "physical-education:4.7.2"
+      },
+      {
+       "code": "4.7.3",
+       "title": "Orienteering expedition",
+       "competences": [
+        {
+         "code": "4.7.3.1",
+         "title": "Apply skills in orienteering",
+         "learning_activities": [
+          "Applying skills in orienteering . (Map reading, compass reading, route navigation…)."
+         ],
+         "expected_standards": [
+          "Skills in orienteering applied correctly."
+         ],
+         "id": "physical-education:4.7.3.1"
+        }
+       ],
+       "id": "physical-education:4.7.3"
+      }
+     ],
+     "id": "physical-education:4.7"
+    },
+    {
+     "code": "4.8",
+     "title": "Entrepreneurship in sports",
+     "subtopics": [
+      {
+       "code": "4.8.1",
+       "title": "Legal and ethical issues in sports entrepreneurship",
+       "competences": [
+        {
+         "code": "4.8.1.1",
+         "title": "Interpret sport legal frameworks in sports entrepreneurship",
+         "learning_activities": [
+          "Interpreting sports related legal frameworks. (Sports contracts, intellectual property, and liability…).",
+          "Discussing ethical issues in sports entrepreneurship. (Fair play, doping, and athlete welfare, breach of contract…)."
+         ],
+         "expected_standards": [
+          "Sports legal frameworks in sports entrepreneurship interpreted correctly."
+         ],
+         "id": "physical-education:4.8.1.1"
+        }
+       ],
+       "id": "physical-education:4.8.1"
+      }
+     ],
+     "id": "physical-education:4.8"
+    }
+   ]
+  }
+ ],
+ "introduction": [
+  {
+   "title": "MINISTRY OF EDUCATION",
+   "content": [
+    "Ministry of Education"
+   ]
+  },
+  {
+   "title": "FORM 1 – 4",
+   "content": [
+    "9 789982 009266 Printed by Zambia Educational Publishing House - -"
+   ]
+  },
+  {
+   "title": "LUSAKA",
+   "content": [
+    "Republic of Zambia"
+   ]
+  },
+  {
+   "title": "DEVELOPED BY THE CURRICULUM DEVELOPMENT CENTRE",
+   "content": [
+    "© Curriculum Development Centre, 2024 All rights reserved. No part of this publication may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording or otherwise without prior written permission of the copyright owner."
+   ]
+  },
+  {
+   "title": "ISBN 9982-00-926-6",
+   "content": [
+    "First Published 2024 by Zambia Educational Publishing House Light Industrial Area Chishango Road P.o. Box 32708 Lusaka, Zambia Printed by Zambia Educational Publishing House"
+   ]
+  },
+  {
+   "title": "VISION",
+   "content": [
+    "Quality, life-long education for all which is accessible, inclusive and relevant to individual, national and global needs and value systems."
+   ]
+  },
+  {
+   "title": "PREFACE",
+   "content": [
+    "The Syllabus was produced as a result of the Curriculum review process carried out by the Ministry of Education under the auspices of the Curriculum Development Centre (CDC). In 2022, Curriculum evaluation was conducted and information from Schools, Parents Educational administrators, Colleges of Education, Universities, Traditional Leaders, Civic Leaders and various stakeholders in education was collected to help design a relevant Curriculum. The information gathered provided a basis for the Curriculum reform.",
+    "Further, the Curriculum reform was necessitated by the need to provide an education system that would not only incorporate latest social, economic, technological and political developments but also equip learners with vital knowledge, values and skills of 21st Century Competences that are necessary to contribute to the attainment of Vision 2030.",
+    "Therefore, the Syllabus has been reviewed in line with Competence Based principles which seek to link education to real life experiences that give learners skills to access, criticise, analyse and practically apply knowledge that help them gain life skills. Its general and specific competences are the expected standards to be attained by the learners through the acquisition of knowledge, skills and values which are very important for the holistic development of an individual and the nation as a whole.",
+    "Effective implementation of Competence Based Education requires that the following principles be observed: Clarity of focus, reflective designing, setting high expectations for all learners and appropriate opportunities.",
+    "4) as defined and recommended in various policy documents and the Zambia Education Curriculum Framework of 2023.",
+    "Joel Kamoko (Mr.) Permanent Secretary- Education Services"
+   ]
+  },
+  {
+   "title": "ACKNOWLEDGEMENT",
+   "content": [
+    "The Syllabus presented here is a result of broad-based consultation involving several stakeholders within and outside the education system.",
+    "Many individuals, institutions and organizations were consulted to gather their views on the existing syllabus and to accord them an opportunity to make suggestions for the new Syllabus. The Ministry of Education wishes to express heartfelt gratitude to all those who participated for their valuable contributions, which resulted in the development of this Syllabus.",
+    "The Curriculum Development Centre (CDC) worked closely with other sister departments and institutions to create this document. We sincerely thank the Directorate of Teacher Education and Specialized Services, the Directorate of Planning and Information, the Directorate of Human Resource and Administration, the Directorate of Open and Distance Education, the Examinations Council of Zambia, Public and Private Universities, Schools and other institutions too numerous to mention, for their steadfast support.",
+    "We pay special tribute to co-operating partners for rendering financial and technical support in the production of this syllabus Charles Ndakala (Dr.) Director – Curriculum Development"
+   ]
+  },
+  {
+   "title": "INTRODUCTION",
+   "content": [
+    "This Physical Education and Sport Syllabus focuses on fostering creativity, analytical thinking, problem-solving, interpersonal and intrapersonal skills, as well as investigations and aesthetics in learners. Physical Education and Sport offer individuals and groups engaging, developmental, and educational activities, leading to an appreciation of cultural heritage, and promoting social, mental, and emotional growth. It also encourages healthy habits, teamwork, determination, and critical thinking.",
+    "Furthermore, Physical Education and Sport studies enable learners to participate in sports both for leisure and competition, potentially as a means of livelihood. The purpose of this syllabus is to provide equal opportunities for all learners, including those with different abilities, to reach their highest potential and acquire lifelong skills Structure of the Syllabus This syllabus seeks to instill a sense of appreciation of Physical Education and Sport to ensure that learners adapt and cope with changing situations. It will also provide learners with broader concepts and principles in Physical Education and Sport which will allow them to expand their thinking capacity to tackle real-life situations effectively.",
+    "The topics, sub-topics and specific competencies are arranged in order for easy of reference. Some topics may be similar at all Forms but the levels of competences to be attained are not the same. Hence, when preparing lessons teachers should strive at building on what the learners already know.",
+    "Suggested Teaching Methodologies The approach to teaching and learning is competence based. This is best achieved when learners are actively involved in the learning process. However, each learner has individual needs, pace of learning, experiences in life and abilities. To accommodate this, the teacher must determine the needs of the learners, and shape the learning activities accordingly.",
+    "Therefore, teaching strategies must be varied and flexible within well-structured sequence of lessons and should include among others:",
+    "· Demonstration · Direct instruction · Independent study · Project work · Enquiry/exploration · Observation · Excursions · Field work · Research · Practical · Portfolio · Group work · Pair work The teacher should have reasons for choosing a particular teaching method and must employ strategies and techniques to make the lesson thought- provoking. The syllabus outlines the Competences, Learning activities and expected standards. Thus, the teacher must decide, in relation to the specific competences to be achieved, when it is best to let learners discover or explore information for themselves; when they need directed learning; reinforcement or when the learners can be allowed to find their own way through a topic.",
+    "In this way, competences can be attained in a spiral manner considering that in any lesson, different competences can be covered through a set of learners' activities prescribed. The objective is to ensure that learners are able to apply the knowledge gained in real life situations.",
+    "Time Allocation The standard period allocation for Physical Education and Sports from Form 1-4 has been prescribed in the Zambia Education Curriculum Framework (ZECF) of 2023. The minimum learner-teacher contact time is 8 hours per week, translating into 12 periods.",
+    "Assessment Procedures Assessment is an integral part of the teaching and learning process. It helps to determine whether teaching and learning has taken place and whether competences have been achieved or not. Assessment is meant to help the learner improve in various competences. It should, however, be recognized that learners are different and thus we will achieve the competences according to their abilities. This assessment will be both formative and summative.",
+    "Formative assessment will be done as School Based Continuous Assessments (SBCA), while summative will be conducted in the final year or Form 4 of ordinary secondary education, using a formally set examination. A summative assessment will include:",
+    "Summative:",
+    "Theory Paper- 60% Formative:"
+   ]
+  },
+  {
+   "title": "SBCA: - 40%",
+   "content": [
+    "Learners will accumulate 4% of their total score at the close of each term, contributing to their overall cumulative score.",
+    "NOTE: The practical components, covering four years, commences in the Second Term of Form 1 and progresses in succession through each term, concluding in the Second Term of Form 4. This structured approach encompasses 10 SBCA, however, the teacher can assess the learners in as many as possible so as to improve their competences"
+   ]
+  },
+  {
+   "title": "KEY COMPETENCES",
+   "content": [
+    "Competences to be developed are as follows:"
+   ]
+  },
+  {
+   "title": "COMPETENCES DESCRIPTORS",
+   "content": [
+    "Analytical thinking Ability to observe, navigate, analyze, design, judge and depict objects either natural or artificial.",
+    "Test hypothesis (ideas).",
+    "Create mental images and address environmental issues.",
+    "Ability to handle relevant media.",
+    "Citizenship Practice environmental sustainability.",
+    "Engage fully in civic activities through cross cutting issues.",
+    "Treat others with kindness, empathy and fairness through sports etiquette.",
+    "Accept responsibility for one's deeds through sportsmanship.",
+    "Promote social justice.",
+    "Show respect for human dignity.",
+    "Demonstrate principles of patriotism and national identity.",
+    "Collaboration Appreciate and acknowledge the views of group members while participating in activities.",
+    "Participate fully in the group towards accomplishing a given task.",
+    "Supplement one another's efforts while participating in activities.",
+    "Creativity and Innovation Apply knowledge and skills in new and creative ways.",
+    "Express one's idea in a logical manner.",
+    "Show curiosity about the learning area.",
+    "Critical thinking Solve problems with innovative solutions.",
+    "Breakdown complex ideas and skills to improve the ability to understand.",
+    "Evaluate the credibility of sources of information.",
+    "Communication Use appropriate language (verbal and non-verbal) in different situations.",
+    "Express oneself using different symbols and media.",
+    "Express oneself (spoken and written) clearly and effectively.",
+    "Give and ask for positive feedback.",
+    "Appreciate constructive criticism.",
+    "Digital literacy Use digital devices in activities.",
+    "Evaluate emerging technologies.",
+    "Apply emerging technologies.",
+    "Communicate using different symbols and media.",
+    "Problem solving Use knowledge gained in solving ones problems in real life situations using different strategies.",
+    "Provide solutions to challenging situations within their environment.",
+    "Use pictorial skills to demonstrate basic and complex activities.",
+    "Entrepreneurship Generate ideas for simple products, services and projects.",
+    "Implement effective presentation and communication of business ideas.",
+    "Financial literacy # Set and implement financial goals.",
+    "Understand basic concepts of sources of income, saving, budgeting, profit and loss.",
+    "State the benefits of investing.",
+    "Environmental sustainability Learn environmental ethics.",
+    "Emotional intelligence Demonstrate sports etiquette.",
+    "Express self-awareness, self-management and build relationships with others.",
+    "Negotiate and resolve differences in a win-win situation.",
+    "Communication Use appropriate language (verbal and non-verbal) in different situations.",
+    "Express oneself using different symbols and media.",
+    "Express oneself (spoken and written) clearly and effectively.",
+    "Give and ask for positive feedback.",
+    "Appreciate constructive criticism.",
+    "Digital literacy Use digital devices in activities.",
+    "Evaluate emerging technologies.",
+    "Apply emerging technologies.",
+    "Communicate using different symbols and media.",
+    "Problem solving Use knowledge gained in solving ones problems in real life situations using different strategies.",
+    "Provide solutions to challenging situations within their environment.",
+    "Use pictorial skills to demonstrate basic and complex activities.",
+    "Entrepreneurship Generate ideas for simple products, services and projects.",
+    "Implement effective presentation and communication of business ideas.",
+    "Financial literacy Set and implement financial goals.",
+    "Understand basic concepts of sources of income, saving, budgeting, profit and loss.",
+    "State the benefits of investing.",
+    "Environmental sustainability Learn environmental ethics.",
+    "Emotional intelligence Demonstrate sports etiquette.",
+    "Express self-awareness, self-management and build relationships with others.",
+    "Negotiate and resolve differences in a win-win situation."
+   ]
+  }
+ ],
+ "appendices": [
+  {
+   "title": "TOPICS FORM 1 FORM 2 FORM 3 FORM 4",
+   "content": [
+    "• Background of Physical • History of Physical History of Physical Education Education and Sport. Education in ancient",
+    "• Importance of Physical Greece.",
+    "and Sport.",
+    "Education and Sports • Beliefs and origin of",
+    "• Career opportunities Olympic Games.",
+    "created by Physical Education in Sports.",
+    "• Historical background of Physical Education and Sport in Zambia.",
+    "• First-aid. • First-aid • Drugs and Physical Education and",
+    "• Environmental Protection • Activities with health substance abuse is Health messages of HIV and sports AIDS in sports",
+    "• Reproductive Health",
+    "• Sports Facility and • Sports Facility and Sports Facilities and Equipment in schools Equipment.",
+    "Equipment",
+    "• Management and Maintenance",
+    "• Movement pattern s and Movements and formations Perceptual motor",
+    "• Movement exploration learning",
+    "• Pe rceptual motor learning activities.",
+    "Fitness activities",
+    "• Health related components • Skill related components • Methods of training • Principles of",
+    "• Isotonic Activities Training",
+    "• Isometric Activities • Sports body types Gymnastics • Types of gymnastics and • Complex gymnastics • Complex gymnastics Safety Rules • Recreational games and • Aerobics. • Traditional games activities • Traditional games Organisation and • Sports Structures in • Organising Events • Tournaments Management of Games Zambia. • Resource • Officiating.",
+    "and Sports Events. • Sports Associations in • Mobilization Zambia. • Partnership an d",
+    "• International Sports Sponsorship Bodies. • Volunteering i n Sport",
+    "• Nutrients and their Nutrition functions.",
+    "• Planning a diet for a sports person.",
+    "Combative activities • Free combative activities Swimming • Water Safety • Strokes",
+    "• Pool hygiene • Basic competitive swimming and diving",
+    "• Survival skills in swimming Sports Skills • Athletics • Athletics • Athletics • Athletics Development • Ball games • Ball games • Ball games • Ball games",
+    "• Board games • Board games • Board games • Billiard games",
+    "• Racquet games • Racquet games • Racquet games • Target games",
+    "• Sports Hooliganism",
+    "• Modified sports Anatomy and Physiology. • Human skeletal system • Human muscular system. • Human respiratory • Human Circulatory system. • System.",
+    "Sports Biomechanics • Forces • Lever System • Energy and • Newton’s law of",
+    "• Speed movements motion.",
+    "Entrepreneurship in • Sports Entrepreneurship • Sport marketing • Sport Technology • Legal and Ethical sport s • Sports industry • Sport branding and Innovation issues in Sport Entrepreneurship.",
+    "• Sports orienteering • Environmental Orienteering awareness",
+    "• Safety",
+    "• Orienteering expedition."
+   ]
+  }
+ ]
+}

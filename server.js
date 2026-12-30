@@ -7,6 +7,7 @@ const { clientIp, isSecure, originOf } = require("./lib_http.js");
 const { sanitizeSvg, sanitizeAiText } = require("./sanitize.js");
 const { limitPair } = require("./rate-limit.js");
 const { publicLessonContent } = require("./lesson-shape.js");
+const curriculum = require("./curriculum.js");
 function loadEnv(file){
  try{
   const text=fs.readFileSync(file,"utf8");
@@ -88,13 +89,15 @@ function hasPersonalData(q){
   if (digits.length >= 7 && /(?:\+?\d[\d\s().-]{6,}\d)/.test(s)) return true;
   return false;
 }
-function cacheKeyForAsk(subject,form,q){
-  const payload = JSON.stringify({v:1,kind:"ask",subject:String(subject||"").trim().toLowerCase(),form:String(form||"").trim(),q:normQuestion(q)});
-  return require("crypto").createHash("sha256").update(payload).digest("hex");
+function cacheKeyForAsk(subject,form,q,curriculumId){
+  const data={v:1,kind:"ask",subject:String(subject||"").trim().toLowerCase(),form:String(form||"").trim(),q:normQuestion(q)};
+  if(curriculumId)data.curriculum=String(curriculumId);
+  return require("crypto").createHash("sha256").update(JSON.stringify(data)).digest("hex");
 }
-function cacheKeyForExplain(subject,form,q){
-  const payload = JSON.stringify({v:1,kind:"explain",subject:String(subject||"").trim().toLowerCase(),form:String(form||"").trim(),q:normQuestion(q)});
-  return require("crypto").createHash("sha256").update(payload).digest("hex");
+function cacheKeyForExplain(subject,form,q,curriculumId){
+  const data={v:1,kind:"explain",subject:String(subject||"").trim().toLowerCase(),form:String(form||"").trim(),q:normQuestion(q)};
+  if(curriculumId)data.curriculum=String(curriculumId);
+  return require("crypto").createHash("sha256").update(JSON.stringify(data)).digest("hex");
 }
 async function cacheGet(key){
   let dbm; try{ dbm=require("./db.js"); }catch{ return null; }
@@ -259,17 +262,22 @@ async function ask(req,res){
  if(!(await aiGuard(req,res,me)))return;
  let j;try{j=await readJson(req,8000)}catch(e){return sendJSON(res,e&&e.status===413?413:400,{error:e&&e.status===413?"Request too large":"Bad request"})}
  const q=String(j.question||j.prompt||"").slice(0,700).trim();if(!q)return sendJSON(res,400,{error:"Empty question"});
- const subject=String(j.subject||"").slice(0,80);
- const form=String(j.form||"").slice(0,1);
- const ctx=(subject?"Subject: "+subject+". ":"")+(form?"Form "+form+". ":"");
- const deepWanted=!!j.deep || /detail|explain|step|why|how|worked/i.test(q) && q.length>120;
+ const curriculumId=String(j.curriculumId||j.topicId||"").trim().slice(0,180);
+ const ctlg=curriculumId?curriculum.contextFor(curriculumId):null;
+ const subject=(ctlg?ctlg.subject:String(j.subject||"")).slice(0,80);
+ const form=(ctlg?String(ctlg.form):String(j.form||"")).slice(0,1);
+ const formText=ctlg?ctlg.formLabel:(form?"Form "+form:"");
+ const ctxBase=(subject?"Subject: "+subject+". ":"")+(formText?formText+". ":"");
+ const ctx=ctxBase+(ctlg?"\n\n"+ctlg.prompt:"");
+ const cid=ctlg?ctlg.id:"";
+ const deepWanted=!!ctlg || !!j.deep || /detail|explain|step|why|how|worked/i.test(q) && q.length>120;
  const route=pickTextModel(q,deepWanted);
  const diagramWanted=wantsDiagram(j,q,subject);
- const ck=(deepWanted?"deep:":"light:")+(diagramWanted?"d:":"")+(j.fresh?"f:":"")+ctx+q;
+ const ck=(deepWanted?"deep:":"light:")+(diagramWanted?"d:":"")+(j.fresh?"f:":"")+(cid?"c:"+cid+":":"")+ctxBase+q;
  const hit=cache.get(ck);if(hit&&!j.fresh&&Date.now()-hit.t<864e5)return sendJSON(res,200,Object.assign({cached:true,model:hit.m||route.models[0],tier:hit.tier||route.tier},hit.v));
  // DB ai_cache (no personal data, <=300 chars, not diagram/fresh/user-specific). Cache hit still counts against rate limit (already checked).
  const cacheable = !j.fresh && !diagramWanted && q.length <= 300 && !hasPersonalData(q);
- const ak = cacheable ? cacheKeyForAsk(subject,form,q) : "";
+ const ak = cacheable ? cacheKeyForAsk(subject,form,q,cid) : "";
  if (ak) {
   const cached = await cacheGet(ak);
   if (cached && typeof cached === "object") return sendJSON(res,200,Object.assign({cached:true,cache:"db"}, cached));
@@ -278,7 +286,7 @@ async function ask(req,res){
   const deadline=Date.now()+(+process.env.GEMINI_TOTAL_MS||45000);
   const t=await generateContent({system:SYSTEM,user:ctx+q,maxOutputTokens:deepWanted?8192:4096,temperature:0.6,models:route.models,deadline:deadline});
   let out={answer:sanitizeAiText(t.text||""),model:t.model||route.models[0],tier:route.tier};
-  if(diagramWanted)out=Object.assign(out,await maybeDiagram(q,ctx,clientIp(req),{fresh:!!j.fresh,deadline:deadline,userId:me&&me.id,req:req,headers:req.headers}));
+  if(diagramWanted)out=Object.assign(out,await maybeDiagram(q,ctxBase+(ctlg?" · "+ctlg.title:""),clientIp(req),{fresh:!!j.fresh,deadline:deadline,userId:me&&me.id,req:req,headers:req.headers}));
   cache.set(ck,{v:out,t:Date.now(),m:out.model,tier:route.tier});trimCache(cache,300);
   const aiCacheTtl = Math.max(3600, (Number(process.env.AI_CACHE_DAYS || 7) || 7) * 24 * 3600);
   if (ak) await cachePut(ak, out, aiCacheTtl);
@@ -293,15 +301,20 @@ async function explain(req,res){
  if(!(await aiGuard(req,res,me)))return;
  let j;try{j=await readJson(req,8000)}catch(e){return sendJSON(res,e&&e.status===413?413:400,{error:e&&e.status===413?"Request too large":"Bad request"})}
  const p=typeof j.prompt==="string"?j.prompt.trim().slice(0,700):"";if(!p)return sendJSON(res,400,{error:"Empty prompt"});
- const subject=String(j.subject||"").slice(0,80);
- const form=String(j.form||"").slice(0,1);
- const ctx=(subject?"Subject: "+subject+". ":"")+(form?"Form "+form+". ":"");
+ const curriculumId=String(j.curriculumId||j.topicId||"").trim().slice(0,180);
+ const ctlg=curriculumId?curriculum.contextFor(curriculumId):null;
+ const subject=(ctlg?ctlg.subject:String(j.subject||"")).slice(0,80);
+ const form=(ctlg?String(ctlg.form):String(j.form||"")).slice(0,1);
+ const formText=ctlg?ctlg.formLabel:(form?"Form "+form:"");
+ const ctxBase=(subject?"Subject: "+subject+". ":"")+(formText?formText+". ":"");
+ const ctx=ctxBase+(ctlg?"\n\n"+ctlg.prompt:"");
+ const cid=ctlg?ctlg.id:"";
  const route=pickTextModel(p,true);
  const diagramWanted=wantsDiagram(j,p,subject);
- const ck="explain:"+(diagramWanted?"d:":"")+(j.fresh?"f:":"")+ctx+p;
+ const ck="explain:"+(diagramWanted?"d:":"")+(j.fresh?"f:":"")+(cid?"c:"+cid+":":"")+ctxBase+p;
  const hit=cache.get(ck);if(hit&&!j.fresh&&Date.now()-hit.t<864e5)return sendJSON(res,200,Object.assign({cached:true,model:hit.m||route.models[0],tier:hit.tier||"deep"},hit.v));
  const cacheable = !j.fresh && !diagramWanted && p.length <= 300 && !hasPersonalData(p);
- const ak = cacheable ? cacheKeyForExplain(subject,form,p) : "";
+ const ak = cacheable ? cacheKeyForExplain(subject,form,p,cid) : "";
  if (ak) {
   const cached = await cacheGet(ak);
   if (cached && typeof cached === "object") return sendJSON(res,200,Object.assign({cached:true,cache:"db"}, cached));
@@ -311,7 +324,7 @@ async function explain(req,res){
   const t=await generateContent({system:SYSTEM,user:ctx+p,maxOutputTokens:8192,temperature:0.6,models:route.models,deadline:deadline});
   const explanation=sanitizeAiText(t.text||"");
   let out={explanation,answer:explanation,model:t.model||route.models[0],tier:"deep"};
-  if(diagramWanted)out=Object.assign(out,await maybeDiagram(p,ctx,clientIp(req),{fresh:!!j.fresh,deadline:deadline,userId:me&&me.id,req:req,headers:req.headers}));
+  if(diagramWanted)out=Object.assign(out,await maybeDiagram(p,ctxBase+(ctlg?" · "+ctlg.title:""),clientIp(req),{fresh:!!j.fresh,deadline:deadline,userId:me&&me.id,req:req,headers:req.headers}));
   cache.set(ck,{v:out,t:Date.now(),m:out.model,tier:"deep"});trimCache(cache,300);
   const aiCacheTtl = Math.max(3600, (Number(process.env.AI_CACHE_DAYS || 7) || 7) * 24 * 3600);
   if (ak) await cachePut(ak, out, aiCacheTtl);

@@ -1,0 +1,2104 @@
+{
+ "subject": "Biology",
+ "slug": "biology",
+ "level": "Secondary Education, Ordinary Level",
+ "provenance": {
+  "source_file": null,
+  "isbn": "978-9982-00-935-5",
+  "verified_against_source": "no: source PDF not supplied for this pass"
+ },
+ "forms": [
+  {
+   "form": 1,
+   "topics": [
+    {
+     "code": "1.1",
+     "title": "Concepts and Methods in Biology",
+     "subtopics": [
+      {
+       "code": "1.1.1",
+       "title": "Nature of Science Inquiry in Biology",
+       "competences": [
+        {
+         "code": "1.1.1.1",
+         "title": "Apply scientific inquiry in carrying out scientific investigations",
+         "learning_activities": [
+          "Describing the scientific inquiry method",
+          "Investigating the stages of scientific inquiry (observation, identifying a problem, forming hypothesis, testing hypothesis through experimentation, recording and analysing data, forming a conclusion)",
+          "Applying scientific inquiry method in investigating biological facts and phenomena given a situation",
+          "Sharing the findings of the investigations with peers",
+          "Using the findings of the investigations to solve real life problems"
+         ],
+         "expected_standards": [
+          "Scientific inquiry method in scientific investigation applied correctly"
+         ],
+         "id": "biology:1.1.1.1"
+        }
+       ],
+       "id": "biology:1.1.1"
+      },
+      {
+       "code": "1.1.2",
+       "title": "Nature of Biology",
+       "competences": [
+        {
+         "code": "1.1.2.1",
+         "title": "Categorise the study of Biology",
+         "learning_activities": [
+          "Exploring the nature of Biology",
+          "Identifying the branches of biology (botany, zoology, entomology, genetics, mycology)",
+          "Creating a concept map on the nature of Biology"
+         ],
+         "expected_standards": [
+          "Study of Biology categorised correctly"
+         ],
+         "id": "biology:1.1.2.1"
+        }
+       ],
+       "id": "biology:1.1.2"
+      },
+      {
+       "code": "1.1.3",
+       "title": "Levels of Biological Organisation",
+       "competences": [
+        {
+         "code": "1.1.3.1",
+         "title": "Classify the levels of biological organisation from simple to complex",
+         "learning_activities": [
+          "Classifying levels of biological organisation (atom, molecule, cell, tissue, organ, system, organism, population, communities, ecosystem, biosphere)"
+         ],
+         "expected_standards": [
+          "Levels of biological organisation classified from simple to complex correctly"
+         ],
+         "id": "biology:1.1.3.1"
+        }
+       ],
+       "id": "biology:1.1.3"
+      },
+      {
+       "code": "1.1.4",
+       "title": "Characteristics of Living Things",
+       "competences": [
+        {
+         "code": "1.1.4.1",
+         "title": "Analyse the characteristics of living things",
+         "learning_activities": [
+          "Investigating the characteristics of living things (feeding/nutrition, respiration, excretion, reproduction, sensitivity/irritability, movement/locomotion, growth)",
+          "Distinguishing living things from non-living things",
+          "Analysing the concept of life"
+         ],
+         "expected_standards": [
+          "Characteristics of living things analysed correctly"
+         ],
+         "id": "biology:1.1.4.1"
+        },
+        {
+         "code": "1.1.4.2",
+         "title": "Categorise life processes of living organisms",
+         "learning_activities": [
+          "Describing life processes in living organisms",
+          "Analysing life processes in living organisms",
+          "Categorising life processes of living organisms (catabolism and anabolism)"
+         ],
+         "expected_standards": [
+          "Life processes of living organisms categorised appropriately"
+         ],
+         "id": "biology:1.1.4.2"
+        }
+       ],
+       "id": "biology:1.1.4"
+      }
+     ],
+     "id": "biology:1.1"
+    },
+    {
+     "code": "1.2",
+     "title": "Principles of Cellular Life",
+     "subtopics": [
+      {
+       "code": "1.2.1",
+       "title": "Microscopes",
+       "competences": [
+        {
+         "code": "1.2.1.1",
+         "title": "Use different types of microscopes to examine specimens",
+         "learning_activities": [
+          "Exploring different types of microscopes (simple and compound microscopes)",
+          "Relating parts of a compound microscope to the functions (eye piece lens, objective lenses, body tube, adjustment knobs revolving nose piece, stage, diaphragm, aperture, light source, arm and base)",
+          "Practicing the use of microscopes (preparing the specimen slides, mounting, focussing and observing)",
+          "Calculating magnification of examined specimen"
+         ],
+         "expected_standards": [
+          "Different types of microscopes to examine specimens used accordingly"
+         ],
+         "id": "biology:1.2.1.1"
+        }
+       ],
+       "id": "biology:1.2.1"
+      },
+      {
+       "code": "1.2.2",
+       "title": "Basic Cell Structure",
+       "competences": [
+        {
+         "code": "1.2.2.1",
+         "title": "Explore the basic cell structure",
+         "learning_activities": [
+          "Examining the basic structure of cells using a microscope (use cells of different organisms)",
+          "Illustrating the basic structure of cells",
+          "Creating models of cells showing basic structure"
+         ],
+         "expected_standards": [
+          "Basic structure of cells explored correctly"
+         ],
+         "id": "biology:1.2.2.1"
+        }
+       ],
+       "id": "biology:1.2.2"
+      },
+      {
+       "code": "1.2.3",
+       "title": "Types of Cells",
+       "competences": [
+        {
+         "code": "1.2.3.1",
+         "title": "Distinguish between eukaryotic and prokaryotic cells",
+         "learning_activities": [
+          "Investigating eukaryotic cells (plant and animal cells, fungi, amoeba) and prokaryotic cells (bacterial cells)",
+          "Differentiating eukaryotic and prokaryotic cells (structure)",
+          "Explaining the functions of animal and plant cell organelles",
+          "Comparing and contrasting animal and plant cells"
+         ],
+         "expected_standards": [
+          "Eukaryotic and prokaryotic cells distinguished correctly"
+         ],
+         "id": "biology:1.2.3.1"
+        }
+       ],
+       "id": "biology:1.2.3"
+      },
+      {
+       "code": "1.2.4",
+       "title": "Cell Specialisation",
+       "competences": [
+        {
+         "code": "1.2.4.1",
+         "title": "Relate adaptive features of specialised cells to their functions",
+         "learning_activities": [
+          "Identifying specialised cells in animals and plants (nerve cell, blood cells, ciliated cell, muscle cell, sperm cell, root hair cell, palisade cell, guard cell, phloem, xylem)",
+          "Observing adaptive features of specialised cells (use pictures, slides, models, videos, simulations)",
+          "Relating the adaptive features of observed cells to their functions"
+         ],
+         "expected_standards": [
+          "Adaptive features of specialised cells related to their functions correctly"
+         ],
+         "id": "biology:1.2.4.1"
+        }
+       ],
+       "id": "biology:1.2.4"
+      }
+     ],
+     "id": "biology:1.2"
+    },
+    {
+     "code": "1.3",
+     "title": "Maintenance of the Organism",
+     "subtopics": [
+      {
+       "code": "1.3.1",
+       "title": "Nutrition in Man",
+       "competences": [
+        {
+         "code": "1.3.1.1",
+         "title": "Classify types of food nutrients",
+         "learning_activities": [
+          "Exploring sources of food nutrients (carbohydrates e.g. cereals; proteins e.g. meat and legumes; lipids e.g. butter, cooking oil; vitamins e.g. fruits and vegetables; roughage e.g. vegetables and unpolished cereals)",
+          "Classifying foods according to their nutrient content (carbohydrates, proteins, lipids, vitamins, minerals, roughage, water)",
+          "Discussing the importance of food nutrients in humans (tissue repair, energy supply, growth, and protection…)"
+         ],
+         "expected_standards": [
+          "Types of food nutrients classified correctly"
+         ],
+         "id": "biology:1.3.1.1"
+        }
+       ],
+       "id": "biology:1.3.1"
+      },
+      {
+       "code": "1.3.2",
+       "title": "Dietary Needs of Different Persons",
+       "competences": [
+        {
+         "code": "1.3.2.1",
+         "title": "Apply good eating practices for good health",
+         "learning_activities": [
+          "Designing appropriate diets for persons with different nutritional needs (infants, adolescents, manual workers, pregnant women, lactating women, sick /invalids, the aged)",
+          "Justifying the designed diets for persons with different nutritional needs"
+         ],
+         "expected_standards": [
+          "Good eating practices applied accordingly"
+         ],
+         "id": "biology:1.3.2.1"
+        }
+       ],
+       "id": "biology:1.3.2"
+      },
+      {
+       "code": "1.3.3",
+       "title": "Plant Nutrients",
+       "competences": [
+        {
+         "code": "1.3.3.1",
+         "title": "Categorise types of plant nutrients",
+         "learning_activities": [
+          "Identifying plant nutrients",
+          "Classifying macro and micro nutrients (macro: nitrogen, phosphorous, potassium; micro: magnesium, boron, sulphur, copper, iron, calcium, molybdenum, zinc)",
+          "Analysing the effects of macro nutrients (NPK) on plant growth"
+         ],
+         "expected_standards": [
+          "Types of plant nutrients categorised correctly"
+         ],
+         "id": "biology:1.3.3.1"
+        }
+       ],
+       "id": "biology:1.3.3"
+      },
+      {
+       "code": "1.3.4",
+       "title": "Nutritional Deficiency Diseases and Disorders",
+       "competences": [
+        {
+         "code": "1.3.4.1",
+         "title": "Recommend appropriate nutrients to address deficiency diseases and disorders in plants and human beings",
+         "learning_activities": [
+          "Investigating nutritional deficiency diseases and disorders in human beings (Kwashiorkor, marasmus, rickets, beriberi, scurvy, pellagra, goitre, anaemia, obesity)",
+          "Investigating the deficiency diseases and disorders in plants associated with lack of one or more nutrients (chlorosis, poor root development, stunted growth, abnormal colouration, shortened internodes)",
+          "Treating the deficiency diseases and disorders in plants and human beings"
+         ],
+         "expected_standards": [
+          "Appropriate nutrients to address deficiency diseases in plants and human beings recommended accordingly"
+         ],
+         "id": "biology:1.3.4.1"
+        }
+       ],
+       "id": "biology:1.3.4"
+      }
+     ],
+     "id": "biology:1.3"
+    },
+    {
+     "code": "1.4",
+     "title": "Continuity of Life",
+     "subtopics": [
+      {
+       "code": "1.4.1",
+       "title": "Reproduction in Living Organisms",
+       "competences": [
+        {
+         "code": "1.4.1.1",
+         "title": "Demonstrate understanding of how living organisms reproduce",
+         "learning_activities": [
+          "Investigating reproduction in different living organisms",
+          "Demonstrating asexual and sexual reproduction using seeds, spores, and vegetative parts",
+          "Comparing and contrasting asexual and sexual reproduction in living organisms"
+         ],
+         "expected_standards": [
+          "Understanding of reproduction in living organisms demonstrated appropriately"
+         ],
+         "id": "biology:1.4.1.1"
+        }
+       ],
+       "id": "biology:1.4.1"
+      },
+      {
+       "code": "1.4.2",
+       "title": "Reproduction and Development in Human Beings",
+       "competences": [
+        {
+         "code": "1.4.2.1",
+         "title": "Demonstrate understanding of reproductive system in human beings",
+         "learning_activities": [
+          "Describing the reproduction system in human beings",
+          "Drawing the male and female reproductive system",
+          "Explaining functions of different parts of the reproductive system",
+          "Outlining the secondary sexual characteristics (male: pubic hair, armpit hair, beards, deepening of voice, widening of the chest, production of sperms and enlargement of the penis and testes; female: widening of hips, menstruation, enlargement of breasts, pubic hair, underarm hair, and vagina)",
+          "Practicing personal hygiene"
+         ],
+         "expected_standards": [
+          "Understanding of the reproductive system in human beings demonstrated correctly"
+         ],
+         "id": "biology:1.4.2.1"
+        }
+       ],
+       "id": "biology:1.4.2"
+      },
+      {
+       "code": "1.4.3",
+       "title": "Reproduction in Viruses, Protozoa, Bacteria and Fungi",
+       "competences": [
+        {
+         "code": "1.4.3.1",
+         "title": "Demonstrate understanding of reproduction in viruses, protozoa, bacteria and fungi",
+         "learning_activities": [
+          "Outlining the processes of reproduction in viruses (replication in suitable host), protozoa and bacteria (binary fission), and fungi (spore formation)",
+          "Investigating the structure of fungi (growing fungi on food- Rhizopus and Mucor)"
+         ],
+         "expected_standards": [
+          "Importance of reproduction in viruses, protozoa, bacteria and fungi evaluated correctly"
+         ],
+         "id": "biology:1.4.3.1"
+        }
+       ],
+       "id": "biology:1.4.3"
+      }
+     ],
+     "id": "biology:1.4"
+    },
+    {
+     "code": "1.5",
+     "title": "Coordination and Response",
+     "subtopics": [
+      {
+       "code": "1.5.1",
+       "title": "Coordination and Response in Plants",
+       "competences": [
+        {
+         "code": "1.5.1.1",
+         "title": "Explore tropisms in plants and their relevance",
+         "learning_activities": [
+          "Describing tropisms in plants",
+          "Investigating the effect of light and gravity on shoots and roots (phototropism and geotropism)",
+          "Investigating the effect of water on roots (hydrotropism)",
+          "Investigating the effect of chemicals on roots (chemotropism)",
+          "Evaluating the importance of tropisms"
+         ],
+         "expected_standards": [
+          "Tropisms in plants and their relevance explored accordingly"
+         ],
+         "id": "biology:1.5.1.1"
+        }
+       ],
+       "id": "biology:1.5.1"
+      },
+      {
+       "code": "1.5.2",
+       "title": "Coordination and Response in Animals",
+       "competences": [
+        {
+         "code": "1.5.2.1",
+         "title": "Explore taxic responses in invertebrates and their relevance",
+         "learning_activities": [
+          "Describing taxic responses",
+          "Investigating taxic responses to light, chemicals and gravity (phototaxis: cockroaches, woodlice, flying ants, bed bugs; geotaxis: earthworms; chemotaxis: bacteria, liver fluke)",
+          "Evaluating the relevance of taxic responses to the organism",
+          "Applying the mechanism of taxic responses to eliminate pests and insects in homes",
+          "Differentiating tropic from taxic responses"
+         ],
+         "expected_standards": [
+          "Taxic responses in invertebrates and their relevance explored appropriately"
+         ],
+         "id": "biology:1.5.2.1"
+        }
+       ],
+       "id": "biology:1.5.2"
+      }
+     ],
+     "id": "biology:1.5"
+    },
+    {
+     "code": "1.6",
+     "title": "Ecological Relationships and Evolution",
+     "subtopics": [
+      {
+       "code": "1.6.1",
+       "title": "Ecosystem",
+       "competences": [
+        {
+         "code": "1.6.1.1",
+         "title": "Explore features of ecosystems in the local environment",
+         "learning_activities": [
+          "Describing an ecosystem",
+          "Observing key features of terrestrial and aquatic ecosystems in the local environment",
+          "Recording key features in the ecosystems under study",
+          "Applying best practices to protect ecosystems (Protecting habitats, restoring habitats, planting indigenous plants…)",
+          "Constructing models of different ecosystems"
+         ],
+         "expected_standards": [
+          "Features of ecosystems explored in the local environment accordingly"
+         ],
+         "id": "biology:1.6.1.1"
+        }
+       ],
+       "id": "biology:1.6.1"
+      },
+      {
+       "code": "1.6.2",
+       "title": "Biotic and Abiotic Interactions",
+       "competences": [
+        {
+         "code": "1.6.2.1",
+         "title": "Interpret biotic and abiotic interactions",
+         "learning_activities": [
+          "Distinguishing biotic and abiotic factors in an ecosystem",
+          "Analysing the three kinds of relationships that exists in an ecosystem (Refer to the interaction in the biotic community; interaction between the biotic community and the physical environment, and Interactions within the physical environment)"
+         ],
+         "expected_standards": [
+          "Biotic and abiotic interactions interpreted correctly"
+         ],
+         "id": "biology:1.6.2.1"
+        }
+       ],
+       "id": "biology:1.6.2"
+      },
+      {
+       "code": "1.6.3",
+       "title": "Waste Management",
+       "competences": [
+        {
+         "code": "1.6.3.1",
+         "title": "Manage waste in the local environment",
+         "learning_activities": [
+          "Analysing types of waste found in the environment (Wet and dry waste; sources of waste…)",
+          "Evaluating the benefits of living in waste-free environment",
+          "Devising different ways of managing wastes in the local environment (The three Rs, incineration, correct disposal of waste in designated places…)",
+          "Identifying the challenges communities face which lead to accumulation of waste in the environment.",
+          "Creating waste-free zones in the environment (School project)",
+          "Reaching out to communities in creating awareness on effective waste management practices"
+         ],
+         "expected_standards": [
+          "Waste in the local environment managed accordingly"
+         ],
+         "id": "biology:1.6.3.1"
+        }
+       ],
+       "id": "biology:1.6.3"
+      },
+      {
+       "code": "1.6.4",
+       "title": "The Soil - Composition and Fertility",
+       "competences": [
+        {
+         "code": "1.6.4.1",
+         "title": "Analyse soil composition and fertility",
+         "learning_activities": [
+          "Identifying different soil components (air, microorganisms, soil particles and humus)",
+          "Classifying types of soil (clay, sandy and loamy) and their properties (capillarity, particle size, drainage)",
+          "Investigating features of fertile soil",
+          "Investigating causes of loss of soil fertility",
+          "Practicing ways to improve and retain soil fertility",
+          "Comparing crop yield in different types of soil"
+         ],
+         "expected_standards": [
+          "Soil composition and fertility analysed appropriately"
+         ],
+         "id": "biology:1.6.4.1"
+        }
+       ],
+       "id": "biology:1.6.4"
+      }
+     ],
+     "id": "biology:1.6"
+    }
+   ]
+  },
+  {
+   "form": 2,
+   "topics": [
+    {
+     "code": "2.1",
+     "title": "Concepts and Methods in Biology",
+     "subtopics": [
+      {
+       "code": "2.1.1",
+       "title": "Experimental Design",
+       "competences": [
+        {
+         "code": "2.1.1.1",
+         "title": "Apply experimental design in scientific investigations",
+         "learning_activities": [
+          "Analysing sampling methods",
+          "Carrying out investigations using the scientific design.",
+          "Practising the use of two or more variables when conducting experiments (independent, dependent and control)"
+         ],
+         "expected_standards": [
+          "Experimental design applied correctly"
+         ],
+         "id": "biology:2.1.1.1"
+        }
+       ],
+       "id": "biology:2.1.1"
+      },
+      {
+       "code": "2.1.2",
+       "title": "Limits of Science",
+       "competences": [
+        {
+         "code": "2.1.2.1",
+         "title": "Identify the limits of science",
+         "learning_activities": [
+          "Explaining the limits of science (laws, language, tools, dynamic nature of elements, inconsistence of elements)",
+          "Classifying limits of science (beliefs, natural laws, ecological laws)"
+         ],
+         "expected_standards": [
+          "Limits of science identified accordingly"
+         ],
+         "id": "biology:2.1.2.1"
+        }
+       ],
+       "id": "biology:2.1.2"
+      },
+      {
+       "code": "2.1.3",
+       "title": "Scientific Ethics",
+       "competences": [
+        {
+         "code": "2.1.3.1",
+         "title": "Evaluate ethics of scientific research",
+         "learning_activities": [
+          "Determining scientific ethics of a given research (consent, no discrimination, honesty, confidentiality)",
+          "Applying the ethics of scientific research"
+         ],
+         "expected_standards": [
+          "Scientific ethics evaluated appropriately"
+         ],
+         "id": "biology:2.1.3.1"
+        }
+       ],
+       "id": "biology:2.1.3"
+      }
+     ],
+     "id": "biology:2.1"
+    },
+    {
+     "code": "2.2",
+     "title": "Principles of Cellular Life",
+     "subtopics": [
+      {
+       "code": "2.2.1",
+       "title": "Micrographs",
+       "competences": [
+        {
+         "code": "2.2.1.1",
+         "title": "Interpret micrographs",
+         "learning_activities": [
+          "Identifying types of micrographs",
+          "Explaining micrographs of plant and animal tissues (Plant: palisade, spongy, epidermal; animal: blood cells, muscle cells, nerve cells)",
+          "Interpreting micrographs",
+          "Communicating scientific information effectively using micrographs"
+         ],
+         "expected_standards": [
+          "Micrographs interpreted correctly"
+         ],
+         "id": "biology:2.2.1.1"
+        }
+       ],
+       "id": "biology:2.2.1"
+      },
+      {
+       "code": "2.2.2",
+       "title": "Staining Specimen and Preparation of permanent Slides",
+       "competences": [
+        {
+         "code": "2.2.2.1",
+         "title": "Apply appropriate staining techniques on specimen",
+         "learning_activities": [
+          "Exploring staining techniques on specimen",
+          "Staining of specimen",
+          "Preparing permanent plant tissue slides"
+         ],
+         "expected_standards": [
+          "Appropriate staining techniques on specimen applied accordingly"
+         ],
+         "id": "biology:2.2.2.1"
+        }
+       ],
+       "id": "biology:2.2.2"
+      },
+      {
+       "code": "2.2.3",
+       "title": "Detailed cell Structure",
+       "competences": [
+        {
+         "code": "2.2.3.1",
+         "title": "Illustrate detailed cell structure of an organism",
+         "learning_activities": [
+          "Drawing detailed cell structure",
+          "Designing detailed models of cells",
+          "Applying knowledge of organelles and their functions in order to understand cellular functions"
+         ],
+         "expected_standards": [
+          "Detailed cell structure of an organism illustrated accordingly"
+         ],
+         "id": "biology:2.2.3.1"
+        }
+       ],
+       "id": "biology:2.2.3"
+      },
+      {
+       "code": "2.2.4",
+       "title": "Properties of Water",
+       "competences": [
+        {
+         "code": "2.2.4.1",
+         "title": "Analyse the properties of water in relation to supporting life",
+         "learning_activities": [
+          "Investigating properties of water in relation to supporting life (transparent to light, universal solvent, liquid at room temperature, has neutral pH, surface tension, its density reduces when in solid form, ability to resist temperature changes)",
+          "Evaluating importance of water in a cell (medium of chemical reaction, acts as a solvent, turgidity in plant cells)"
+         ],
+         "expected_standards": [
+          "Properties of water in relation to supporting life analysed accordingly"
+         ],
+         "id": "biology:2.2.4.1"
+        }
+       ],
+       "id": "biology:2.2.4"
+      }
+     ],
+     "id": "biology:2.2"
+    },
+    {
+     "code": "2.3",
+     "title": "Maintenance of the Organism",
+     "subtopics": [
+      {
+       "code": "2.3.1",
+       "title": "Nutrition- Types of Nutrition",
+       "competences": [
+        {
+         "code": "2.3.1.1",
+         "title": "Categorise types of nutrition in living organisms",
+         "learning_activities": [
+          "Describing nutrition (autotrophic and heterotrophic)",
+          "Identifying types of heterotrophic nutrition in organisms in the local environment (parasitism, saprophytic and holozoic)",
+          "Distinguishing autotrophic nutrition from heterotrophic nutrition",
+          "Relating nutrition to different organisms found in the environment"
+         ],
+         "expected_standards": [
+          "Types of nutrition in living organisms categorised correctly"
+         ],
+         "id": "biology:2.3.1.1"
+        }
+       ],
+       "id": "biology:2.3.1"
+      },
+      {
+       "code": "2.3.2",
+       "title": "Autotrophic Nutrition",
+       "competences": [
+        {
+         "code": "2.3.2.1",
+         "title": "Analyse phototrophic nutrition in plants",
+         "learning_activities": [
+          "Examining external and internal structures of a leaf",
+          "Explaining the process of photosynthesis in plants (light and dark reactions)",
+          "Tracing the fate of glucose produced by photosynthesis (glucose, sucrose, starch, proteins, lipids)",
+          "Identifying storage organs of the products of photosynthesis (leaves, root and stem tubers, fruits, seeds)",
+          "Investigating factors necessary for the process of photosynthesis in plants",
+          "Designing experiments on factors necessary for photosynthesis in plants (carbon dioxide, light energy, chlorophyll)",
+          "Relating how the factors that affect photosynthesis improve crop yield",
+          "Constructing word and chemical equations for photosynthesis process"
+         ],
+         "expected_standards": [
+          "Phototrophic nutrition in plants analysed correctly"
+         ],
+         "id": "biology:2.3.2.1"
+        },
+        {
+         "code": "2.3.2.2",
+         "title": "Evaluate the importance of photosynthesis to the environment",
+         "learning_activities": [
+          "Explaining the importance of photosynthesis to the environment (economic importance, balance of carbon dioxide and oxygen in the atmosphere, carbon sink…)"
+         ],
+         "expected_standards": [
+          "Importance of photosynthesis evaluated appropriately"
+         ],
+         "id": "biology:2.3.2.2"
+        }
+       ],
+       "id": "biology:2.3.2"
+      },
+      {
+       "code": "2.3.3",
+       "title": "Heterotrophic Nutrition",
+       "competences": [
+        {
+         "code": "2.3.3.1",
+         "title": "Analyse types of heterotrophic nutrition in living organisms",
+         "learning_activities": [
+          "Identifying the different types of heterotrophic nutrition in living organisms (parasitic, saprophytic, holozoic)",
+          "Illustrating types of heterotrophic nutrition in living organisms (parasitic- ticks; saprophytic-bread mould); holozoic-human beings)"
+         ],
+         "expected_standards": [
+          "Types of heterotrophic nutrition in living things analysed correctly"
+         ],
+         "id": "biology:2.3.3.1"
+        },
+        {
+         "code": "2.3.3.2",
+         "title": "Evaluate the importance of heterotrophic nutrition to organisms and the environment",
+         "learning_activities": [
+          "Evaluating the need for heterotrophic nutrition to organisms and the environment (obtaining of nutrients; preventing accumulation of dead organic matter in the environment: saprophytes bacteria: sewage treatment, biological control of population, nutrient recycling- Rhizobium, dairy products; fungi: source of food, brewing, manufacture of antibiotics, causing diseases…)"
+         ],
+         "expected_standards": [
+          "Importance of heterotrophic nutrition to organisms and the environment evaluated correctly"
+         ],
+         "id": "biology:2.3.3.2"
+        }
+       ],
+       "id": "biology:2.3.3"
+      },
+      {
+       "code": "2.3.4",
+       "title": "Transport in Plants",
+       "competences": [
+        {
+         "code": "2.3.4.1",
+         "title": "Demonstrate understanding of transport system of flowering plants",
+         "learning_activities": [
+          "Describing transport system of flowering plants",
+          "Identifying the organs involved in the transport system in flowering plants (root, stem, leaf)",
+          "Analysing root systems in monocotyledonous and dicotyledonous plants",
+          "Examining the internal structures of dicot and monocot plants (cross sections of roots and stems of herbaceous and woody plants- vascular bundles)",
+          "Examining the longitudinal section of xylem and phloem",
+          "Tracing the uptake and movement of mineral salts and water in the xylem; translocation of nutrients in the phloem"
+         ],
+         "expected_standards": [
+          "Understanding of transport system of flowering plants demonstrated appropriately"
+         ],
+         "id": "biology:2.3.4.1"
+        },
+        {
+         "code": "2.3.4.2",
+         "title": "Analyse the process of transpiration in plants",
+         "learning_activities": [
+          "Describing the process of transpiration",
+          "Investigating factors that affect the rate of transpiration",
+          "Examining adaptive features in plants that reduce excess loss of water.",
+          "Evaluating the significance of transpiration"
+         ],
+         "expected_standards": [
+          "Process of transpiration analysed correctly"
+         ],
+         "id": "biology:2.3.4.2"
+        }
+       ],
+       "id": "biology:2.3.4"
+      }
+     ],
+     "id": "biology:2.3"
+    },
+    {
+     "code": "2.4",
+     "title": "Continuity of Life",
+     "subtopics": [
+      {
+       "code": "2.4.1",
+       "title": "Reproduction in plants",
+       "competences": [
+        {
+         "code": "2.4.1.1",
+         "title": "Propagate different plants using asexual reproduction modes",
+         "learning_activities": [
+          "Explaining the different modes of asexual reproduction in plants",
+          "Analysing the advantages and disadvantages of vegetative propagation (advantages: increase yields, genetic stability, increased rate in maturity; disadvantages: no genetic variation, plants prone to diseases, overcrowding, undesirable characteristics maintained)",
+          "Applying different modes of asexual reproduction to propagate different plants (grafting, budding, layering: - vegetative structures, runners, suckers, stems, corms, stem tubers, root tubers, bulbs, rhizomes)"
+         ],
+         "expected_standards": [
+          "Different plants propagated appropriately"
+         ],
+         "id": "biology:2.4.1.1"
+        },
+        {
+         "code": "2.4.1.2",
+         "title": "Analyse sexual reproduction in flowering plants",
+         "learning_activities": [
+          "Describing sexual reproduction in flowering plants",
+          "Collecting flowers from different plant species found in the local environment",
+          "Identifying the male parts (stamen: filament, anther); and female parts (carpel: stigma, style, ovary, ovules) of a flower",
+          "Observing, drawing and labelling parts of a typical flower",
+          "Explaining the functions of the parts of a typical flower (monocot and dicot flowers)",
+          "Describing the process of pollination",
+          "Deducing the type of pollination based on the physical features of the flower (cross pollination and self pollination)",
+          "Deducing the agents of pollination based on the features of the flower (wind pollinated and insect pollinated)",
+          "Illustrating the path taken by a pollen tube leading to double fertilisation of polar nuclei and egg cell"
+         ],
+         "expected_standards": [
+          "Sexual reproduction in flowering plants analysed correctly"
+         ],
+         "id": "biology:2.4.1.2"
+        },
+        {
+         "code": "2.4.1.3",
+         "title": "Deduce the methods of seed and fruit dispersal",
+         "learning_activities": [
+          "Collecting different seeds and fruits in the local environment",
+          "Comparing and contrasting features of collected seeds and fruits in relation to the method of dispersal",
+          "Predicting the method of seed and fruit dispersal based on seed and fruit structure"
+         ],
+         "expected_standards": [
+          "Methods of seed and fruit dispersal deduced accordingly"
+         ],
+         "id": "biology:2.4.1.3"
+        }
+       ],
+       "id": "biology:2.4.1"
+      },
+      {
+       "code": "2.4.2",
+       "title": "Germination, Growth and Development in Plants",
+       "competences": [
+        {
+         "code": "2.4.2.1",
+         "title": "Explore germination, growth and development in plants",
+         "learning_activities": [
+          "Describing germination in flowering plants",
+          "Investigating conditions necessary for germination (moisture, suitable temperature and oxygen)",
+          "Distinguishing hypogeal and epigeal germination in plants",
+          "Describing growth and development in plants (primary and secondary growth)",
+          "Examining regions of growth using microscopes, micrographs (cell division, elongation, and differentiation into phloem and xylem and cambium)"
+         ],
+         "expected_standards": [
+          "Germination, growth and development in plants explored accordingly"
+         ],
+         "id": "biology:2.4.2.1"
+        }
+       ],
+       "id": "biology:2.4.2"
+      }
+     ],
+     "id": "biology:2.4"
+    },
+    {
+     "code": "2.5",
+     "title": "Coordination and Response",
+     "subtopics": [
+      {
+       "code": "2.5.1",
+       "title": "Role of plant Hormones on Response",
+       "competences": [
+        {
+         "code": "2.5.1.1",
+         "title": "Demonstrate understanding of the role of auxins in phototropism and geotropism",
+         "original_code": "2.5.1",
+         "learning_activities": [
+          "Describing coordination and response in plants",
+          "Investigating the effects of light on plant shoots and roots (refer to auxins concentrations)",
+          "Investigating the effects of gravity on plant shoots and roots. (Refer to auxin concentrations)",
+          "Relating the effect of hormones to plant responses"
+         ],
+         "expected_standards": [
+          "Understanding of the role of auxins in phototropism and geotropism demonstrated accordingly"
+         ],
+         "id": "biology:2.5.1.1",
+         "aliases": [
+          "biology:2.5.1"
+         ]
+        }
+       ],
+       "id": "biology:2.5.1"
+      },
+      {
+       "code": "2.5.2",
+       "title": "Health and Disease",
+       "competences": [
+        {
+         "code": "2.5.2.1",
+         "title": "Explore infectious diseases that affect human beings",
+         "learning_activities": [
+          "Describing health and disease",
+          "Identifying infectious diseases (TB, cholera, COVID-19, influenza, HIV and AIDS and STIs…)",
+          "Categorising infectious diseases (airborne: TB, COVID-19, influenza …; waterborne: cholera, dysentery, typhoid, bilharzia...; foodborne: cholera…)",
+          "Exploring the causative agents, signs and symptoms, methods of transmission, prevention and treatment.",
+          "Dispelling myths and misconceptions of infectious diseases such as TB, AIDS and COVID-19",
+          "Evaluating the economic importance of infectious diseases"
+         ],
+         "expected_standards": [
+          "Infectious diseases that affect human beings explored accordingly"
+         ],
+         "id": "biology:2.5.2.1"
+        },
+        {
+         "code": "2.5.2.2",
+         "title": "Explore non- infectious diseases that affect human beings",
+         "learning_activities": [
+          "Describing non-infectious diseases",
+          "Categorising non-infectious diseases: parasitic (malaria, bilharzia); genetic (asthma, sickle cell anaemia); mental illness; dietary diseases (type 2 diabetes, hypertension, hypotension)",
+          "Exploring causative agents, signs and symptoms, management and treatment of non-infectious diseases.",
+          "Investigating life cycles of a housefly and a mosquito (egg, larva, pupa, adult)",
+          "Identifying the role of houseflies and mosquitoes in disease transmission",
+          "Relating the control of malaria to the life cycle of the mosquito (biological and chemical control)",
+          "Relating the control of waterborne diseases to the life cycle of a housefly",
+          "Devising home-made remedies to eliminate or control causative agents of diseases (refer to houseflies and mosquitoes)",
+          "Evaluating the economic importance of non-infectious diseases"
+         ],
+         "expected_standards": [
+          "Non-infectious diseases effectively explored accordingly"
+         ],
+         "id": "biology:2.5.2.2"
+        }
+       ],
+       "id": "biology:2.5.2"
+      }
+     ],
+     "id": "biology:2.5"
+    },
+    {
+     "code": "2.6",
+     "title": "Ecological Relationships and Evolution",
+     "subtopics": [
+      {
+       "code": "2.6.1",
+       "title": "Classification of Organisms",
+       "competences": [
+        {
+         "code": "2.6.1.1",
+         "title": "Classify different organisms into kingdoms",
+         "learning_activities": [
+          "Exploring the local environment to collect different living organisms",
+          "Grouping organisms into specific kingdoms-(Archaea-bacteria, Eubacteria, Fungi, Protista, Plantae and Animalia)",
+          "Analysing characteristics of organisms in each kingdom",
+          "Evaluating the importance of classifying organisms"
+         ],
+         "expected_standards": [
+          "Different organisms classified into kingdoms accordingly"
+         ],
+         "id": "biology:2.6.1.1"
+        }
+       ],
+       "id": "biology:2.6.1"
+      },
+      {
+       "code": "2.6.2",
+       "title": "Feeding Relationships and Energy Flow",
+       "competences": [
+        {
+         "code": "2.6.2.1",
+         "title": "Demonstrate understanding of feeding relationships and energy flow in the ecosystem",
+         "learning_activities": [
+          "Illustrating the flow of energy along food chains and food webs (ultimate source of energy- the sun, non-cyclical nature of energy flow)",
+          "Designing a food chain based on living organisms in the local environment",
+          "Designing a food web based on living organisms in the local environment",
+          "Distinguishing a food chain from a food web",
+          "Predicting effects of a disturbance in food chains and food webs (decrease/increase in population of predators/ prey ….)"
+         ],
+         "expected_standards": [
+          "Understanding of feeding relationships and energy flow in the ecosystem demonstrated accordingly"
+         ],
+         "id": "biology:2.6.2.1"
+        }
+       ],
+       "id": "biology:2.6.2"
+      },
+      {
+       "code": "2.6.3",
+       "title": "Pollution",
+       "competences": [
+        {
+         "code": "2.6.3.1",
+         "title": "Analyse the undesirable effects of pollution on the environment",
+         "learning_activities": [
+          "Describing pollution",
+          "Categorizing types of pollution (air, water, land pollution)",
+          "Analysing the undesirable effects of pollution on the environment (Green house effects, global warming leading to climate change, acid rain, eutrophication…)",
+          "Recommending appropriate measures to minimise pollution"
+         ],
+         "expected_standards": [
+          "Undesirable effects of pollution on the environment analysed appropriately"
+         ],
+         "id": "biology:2.6.3.1"
+        }
+       ],
+       "id": "biology:2.6.3"
+      }
+     ],
+     "id": "biology:2.6"
+    }
+   ]
+  },
+  {
+   "form": 3,
+   "topics": [
+    {
+     "code": "3.1",
+     "title": "Concepts and Methods in Biology",
+     "subtopics": [
+      {
+       "code": "3.1.1",
+       "title": "Chemicals of Life",
+       "competences": [
+        {
+         "code": "3.1.1.1",
+         "title": "Explore the chemicals of life",
+         "learning_activities": [
+          "Describing the chemicals of life",
+          "Identifying the chemicals of life (carbohydrates, proteins, lipids and nucleic acids)",
+          "Using the burn test to determine the organic molecules",
+          "Analysing the chemical composition of carbohydrates, lipids and proteins (include the building blocks)",
+          "Writing molecular and structural formulae of the common carbohydrates, proteins and lipids and their monomers",
+          "Constructing molecular structural models of the molecules of life",
+          "Describing hydrolysis and dehydration synthesis reactions and their relevance to biological molecules",
+          "Evaluating the significance of the chemicals of life"
+         ],
+         "expected_standards": [
+          "The chemicals of life explored accordingly"
+         ],
+         "id": "biology:3.1.1.1"
+        },
+        {
+         "code": "3.1.1.2",
+         "title": "Prepare reagents used in investigating the chemicals of life",
+         "learning_activities": [
+          "Preparing reagents using provided chemicals (Benedict’s solution: hydrated copper (II) sulphate, sodium carbonate, sodium citrate and distilled water, Iodine solution: iodine crystals, potassium iodide and distilled water; and Biuret reagent: hydrated copper (II) sulphate, sodium hydroxide and distilled water- add hydrated sodium potassium tartrate as a stabiliser)"
+         ],
+         "expected_standards": [
+          "Reagents used in investing the chemicals of life prepared correctly"
+         ],
+         "id": "biology:3.1.1.2"
+        }
+       ],
+       "id": "biology:3.1.1"
+      },
+      {
+       "code": "3.1.2",
+       "title": "Food Confirmatory Tests",
+       "competences": [
+        {
+         "code": "3.1.2.1",
+         "title": "Carry out confirmatory tests for the presence of chemicals of life in food samples",
+         "original_code": "3.1.1.2",
+         "learning_activities": [
+          "Carrying out food tests for reducing sugar, non-reducing sugar, proteins, lipids and starch"
+         ],
+         "expected_standards": [
+          "Confirmatory tests for the presence of chemicals of life in food samples carried out accordingly"
+         ],
+         "id": "biology:3.1.2.1",
+         "aliases": [
+          "biology:3.1.1.2"
+         ]
+        }
+       ],
+       "id": "biology:3.1.2"
+      },
+      {
+       "code": "3.1.3",
+       "title": "Research Proposal",
+       "competences": [
+        {
+         "code": "3.1.3.1",
+         "title": "Formulate a research proposal",
+         "learning_activities": [
+          "Outlining components of a research proposal (title, background, statement of the problem, aim, purpose of the study, objectives of the study, research questions, hypothesis, significance of the study, limitations, delimitations of the study, definition of operational terms, time frame, bibliography, literature review, methodology, Budget)",
+          "Designing a research proposal based on a given topic or identified problem"
+         ],
+         "expected_standards": [
+          "A research proposal formulated correctly"
+         ],
+         "id": "biology:3.1.3.1"
+        }
+       ],
+       "id": "biology:3.1.3"
+      }
+     ],
+     "id": "biology:3.1"
+    },
+    {
+     "code": "3.2",
+     "title": "Principles of Cellular Life",
+     "subtopics": [
+      {
+       "code": "3.2.1",
+       "title": "Movement of substances across the cell",
+       "competences": [
+        {
+         "code": "3.2.1.1",
+         "title": "Analyse the movement of substances across the cell membrane",
+         "learning_activities": [
+          "Describing the processes of diffusion, osmosis and active transport",
+          "Experimenting on diffusion and osmosis",
+          "Investigating the factors that affect diffusion and osmosis",
+          "Investigating the effects of osmosis on plant and animal tissues (plasmolysis, turgidity, crenation, cell lysis)",
+          "Applying the principle of movement of substances across cell membranes to real life situations"
+         ],
+         "expected_standards": [
+          "Movement of substances across the cell membrane analysed appropriately"
+         ],
+         "id": "biology:3.2.1.1"
+        }
+       ],
+       "id": "biology:3.2.1"
+      },
+      {
+       "code": "3.2.2",
+       "title": "Energy and Metabolism",
+       "competences": [
+        {
+         "code": "3.2.2.1",
+         "title": "Analyse metabolism processes in living cells",
+         "learning_activities": [
+          "Describing the types of metabolism (anabolism: photosynthesis, protein synthesis; catabolism: respiration)",
+          "Comparing and contrasting the types of metabolism"
+         ],
+         "expected_standards": [
+          "Metabolism processes in living cells analysed accordingly"
+         ],
+         "id": "biology:3.2.2.1"
+        }
+       ],
+       "id": "biology:3.2.2"
+      },
+      {
+       "code": "3.2.3",
+       "title": "Enzymes and their Actions",
+       "competences": [
+        {
+         "code": "3.2.3.1",
+         "title": "Demonstrate understanding of enzymes and their actions",
+         "learning_activities": [
+          "Investigating enzymes and their actions.",
+          "Analysing characteristics of enzymes",
+          "Applying nomenclature to identify the enzymes acting on the given substrate",
+          "Investigating the factors that affect enzyme activity (experimenting on the effects of the factors)",
+          "Applying enzymes in everyday life (brewing, baking, detergents, tanning leather)"
+         ],
+         "expected_standards": [
+          "Understanding of enzymes and their actions demonstrated accordingly"
+         ],
+         "id": "biology:3.2.3.1"
+        }
+       ],
+       "id": "biology:3.2.3"
+      }
+     ],
+     "id": "biology:3.2"
+    },
+    {
+     "code": "3.3",
+     "title": "Maintenance of the Organism",
+     "subtopics": [
+      {
+       "code": "3.3.1",
+       "title": "Nutrition: Dentition in Mammals",
+       "competences": [
+        {
+         "code": "3.3.1.1",
+         "title": "Analyse dentition in mammals",
+         "learning_activities": [
+          "Examining the structure (shape) and type of teeth in relation to their function.",
+          "Describing the internal structure and function of a human tooth (enamel, dentine, pulp cavity, cement, nerve endings, blood capillary)",
+          "Studying dental formulae of different mammals (carnivore, herbivore and omnivore)",
+          "Relating dentition of mammals (carnivores, herbivores and omnivores) to diet.",
+          "Identifying the causes, signs, symptoms and prevention of gum disease and tooth decay",
+          "Devise remedies to address gum diseases and tooth decay"
+         ],
+         "expected_standards": [
+          "Dentition in mammals analysed accordingly"
+         ],
+         "id": "biology:3.3.1.1"
+        }
+       ],
+       "id": "biology:3.3.1"
+      },
+      {
+       "code": "3.3.2",
+       "title": "Holozoic Nutrition",
+       "competences": [
+        {
+         "code": "3.3.2.1",
+         "title": "Analyse holozoic nutrition",
+         "learning_activities": [
+          "Describing holozoic nutrition",
+          "Explaining the main processes in holozoic nutrition (ingestion, digestion, absorption, assimilation and egestion)",
+          "Relating the main regions of the alimentary canal and associated organs (liver and pancreas) to their functions (Refer to the alimentary canal of man)",
+          "Describing the processes of digestion, absorption and assimilation of nutrients in the alimentary canal of man (carbohydrates, proteins and lipids)",
+          "Drawing the alimentary canal of human beings",
+          "Making a model to trace the movements of food materials along the alimentary canal",
+          "Examining the internal detailed structure of the small intestines",
+          "Analysing the common ailments of the alimentary canal (dehydration: loss of mineral salts and loss of fluids and inflammation of the alimentary canal, colon cancer, constipation, appendicitis, stomach ulcers)",
+          "Describing the metabolic functions of the liver (deamination, detoxification, production of bile, regulation of blood sugar, storage of glycogen, fat soluble vitamins and iron)",
+          "Describing the effects of common ailments of the liver (poor bile formation, high blood sugar, low blood sugar and high toxin levels in the blood)",
+          "Devising remedies to address ailments of the alimentary canal and the liver"
+         ],
+         "expected_standards": [
+          "Holozoic nutrition analysed accordingly"
+         ],
+         "id": "biology:3.3.2.1"
+        }
+       ],
+       "id": "biology:3.3.2"
+      },
+      {
+       "code": "3.3.3",
+       "title": "Transport in Animals",
+       "competences": [
+        {
+         "code": "3.3.3.1",
+         "title": "Analyse the composition of blood",
+         "learning_activities": [
+          "Identifying the components of blood (solid: leucocytes, erythrocytes, thrombocytes; Liquid: plasma",
+          "Identifying the sites where the blood cells are produced (bone marrow: red blood cells, platelets and white blood cells; lymph nodes, thymus gland and spleen: white blood cells)",
+          "Distinguishing between the red and the white blood cells (structural and functional differences)",
+          "Investigating common blood disorders (leukaemia, sickle cell anaemia, iron-deficiency anaemia and haemophilia)"
+         ],
+         "expected_standards": [
+          "Composition of blood analysed accordingly"
+         ],
+         "id": "biology:3.3.3.1"
+        },
+        {
+         "code": "3.3.3.2",
+         "title": "Explore the functions of blood",
+         "learning_activities": [
+          "Analysing the functions of blood (transport, homeostatic and defense)",
+          "Exploring the mechanism of blood clotting (change of enzyme prothrombin to thrombin, fibrinogen to fibrin and role of calcium ions, vitamin K and thromboplastin)"
+         ],
+         "expected_standards": [
+          "Functions of blood explored accordingly"
+         ],
+         "id": "biology:3.3.3.2"
+        },
+        {
+         "code": "3.3.3.3",
+         "title": "Demonstrate understanding of ABO blood groups",
+         "learning_activities": [
+          "Describing blood groups (A, B, AB and O) in relation to presence or absence of antigens and antibodies",
+          "Explaining the importance of determining the blood groups and Rhesus factors (blood transfusions and transplants; the danger of Rhesus antibodies to the Rhesus positive foetus: haemolytic disease)",
+          "Relating the importance of blood screening to blood transfusion",
+          "Determining the donor- recipient compatibility of blood groups (antibody and Antigen reaction when blood of different groups is mixed)"
+         ],
+         "expected_standards": [
+          "Understanding of ABO blood groups demonstrated correctly"
+         ],
+         "id": "biology:3.3.3.3"
+        },
+        {
+         "code": "3.3.3.4",
+         "title": "Demonstrate understanding of the structure and function of the human heart",
+         "learning_activities": [
+          "Describing the structure of the human heart (drawing/model showing chambers, valves, vessels, including coronary arteries)",
+          "Comparing and contrasting the structure of the human heart and that of four chambered animals (cow, goat, sheep, chicken …)",
+          "Drawing and labeling a longitudinal section of the four chambered heart",
+          "Describing the mechanism of the diastole and systole of the cardiac cycle (include heart beat and pulse)",
+          "Investigating the causes of coronary heart disease (lifestyle: diet, stress, smoking, lack of exercise; exposure to air pollutants: carbon monoxide)",
+          "Preventing coronary heart diseases (health diet, regular exercises, stress management, avoid smoking and exposure to air pollutants)"
+         ],
+         "expected_standards": [
+          "Understanding of the structure and function of the human heart demonstrated accordingly"
+         ],
+         "id": "biology:3.3.3.4"
+        },
+        {
+         "code": "3.3.3.5",
+         "title": "Demonstrate understanding of the blood circulatory system",
+         "learning_activities": [
+          "Describing types of blood circulatory systems (closed: Humans; and open: insects)",
+          "Illustrating double circulation (pulmonary and systemic circulation)",
+          "Distinguishing between single circulation (fish e.g. Tilapia) and double circulation (mammals e.g. humans)",
+          "Relating the main blood vessels in the double circulatory system to functions (arteries and veins transporting blood to and from major organs: heart, lungs, head, limbs, intestines, liver and kidneys)",
+          "Comparing and contrasting the structure and functions of arteries, veins and capillaries (transverse and longitudinal sections)"
+         ],
+         "expected_standards": [
+          "Understanding of the blood circulatory system demonstrated correctly"
+         ],
+         "id": "biology:3.3.3.5"
+        },
+        {
+         "code": "3.3.3.6",
+         "title": "Demonstrate understanding of the lymphatic system",
+         "learning_activities": [
+          "Describing the structure and functions of the lymphatic system (structure: lymph vessels, lymph nodes, thymus gland, and spleen; function: defence, transport of materials back into blood circulatory system)",
+          "Identifying the structure of lymph vessels (transverse section only)",
+          "Distinguishing the blood circulatory system from the lymphatic system.",
+          "Explaining the formation of tissue fluid and lymph (capillary pressure)",
+          "Comparing and contrasting tissue fluid and lymph to blood (composition and functions)",
+          "Evaluating the significance of the lymphatic system"
+         ],
+         "expected_standards": [
+          "Understanding of the lymphatic system demonstrated accordingly"
+         ],
+         "id": "biology:3.3.3.6"
+        }
+       ],
+       "id": "biology:3.3.3"
+      },
+      {
+       "code": "3.3.4",
+       "title": "Gaseous Exchange and Respiration",
+       "competences": [
+        {
+         "code": "3.3.4.1",
+         "title": "Demonstrate understanding of gaseous exchange and respiration",
+         "learning_activities": [
+          "Describing the respiratory structures in animals (insects: spiracles, trachea and tracheoles; fish: operculum, mouth, gills; humans: nostrils, trachea, bronchi, bronchioles, alveoli)",
+          "Relating the parts of the respiratory structures in animals to their functions",
+          "Demonstrating the mechanism of gaseous exchange in animals (inspiration and expiration in an insect, fish and human beings: diffusion of gases in respiratory organs of humans, fish and insects)",
+          "Making of models on gaseous exchange in animals",
+          "Investigating the composition of inspired and expired air (oxygen, carbon dioxide, nitrogen, water vapour)",
+          "Exploring the adverse effects of air pollutants on health of human beings (nicotine, tar, sulphur dioxide and carbon monoxide)",
+          "Describing gaseous exchange in plants (during day time and night time)",
+          "Describing types of tissue respiration (aerobic and anaerobic respiration)",
+          "Comparing and contrasting aerobic and anaerobic respiration.",
+          "Describing the conversion of adenosine diphosphate to adenosine triphosphate (word and chemical equations)",
+          "Investigating the production of carbon dioxide (CO 2) during respiration (experiment to show production of CO 2 during aerobic and anaerobic respiration)",
+          "Evaluating the importance of respiration in daily life (production of biological energy, maintenance of levels of carbon dioxide and oxygen in the atmosphere)",
+          "Exploring the significance of energy released during respiration (chemical synthesis of macromolecules, muscle contraction, nerve impulse propagation, iron transport, substrate phosphorylation, cell division, temperature regulation)",
+          "Applying respiration in everyday life (baking, brewing, dairy, sewage treatment)"
+         ],
+         "expected_standards": [
+          "Understanding of gaseous exchange and respiration demonstrated accordingly"
+         ],
+         "id": "biology:3.3.4.1"
+        }
+       ],
+       "id": "biology:3.3.4"
+      }
+     ],
+     "id": "biology:3.3"
+    },
+    {
+     "code": "3.4",
+     "title": "Continuity of Life",
+     "subtopics": [
+      {
+       "code": "3.4.1",
+       "title": "Reproduction in amphibians",
+       "competences": [
+        {
+         "code": "3.4.1.1",
+         "title": "Demonstrate understanding of reproduction in frogs",
+         "learning_activities": [
+          "Investigating the process of reproduction in frogs (number of eggs laid, nature of fertilisation)",
+          "Identifying stages of development and care for the young",
+          "Evaluate advantages and disadvantages of the mode of reproduction exhibited in amphibians"
+         ],
+         "expected_standards": [
+          "Understanding of reproduction in frogs demonstrated correctly"
+         ],
+         "id": "biology:3.4.1.1"
+        }
+       ],
+       "id": "biology:3.4.1"
+      },
+      {
+       "code": "3.4.2",
+       "title": "Fertilisation and Development in Human Beings",
+       "competences": [
+        {
+         "code": "3.4.2.1",
+         "title": "Demonstrate understanding of development in human beings",
+         "learning_activities": [
+          "Describing the development process in human beings from conception to adulthood (Refer to the life cycle)",
+          "Analysing the menstrual cycle (stages: follicular growth and ovulation; roles of hormones: FSH, LH, Oestrogen and progesterone)",
+          "Explaining the processes of fertilisation (fusion of sperm and ovum nuclei) and implantation (attachment of embryo to uterine wall) in human beings",
+          "Describing development of the embryo in the uterus (functions of amnion, amniotic fluid, umbilical cord and placenta)",
+          "Exploring health risks associated with foetal development (Poor nutrition, smoking, intake of alcohol, abuse of drugs and herbal medicines during pregnancy)",
+          "Describing healthy pregnancy and safe child birth (antenatal services, good nutrition, exercise, giving birth at a health facility)",
+          "Evaluating the advantages and disadvantages of reproduction in human beings (viviparous)"
+         ],
+         "expected_standards": [
+          "Understanding of the development in human beings demonstrated accordingly"
+         ],
+         "id": "biology:3.4.2.1"
+        }
+       ],
+       "id": "biology:3.4.2"
+      },
+      {
+       "code": "3.4.3",
+       "title": "Infertility and birth control in humans",
+       "competences": [
+        {
+         "code": "3.4.3.1",
+         "title": "Explore the causes of infertility in human beings",
+         "learning_activities": [
+          "Identifying causes of infertility in human beings (Females: blocked oviducts, ovulation disorders, fibroids, hormonal imbalance, STIs, alcoholism, infections of upper part of uterus due to medical procedures; males: weak sperms, STIs, alcoholism, low sperm count, testicular malfunction, azoospermia)",
+          "Investigating ways of addressing challenges of infertility in humans",
+          "Demystifying infertility in humans"
+         ],
+         "expected_standards": [
+          "Causes of infertility in human beings explored correctly"
+         ],
+         "id": "biology:3.4.3.1"
+        },
+        {
+         "code": "3.4.3.2",
+         "title": "Evaluate birth control methods in human beings",
+         "learning_activities": [
+          "Describing birth control",
+          "Explaining some methods of birth control (mechanical: condoms, IUDs; surgical: tubal ligation, vasectomy; hormonal: injectable, contraceptive pills and implants; and natural control: rhythm, withdrawal and abstinence)",
+          "Evaluating the benefits and possible risks of using contraceptives (benefits: Planned families; varying risks of individual contraceptive methods)"
+         ],
+         "expected_standards": [
+          "Birth control methods in human beings evaluated accordingly"
+         ],
+         "id": "biology:3.4.3.2"
+        }
+       ],
+       "id": "biology:3.4.3"
+      }
+     ],
+     "id": "biology:3.4"
+    },
+    {
+     "code": "3.5",
+     "title": "Coordination and Response",
+     "subtopics": [
+      {
+       "code": "3.5.1",
+       "title": "Immunity",
+       "competences": [
+        {
+         "code": "3.5.1.1",
+         "title": "Relate immunity to disease prevention",
+         "learning_activities": [
+          "Explaining immunity to disease",
+          "Categorising immunity (natural: active and passive; artificial: active and passive)",
+          "Investigating factors that reduce immunity to pathogenic disease (poor diet, repeated invasions by pathogens, developing resistance to strains of pathogens, tolerance to drugs)",
+          "Recommending factors that improve immunity (adherence to treatment, healthy diet, exercising, immunisations and vaccinations…)",
+          "Evaluating the importance of the immune system (control of diseases)",
+          "Demystifying vaccinations and immunisations in the community"
+         ],
+         "expected_standards": [
+          "Immunity to disease prevention related accordingly"
+         ],
+         "id": "biology:3.5.1.1"
+        }
+       ],
+       "id": "biology:3.5.1"
+      },
+      {
+       "code": "3.5.2",
+       "title": "The Endocrine System",
+       "competences": [
+        {
+         "code": "3.5.2.1",
+         "title": "Demonstrate understanding of the endocrine system",
+         "learning_activities": [
+          "Describing hormones in humans",
+          "Identifying the endocrine glands in human beings and the hormones they produce (pancreas: insulin and glucagon; adrenal gland: adrenaline; thyroid gland: thyroxine; pituitary gland: ADH, TSH, FSH, GH)",
+          "Analysing the functions of thyroxine, insulin, glucagon and adrenaline (effects of over and under secretion of hormones)",
+          "Evaluate the importance of endocrine system"
+         ],
+         "expected_standards": [
+          "Understanding of the endocrine system demonstrated correctly"
+         ],
+         "id": "biology:3.5.2.1"
+        }
+       ],
+       "id": "biology:3.5.2"
+      },
+      {
+       "code": "3.5.3",
+       "title": "The Nervous System",
+       "competences": [
+        {
+         "code": "3.5.3.1",
+         "title": "Demonstrate understanding of the nervous system",
+         "learning_activities": [
+          "Describing the composition of the nervous system (peripheral nervous system and central nervous system)",
+          "Identifying main parts of the nervous system in a human being (neurones, spinal cord and brain) Neurones:",
+          "Describing neurones (structure and functions of sensory, motor and relay neurons) Spinal cord:",
+          "Elaborating the path taken by an impulse through a spinal reflex arc (movement of an impulse through sensory neurone to the CNS and to effectors)",
+          "Demonstrating spinal, cranial and the conditioned reflex actions (spinal reflex: knee jerk, arm flexing); cranial reflex: blinking, coughing, pupil reflex) conditioned reflex: Pavlov’s experiment) Brain:",
+          "Identifying the main parts of the brain of a human being (cerebral hemispheres, cerebellum, hypothalamus, pituitary gland and medulla oblongata).",
+          "Explaining the functions of the forebrain and the hindbrain (fore brain: cerebrum, pituitary gland and hypothalamus; and hind brain: cerebellum and medulla oblongata)",
+          "Analysing the effects of abuse of drugs on the nervous System (depressants e.g. alcohol, heroine: increase reaction time; stimulants e.g. cocaine, caffeine, nicotine: increase in motor activity, increased heart rate improved attention; hallucinogens e.g. marijuana: distort judgment)",
+          "Explaining the effects of tetanus infection (damage to brain cells and impairment of nerve tissue)",
+          "Comparing and contrasting the endocrine and nervous system"
+         ],
+         "expected_standards": [
+          "Understanding of the nervous system demonstrated correctly"
+         ],
+         "id": "biology:3.5.3.1"
+        }
+       ],
+       "id": "biology:3.5.3"
+      }
+     ],
+     "id": "biology:3.5"
+    },
+    {
+     "code": "3.6",
+     "title": "Ecological Relationships and Evolution",
+     "subtopics": [
+      {
+       "code": "3.6.1",
+       "title": "Nutrient Cycles in the Ecosystem",
+       "competences": [
+        {
+         "code": "3.6.1.1",
+         "title": "Explore the cycling of carbon and nitrogen in the biosphere",
+         "learning_activities": [
+          "Describing carbon and nitrogen cycles in the biosphere (include the roles of micro-organisms)",
+          "Designing the Carbon and Nitrogen cycles in the ecosystem",
+          "Evaluating the importance of carbon and nitrogen cycles in the ecosystem",
+          "Investigating factors that disrupt the carbon and nitrogen cycles"
+         ],
+         "expected_standards": [
+          "The cycling of carbon and nitrogen in the biosphere explored accordingly"
+         ],
+         "id": "biology:3.6.1.1"
+        },
+        {
+         "code": "3.6.1.2",
+         "title": "Explore the water cycle",
+         "learning_activities": [
+          "Describing the water cycle",
+          "Investigating the factors that affect the water cycle (deforestation, overgrazing, wild fires, temperature)",
+          "Evaluating the importance of water in the ecosystem"
+         ],
+         "expected_standards": [
+          "Water cycle explored accordingly"
+         ],
+         "id": "biology:3.6.1.2"
+        }
+       ],
+       "id": "biology:3.6.1"
+      },
+      {
+       "code": "3.6.2",
+       "title": "Levels of Classification",
+       "competences": [
+        {
+         "code": "3.6.2.1",
+         "title": "Classify various types of plants and animals",
+         "learning_activities": [
+          "Identifying various types of plants in the local environment (chlorophytes, bryophytes, pteridophytes, gymnosperms and angiosperms)",
+          "Identifying various types of animals in the local environment (mammals, reptiles, amphibians, birds, arthropods and protozoa)",
+          "Formulating a dichotomous key to classify plants and animals",
+          "Using a dichotomous key to identify common plants and animals up to species level (maize, mango, human being, lion)"
+         ],
+         "expected_standards": [
+          "Various types of plants and animals classified accordingly"
+         ],
+         "id": "biology:3.6.2.1"
+        }
+       ],
+       "id": "biology:3.6.2"
+      }
+     ],
+     "id": "biology:3.6"
+    }
+   ]
+  },
+  {
+   "form": 4,
+   "topics": [
+    {
+     "code": "4.1",
+     "title": "Concepts and Methods in Biology",
+     "subtopics": [
+      {
+       "code": "4.1.1",
+       "title": "Research Project in Biology",
+       "competences": [
+        {
+         "code": "4.1.1.1",
+         "title": "Conduct a research project",
+         "learning_activities": [
+          "Carrying out research (data collection, data analysis, write a research report and make presentations).",
+          "Developing an innovation to resolve a Biological related problem"
+         ],
+         "expected_standards": [
+          "Research project conducted accordingly"
+         ],
+         "id": "biology:4.1.1.1"
+        }
+       ],
+       "id": "biology:4.1.1"
+      }
+     ],
+     "id": "biology:4.1"
+    },
+    {
+     "code": "4.2",
+     "title": "Principles of Cellular Life",
+     "subtopics": [
+      {
+       "code": "4.2.1",
+       "title": "Cell Division",
+       "competences": [
+        {
+         "code": "4.2.1.1",
+         "title": "Demonstrate understanding of the process of cell division",
+         "learning_activities": [
+          "Demonstrating the stages of cell division (mitosis and meiosis: Interphase, Prophase, Metaphase, Anaphase, and Telophase)",
+          "Observing cell division using a microscope",
+          "Evaluating the importance of mitosis and meiosis (Meiosis: reproduction, Mitosis: growth, uncontrolled cell division, cancer)"
+         ],
+         "expected_standards": [
+          "Understanding of the process of cell division demonstrated accordingly"
+         ],
+         "id": "biology:4.2.1.1"
+        }
+       ],
+       "id": "biology:4.2.1"
+      }
+     ],
+     "id": "biology:4.2"
+    },
+    {
+     "code": "4.3",
+     "title": "Maintenance of the Organism",
+     "subtopics": [
+      {
+       "code": "4.3.1",
+       "title": "Excretion in Plants and Animals",
+       "competences": [
+        {
+         "code": "4.3.1.1",
+         "title": "Explore the mechanism of excretion in plants and animals",
+         "learning_activities": [
+          "Describing the process of excretion in plants and animals",
+          "Identifying excretory structures in plants (seeds, roots, stems, leaves, xylem, fruits, flowers)",
+          "Carrying out experiments to identify excretory products in plants (latex, oils, anthocyanin, cyanide, resins, mucilage, oxygen and carbon dioxide)",
+          "Identifying the excretory organs and products in animals. (Kidneys: nitrogenous wastes, Lungs: carbon dioxide, skin: excess salts, urea)",
+          "Relating the organs of the urinary system to their functions (kidney, ureter, renal blood vessels, urinary bladder, urethra)",
+          "Relating the internal structures of the kidney to their functions (cortex, medulla, pelvis and pyramid)",
+          "Describing the mechanism of excretion in the kidney. (ultrafiltration, selective re- absorption and osmoregulation in the nephron)",
+          "Identifying common disorders and diseases associated with the kidney (Kidney stones, nephritis, Kidney failure)",
+          "Investigating the role of the lungs in excretion (elimination of carbon dioxide)",
+          "Describing the role of the human skin in excretion (removal of excess salts, urea as waste products)",
+          "Explaining the importance of excretion to plants and animals (removal of unwanted products and toxic wastes; regulation of water content of body fluids and pH)",
+          "Exploring ways of managing the common disorders and diseases associated with excretory organs; the kidney (dialysis machine and kidney transplant, treatment of infections)",
+          "Exploring ways in which excretory products are used in everyday life (rubber and glue making, carbonated drinks)"
+         ],
+         "expected_standards": [
+          "Mechanism of excretion in plants and animals explored accordingly"
+         ],
+         "id": "biology:4.3.1.1"
+        }
+       ],
+       "id": "biology:4.3.1"
+      },
+      {
+       "code": "4.3.2",
+       "title": "Homeostasis in Human Beings",
+       "competences": [
+        {
+         "code": "4.3.2.1",
+         "title": "Analyse the mechanism of the process of homeostasis in human beings",
+         "learning_activities": [
+          "Describing homeostasis",
+          "Identifying organs involved in homeostasis (kidney, skin and liver)",
+          "Analysing the role of the kidney in maintaining the balance of water and salt ions (ref. Anti- diuretic hormone: ADH)",
+          "Relating the structure of the skin to its functions",
+          "Analysing the mechanism of thermoregulation by the skin (overheating: vasodilation and sweating; overcooling: vasoconstriction and shivering)",
+          "Exploring the role of the liver in the regulation of blood sugar and body temperature",
+          "Practising healthy habits for proper maintenance of the internal environment of human beings (keeping warm when it’s cold, taking less sugar or salt…)"
+         ],
+         "expected_standards": [
+          "Mechanism of the process of homeostasis in human beings analysed accordingly"
+         ],
+         "id": "biology:4.3.2.1"
+        }
+       ],
+       "id": "biology:4.3.2"
+      }
+     ],
+     "id": "biology:4.3"
+    },
+    {
+     "code": "4.4",
+     "title": "Continuity of Life",
+     "subtopics": [
+      {
+       "code": "4.4.1",
+       "title": "Heredity",
+       "competences": [
+        {
+         "code": "4.4.1.1",
+         "title": "Demonstrate understanding of inheritance of traits in plants and animals",
+         "learning_activities": [
+          "Describing inheritance",
+          "Exploring the terms used in the study of genetics(Gene, allele, chromosome, dominance- complete and co-dominance; genotype, phenotype, dominant gene, recessive gene, gamete, first filial generation-F1, second filial generation-F2)",
+          "Illustrating monohybrid inheritance (genetic diagram, Punnett square)",
+          "Demonstrating the inheritance of human characteristics (height, eye colour, albinism)",
+          "Demonstrating the inheritance of plant characteristics (leaf shape, seed/flower colour, height, flower scent)",
+          "Determining the sex of a human being (X and Y chromosomes)",
+          "Exploring the inheritance of sex-linked characteristics (red- green colour blindness and haemophilia)",
+          "Illustrating the mechanism of ABO blood group inheritance (ABO blood group inheritance)",
+          "Describing mutation (chromosome and gene mutation)",
+          "Identifying the causes of mutation (natural radiation - nuclear emission, x-rays and ultra-violet light)",
+          "Explaining effects of mutation (Down’s Syndrome, haemophilia, sickle cell anaemia)",
+          "Applying mutations in everyday life (induced mutation in Agriculture-Polyploidy…)"
+         ],
+         "expected_standards": [
+          "Understanding of inheritance of traits in plants and animals demonstrated correctly"
+         ],
+         "id": "biology:4.4.1.1"
+        },
+        {
+         "code": "4.4.1.2",
+         "title": "Explore variation in plants and animals",
+         "learning_activities": [
+          "Describing variations in living organisms (Refer to animals and plants-continuous and discontinuous)",
+          "Investigating variations in human beings (Eye colour, skin colour, finger print, tongue rolling, height)",
+          "Investigating variations in flowering plants (fruit structure and scent, height -tall, dwarf. Include leaf size, shape, and weight)",
+          "Distinguishing continuous and discontinuous variations (Continuous: height, skin colour, body mass; discontinuous variations: eye colour, blood group, sex and tongue rolling)",
+          "Investigating the factors that cause variations among plants and animals of the same species (genetic factors, climatic factors, nutrition, soils)",
+          "Applying the concept of inheritance to influence intended characteristics in plants and animals"
+         ],
+         "expected_standards": [
+          "Variation in plants and animals explored correctly"
+         ],
+         "id": "biology:4.4.1.2"
+        }
+       ],
+       "id": "biology:4.4.1"
+      }
+     ],
+     "id": "biology:4.4"
+    },
+    {
+     "code": "4.5",
+     "title": "Coordination and Response",
+     "subtopics": [
+      {
+       "code": "4.5.1",
+       "title": "Sense Organs in Human Beings",
+       "competences": [
+        {
+         "code": "4.5.1.1",
+         "title": "Analyse the sense organs in human beings",
+         "learning_activities": [
+          "Describing sense organs (eye, ear, skin, tongue and nose) Eye:",
+          "Relating the external and internal structures of the eye to their functions",
+          "Demonstrating accommodation of the eye",
+          "Exploring the causes of short and long sightedness",
+          "Explaining the correction of short and long sight",
+          "Investigating the common causes and methods of preventing blindness (causes: Vitamin A deficiency, filarial worm, physical injury and diabetes mellitus. Prevention: foods rich in Vitamin A, surgery) Ear:",
+          "Drawing and labeling the external and internal structure of the human ear (outer: pinna, auditory canal; middle:ear drum, ossicles and Eustachian tube; inner ears: semi-circular canals, cochlea, oval window)",
+          "Relating the parts of the ear to their functions (eardrum, ossicles, Eustachian tube, cochlea and semi-circular canals)",
+          "Investigating the causes and methods of preventing deafness Skin:",
+          "Exploring the role of the skin as a sense organ (sensory receptors for heat, pain, touch and pressure) Tongue:",
+          "Exploring the role of the tongue as a sense organ (taste buds, test receptors, fungiform papillae, glossopharyngeal nerve) Nose:",
+          "Exploring the role of the nose as a sense organ (nostrils, nasal cavity, olfactory epithelium, olfactory receptors, olfactory nerve)",
+          "Caring for sense organs to prevent damage",
+          "Relating the sense organs to the nervous system",
+          "Identifying the interdependence of the sense organs on each other"
+         ],
+         "expected_standards": [
+          "Sense organs in human beings analysed accordingly"
+         ],
+         "id": "biology:4.5.1.1"
+        }
+       ],
+       "id": "biology:4.5.1"
+      },
+      {
+       "code": "4.5.2",
+       "title": "The Skeletal System",
+       "competences": [
+        {
+         "code": "4.5.2.1",
+         "title": "Examine the structures and composition of skeletons",
+         "learning_activities": [
+          "Describing the Skeletal System in animals (invertebrates and vertebrates)",
+          "Exploring the functions of the skeleton (support, protection, structure and locomotion)",
+          "Identifying various types of skeletons (hydrostatic, exoskeleton and endoskeleton)",
+          "Investigating the structure and composition of an exoskeleton (skeleton of an insect)",
+          "Identifying joints and muscles in the limbs of a grasshopper (flexors and extensors)",
+          "Describing the general plan of the endoskeleton (bones of the axial and the appendicular skeleton; Axial skeleton: skull, vertebral column; Appendicular skeleton: girdles, limbs)",
+          "Explaining a bone as a living tissue (living cells in bones, production of red blood cells)",
+          "Describing the structure of a skeletal muscle (shape and quantity of mitochondria)",
+          "Demonstrating the action of antagonistic muscles (contraction and relaxation of biceps and triceps; circular and longitudinal muscles in oesophagus, circular and radial muscles in the in iris)",
+          "Identifying the parts and functions of the synovial joint (functions of the cartilage, ligament, capsule, synovial fluid and membrane)",
+          "Distinguishing the ball and socket joint and the hinge joint (movement, location, structure)",
+          "Comparing the joints, muscle attachment and movement in endoskeletons and exoskeleton (endoskeleton: human beings and exoskeleton: insects)",
+          "Investigating the skeletal disorders (bone disorders: cancer, TB, osteopenia, osteoporosis, rickets, fracture, polio; Joint disorders: Gout, arthritis, dislocation, sprain, tendinitis)",
+          "Managing the skeletal disorders (diet, treatment)",
+          "Applying First-Aid measures during injury of bones"
+         ],
+         "expected_standards": [
+          "Structure and composition of skeletons examined accordingly"
+         ],
+         "id": "biology:4.5.2.1"
+        }
+       ],
+       "id": "biology:4.5.2"
+      }
+     ],
+     "id": "biology:4.5"
+    },
+    {
+     "code": "4.6",
+     "title": "Ecological Relationship and Evolution",
+     "subtopics": [
+      {
+       "code": "4.6.1",
+       "title": "Biodiversity",
+       "competences": [
+        {
+         "code": "4.6.1.1",
+         "title": "Conserve biodiversity in the environment",
+         "learning_activities": [
+          "Describing biodiversity of living organisms",
+          "Investigating diversity of organisms in a given ecosystem (school grounds, a pond or nearby wetland, organic reserves)",
+          "Evaluating the importance of diversity of organisms in an ecosystem (equilibrium of organisms in the ecosystem)",
+          "Investigating the impact of human activity on biodiversity (human activities: poaching, encroachment, human-animal conflict, poor fishing methods, deforestation, industrialisation, charcoal production, open air burning. Impact: threatened extinction of organisms, climate change, pollution, loss of habitat for organisms, outbreak of diseases)",
+          "Evaluating effectiveness of legislation in conserving of Biodiversity in Zambia",
+          "Exploring the economic reasons for maintaining bio-diversity (source of income through tourism, aesthetic value, source of medicine, source of food…)",
+          "Conserving Bio-diversity in the local environment"
+         ],
+         "expected_standards": [
+          "Biodiversity in the environment conserved accordingly"
+         ],
+         "id": "biology:4.6.1.1"
+        }
+       ],
+       "id": "biology:4.6.1"
+      },
+      {
+       "code": "4.6.2",
+       "title": "Conservation of Natural Resources",
+       "competences": [
+        {
+         "code": "4.6.2.1",
+         "title": "Practise sustainable use of natural resources in the local environment",
+         "learning_activities": [
+          "Exploring the importance of conserving plant and animal species (preserving biodiversity, climate change mitigation, research, nutrient cycling, source of food, prevent extinction, source of medicine)",
+          "Practising effective ways of using natural resources sustainably (3Rs: reuse, reduce and recycle materials)"
+         ],
+         "expected_standards": [
+          "Sustainable use of natural resources in the local environment practised appropriately"
+         ],
+         "id": "biology:4.6.2.1"
+        }
+       ],
+       "id": "biology:4.6.2"
+      },
+      {
+       "code": "4.6.3",
+       "title": "Natural Selection",
+       "competences": [
+        {
+         "code": "4.6.3.1",
+         "title": "Applying the principles of natural selection in real world",
+         "learning_activities": [
+          "Exploring the four principles of natural selection (variation, survival of the fittest, inheritance and mutation)",
+          "Analysing how some organisms are adapted to the environment (adaptive characteristics of organisms: tortoise, chameleon, earth worm, pine trees, cacti, aloe vera)",
+          "Evaluating the importance of natural selection (improved plant varieties and animal breeds, disease resistance, genetic diversity, regulation of population size, eliminating undesirable genes/traits)"
+         ],
+         "expected_standards": [
+          "Principles of natural selection in real world applied accordingly selection correctly"
+         ],
+         "id": "biology:4.6.3.1"
+        }
+       ],
+       "id": "biology:4.6.3"
+      },
+      {
+       "code": "4.6.4",
+       "title": "Evolution",
+       "competences": [
+        {
+         "code": "4.6.4.1",
+         "title": "Explore the process of evolution",
+         "learning_activities": [
+          "Describing evolution (change of organisms over time through changes in their genetic material)",
+          "Investigating causes of evolution (mutation, natural selection, genetic drift, gene flow, non-random mating)"
+         ],
+         "expected_standards": [
+          "Process of evolution explored correctly"
+         ],
+         "id": "biology:4.6.4.1"
+        }
+       ],
+       "id": "biology:4.6.4"
+      }
+     ],
+     "id": "biology:4.6"
+    }
+   ]
+  }
+ ],
+ "introduction": [
+  {
+   "title": "BIOLOGY SYLLABUS",
+   "content": [
+    "978-9982-00-935-5"
+   ]
+  },
+  {
+   "title": "FORM 1 - 4",
+   "content": [
+    "9 789982 009355 Printed by Zambia Educational Publishing House - -"
+   ]
+  },
+  {
+   "title": "LUSAKA",
+   "content": [
+    "Republic of Zambia"
+   ]
+  },
+  {
+   "title": "FORMS 1 – 4",
+   "content": [
+    "- - Developed by The Curriculum Development Centre © Curriculum Development Centre, 2024 All rights reserved. No part of this publication may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording or otherwise without prior written permission of the copyright owner."
+   ]
+  },
+  {
+   "title": "ISBN: 978-9982-00-935-5",
+   "content": [
+    "First Published 2024 by Zambia Educational Publishing House Light Industrial Area Chishango Road P. O. Box 32708 Lusaka, Zambia Printed by:",
+    "Zambia Education Publishing House (ZEPH)"
+   ]
+  },
+  {
+   "title": "VISION",
+   "content": [
+    "Quality, life long education for all which is accessible, inclusive and relevant to individual, national and global needs"
+   ]
+  },
+  {
+   "title": "PREFACE",
+   "content": [
+    "The syllabus aims to provide quality education that is aligned with the Competence-Based Curriculum and 21st Century Skills. It also aims to impart the knowledge, skills, values and positive attitudes that are aimed at enabling learners to live and grow into productive and useful members of their communities and the Zambian society.",
+    "This syllabus comprises six concepts broken down into various topics. The subject is designed to promote and support the linkage with Advanced Level (Form 5 and 6) as part of the secondary school subsector of the education system.",
+    "The concepts and topics provided in this syllabus are aimed at facilitating hands-on experiences through manipulation of real objects, interaction with nature and learning through research and practical work. Thus, the learners will develop knowledge, desirable lifelong skills, values and positive attitudes needed for their personal and national development.",
+    "Cross cutting themes and emerging issues such as Life Skills and Health Education, and Climate Change have been incorporated in the syllabus to ensure that children cultivate a mindset, skills, values and positive attitudes that prepare them to live responsible lives and be protected from life threatening vices.",
+    "It is hoped that the syllabus will make learning at Secondary School level more meaningful and enjoyable as it is highly activity oriented and allows for a smooth transition from Ordinary Secondary School to Advanced Secondary School level.",
+    "Joel Kamoko, (Mr.) Permanent Secretary- Educational Services"
+   ]
+  },
+  {
+   "title": "ACKNOWLEDGEMENT",
+   "content": [
+    "This syllabus outlines the content of Biology and the order in which it will be taught at Ordinary Secondary School level. It is intended to guide teachers and other experts in Biology to appropriately offer relevant lessons at this level.",
+    "Many thanks go to individuals, institutions and organisations that provided financial and technical support to the successful development of this syllabus.",
+    "These include; the teachers, lecturers from colleges, and public universities in Zambia, the Examinations Council of Zambia, the Directorates of National Science Centre, and Secondary Education in the Ministry of Education.",
+    "Last but not least, I recognise the commitment and hard work of all the staff at the Curriculum Development Centre in ensuring that this syllabus comes to reality.",
+    "Charles Ndakala (Dr.) Director – Curriculum Development"
+   ]
+  },
+  {
+   "title": "INTRODUCTION",
+   "content": [
+    "The Biology Syllabus is designed for learners pursuing Ordinary Secondary School level in Zambian schools. This is a Competence-Based syllabus which emphasises what the learners are expected to do as opposed to what they are expected to know. Through hands-on activities, learners will generate knowledge and life-long learning skills. The course will provide an engaging and explorative journey designed to spark curiosity, nurture foundational skills, and instill love for learning in the young minds. In this course, there is a recognition that the learners are not empty vessels that have to be loaded with knowledge but come with prerequisites and prior knowledge. Therefore, the methods used in teaching them must take into consideration the fact that they have immense potential to create a dynamic and stimulating environment where they can joyfully discover the wonders of Biology. From the moment they begin to explore and discover the world around them, they engage in processes of observation, questioning, and experimentation. The syllabus aims to harness and tap into these innate abilities to provide a solid foundation for further studies in Biology related education and smooth transition to Advanced level Education.",
+    "The course covers the following themes/concepts:",
+    "1. Concepts and Methods in Biology 2. Principles of Cellular Life 3. Maintenance of the Organism 4. Continuity of Life 5. Coordination and Response 6 Ecological Relationships and Evolution.",
+    "Objectives The main objectives of providing Biology education to every learner is to;",
+    "• Instill curiosity to nurture a sense of wonder by encouraging learners to be inquisitive, explore their surroundings, and make connections between the natural world and the biological concepts.",
+    "• Build a foundation for biological thinking through interactive activities and play.",
+    "• Introduce fundamental biological concepts such as patterns, measurement, sorting, manipulation, ordering and basic experiments. These experiences act as the future.",
+    "• Inculcate scientific inquiry that foster hands-on approach to Biology by engaging young learners in manageable, safe and age-appropriate experiments to observe the causes and effects, explore the properties of materials and develop keen interest in the world of Biology and Science at large.",
+    "• Encourage collaborative learning by recognising the value of social interactions in the process of learning. The learner activities should be patterned so as to promote teamwork, communication, and the sharing of ideas, creating a supportive community of learners.",
+    "• Foster awareness of climate change and measures to mitigate it.",
+    "• Encourage sustainable environmental management practices aimed at evading the impact of climate change Suggested Teaching Methodology The success of Biology can be achieved by maximum participation of the learners. This learning area embraces creativity, analysis, problem solving and investigative approach. Therefore, Biology can be taught effectively using competence-based education approach both in and outside the classroom. Learners are expected to conduct investigations and make scientific inquiries through experiments, field work, group work, individual work, scientific research and project work. Suffice to mention that learners will be given the opportunity to use the scientific research in many phases of the study of biology during the course. The scientific research will be done in groups, or individuals in areas of special interest. The learners will also be expected to follow all the steps of the scientific research during the investigations of a problem, phenomenon, or the principles and laws.",
+    "Assessment Assessment of competences describes the knowledge, skills, values and attitudes that learners are expected to demonstrate during the course of learning.",
+    "They reflect those aspects such as:",
+    "A. Knowledge with understanding Learners will be demonstrating knowledge and understanding in relation to:",
+    "• facts, laws, definitions, concepts and theories relating to biological phenomena",
+    "• biological vocabulary, terminology, convention (including symbols, quantities and units)",
+    "• scientific instruments and apparatus used in Biology, including techniques of operations and aspects of safety",
+    "• scientific quantities and their determination, and",
+    "• biological and technological applications with their social, economic and environmental implications.",
+    "B. Handling information and solving problems Using oral, written, symbolic, graphical and numerical materials, learners will be:",
+    "• locating, selecting, organising and presenting information from a variety of sources",
+    "• translating information from one form to another",
+    "• manipulating numerical and other data",
+    "• using information to identify patterns, report trends and draw inferences",
+    "• presenting reasoned explanations for phenomena, patterns and relationships",
+    "• making predictions and propose hypotheses, and",
+    "• solving problems.",
+    "C. Experimental skills and investigations Learners will be:",
+    "• using scientific inquiry method",
+    "• following a sequence of instructions",
+    "• selecting appropriate techniques, apparatus and materials",
+    "• using techniques, apparatus and materials appropriately",
+    "• making and recording observations and measurements accurately",
+    "• interpreting and evaluating observations and experimental data, and",
+    "• evaluating methods and suggesting possible improvements.",
+    "Continuous assessment will be conducted in line with concepts and topics using various methods of testing at various levels. The Examinations Council of Zambia (ECZ) will prepare detailed procedures on how Continuous Assessment will be conducted by the teachers. ECZ will also develop Assessment Schemes which will provide guidelines on the competences to be tested. The scheme of assessment will consist of School Based Assessments (SBAs) to be administered by schools which will include; tests, practical work, projects and scientific research. The final examinations that will be conducted by ECZ."
+   ]
+  },
+  {
+   "title": "TIME ALLOCATION",
+   "content": [
+    "Time allocation for this syllabus will require 6 periods of 40 minutes each per week, all of which must be taught in 80 minutes per lesson."
+   ]
+  },
+  {
+   "title": "S/N COMPETENCE DESCRIPTORS",
+   "content": [
+    "1 Analytical Thinking • Identify patterns",
+    "• Compile data, create mental images and address issues",
+    "• Evaluate solutions 2 Communication • Use mathematical/scientific language in different situations",
+    "• Express oneself using different media and symbols",
+    "• Ask for feedback 3 Creativity and Innovation • Explore the objects around them.",
+    "• Show creativity and innovativeness",
+    "• Explore areas of interest 4 Collaboration • Solving puzzle in groups",
+    "• Play with peers to build relationships",
+    "• Participate in and express themselves through play activities 5 Critical Thinking • Ask and answer simple questions",
+    "• Classify objects according to their attributes",
+    "• Manipulate different objects",
+    "• Solve simple problems in life",
+    "• Match different things according attributes",
+    "• Arrange objects according to attributes",
+    "• Compare similarities or differences between objects",
+    "• Explore the environment",
+    "• Differentiate good from bad",
+    "• Recognize and name items in the environment 6 Environmental Sustainability • Dispose trash in the designated place.",
+    "• Adhere to best practices in environmental management.",
+    "• Identify a clean environment.",
+    "• Identify types of waste in local environment 7 Problem Solving • Make connections/link with the inner world or social environment",
+    "• Use numeracy patterns and relations to solve problems",
+    "• Manipulate numbers, shapes and symbols to complete a task"
+   ]
+  }
+ ],
+ "appendices": [
+  {
+   "title": "REFERENCES",
+   "content": [
+    "Avis, J., Clitheoroe, F., Mudenda, K., & Ritchie, E. (2015). Biology. Longman.",
+    "CDC. (2023). 2023 Zambian Education Curriculum Framework. CDC.",
+    "nd Clegg, C. J., & Mackean, D. G. (2000). Advanced Biology Principles & Applications (2 ed.). Hodder Education. Curriculum Development Centre. (2013a). Biology Syllabus Grade 10—12. ZEPH.",
+    "Curriculum Development Centre. (2013b). Integrated Science Syllabus Grade 8—9. CDC.",
+    "Curriculum Development Centre. (2023). Science Syllabus Grade 4 -6 (Trial). CDC.",
+    "Kent, M. (2000). Advanced Biology. Oxford University Press.",
+    "Lal, S. S. (2012). Practical Zoology Invertebrates. Chand S & Co.",
+    "Miller, K. R., & Levine, J. (1993). Biology (New Edition). Pretence Hall.",
+    "Roberts, M. B. V. (1994). Biology A Functional Approach (4th ed.). Nelson House.",
+    "Starr, L. (2003). Basic Concepts in Biology (5th ed.). Thompson Learning."
+   ]
+  },
+  {
+   "title": "S/N CONCEPTS/ THEMES FORM 1 FORM 2 FORM 3 FORM 4",
+   "content": [
+    "1 1.0 Concepts and Methods 1.1.1 Nature of Science 2.1.1 Experimental Design 3.1.1 Chemicals of life 4.1.1 Research in Biology Inquiry 2.1.2 Limits of Science 3.1.2 Food Tests Project in Biology 1.1.2 The study of Biology 2.1.3 Scientific Ethics 3.1.3 Research Proposal 1.1.3 Levels of Biological Organisation 1.1.4 Characteristics of living things"
+   ]
+  },
+  {
+   "title": "2.0 Principles of Cellular 1.2.1 Microscopes 2.2.1 Micrographs 3.2.1 Movement of substances 4.2.1 Cell Division",
+   "content": [
+    "2 Life 1.2.2. Types of cells 2.2.2 Staining specimen and across the cell 1.2.3. Basic Cell structure and Preparation of permanent 3.2.2 Energy and metabolism function slides (Anabolic and catabolic) 1.2.4 Cell Specialisation 2.2.3 Detailed cell structure 3.2.3 Enzymes and their actions 2.2.4 Properties of water"
+   ]
+  },
+  {
+   "title": "3.0 Maintenance of the 1.3.1 Nutrition- Types of 2.3.1 Nutrition- types of 3.3.1 Nutrition: Dentition in 4.3.1 Excretion in Plants and",
+   "content": [
+    "3. Organism Food Nutrients nutrition Mammals Animals 1.3.2 Dietary needs of 2.3.2 Autotrophic nutrition 3.3.2 Holozoic Nutrition 4.3.2 Homeostasis in Human different persons 2.3.3 Heterotrophic nutrition 3.3.3 Transport in Animals Beings 1.3.3 Plant Nutrients 2.3.4 Transport in Plants 3.3.4 Gaseous Exchange and 1.3.4 Nutritional deficiency Respiration diseases/ disorders"
+   ]
+  },
+  {
+   "title": "4.0 Continuity of Life 1.4.1 Reproduction-Types of 2.4.1 Reproduction in plants 3.4.1 Reproduction in Frogs 4.4.1 Heredity",
+   "content": [
+    "4. reproduction 2.4.2 Growth, germination and 3.4.2 Reproduction in human 1.4.2 Reproduction and development in plants beings (menstrual cycle, development in human fertilization and embryo beings development) 1.4.3 Reproduction in 3.4.3 Fertility and birth control in Viruses, Protozoa, humans bacteria and fungi"
+   ]
+  },
+  {
+   "title": "5.0 Coordination and 1.5.1 Coordination and 2.5.1 Effects of plant hormones 3.5.1 Immunity 4.5.1 Sense organs",
+   "content": [
+    "5. Response Response in Plants on response 3.5.2 The endocrine system 4.5.2 Support and locomotion 1.5.2 Coordination and 2.5.2 Health and Disease 3.5.3 The nervous system response in animals"
+   ]
+  },
+  {
+   "title": "6.0 Ecological 1.6.1 Ecosystem 2.6.1 Classification of 3.6.1 Ecology (The cycles-Carbon, 4.6.1 Biodiversity",
+   "content": [
+    "6 Relationships and 1.6.2 Biotic and abiotic organisms Nitrogen and water) 4.6.2 Conservation Evolution interactions 2.6.2 Feeding relationships and 3.6.2 Levels of classification 4.6.3 Natural Selection 1.6.3 The soil - Composition energy flow (characteristics of plants and 4.6.4 Evolution and fertility 2.6.3 Pollution animals, Dichotomous key)"
+   ]
+  }
+ ]
+}

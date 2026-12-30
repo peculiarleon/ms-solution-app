@@ -1,0 +1,2299 @@
+{
+ "subject": "Civic Education",
+ "slug": "civic-education",
+ "level": "Secondary Education, Ordinary Level",
+ "provenance": {
+  "source_file": null,
+  "isbn": null,
+  "verified_against_source": "no: source PDF not supplied for this pass"
+ },
+ "forms": [
+  {
+   "form": 1,
+   "topics": [
+    {
+     "code": "1.1",
+     "title": "Introduction to civic education",
+     "subtopics": [
+      {
+       "code": "1.1.1",
+       "title": "Civic Education",
+       "competences": [
+        {
+         "code": "1.1.1.1",
+         "title": "Demonstrate understanding of Civic Education",
+         "learning_activities": [
+          "Discussing the concept of Civic Education (in line with social, political, economic, cultural and environmental landscape)",
+          "Explaining the goal and scope of Civic Education (Governance, duties, rights and responsibilities, laws, participation …)"
+         ],
+         "expected_standards": [
+          "Understanding of Civic Education demonstrated accordingly"
+         ],
+         "id": "civic-education:1.1.1.1"
+        },
+        {
+         "code": "1.1.1.2",
+         "title": "Engage in civic activities",
+         "learning_activities": [
+          "Participating in the welfare of the school organisation (leadership, school activities…)",
+          "Explaining the importance of Civic Education (promotes awareness on citizenship, rights and duties, governance, awareness of Civic Issues, citizenship participation, corruption, economic matters …)"
+         ],
+         "expected_standards": [
+          "Civic activities engaged in accordingly."
+         ],
+         "id": "civic-education:1.1.1.2"
+        }
+       ],
+       "id": "civic-education:1.1.1"
+      }
+     ],
+     "id": "civic-education:1.1"
+    },
+    {
+     "code": "1.2",
+     "title": "Political development of Zambia",
+     "subtopics": [
+      {
+       "code": "1.2.1",
+       "title": "Zambia’s Political Development",
+       "competences": [
+        {
+         "code": "1.2.1.1",
+         "title": "Analyse Zambia’s political development from 1890 to date",
+         "learning_activities": [
+          "Creating a school profile (Administrative history of the school…)",
+          "Outlining the path to independence from 1890 to 1964",
+          "Describing Zambia’s political development from 1964 to date",
+          "Analysing Zambia’s political development from 1890 to date"
+         ],
+         "expected_standards": [
+          "Zambia’s political development from 1890 to date analysed correctly"
+         ],
+         "id": "civic-education:1.2.1.1"
+        }
+       ],
+       "id": "civic-education:1.2.1"
+      },
+      {
+       "code": "1.2.2",
+       "title": "Zambia’s Symbols of National Identity",
+       "competences": [
+        {
+         "code": "1.2.2.1",
+         "title": "Show importance of symbols of National Identity",
+         "learning_activities": [
+          "Discussing the importance of school uniform (boys and girls …)",
+          "Identifying symbols of National Identity (National Flag, Coat of Arms, National Anthem, Independence Day, National Motto)",
+          "Showing respect to symbols of national identity (Singing the national anthem, saluting the national flag …)"
+         ],
+         "expected_standards": [
+          "Importance of symbols of National Identity shown accordingly"
+         ],
+         "id": "civic-education:1.2.2.1"
+        }
+       ],
+       "id": "civic-education:1.2.2"
+      }
+     ],
+     "id": "civic-education:1.2"
+    },
+    {
+     "code": "1.3",
+     "title": "Governance",
+     "subtopics": [
+      {
+       "code": "1.3.1",
+       "title": "The Concept of Governance",
+       "competences": [
+        {
+         "code": "1.3.1.1",
+         "title": "Apply knowledge of Governance in real life situation",
+         "learning_activities": [
+          "Describing family and school governance systems.",
+          "Distinguishing government from governance",
+          "Showing understanding of the systems of governance (Democracy, dictatorship, monarchy …)",
+          "Demonstrating knowledge of governance in real life situation. (Participating in decision making at family, school, community level…)"
+         ],
+         "expected_standards": [
+          "Knowledge on governance in real life situation applied correctly"
+         ],
+         "id": "civic-education:1.3.1.1"
+        }
+       ],
+       "id": "civic-education:1.3.1"
+      },
+      {
+       "code": "1.3.2",
+       "title": "Characteristics of Good and Bad Governance",
+       "competences": [
+        {
+         "code": "1.3.2.1",
+         "title": "Distinguish characteristics of good governance from bad governance",
+         "learning_activities": [
+          "Distinguishing good governance from bad governance"
+         ],
+         "expected_standards": [
+          "Characteristics of good governance and bad governance distinguished correctly"
+         ],
+         "id": "civic-education:1.3.2.1"
+        }
+       ],
+       "id": "civic-education:1.3.2"
+      }
+     ],
+     "id": "civic-education:1.3"
+    },
+    {
+     "code": "1.4",
+     "title": "Citizenship",
+     "subtopics": [
+      {
+       "code": "1.4.1",
+       "title": "Citizenship",
+       "competences": [
+        {
+         "code": "1.4.1.1",
+         "title": "Demonstrate understanding of citizenship",
+         "learning_activities": [
+          "Understanding the value of a good pupil at school (wearing of school uniform, follow school rules…)",
+          "Demonstrating knowledge on citizen and citizenship",
+          "Explaining types of citizenship (Natural and Naturalized)",
+          "Practising principles of patriotism and national identity (Defending your country, obeying the law, taking care of public property, paying tax…)"
+         ],
+         "expected_standards": [
+          "Understanding of citizenship demonstrated accordingly"
+         ],
+         "id": "civic-education:1.4.1.1"
+        }
+       ],
+       "id": "civic-education:1.4.1"
+      },
+      {
+       "code": "1.4.2",
+       "title": "Qualifications for Zambian Citizenship",
+       "competences": [
+        {
+         "code": "1.4.2.1",
+         "title": "Practise principles of patriotism and national identity",
+         "learning_activities": [
+          "Show the value of loyalty in the family and school",
+          "Describing the qualifications for Zambian Citizenship (birth, descent, registration or adoption) Part IV of the Zambian Constitution (2016)"
+         ],
+         "expected_standards": [
+          "Principles of patriotism and national identity practised accordingly"
+         ],
+         "id": "civic-education:1.4.2.1"
+        }
+       ],
+       "id": "civic-education:1.4.2"
+      },
+      {
+       "code": "1.4.3",
+       "title": "Rights, Duties and Responsibilities of a Zambian Citizen",
+       "competences": [
+        {
+         "code": "1.4.3.1",
+         "title": "Demonstrate understanding of one’s rights, duties and responsibilities as a Zambian citizen",
+         "learning_activities": [
+          "Identify duties, rights and responsibilities of a child at home or at school",
+          "Recognising one’s rights, (Right to life, Right to education,…)",
+          "Performing one’s duties and responsibilities (paying tax, taking care of oneself …)"
+         ],
+         "expected_standards": [
+          "Understanding of rights, duties and responsibilities of a citizen demonstrated accordingly"
+         ],
+         "id": "civic-education:1.4.3.1"
+        }
+       ],
+       "id": "civic-education:1.4.3"
+      },
+      {
+       "code": "1.4.4",
+       "title": "Factors that hinder good citizenship",
+       "competences": [
+        {
+         "code": "1.4.4.1",
+         "title": "Analyse factors that hinder good citizenship",
+         "learning_activities": [
+          "Identifying ways that hinders one to be a responsible member of the family or school",
+          "Analysing factors that hinder good citizenship (poverty, ignorance, weak enforcement of the law …)"
+         ],
+         "expected_standards": [
+          "Factors that hinder good citizenship analysed accordingly"
+         ],
+         "id": "civic-education:1.4.4.1"
+        }
+       ],
+       "id": "civic-education:1.4.4"
+      },
+      {
+       "code": "1.4.5",
+       "title": "Special Groups",
+       "competences": [
+        {
+         "code": "1.4.5.1",
+         "title": "Promote social justice",
+         "learning_activities": [
+          "Identifying groups of people at family or school level (parents, children, dependants; teachers, administrators, learners …)",
+          "Classifying special groups and their needs (children, orphans, women, aged, disabled, refugees…)",
+          "Practicing social justice (kindness, empathy, fairness …)"
+         ],
+         "expected_standards": [
+          "Social justice promoted accordingly"
+         ],
+         "id": "civic-education:1.4.5.1"
+        }
+       ],
+       "id": "civic-education:1.4.5"
+      }
+     ],
+     "id": "civic-education:1.4"
+    },
+    {
+     "code": "1.5",
+     "title": "Political parties",
+     "subtopics": [
+      {
+       "code": "1.5.1",
+       "title": "Political Party",
+       "competences": [
+        {
+         "code": "1.5.1.1",
+         "title": "Analyse structure and organisation of a political party",
+         "learning_activities": [
+          "Describing a political party",
+          "Differentiating between ruling party and an opposition party",
+          "Outlining the structure of a political party (National Executive Committee, Provincial Executive Committee …)",
+          "Describing the functions of a political party (Educate citizens, provide alternative leadership, providing checks and balances …)",
+          "Dramatising a political campaign activity (meeting)"
+         ],
+         "expected_standards": [
+          "Structure and organisation of a political party analysed accordingly"
+         ],
+         "id": "civic-education:1.5.1.1"
+        }
+       ],
+       "id": "civic-education:1.5.1"
+      },
+      {
+       "code": "1.5.2",
+       "title": "Political Party Systems",
+       "competences": [
+        {
+         "code": "1.5.2.1",
+         "title": "Evaluate political party systems",
+         "learning_activities": [
+          "Creating a leaner platform for campaigning (running for an office; class monitor, school prefect…)",
+          "Identifying party systems (One party, two party and multi-party)",
+          "Comparing and contrasting political party systems (advantages and disadvantages)",
+          "Describing the history of political party system in Zambia (multi party system, one party system, multi party system)"
+         ],
+         "expected_standards": [
+          "Political party systems evaluated accordingly"
+         ],
+         "id": "civic-education:1.5.2.1"
+        }
+       ],
+       "id": "civic-education:1.5.2"
+      }
+     ],
+     "id": "civic-education:1.5"
+    },
+    {
+     "code": "1.6",
+     "title": "Local and central government",
+     "subtopics": [
+      {
+       "code": "1.6.1",
+       "title": "Local Government in Zambia",
+       "competences": [
+        {
+         "code": "1.6.1.1",
+         "title": "Demonstrate understanding of local government",
+         "learning_activities": [
+          "Examining the history of local government in Zambia (Native authority, Urban authorities, Local government)",
+          "Examining the structure of the local councils (city council, municipal council and town council)"
+         ],
+         "expected_standards": [
+          "Understanding of local government demonstrated accordingly"
+         ],
+         "id": "civic-education:1.6.1.1"
+        },
+        {
+         "code": "1.6.1.2",
+         "title": "Examine functions of Local Government",
+         "learning_activities": [
+          "Examining functions of Local Government (provide services. Collect rates and levies, responsible for registration…)",
+          "Identifying sources of revenue for Local Government (CDF, taxes, levies, rates, rents …)"
+         ],
+         "expected_standards": [
+          "Functions of Local Government examined appropriately"
+         ],
+         "id": "civic-education:1.6.1.2"
+        }
+       ],
+       "id": "civic-education:1.6.1"
+      },
+      {
+       "code": "1.6.2",
+       "title": "House of Chiefs",
+       "competences": [
+        {
+         "code": "1.6.2.1",
+         "title": "Demonstrate understanding of the role of traditional rulers in the governance of the country",
+         "learning_activities": [
+          "Exploring the role of the traditional rulers in the governance of the country",
+          "Illustrating the composition of House of Chiefs",
+          "Identifying the roles of traditional rulers (providing leadership, custody of traditional values and land …)"
+         ],
+         "expected_standards": [
+          "Understanding of the role of traditional rulers in the governance of the demonstrated correctly"
+         ],
+         "id": "civic-education:1.6.2.1"
+        },
+        {
+         "code": "1.6.2.2",
+         "title": "Care for the environment",
+         "learning_activities": [
+          "Exploring the role of local government in caring for the environment",
+          "Identifying institutions and organisations that care for the environment"
+         ],
+         "expected_standards": [
+          "Environment cared for accordingly"
+         ],
+         "id": "civic-education:1.6.2.2"
+        }
+       ],
+       "id": "civic-education:1.6.2"
+      },
+      {
+       "code": "1.6.3",
+       "title": "Central Government in Zambia",
+       "competences": [
+        {
+         "code": "1.6.3.1",
+         "title": "Demonstrate understanding of relationship between Central Government and Local Government",
+         "learning_activities": [
+          "Illustrating how stronger relationship can realised in school",
+          "Examining the Organs of Central Government in Zambia",
+          "Discussing the functions of Central Government",
+          "Showing understanding of the relationship between Central and Local Government"
+         ],
+         "expected_standards": [
+          "Understanding of relationship between Central Government and Local Government demonstrated accordingly"
+         ],
+         "id": "civic-education:1.6.3.1"
+        }
+       ],
+       "id": "civic-education:1.6.3"
+      }
+     ],
+     "id": "civic-education:1.6"
+    },
+    {
+     "code": "1.7",
+     "title": "Personal finance management",
+     "subtopics": [
+      {
+       "code": "1.7.1",
+       "title": "Money",
+       "competences": [
+        {
+         "code": "1.7.1.1",
+         "title": "Show importance of money",
+         "learning_activities": [
+          "Discussing the concept and value of money",
+          "Describing the characteristics of money (Portability, durability, uniformity …)",
+          "Analysing the functions of money (Medium of exchange, measure of value …)",
+          "Explaining the law of demand and supply",
+          "Analysing money laundering activities (Fraud, deceit, false pretense …)",
+          "Evaluating different business opportunities"
+         ],
+         "expected_standards": [
+          "Importance of money shown accordingly"
+         ],
+         "id": "civic-education:1.7.1.1"
+        }
+       ],
+       "id": "civic-education:1.7.1"
+      },
+      {
+       "code": "1.7.2",
+       "title": "Saving",
+       "competences": [
+        {
+         "code": "1.7.2.1",
+         "title": "Practise different ways of saving",
+         "learning_activities": [
+          "Justifying why saving is significance (security, investment…)",
+          "Describing the ways of saving (Bank accounts, Mobile money, Village banking, pig banking …)",
+          "Practising saving using any one of ways of saving"
+         ],
+         "expected_standards": [
+          "Different ways of saving practised accordingly"
+         ],
+         "id": "civic-education:1.7.2.1"
+        }
+       ],
+       "id": "civic-education:1.7.2"
+      },
+      {
+       "code": "1.7.3",
+       "title": "Spending",
+       "competences": [
+        {
+         "code": "1.7.3.1",
+         "title": "Exhibit personal financial management",
+         "learning_activities": [
+          "Exploring the significance of practising personal financial management",
+          "Demonstrating how to manage their finances (setting goals and priorities …)"
+         ],
+         "expected_standards": [
+          "Personal financial management exhibited accordingly"
+         ],
+         "id": "civic-education:1.7.3.1"
+        }
+       ],
+       "id": "civic-education:1.7.3"
+      }
+     ],
+     "id": "civic-education:1.7"
+    },
+    {
+     "code": "1.8",
+     "title": "Risk management",
+     "subtopics": [
+      {
+       "code": "1.8.1",
+       "title": "The Concept of Risk Management",
+       "competences": [
+        {
+         "code": "1.8.1.1",
+         "title": "Demonstrate understanding of risk management",
+         "learning_activities": [
+          "Understanding the concept of insurance",
+          "Discussing financial risks",
+          "Identifying insurance companies (ZISC, Madison …)",
+          "Showing knowledge of insurance policies (Motor Car, Life …)",
+          "Identifying social security firms and their roles (NAPSA, Pensions)",
+          "Demonstrate understanding of risk management"
+         ],
+         "expected_standards": [
+          "Risk management demonstrated clearly"
+         ],
+         "id": "civic-education:1.8.1.1"
+        }
+       ],
+       "id": "civic-education:1.8.1"
+      }
+     ],
+     "id": "civic-education:1.8"
+    },
+    {
+     "code": "1.9",
+     "title": "Introduction to entrepreneurship",
+     "subtopics": [
+      {
+       "code": "1.9.1",
+       "title": "Entrepreneurship",
+       "competences": [
+        {
+         "code": "1.9.1.1",
+         "title": "Create a business plan",
+         "learning_activities": [
+          "Identifying business opportunities available",
+          "Describing entrepreneurship",
+          "Identifying characteristics of an entrepreneur (Hard working, creativity, innovative …)",
+          "Outlining the benefits of entrepreneurship to the: owner and to the community (Owner: Source of income, source of employment and self- fulfilment. Community: Provide goods and services, create employment, improve standard of living)",
+          "Creating a business plan",
+          "Carrying out a business plan"
+         ],
+         "expected_standards": [
+          "Business plan created correctly"
+         ],
+         "id": "civic-education:1.9.1.1"
+        }
+       ],
+       "id": "civic-education:1.9.1"
+      }
+     ],
+     "id": "civic-education:1.9"
+    },
+    {
+     "code": "1.10",
+     "title": "Business units",
+     "subtopics": [
+      {
+       "code": "1.10.1",
+       "title": "Types of Business Units",
+       "competences": [
+        {
+         "code": "1.10.1.1",
+         "title": "Adapt to changing business environment",
+         "learning_activities": [
+          "Discussing types of business organisations (Sole Trader, Partnership …",
+          "Dramatising types of business organisation"
+         ],
+         "expected_standards": [
+          "Change to business environment adapted accordingly"
+         ],
+         "id": "civic-education:1.10.1.1"
+        }
+       ],
+       "id": "civic-education:1.10.1"
+      }
+     ],
+     "id": "civic-education:1.10"
+    }
+   ]
+  },
+  {
+   "form": 2,
+   "topics": [
+    {
+     "code": "2.1",
+     "title": "Constitution",
+     "subtopics": [
+      {
+       "code": "2.1.1",
+       "title": "Constitution",
+       "competences": [
+        {
+         "code": "2.1.1.1",
+         "title": "Demonstrate understanding of the Constitution",
+         "learning_activities": [
+          "Discussing the Constitution (",
+          "Describing characteristics of a Constitution (be clear, be stable protects the rights of citizens…)",
+          "Examining the forms and types of Constitution (types: written, unwritten) (forms: flexible and rigid)",
+          "Analysing the advantages and disadvantages of forms of Constitution"
+         ],
+         "expected_standards": [
+          "Understanding of Constitution demonstrated"
+         ],
+         "id": "civic-education:2.1.1.1"
+        }
+       ],
+       "id": "civic-education:2.1.1"
+      },
+      {
+       "code": "2.1.2",
+       "title": "The Zambian Constitution",
+       "competences": [
+        {
+         "code": "2.1.2.1",
+         "title": "Analyse process of Constitution making and adoption in Zambia",
+         "learning_activities": [
+          "Describing the history of Constitution making in Zambia (Chona constitution, Mvunga constitution…)",
+          "Analysing Constitution adoption process (Parliament, Referendum, Constituent Assembly …)"
+         ],
+         "expected_standards": [
+          "Process of Constitution making and adoption in Zambia analysed clearly"
+         ],
+         "id": "civic-education:2.1.2.1"
+        },
+        {
+         "code": "2.1.2.2",
+         "title": "Examine structure of Zambian Constitution",
+         "learning_activities": [
+          "Examining the structure of the Zambian Constitution (Twenty (20) Parts and 275 Articles)"
+         ],
+         "expected_standards": [
+          "Structure of Zambian Constitution examined correctly"
+         ],
+         "id": "civic-education:2.1.2.2"
+        }
+       ],
+       "id": "civic-education:2.1.2"
+      },
+      {
+       "code": "2.1.3",
+       "title": "Importance of Constitution",
+       "competences": [
+        {
+         "code": "2.1.3.1",
+         "title": "Explain importance of Constitution",
+         "learning_activities": [
+          "Explaining importance of Constitution (promotes and protects the rule of law, is owned and guarded by the citizens, ensures democratic governance…)"
+         ],
+         "expected_standards": [
+          "Importance of Constitution explained correctly"
+         ],
+         "id": "civic-education:2.1.3.1"
+        }
+       ],
+       "id": "civic-education:2.1.3"
+      }
+     ],
+     "id": "civic-education:2.1"
+    },
+    {
+     "code": "2.2",
+     "title": "Elections",
+     "subtopics": [
+      {
+       "code": "2.2.1",
+       "title": "Elections",
+       "competences": [
+        {
+         "code": "2.2.1.1",
+         "title": "Justify significance of electing leaders",
+         "learning_activities": [
+          "Assessing the significance of selecting leaders in any organisation",
+          "Explaining the meaning of Elections",
+          "Establishing importance of elections",
+          "Describing characteristics of a credible election",
+          "Classifying the types of elections (Presidential, National Assembly and Local Government)",
+          "Analysing the forms of elections (General and By-elections)"
+         ],
+         "expected_standards": [
+          "Significance of electing leaders justified correctly"
+         ],
+         "id": "civic-education:2.2.1.1"
+        }
+       ],
+       "id": "civic-education:2.2.1"
+      },
+      {
+       "code": "2.2.2",
+       "title": "Electoral Commission of Zambia (ECZ)",
+       "competences": [
+        {
+         "code": "2.2.2.1",
+         "title": "Analyse the role of the Electoral Commission of Zambia (ECZ)",
+         "learning_activities": [
+          "Describing the role of the Electoral Commission of Zambia (organise, conduct and manage elections…)",
+          "Discussing the Electoral Process (Legislation, delimitation, voter education, registration …)",
+          "Describing the Electoral Code of Conduct of 2016",
+          "Discussing voters‘ rights",
+          "Analyzing electoral malpractice in Zambia"
+         ],
+         "expected_standards": [
+          "Role of Electoral Commission of Zambia analysed correctly"
+         ],
+         "id": "civic-education:2.2.2.1"
+        }
+       ],
+       "id": "civic-education:2.2.2"
+      },
+      {
+       "code": "2.2.3",
+       "title": "Electoral Systems",
+       "competences": [
+        {
+         "code": "2.2.3.1",
+         "title": "Examine electoral systems",
+         "original_code": "2.3.1.1",
+         "learning_activities": [
+          "Examining electoral systems (Single Member Plurality System/Winner Takes It All, Majoritarian System 50%+1 if not second ballot, Proportional representation system, Mixed Member Proportionality System)",
+          "Explaining Zambia’s electoral system (Ref 2016 Constitution – Electoral Process Act)(Majoritarian system- Presidential and Vice President (Running mate), and First Past the Post- National Assembly and Local Government)"
+         ],
+         "expected_standards": [
+          "Electoral Systems examined clearly"
+         ],
+         "id": "civic-education:2.2.3.1",
+         "aliases": [
+          "civic-education:2.3.1.1"
+         ]
+        }
+       ],
+       "id": "civic-education:2.2.3"
+      }
+     ],
+     "id": "civic-education:2.2"
+    },
+    {
+     "code": "2.3",
+     "title": "Economic and social development",
+     "subtopics": [
+      {
+       "code": "2.3.1",
+       "title": "The concept of Economic and Social Development",
+       "competences": [
+        {
+         "code": "2.3.1.1",
+         "title": "Devise solutions in dealing with life challenges",
+         "learning_activities": [
+          "Exploring life challenges (social, economical challenges)",
+          "Explaining the concept Economic and Social Development",
+          "Discussing human needs (Food, Shelter, Clothes, Water …)",
+          "Describing factors that affect production (Land, Capital. Labour and enterprise)",
+          "Explaining the importance of standards in Economic and Social Development (enhanced trade, public health and safety …)"
+         ],
+         "expected_standards": [
+          "Solutions in dealing with life challenges devised appropriately"
+         ],
+         "id": "civic-education:2.3.1.1"
+        }
+       ],
+       "id": "civic-education:2.3.1"
+      },
+      {
+       "code": "2.3.2",
+       "title": "The role of Informal Sector to National Development",
+       "competences": [
+        {
+         "code": "2.3.2.1",
+         "title": "Demonstrate understanding of the role of Informal Sector to National Development",
+         "learning_activities": [
+          "Analysing the role of Informal Sector to National Development (Creation of Employment, production of goods and services …)"
+         ],
+         "expected_standards": [
+          "Understanding of the role of Informal Sector to National Development demonstrated accordingly"
+         ],
+         "id": "civic-education:2.3.2.1"
+        }
+       ],
+       "id": "civic-education:2.3.2"
+      }
+     ],
+     "id": "civic-education:2.3"
+    },
+    {
+     "code": "2.4",
+     "title": "Trade",
+     "subtopics": [
+      {
+       "code": "2.4.1",
+       "title": "Local and International Trade",
+       "competences": [
+        {
+         "code": "2.4.1.1",
+         "title": "Differentiate between local and international trade",
+         "learning_activities": [
+          "Classifying trade (Types: Local and International Forms: visible and invisible)",
+          "Identifying the challenges associated with Local and International Trade(Poor transport, communication, smuggling …)",
+          "Describing the importance of Local and International Trade",
+          "Discussing the terms of trade (favourable and unfavourable, balance of trade, balance of payment …)",
+          "Analyzing the functions of World Trade Organisation (WTO)(Enhance free flow of trade, sets rules for the regulation of international trade …)",
+          "Designing a model on the chain of distribution"
+         ],
+         "expected_standards": [
+          "Local and International differentiated accordingly"
+         ],
+         "id": "civic-education:2.4.1.1"
+        }
+       ],
+       "id": "civic-education:2.4.1"
+      }
+     ],
+     "id": "civic-education:2.4"
+    },
+    {
+     "code": "2.5",
+     "title": "Human rights",
+     "subtopics": [
+      {
+       "code": "2.5.1",
+       "title": "History of Human Rights",
+       "competences": [
+        {
+         "code": "2.5.1.1",
+         "title": "Promote human dignity",
+         "learning_activities": [
+          "Discussing Human Rights (Claims and entitlement)",
+          "Describing the historical development of Human Rights (Magna Carta 1215, Charter of Mande 1222, UDHR 1948…)",
+          "Outlining the significance of human dignity (protection from abuse, promotion of equality and justice…)"
+         ],
+         "expected_standards": [
+          "Human dignity promoted accordingly"
+         ],
+         "id": "civic-education:2.5.1.1"
+        }
+       ],
+       "id": "civic-education:2.5.1"
+      },
+      {
+       "code": "2.5.2",
+       "title": "Categories of Human Rights",
+       "competences": [
+        {
+         "code": "2.5.2.1",
+         "title": "Examine categories of Human Rights",
+         "learning_activities": [
+          "Describing characteristics of Human Rights (Inherent, inalienable, universal …)",
+          "Explaining categories of Human Rights (Civic and political rights, economic, social and cultural rights …)",
+          "Dramatising human rights violation at home (Right to Education)"
+         ],
+         "expected_standards": [
+          "Categories of Human Rights examined correctly"
+         ],
+         "id": "civic-education:2.5.2.1"
+        }
+       ],
+       "id": "civic-education:2.5.2"
+      },
+      {
+       "code": "2.5.3",
+       "title": "The Bill of Rights",
+       "competences": [
+        {
+         "code": "2.5.3.1",
+         "title": "Examine concept Bill of Rights",
+         "learning_activities": [
+          "Explaining meaning of the Bill of Rights",
+          "Outlining elements of the Bill of Rights",
+          "Analysing limitations of the Bill of rights",
+          "Demonstrating enforcement of the Bill of Rights"
+         ],
+         "expected_standards": [
+          "Concept of Bill of Rights examined correctly"
+         ],
+         "id": "civic-education:2.5.3.1"
+        }
+       ],
+       "id": "civic-education:2.5.3"
+      }
+     ],
+     "id": "civic-education:2.5"
+    },
+    {
+     "code": "2.6",
+     "title": "Peace and conflict",
+     "subtopics": [
+      {
+       "code": "2.6.1",
+       "title": "Culture of Peace",
+       "competences": [
+        {
+         "code": "2.6.1.1",
+         "title": "Promote peace and non- violence in society",
+         "learning_activities": [
+          "Identifying factors that hinder peace (bullying, violating rules, greediness …)",
+          "Exploring culture of peace",
+          "Discussing ways of promoting peace (Intermarriages, mutual respect, justice …)",
+          "Promoting peace in different situations (family, classroom, school …)"
+         ],
+         "expected_standards": [
+          "Peace and non-violence in society promoted accordingly"
+         ],
+         "id": "civic-education:2.6.1.1"
+        }
+       ],
+       "id": "civic-education:2.6.1"
+      },
+      {
+       "code": "2.6.2",
+       "title": "Conflict in society",
+       "competences": [
+        {
+         "code": "2.6.2.1",
+         "title": "Resolve conflict in society",
+         "learning_activities": [
+          "Describing levels of Conflict (individual, community, national and international)",
+          "Analysing causes of Conflict (poverty, injustice, mineral exploration …)",
+          "Discussing effects of conflict in society",
+          "Describing conflict resolution methods (counselling, mitigation, negotiation …)"
+         ],
+         "expected_standards": [
+          "Conflict in society resolved appropriately"
+         ],
+         "id": "civic-education:2.6.2.1"
+        }
+       ],
+       "id": "civic-education:2.6.2"
+      },
+      {
+       "code": "2.6.3",
+       "title": "Role of the United Nations in promoting peace",
+       "competences": [
+        {
+         "code": "2.6.3.1",
+         "title": "Examine the role of United Nations in promoting peace",
+         "learning_activities": [
+          "Discussing the role of United Nations in promoting peace (Peace-Keeping, conflict resolution …)"
+         ],
+         "expected_standards": [
+          "Role of United Nations in promoting peace examined accordingly"
+         ],
+         "id": "civic-education:2.6.3.1"
+        }
+       ],
+       "id": "civic-education:2.6.3"
+      }
+     ],
+     "id": "civic-education:2.6"
+    },
+    {
+     "code": "2.7",
+     "title": "Regional organisation",
+     "subtopics": [
+      {
+       "code": "2.7.1",
+       "title": "Regional Organisations",
+       "competences": [
+        {
+         "code": "2.7.1.1",
+         "title": "Analyse roles of Regional Organisations",
+         "learning_activities": [
+          "Identifying Regional Organisations to which Zambia is a member (SADC, COMESA, AU…)",
+          "Describing the regional organisations",
+          "Evaluating the structure of Regional Organisations.",
+          "Discussing benefits of Zambia’s membership to Regional Organisations(Easy of trade)"
+         ],
+         "expected_standards": [
+          "Regional Organisations analysed accordingly."
+         ],
+         "id": "civic-education:2.7.1.1"
+        }
+       ],
+       "id": "civic-education:2.7.1"
+      }
+     ],
+     "id": "civic-education:2.7"
+    },
+    {
+     "code": "2.8",
+     "title": "International organisations",
+     "subtopics": [
+      {
+       "code": "2.8.1",
+       "title": "International Organisations",
+       "competences": [
+        {
+         "code": "2.8.1.1",
+         "title": "Justify existence of International Organisations",
+         "learning_activities": [
+          "Identifying International Organisations to which Zambia is a member (Commonwealth and United Nations…)",
+          "Describing membership and structure of International Organisations.",
+          "Discussing functions of International Organisations"
+         ],
+         "expected_standards": [
+          "Existence of International Organisations justified accordingly."
+         ],
+         "id": "civic-education:2.8.1.1"
+        }
+       ],
+       "id": "civic-education:2.8.1"
+      },
+      {
+       "code": "2.8.2",
+       "title": "Specialised Agencies of the United Nations",
+       "competences": [
+        {
+         "code": "2.8.2.1",
+         "title": "Demonstrate understanding of Specialised Agencies of the United Nations Organisations",
+         "learning_activities": [
+          "Describing Specialised Agencies of the United Nations (UNESCO, UNICEF, WHO, FAO...)"
+         ],
+         "expected_standards": [
+          "Understanding of Specialised Agencies of United Nations Organisations demonstrated accordingly"
+         ],
+         "id": "civic-education:2.8.2.1"
+        }
+       ],
+       "id": "civic-education:2.8.2"
+      }
+     ],
+     "id": "civic-education:2.8"
+    },
+    {
+     "code": "2.9",
+     "title": "Personal finance management",
+     "subtopics": [
+      {
+       "code": "2.9.1",
+       "title": "Borrowing",
+       "competences": [
+        {
+         "code": "2.9.1.1",
+         "title": "Interpret terms of conditions of borrowing",
+         "learning_activities": [
+          "Identifying types of loans (Personal, Business, salary advance, Agric. Loan, construction, Asset financing …)",
+          "Describing sources of borrowing (Banks and Microfinance institutions)",
+          "Analyzing reasons for borrowing",
+          "Filing in loan application form"
+         ],
+         "expected_standards": [
+          "Terms of borrowing interpreted accordingly"
+         ],
+         "id": "civic-education:2.9.1.1"
+        }
+       ],
+       "id": "civic-education:2.9.1"
+      },
+      {
+       "code": "2.9.2",
+       "title": "Investment",
+       "competences": [
+        {
+         "code": "2.9.2.1",
+         "title": "Apply knowledge of investment in real life",
+         "learning_activities": [
+          "Identifying types of investment (Bond, Real Estate, stock …)",
+          "Showing importance of investment",
+          "Evaluating types of investment",
+          "Identifying investment opportunities"
+         ],
+         "expected_standards": [
+          "Knowledge of investment in real life applied accordingly"
+         ],
+         "id": "civic-education:2.9.2.1"
+        }
+       ],
+       "id": "civic-education:2.9.2"
+      }
+     ],
+     "id": "civic-education:2.9"
+    },
+    {
+     "code": "2.10",
+     "title": "Taxation",
+     "subtopics": [
+      {
+       "code": "2.10.1",
+       "title": "The Concept of Taxation",
+       "competences": [
+        {
+         "code": "2.10.1.1",
+         "title": "Practise paying tax",
+         "learning_activities": [
+          "Showing the significance of paying tax",
+          "Identifying taxation laws in Zambia",
+          "Explaining the role of Zambia Revenue Authority",
+          "Describing the types of taxes (Pay as you earn, Value Added Tax, …)",
+          "Understanding the benefits of tax compliance and consequences of not paying tax"
+         ],
+         "expected_standards": [
+          "paying tax practised accordingly"
+         ],
+         "id": "civic-education:2.10.1.1"
+        }
+       ],
+       "id": "civic-education:2.10.1"
+      }
+     ],
+     "id": "civic-education:2.10"
+    },
+    {
+     "code": "2.11",
+     "title": "Banking services",
+     "subtopics": [
+      {
+       "code": "2.11.1",
+       "title": "Financial Services offered by Commercial Banks",
+       "competences": [
+        {
+         "code": "2.11.1.1",
+         "title": "Use banking and financial services",
+         "learning_activities": [
+          "Identifying the regulator of commercial banks",
+          "Explaining documents in Banking (Deposit slip, withdraw slip, invoice …)",
+          "Justifying the importance of commercial banks"
+         ],
+         "expected_standards": [
+          "Banking and Financial services used appropriately"
+         ],
+         "id": "civic-education:2.11.1.1"
+        },
+        {
+         "code": "2.11.1.2",
+         "title": "Use E-Banking services",
+         "learning_activities": [
+          "Utilising the services offered by commercial banks (Bank transfers, E-banking, M-Banking …)"
+         ],
+         "expected_standards": [
+          "E-Banking services used correctly"
+         ],
+         "id": "civic-education:2.11.1.2"
+        }
+       ],
+       "id": "civic-education:2.11.1"
+      }
+     ],
+     "id": "civic-education:2.11"
+    },
+    {
+     "code": "2.12",
+     "title": "Business plan",
+     "subtopics": [
+      {
+       "code": "2.12.1",
+       "title": "Business Idea",
+       "competences": [
+        {
+         "code": "2.12.1.1",
+         "title": "Evaluate different investment opportunities",
+         "learning_activities": [
+          "Identifying sources of business idea",
+          "Discussing business ideas",
+          "Identifying sources of business ideas",
+          "Making a business plan"
+         ],
+         "expected_standards": [
+          "Different investment opportunities evaluated accordingly"
+         ],
+         "id": "civic-education:2.12.1.1"
+        },
+        {
+         "code": "2.12.1.2",
+         "title": "Generate business ideas",
+         "learning_activities": [
+          "Brainstorming various business ideas",
+          "Selecting the best business idea by applying the Strengths Weaknesses Opportunities and Threats (SWOT)"
+         ],
+         "expected_standards": [
+          "Business ideas generated appropriately"
+         ],
+         "id": "civic-education:2.12.1.2"
+        }
+       ],
+       "id": "civic-education:2.12.1"
+      },
+      {
+       "code": "2.12.2",
+       "title": "Marketing Plan",
+       "competences": [
+        {
+         "code": "2.12.2.1",
+         "title": "Develop a marketing plan",
+         "learning_activities": [
+          "Conducting market research",
+          "Making a marketing plan"
+         ],
+         "expected_standards": [
+          "Marketing plan developed correctly"
+         ],
+         "id": "civic-education:2.12.2.1"
+        }
+       ],
+       "id": "civic-education:2.12.2"
+      },
+      {
+       "code": "2.12.3",
+       "title": "Financial Plan",
+       "competences": [
+        {
+         "code": "2.12.3.1",
+         "title": "Prepare a financial Plan",
+         "original_code": "2.12.2.2",
+         "learning_activities": [
+          "Preparing profit plan",
+          "Preparing cash flow plan"
+         ],
+         "expected_standards": [
+          "Financial plan prepared correctly"
+         ],
+         "id": "civic-education:2.12.3.1",
+         "aliases": [
+          "civic-education:2.12.2.2"
+         ]
+        }
+       ],
+       "id": "civic-education:2.12.3"
+      },
+      {
+       "code": "2.12.4",
+       "title": "Finalising a Business plan",
+       "competences": [
+        {
+         "code": "2.12.4.1",
+         "title": "Consolidate components of a business plan",
+         "original_code": "2.12.2.3",
+         "learning_activities": [
+          "Compiling a business plan"
+         ],
+         "expected_standards": [
+          "Components of a business consolidated accordingly"
+         ],
+         "id": "civic-education:2.12.4.1",
+         "aliases": [
+          "civic-education:2.12.2.3"
+         ]
+        }
+       ],
+       "id": "civic-education:2.12.4"
+      },
+      {
+       "code": "2.12.5",
+       "title": "Business Startup capital",
+       "competences": [
+        {
+         "code": "2.12.5.1",
+         "title": "Mobilise startup capital",
+         "original_code": "2.12.2.4",
+         "learning_activities": [
+          "Identifying sources of startup capital",
+          "Sourcing startup capital"
+         ],
+         "expected_standards": [
+          "Startup capital mobilised adequately"
+         ],
+         "id": "civic-education:2.12.5.1",
+         "aliases": [
+          "civic-education:2.12.2.4"
+         ]
+        }
+       ],
+       "id": "civic-education:2.12.5"
+      }
+     ],
+     "id": "civic-education:2.12"
+    }
+   ]
+  },
+  {
+   "form": 3,
+   "topics": [
+    {
+     "code": "3.1",
+     "title": "Corruption",
+     "subtopics": [
+      {
+       "code": "3.1.1",
+       "title": "Corruption",
+       "competences": [
+        {
+         "code": "3.1.1.1",
+         "title": "Take responsibility for one’s action and inaction",
+         "learning_activities": [
+          "Identifying the corrupt activities at home and school",
+          "Discussing corruption",
+          "Classifying types and forms of corruption (Types: Petty, Grand, Political... Forms; Payment in kind, Kick back…)",
+          "Analysing causes of corruption (social; personal greedy, economic; shortages of goods and services, political; vote buying)",
+          "Assessing effects of corruption in society (Widespread bitterness, destroys public trust …)"
+         ],
+         "expected_standards": [
+          "Responsibility for one’s action and inaction taken correctly"
+         ],
+         "id": "civic-education:3.1.1.1"
+        }
+       ],
+       "id": "civic-education:3.1.1"
+      },
+      {
+       "code": "3.1.2",
+       "title": "Fight against corruption",
+       "competences": [
+        {
+         "code": "3.1.2.1",
+         "title": "Analyse methods used to fight corruption",
+         "learning_activities": [
+          "Describing methods used to fight corruption (Prevention, community education, investigation and prosecution…)",
+          "Explaining the role of public officers, community and the youth in fighting corruption (Public Officers; Zero tolerance, saying no to corruption, Community and youth; reporting cases of corruption…)",
+          "Assessing various methods used to fight corruption (Whistle blowing, sensitization, advocacy …)."
+         ],
+         "expected_standards": [
+          "Methods used to fight corruption analysed accordingly"
+         ],
+         "id": "civic-education:3.1.2.1"
+        }
+       ],
+       "id": "civic-education:3.1.2"
+      },
+      {
+       "code": "3.1.3",
+       "title": "Institutions that Fight Corruption",
+       "competences": [
+        {
+         "code": "3.1.3.1",
+         "title": "Recognise institutions that fight corruption",
+         "learning_activities": [
+          "Evaluating institutions that fight corruption (Anti- Corruption Commission, Auditor General’s office...)"
+         ],
+         "expected_standards": [
+          "Institutions that fight corruption recognised appropriately"
+         ],
+         "id": "civic-education:3.1.3.1"
+        }
+       ],
+       "id": "civic-education:3.1.3"
+      }
+     ],
+     "id": "civic-education:3.1"
+    },
+    {
+     "code": "3.2",
+     "title": "Drug and substance abuse",
+     "subtopics": [
+      {
+       "code": "3.2.1",
+       "title": "Substance abuse",
+       "competences": [
+        {
+         "code": "3.2.1.1",
+         "title": "Demonstrate self-control",
+         "learning_activities": [
+          "Exploring substance abuse",
+          "Identifying categories of substances (over the counter, controlled substances)",
+          "Describing classifications of substances (Depressants, stimulants. Hallucinogens….)",
+          "Explaining reasons for substance abuse",
+          "Analysing the effects of different substances abused such as (alcohol, tobacco, inhalants, cannabis, heroin, cocaine …)",
+          "Discussing effects of substance abuse on individuals, community, nation and international level (Disease, crime, insanity …)",
+          "Demonstrating knowledge of substances and their effects"
+         ],
+         "expected_standards": [
+          "Self-control demonstrated accordingly."
+         ],
+         "id": "civic-education:3.2.1.1"
+        }
+       ],
+       "id": "civic-education:3.2.1"
+      },
+      {
+       "code": "3.2.2",
+       "title": "Institutions involved in fighting substance abuse in Zambia",
+       "competences": [
+        {
+         "code": "3.2.2.1",
+         "title": "Identify institutions involved in fighting substance abuse in Zambia",
+         "original_code": "3.2.1.2",
+         "learning_activities": [
+          "Outlining institutions involved in fighting substance abuse in Zambia (Drug Enforcement Commission, Transparency International Zambia,Zambia Police …)"
+         ],
+         "expected_standards": [
+          "Institutions involved in fighting substance abuse in Zambia identified clearly"
+         ],
+         "id": "civic-education:3.2.2.1",
+         "aliases": [
+          "civic-education:3.2.1.2"
+         ]
+        }
+       ],
+       "id": "civic-education:3.2.2"
+      }
+     ],
+     "id": "civic-education:3.2"
+    },
+    {
+     "code": "3.3",
+     "title": "Family law",
+     "subtopics": [
+      {
+       "code": "3.3.1",
+       "title": "Family",
+       "competences": [
+        {
+         "code": "3.3.1.1",
+         "title": "Build strong family relationships",
+         "learning_activities": [
+          "Explaining meaning of family",
+          "Discussing the importance of a family (Sense of belonging, working together…)",
+          "Describing types of family (Nuclear, Extended, Single, Child headed…)",
+          "Analysing types of marriage (Civil/Statutory and Customary/Traditional",
+          "Explaining conditions in a marriage contract (Rights, Obligations …)",
+          "Practicing strong family relationships"
+         ],
+         "expected_standards": [
+          "Strong Family relationships built appropriately"
+         ],
+         "id": "civic-education:3.3.1.1"
+        },
+        {
+         "code": "3.3.1.2",
+         "title": "Analyse elements of family law",
+         "learning_activities": [
+          "Outlining elements of family law (marriage, divorce, death …)",
+          "Discussing factors causing family crisis (Infidelity, poverty, health issues …)",
+          "Generating strategies for family survival in times of crisis (At family and national level"
+         ],
+         "expected_standards": [
+          "Elements of family law analysed appropriately"
+         ],
+         "id": "civic-education:3.3.1.2"
+        }
+       ],
+       "id": "civic-education:3.3.1"
+      }
+     ],
+     "id": "civic-education:3.3"
+    },
+    {
+     "code": "3.4",
+     "title": "Child abuse",
+     "subtopics": [
+      {
+       "code": "3.4.1",
+       "title": "Child Abuse",
+       "competences": [
+        {
+         "code": "3.4.1.1",
+         "title": "Apply ways of protecting oneself and others",
+         "original_code": "3.4.2",
+         "learning_activities": [
+          "Identifying ways of protecting oneself and others from being abused (Avoid risk behaviors, being assertive,set boundaries…)",
+          "Demonstrating respect for human dignity",
+          "Examining concept of child abuse",
+          "Analysing forms of child abuse (sexual abuse, child sexual harassment, sexual assault, child defilement, child marriage…)",
+          "Discussing ways of addressing child abuse (Legislation, Community sensitization, stiff punishment on offenders)"
+         ],
+         "expected_standards": [
+          "Ways of protecting oneself and others from being abused applied accordingly"
+         ],
+         "id": "civic-education:3.4.1.1",
+         "aliases": [
+          "civic-education:3.4.2"
+         ]
+        }
+       ],
+       "id": "civic-education:3.4.1"
+      },
+      {
+       "code": "3.4.3",
+       "title": "Teenage Pregnancies",
+       "competences": [
+        {
+         "code": "3.4.3.1",
+         "title": "Promote good morals in society",
+         "original_code": "3.4.4",
+         "learning_activities": [
+          "Discussing causes of teenage pregnancies (peer pressure, lack of sex education, absent parents…)",
+          "Analysing effects of teenage pregnancies (drop out from school, suicide, feeling ashamed, abortion…)",
+          "Discussing ways of preventing teenage pregnancies (peer education, counselling, abstinence…)"
+         ],
+         "expected_standards": [
+          "Good morals in society promoted accordingly"
+         ],
+         "id": "civic-education:3.4.3.1",
+         "aliases": [
+          "civic-education:3.4.4"
+         ]
+        }
+       ],
+       "id": "civic-education:3.4.3"
+      },
+      {
+       "code": "3.4.5",
+       "title": "Institutions addressing Child Abuse",
+       "competences": [
+        {
+         "code": "3.4.5.1",
+         "title": "Examine institutions that address Child Abuse",
+         "original_code": "3.4.6",
+         "learning_activities": [
+          "Examining institutions that address child abuse (Zambia Police, Judiciary- Courts, Young Women Christian Association…)"
+         ],
+         "expected_standards": [
+          "Institutions addressing child abuse examined correctly."
+         ],
+         "id": "civic-education:3.4.5.1",
+         "aliases": [
+          "civic-education:3.4.6"
+         ]
+        }
+       ],
+       "id": "civic-education:3.4.5"
+      }
+     ],
+     "id": "civic-education:3.4"
+    },
+    {
+     "code": "3.5",
+     "title": "Culture",
+     "subtopics": [
+      {
+       "code": "3.5.1",
+       "title": "The Concept of Culture",
+       "competences": [
+        {
+         "code": "3.5.1.1",
+         "title": "Appreciate indigenous culture in Zambian society",
+         "learning_activities": [
+          "Demonstrating of indigenous culture in Zambian society.",
+          "Outlining components of Culture (Language, Religion, Education…)",
+          "Explaining characteristics of Culture (dynamic, learnt, shared…)",
+          "Discussing importance of Culture (contributions to re-enforcing ones identity, no development without culture…)",
+          "Explaining relationship between culture and human rights (Article 27 of UDHR, cultural heritage, identity…)"
+         ],
+         "expected_standards": [
+          "Indigenous culture in Zambian society appreciated accordingly"
+         ],
+         "id": "civic-education:3.5.1.1"
+        }
+       ],
+       "id": "civic-education:3.5.1"
+      },
+      {
+       "code": "3.5.2",
+       "title": "Types of Culture",
+       "competences": [
+        {
+         "code": "3.5.2.1",
+         "title": "Analyse types of Culture",
+         "original_code": "3.5.3",
+         "learning_activities": [
+          "Analysing types of Culture (folk, popular, real…)"
+         ],
+         "expected_standards": [
+          "Types of Culture analysed correctly"
+         ],
+         "id": "civic-education:3.5.2.1",
+         "aliases": [
+          "civic-education:3.5.3"
+         ]
+        }
+       ],
+       "id": "civic-education:3.5.2"
+      },
+      {
+       "code": "3.5.4",
+       "title": "Zambia’s Societal Core Values",
+       "competences": [
+        {
+         "code": "3.5.4.1",
+         "title": "Participate in Zambia’s Societal Core values",
+         "original_code": "3.5.5",
+         "learning_activities": [
+          "Participating in Zambia’s Societal Core Values (respect for elders, cooperation, hard work…)",
+          "Discussing Zambia’s Cultural Practices (respect for elders, extended family system…)",
+          "Identifying harmful traditional practices (Early marriages, sexual cleansing…)"
+         ],
+         "expected_standards": [
+          "Participation in Zambia’s Societal Core values achieved accordingly."
+         ],
+         "id": "civic-education:3.5.4.1",
+         "aliases": [
+          "civic-education:3.5.5"
+         ]
+        }
+       ],
+       "id": "civic-education:3.5.4"
+      },
+      {
+       "code": "3.5.6",
+       "title": "Role of One Zambia One Nation in embracing Cultural Diversity in Zambia",
+       "competences": [
+        {
+         "code": "3.5.6.1",
+         "title": "Demonstrate understanding of the role of One Zambia One Nation in embracing cultural diversity in Zambia",
+         "learning_activities": [
+          "Discussing the role of One Zambia One Nation in embracing cultural diversity in Zambia",
+          "Explaining obstacles to cultural diversity (Stereotyping, prejudice, ethnocentrism…)",
+          "Discussing impact of Global Culture on the Zambian society."
+         ],
+         "expected_standards": [
+          "Role of one Zambia one Nation in embracing cultural diversity demonstrated accordingly."
+         ],
+         "id": "civic-education:3.5.6.1"
+        }
+       ],
+       "id": "civic-education:3.5.6"
+      },
+      {
+       "code": "3.5.7",
+       "title": "Institutions that preserve Cultural heritage in Zambia",
+       "competences": [
+        {
+         "code": "3.5.7.1",
+         "title": "Identify institutions that preserve cultural heritage",
+         "original_code": "3.5.8",
+         "learning_activities": [
+          "Identifying institutions that preserve cultural heritage (Museums, National Arts Council)"
+         ],
+         "expected_standards": [
+          "Institutions that preserve cultural heritage identified correctly"
+         ],
+         "id": "civic-education:3.5.7.1",
+         "aliases": [
+          "civic-education:3.5.8"
+         ]
+        }
+       ],
+       "id": "civic-education:3.5.7"
+      }
+     ],
+     "id": "civic-education:3.5"
+    },
+    {
+     "code": "3.6",
+     "title": "Civil society and media in governance",
+     "subtopics": [
+      {
+       "code": "3.6.1",
+       "title": "Civil Society in Governance",
+       "competences": [
+        {
+         "code": "3.6.1.1",
+         "title": "Promote Civil Society Organisations in governance",
+         "learning_activities": [
+          "Promoting Civil Society Organisations in governance in Zambia",
+          "Describing Civil Society Organizations",
+          "Identifying the various classes of Civil Societies in Zambia (International organization, Pressure Groups, Civic Organizations…)",
+          "Explaining the conditions necessary for establishment of Civil Society Organisations",
+          "Examining the characteristics of Civil Society Organisations (Non-profit making, no regulatory framework…)",
+          "Analysing roles of Civil Society organisations in government (defend ideals of democracy, carry out civic education…)",
+          "Exhibiting knowledge on the importance of citizen participation in governance."
+         ],
+         "expected_standards": [
+          "Civil Society organisations in governance promoted appropriately"
+         ],
+         "id": "civic-education:3.6.1.1"
+        }
+       ],
+       "id": "civic-education:3.6.1"
+      },
+      {
+       "code": "3.6.2",
+       "title": "Media in Governance",
+       "competences": [
+        {
+         "code": "3.6.2.1",
+         "title": "Use different media to express oneself",
+         "original_code": "3.6.3",
+         "learning_activities": [
+          "Discussing the role of media in expressing oneself",
+          "Identifying types of Media (print and electronic)",
+          "Explaining the role of Media in governance (inform and educate, act at watch dog…)",
+          "Explaining factors limiting media coverage (accessibility, language limitation…)",
+          "Describing the importance of freedom of the media."
+         ],
+         "expected_standards": [
+          "Using different media to express oneself used correctly."
+         ],
+         "id": "civic-education:3.6.2.1",
+         "aliases": [
+          "civic-education:3.6.3"
+         ]
+        },
+        {
+         "code": "3.6.2.2",
+         "title": "Communicate responsibly online",
+         "original_code": "3.6.4",
+         "learning_activities": [
+          "Exploring ways of communicating responsibly (Avoid cyber bulling, respecting others…)",
+          "Citing media platforms that influence adolescent behaviour (TikTok, Facebook, Whatsapp …)",
+          "Debating influence of media among young people."
+         ],
+         "expected_standards": [
+          "Online communicated responsibly"
+         ],
+         "id": "civic-education:3.6.2.2",
+         "aliases": [
+          "civic-education:3.6.4"
+         ]
+        }
+       ],
+       "id": "civic-education:3.6.2"
+      }
+     ],
+     "id": "civic-education:3.6"
+    },
+    {
+     "code": "3.7",
+     "title": "Personal finance management",
+     "subtopics": [
+      {
+       "code": "3.7.1",
+       "title": "Debt Management",
+       "competences": [
+        {
+         "code": "3.7.1.1",
+         "title": "Practise good financial management",
+         "learning_activities": [
+          "Explaining the concept debt management (Debt relief – ability to pay back",
+          "Discussing debt crisis (Borrowing beyond one’s capacity)",
+          "Describing how debt can be managed",
+          "Discussing effects of debt crisis on Zambia (poor economy, Unfair international trade, debt servicing, spending loans on consumption …)",
+          "Practising financial discipline"
+         ],
+         "expected_standards": [
+          "Good financial management practised accordingly"
+         ],
+         "id": "civic-education:3.7.1.1"
+        }
+       ],
+       "id": "civic-education:3.7.1"
+      }
+     ],
+     "id": "civic-education:3.7"
+    },
+    {
+     "code": "3.8",
+     "title": "Entrepreneurship",
+     "subtopics": [
+      {
+       "code": "3.8.1",
+       "title": "Entrepreneurial Activities",
+       "competences": [
+        {
+         "code": "3.8.1.1",
+         "title": "Established Businesses",
+         "learning_activities": [
+          "Establishing a business of one’s choice based on one of the following; (Producing goods and services, Buying Stock, Selling products/goods and services…)"
+         ],
+         "expected_standards": [
+          "Businesses established successfully"
+         ],
+         "id": "civic-education:3.8.1.1"
+        },
+        {
+         "code": "3.8.1.2",
+         "title": "Manage financial records",
+         "original_code": "3.8.2",
+         "learning_activities": [
+          "Recording business transactions (records of sale, purchases, working capital and bank records)"
+         ],
+         "expected_standards": [
+          "Financial records managed accordingly"
+         ],
+         "id": "civic-education:3.8.1.2",
+         "aliases": [
+          "civic-education:3.8.2"
+         ]
+        }
+       ],
+       "id": "civic-education:3.8.1"
+      }
+     ],
+     "id": "civic-education:3.8"
+    }
+   ]
+  },
+  {
+   "form": 4,
+   "topics": [
+    {
+     "code": "4.1",
+     "title": "Legal system",
+     "subtopics": [
+      {
+       "code": "4.1.1",
+       "title": "Concept of Legal System",
+       "competences": [
+        {
+         "code": "4.1.1.1",
+         "title": "Demonstrate understanding of legal system",
+         "learning_activities": [
+          "Discussing concept legal system",
+          "Describing legal system",
+          "Examining elements of a good legal system (comprehensive, simple certain …)",
+          "Explaining sources of law (common law, customary …)",
+          "Explaining elements of a crime (Wrongful act and an intention)",
+          "Classifying crime (Broad: Crimes of specific intent and crimes of basic intent, Specific: Misdemeanors, felonies and statutory)",
+          "Distinguishing criminal cases from civil cases"
+         ],
+         "expected_standards": [
+          "Legal system understood accordingly"
+         ],
+         "id": "civic-education:4.1.1.1"
+        }
+       ],
+       "id": "civic-education:4.1.1"
+      },
+      {
+       "code": "4.1.2",
+       "title": "Zambian Legal System",
+       "competences": [
+        {
+         "code": "4.1.2.1",
+         "title": "Analyse trial stages in the Zambian Legal System",
+         "learning_activities": [
+          "Analysing trial stages in the Zambian Legal System (Pre-trial stage, trial and post-trial stage)",
+          "Outlining procedure in the criminal justice process (Arrest, plea, trial …)",
+          "Explaining types of sentences (Life sentence. Concurrent sentence, suspended sentence …)",
+          "Examining factors that hinder the administration of justice (corruption, political influence, undue delays …)"
+         ],
+         "expected_standards": [
+          "Trial stages in the Zambian legal system analysed accordingly"
+         ],
+         "id": "civic-education:4.1.2.1"
+        }
+       ],
+       "id": "civic-education:4.1.2"
+      },
+      {
+       "code": "4.1.3",
+       "title": "Capital Punishment",
+       "competences": [
+        {
+         "code": "4.1.3.1",
+         "title": "Critique Capital punishment",
+         "learning_activities": [
+          "Analysing Capital punishment (Arguments for and against capital punishment)",
+          "Describing methods of executing Capital punishment (Hanging, firing squad, electric chair …)"
+         ],
+         "expected_standards": [
+          "Capital punishment critiqued accordingly"
+         ],
+         "id": "civic-education:4.1.3.1"
+        }
+       ],
+       "id": "civic-education:4.1.3"
+      },
+      {
+       "code": "4.1.4",
+       "title": "Legal Institutions and Organisations that promote justice",
+       "competences": [
+        {
+         "code": "4.1.4.1",
+         "title": "Justify legal institutions and organisations that promote justice",
+         "learning_activities": [
+          "Justifying legal institutions and organisations that promote justice (Ministry of justice, courts of law, Legal Resource Foundation …)"
+         ],
+         "expected_standards": [
+          "Legal institutions and organisations that promote justice justified correctly"
+         ],
+         "id": "civic-education:4.1.4.1"
+        }
+       ],
+       "id": "civic-education:4.1.4"
+      }
+     ],
+     "id": "civic-education:4.1"
+    },
+    {
+     "code": "4.2",
+     "title": "International human rights",
+     "subtopics": [
+      {
+       "code": "4.2.1",
+       "title": "International Bill of Rights",
+       "competences": [
+        {
+         "code": "4.2.1.1",
+         "title": "Explore International Bill of Rights",
+         "learning_activities": [
+          "Exploring International Bill of Rights (Universal Declaration of Human Rights, International Covenant on Economic, Social and Cultural Rights…)",
+          "Categorising treaty based human rights instruments (International Covenant on Civil and Political Rights with two optional protocols and International Covenant on Economic, Social and Cultural Rights (ICESCR)",
+          "Examining specialized human rights Instruments (United Nations Covenant on the Rights of a Child (UNCRC), United Nations Convention Against Corruption (UNCAS), Convention on the Elimination of all forms of Discrimination Against Women (CEDAW) …)",
+          "Outlining the provisions of the African Charter on Human and Peoples Rights (ACHPR) (Individual rights such as right to self- determination, Sovereignty over the environment and resources. New Partnership for Africa‘ s Development (NEPAD), Africa Peer Review Mechanism (APRM) …)"
+         ],
+         "expected_standards": [
+          "International Bill of Rights explored correctly"
+         ],
+         "id": "civic-education:4.2.1.1"
+        }
+       ],
+       "id": "civic-education:4.2.1"
+      }
+     ],
+     "id": "civic-education:4.2"
+    },
+    {
+     "code": "4.3",
+     "title": "Poverty in Zambia",
+     "subtopics": [
+      {
+       "code": "4.3.1",
+       "title": "Poverty in Zambia",
+       "competences": [
+        {
+         "code": "4.3.1.1",
+         "title": "Analyse poverty in Zambia",
+         "learning_activities": [
+          "Discussing the impact of poverty in Zambia",
+          "Explaining the causes of poverty in Zambia (debt burden, climate variations, poor work culture…)",
+          "Measuring poverty using different perspectives (income perspective, basic needs perspective, capability perspective, human poverty index)",
+          "Describing the characteristics of poverty at various levels (Personal and Physical status…)",
+          "Analysing the effects of poverty in Zambia (hunger, food insecurity, increase in crime, corruption…)"
+         ],
+         "expected_standards": [
+          "Poverty in Zambia analysed accordingly"
+         ],
+         "id": "civic-education:4.3.1.1"
+        }
+       ],
+       "id": "civic-education:4.3.1"
+      },
+      {
+       "code": "4.3.2",
+       "title": "Poverty Alleviation Strategies",
+       "competences": [
+        {
+         "code": "4.3.2.1",
+         "title": "Evaluate poverty alleviation strategies",
+         "learning_activities": [
+          "Analysing strategies to alleviate poverty (improving education and health services, promoting rural electrification, increasing access to safe water and sanitation …)",
+          "Evaluating poverty alleviation policies and their Implementation in Zambia (Poverty Reduction Strategy Paper(PRSP)"
+         ],
+         "expected_standards": [
+          "Poverty alleviation strategies evaluated correctly"
+         ],
+         "id": "civic-education:4.3.2.1"
+        }
+       ],
+       "id": "civic-education:4.3.2"
+      }
+     ],
+     "id": "civic-education:4.3"
+    },
+    {
+     "code": "4.4",
+     "title": "Gender development",
+     "subtopics": [
+      {
+       "code": "4.4.1",
+       "title": "Gender Equity and Equality",
+       "competences": [
+        {
+         "code": "4.4.1.1",
+         "title": "Promote social justice in society",
+         "learning_activities": [
+          "Promoting social justice in society",
+          "Explaining the concept Gender",
+          "Describing Gender Equity and Gender Equality (affirmative Action. Gender: State of being male or female)",
+          "Discussing how Gender Equity and Equality has advantaged both male and female children."
+         ],
+         "expected_standards": [
+          "Social justice in society promoted appropriately"
+         ],
+         "id": "civic-education:4.4.1.1"
+        },
+        {
+         "code": "4.4.1.2",
+         "title": "Value Gender Equity and Gender Equality",
+         "learning_activities": [
+          "Adapting Gender Equity and Gender Equality",
+          "Outlining historical background of Gender Equity and Gender Equality (United Nations Declaration of all forms of discrimination, CEDAW 1967, Beijing Conference- 1995,National Gender Policy-2010)",
+          "Identifying efforts the Zambian government has made to reduce Gender Gap between male and females at various levels (Creation of the Ministry of Gender, Gender in Development Division (GIDD)….)"
+         ],
+         "expected_standards": [
+          "Gender Equity and Gender Equality valued accordingly."
+         ],
+         "id": "civic-education:4.4.1.2"
+        },
+        {
+         "code": "4.4.1.3",
+         "title": "Assess institutions that promote Gender Equity and Gender Equality",
+         "learning_activities": [
+          "Assessing institutions that promote Gender Equity and Gender Equality (Parliament, Police, Anti- Corruption Commission, Nongovernmental Organisation such as CAMFED, KGS)"
+         ],
+         "expected_standards": [
+          "Institutions that promote Gender Equity and Gender Equality assessed correctly."
+         ],
+         "id": "civic-education:4.4.1.3"
+        },
+        {
+         "code": "4.4.1.4",
+         "title": "Differentiate Gender roles from Sex roles",
+         "learning_activities": [
+          "Distinguishing Gender roles from Sex roles (Gender roles; Tasks and responsibilities which are differently assigned by society for males and females. Sex roles; Tasks determined by biological differences: breastfeeding, child bearing…)"
+         ],
+         "expected_standards": [
+          "Gender roles and Sex roles differentiated correctly."
+         ],
+         "id": "civic-education:4.4.1.4"
+        }
+       ],
+       "id": "civic-education:4.4.1"
+      },
+      {
+       "code": "4.4.2",
+       "title": "Gender Based Violence (GBV)",
+       "competences": [
+        {
+         "code": "4.4.2.1",
+         "title": "Express empathy towards others",
+         "learning_activities": [
+          "Expressing empathy towards other people",
+          "Explaining forms of Gender Based Violence (Physical, psychological, emotional …)",
+          "Analysing causes of GBV (Jealousy, Infidelity, family negligence, lack of communication…)",
+          "Discussing effects of GBV (Depression, Death, Suicide, Divorce…)"
+         ],
+         "expected_standards": [
+          "Empathy towards others expressed accordingly"
+         ],
+         "id": "civic-education:4.4.2.1"
+        },
+        {
+         "code": "4.4.2.2",
+         "title": "Report cases of Gender Based violence",
+         "learning_activities": [
+          "Identifying institutions where cases of GBV are reported",
+          "Reporting cases of GBV to relevant authorities"
+         ],
+         "expected_standards": [
+          "Cases of GBV reported accordingly"
+         ],
+         "id": "civic-education:4.4.2.2"
+        }
+       ],
+       "id": "civic-education:4.4.2"
+      }
+     ],
+     "id": "civic-education:4.4"
+    },
+    {
+     "code": "4.5",
+     "title": "Development planning",
+     "subtopics": [
+      {
+       "code": "4.5.1",
+       "title": "Development Planning",
+       "competences": [
+        {
+         "code": "4.5.1.1",
+         "title": "Generate a development plan",
+         "learning_activities": [
+          "Describing levels of planning (individual, family, community…)",
+          "Explaining Development Planning",
+          "Examining types of Development Planning (short term, medium term, long term…)",
+          "Describing methods of Development Planning (Centralised and decentralised)",
+          "Analysing the importance of National Budgeting and Fiscal discipline in Development Planning (ensuring strict control of public resources, compliance to taxation…)"
+         ],
+         "expected_standards": [
+          "A development plan generated accordingly."
+         ],
+         "id": "civic-education:4.5.1.1"
+        }
+       ],
+       "id": "civic-education:4.5.1"
+      },
+      {
+       "code": "4.5.2",
+       "title": "Micro and Macro Economic Financial Institutions",
+       "competences": [
+        {
+         "code": "4.5.2.1",
+         "title": "Analyse functions of Micro and Macro Economic Financial Institutions",
+         "learning_activities": [
+          "Distinguishing Micro from Macro Institutions",
+          "Analysing the functions of Micro and Macro Economic Financial Institutions (Micro – provision of personal loans, servings, providing rural credit banks …Macro – funding of large scale projects, provision of loans, infrastructure development …)"
+         ],
+         "expected_standards": [
+          "Functions of Micro and Macro Economic Financial Institutions analysed correctly."
+         ],
+         "id": "civic-education:4.5.2.1"
+        }
+       ],
+       "id": "civic-education:4.5.2"
+      },
+      {
+       "code": "4.5.3",
+       "title": "Indicators of Development",
+       "competences": [
+        {
+         "code": "4.5.3.1",
+         "title": "Analyse Indicators of Development",
+         "learning_activities": [
+          "Evaluating indicators of Development (Gross National Product, Gross Domestic Product, Human Development Index…)"
+         ],
+         "expected_standards": [
+          "Indicators of Development analysed accordingly"
+         ],
+         "id": "civic-education:4.5.3.1"
+        }
+       ],
+       "id": "civic-education:4.5.3"
+      },
+      {
+       "code": "4.5.4",
+       "title": "Zambia’s National Development Plans",
+       "competences": [
+        {
+         "code": "4.5.4.1",
+         "title": "Evaluate Zambia’s National Development Plans",
+         "learning_activities": [
+          "Outlining Zambia’s development plans (Emergency Development plans, National Transitional Development plan, First National development plan…Eighth National Development plan, Sustainable Development Goals SDGs)",
+          "Evaluating Zambia’s National Development Plans from Independence to date"
+         ],
+         "expected_standards": [
+          "Zambia’s National development plans evaluated correctly."
+         ],
+         "id": "civic-education:4.5.4.1"
+        }
+       ],
+       "id": "civic-education:4.5.4"
+      }
+     ],
+     "id": "civic-education:4.5"
+    },
+    {
+     "code": "4.6",
+     "title": "Credit",
+     "subtopics": [
+      {
+       "code": "4.6.1",
+       "title": "Credit Reference Bureau (CRB)",
+       "competences": [
+        {
+         "code": "4.6.1.1",
+         "title": "Describe the function of Credit Reference Bureau",
+         "learning_activities": [
+          "Explaining the functions of Credit Reference Bureau (Providing credit data and evaluating credit history to those applying for loans and credit)",
+          "Analysing the Credit Reporting Act of 2018"
+         ],
+         "expected_standards": [
+          "Functions of CRB described correctly"
+         ],
+         "id": "civic-education:4.6.1.1"
+        }
+       ],
+       "id": "civic-education:4.6.1"
+      }
+     ],
+     "id": "civic-education:4.6"
+    },
+    {
+     "code": "4.7",
+     "title": "Investment",
+     "subtopics": [
+      {
+       "code": "4.7.1",
+       "title": "Securities and Exchange Commissions (SEC)",
+       "competences": [
+        {
+         "code": "4.7.1.1",
+         "title": "Examine the functions of Securities and Exchange Commission of Zambia",
+         "learning_activities": [
+          "Explaining capital markets",
+          "Describing the functions of Securities and Exchange Commission of Zambia (Licensing, supervision, registration …)"
+         ],
+         "expected_standards": [
+          "Functions of the Securities and Exchange Commissions examined accordingly"
+         ],
+         "id": "civic-education:4.7.1.1"
+        }
+       ],
+       "id": "civic-education:4.7.1"
+      }
+     ],
+     "id": "civic-education:4.7"
+    },
+    {
+     "code": "4.8",
+     "title": "Risk management",
+     "subtopics": [
+      {
+       "code": "4.8.1",
+       "title": "Pension and Retirement planning",
+       "competences": [
+        {
+         "code": "4.8.1.1",
+         "title": "Exhibit a plan for retirement",
+         "learning_activities": [
+          "Explaining pension",
+          "Planning for retirement"
+         ],
+         "expected_standards": [
+          "Plan for retirement exhibited accordingly"
+         ],
+         "id": "civic-education:4.8.1.1"
+        }
+       ],
+       "id": "civic-education:4.8.1"
+      }
+     ],
+     "id": "civic-education:4.8"
+    },
+    {
+     "code": "4.9",
+     "title": "Entrepreneurship",
+     "subtopics": [
+      {
+       "code": "4.9.1",
+       "title": "Dissolution of the business",
+       "competences": [
+        {
+         "code": "4.9.1.1",
+         "title": "Dissolve a business venture",
+         "learning_activities": [
+          "Counting remaining stock",
+          "Valuing business assets",
+          "Liquidating assets",
+          "Calculating profit or losses",
+          "Calculating share of profit for each member",
+          "Preparing capital refunds for members"
+         ],
+         "expected_standards": [
+          "Business venture dissolved accordingly"
+         ],
+         "id": "civic-education:4.9.1.1"
+        }
+       ],
+       "id": "civic-education:4.9.1"
+      }
+     ],
+     "id": "civic-education:4.9"
+    }
+   ]
+  }
+ ],
+ "introduction": [
+  {
+   "title": "FORM 1 – 4",
+   "content": [
+    "9 789982 540605 Printed by Zambia Educational Publishing House - -"
+   ]
+  },
+  {
+   "title": "LUSAKA",
+   "content": [
+    "Republic of Zambia"
+   ]
+  },
+  {
+   "title": "FORM 1- 4",
+   "content": [
+    "- - Developed by The Curriculum Development Centre © Curriculum Development Centre 2024.",
+    "All rights reserved. No parts of this publication may be reproduced, stored in a retrieval system or transmitted by electronic, mechanical, photocopying, recording or other means, without the prior permission of the Curriculum Development Centre L{.b:978-9982-00-934-6 First Published 2024 by Zambia Educational Publishing House Light Industrial Area Chishango Road P. O. Box 32708 Lusaka, Zambia Printed by:",
+    "Zambia Educational Publishing House (ZEPH)"
+   ]
+  },
+  {
+   "title": "VISION",
+   "content": [
+    "Quality, life long education for all which is accessible, inclusive and relevant to individual, national and global needs"
+   ]
+  },
+  {
+   "title": "PREFACE",
+   "content": [
+    "provide quality education that is aligned with the Competence-Based Curriculum and twenty first Century Skills. It also aims to impart the knowledge, skills, values and positive attitudes that are aimed at enabling learners to live and grow into productive and useful members of their communities and the Zambian society.",
+    "The syllabus has integrated necessary content/topics for Ordinary Level Secondary to provide holistic development of learners. Further, the content areas provided at this level are the same as those that will be offered at Ordinary Level Secondary School Education. This is designed to promote and support the linkage between the Ordinary Level Secondary School and Advanced Level Secondary Education.",
+    "The content/topics provided in this syllabus are aimed at facilitating holistic development of learners. The suggested activities are designed to offer hands-on experiences through learner centered approaches. Thus, the learners will develop knowledge, needed for their personal and national development.",
+    "Cross cutting themes and emerging issues such as National Values and Principles, Life Skills and Health Education, Climate Change and Financial Education have been incorporated in the syllabus to ensure that learners cultivate a mindset, that prepare them to live responsible lives and be protected from life threatening vices.",
+    "It is hoped that the syllabus will make learning at Ordinary Level Secondary School more meaningful and enjoyable as it is highly activity oriented and allow for a smooth transition from Ordinary Level Secondary School to the Advanced Level Secondary schools or tertiary Levels.",
+    "Joel Kamoko, (Mr.) Permanent Secretary - Education Services"
+   ]
+  },
+  {
+   "title": "ACKNOWLEDGEMENT",
+   "content": [
+    "The Civic Education Syllabus has been developed through a broad-based consultation process involving several stakeholders within and outside the education system. Many individuals, institutions, and organisations were consulted to give views on the existing syllabus; and to give them an opportunity to make suggestions for the new syllabus. The Ministry of Education wishes to express heartfelt gratitude to all those who participated for their valuable contributions, which resulted in the development of this syllabus.",
+    "Many thanks go to individuals, institutions, and organisations that provided the technical and financial input for the successful development of this syllabus.",
+    "These include teachers, lecturers from colleges of Education and the Universities. I am also grateful to the Directorate of Secondary Education in the Ministry of Education.",
+    "Last but not the least, I recognise the commitment and hard work of all the members of staff at the Curriculum Development Centre in ensuring that this syllabus comes to reality.",
+    "Charles Ndakala (Dr.) Director – Curriculum Development"
+   ]
+  },
+  {
+   "title": "INTRODUCTION",
+   "content": [
+    "The Ordinary Level Civic Education Curriculum covers an extensive range of political, economic, social, and cultural topics that are essential to Zambia's democracy. Among the topics covered are constitution, citizenship, governance, human rights, corruption, global issues, family law, and legal education.",
+    "The ultimate purpose of this syllabus is to enable school leavers to gain civic knowledge and acquire skills that are necessary for them to understand and practice their civic rights and obligations with responsibility within and outside Zambia.",
+    "Civic Education teaches learners the essential values of citizenship, how to participate in democracy, and how to become active citizens. It is through Civic Education that learners can create informed, responsible citizens who are capable of making meaningful contributions to their community and beyond.",
+    "Further, learners who receive civic education are more likely to feel a sense of civic responsibility and to participate more actively in their communities. It can also help foster a greater sense of national identity, an essential component of a thriving democracy. It also creates an awareness on Zambia's cultural diversity in order to appreciate and respect other cultures. It provides citizens with an understanding of the mechanics of democracy, our rights and freedoms, and why it is important to exercise one's rights. Civic Education also teaches individuals about their local and national government structures, the principles of democracy, as well as a citizen's responsibilities.",
+    "Rationale The Civic Education Syllabus at ordinary level acts as a basis for further studies at Advanced Level Education or training in colleges. Furthermore, through the regular teaching of civic education, it is hoped that learners will gain the skills, values, and knowledge required to exercise their civic rights and fulfil their obligations as responsible Zambian citizens on a local, national, and international level. This major curriculum revision was therefore, acknowledged as a beneficial addition to Zambia's democratically-based educational system Success of a democracy relies heavily on its citizens having the necessary knowledge and skills to participate in the political process. The ability of citizens to make informed decisions, including the election of their representatives and understanding laws that govern them, is the foundation for any functioning democracy. Without an informed citizenry,democracy, a democracy cannot endure.",
+    "By teaching citizens about the principles of they become more informed and knowledgeable about the issues facing their country. This makes them more likely to understand the importance of voting and participating in the political process. A well-informed populace allows for the possibility of a thriving democracy in which every individual citizen's opinion can be heard and respected.",
+    "When individuals understand the significance of their nation's past, they are more likely to participate in its future. Civic Education equips individuals with the tools they need to contribute to the development of their nation in meaningful ways. The skills and knowledge they gain through Civic Education can be used to engage in political discourse, support candidates and policies, and participate in civic activities. These activities help to build a sense of connection between citizens and their nation, creating a sense of belonging.",
+    "Civic Education also helps citizens identify with the principles of democracy and develop an appreciation for the democratic process. By understanding how democracy works, Civic Education helps citizens participate more productively in democratic decision-making. This knowledge helps to cultivate an understanding of the nation's values and ideals and contributes to a strong sense of national identity.",
+    "Instructing citizens about their nation's history and promoting participation in democracy, Civic Education fosters a sense of national identity. This connection is vital for preserving a nation's culture, ideals, and values, ensuring that citizens have a shared understanding of their nation's past and a collective vision for its future.",
+    "Structure of the Syllabus At the beginning of each grade level for Civic Education Ordinary Level Secondary School, there are key competences and descriptors to be developed by the learners. For easy reference, the syllabus is arranged as follows; the topic, sub-topic, specific competences, learning activities, and expected standard.",
+    "Key Competencies of Civic Education The key competencies of Civic Education are outlined at the beginning of each level in the syllabus.",
+    "Suggested Teaching Methodology Learners are at the centre of all teaching and learning activities, and this is the primary focus of learner - centred teaching. It provides them with the chance to actively and independently engage in their education. Learners are encouraged to make an effort to comprehend tasks that the teacher facilitates. A teacher facilitates learning by building on a learner's past knowledge, skills, values, attitudes, and experiences. These experiences need to be interesting in order to guarantee effective learning. Here are a few recommended methodologies:",
+    "• Individual work",
+    "• Team work/Group work",
+    "• Question and answer",
+    "• Fieldtrips",
+    "• Exploration",
+    "• Discussion",
+    "• Inquiry",
+    "• Pairs",
+    "• Project work",
+    "• Research Time Allocation The standard period allocation for Civic Education for Ordinary level Secondary School has been prescribed in the Zambia Education Curriculum Framework (ZECF) of 2023. The minimum learner-teacher contact time for the Ordinary Level Secondary School is 3 hours and 20 minutes per week, translating into five (5) periods for the learning area. The duration of a single period at this level is 40 minutes.",
+    "Assessment The four-year Ordinary Level Secondary Education program will assess learners using a range of techniques to determine their knowledge, abilities, and overall comprehension. School-based and national assessments will be formative and summative respectively.",
+    "The forms of School-Based Assessment (SBA) include research, projects, end of term examination, practical work, assignments, and assessments in class. The outcomes of the SBA will be incorporated into the planning, content, scheduling, learner groups, monitoring, and strategies for helping learners get over obstacles to learning. SBA's contribution to the final grade will vary based on the subject criteria. The Examinations Council of Zambia will administer the School Certificate Ordinary Level Examination at the conclusion of Form 4. Learners are expected to sit for summative examinations at the end of Form before proceeding to Form 5 or tertiary education."
+   ]
+  },
+  {
+   "title": "S/N COMPETENCE DESCRIPTORS",
+   "content": [
+    "1 Analytical Thinking • Analyse Zambia’s political development from 1890 to date",
+    "• Analyse factors that hinder goo d citizenship",
+    "• Examine functions of Local Government",
+    "• Evaluate political systems in Zambia 2 Citizenship • Show importance of symbols of National Identity",
+    "• Demonstrate understanding of Civic Education",
+    "• Practise principles of patriotism and national identity",
+    "• Promote social justice",
+    "• Demonstrate understanding of citizenship",
+    "• Demonstrate understanding of the relationship between Central Government and Local Government 3 Collaboration • Apply knowledge of governance in real life situations",
+    "• Demonstrate understanding of the role of traditional rulers in the governance of the country 4 Communication • Demonstrate understanding of one’s rights, duties and responsibilities as a Zambia citizen 5 Creativity and Innovation • Engage fully in civic activities 6 Critical Thinking • Distinguish characteristics of good governance from bad governance",
+    "• Analyse structure and organization of a political p arty 7 Digital • Adapt to changing business environment 8 Emotional Intelligence • Build stronger relationship to achieve common goals 9 Entrepreneurship • Create a business plan 10 Environmental Sustainability • Care for the environment.",
+    "11 Financial Education • Practise different ways of saving",
+    "• Show the importance of money",
+    "• Exhibit personal financial management 12 Problem Solving • Demonstrate understanding of risk management"
+   ]
+  }
+ ],
+ "appendices": []
+}

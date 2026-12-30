@@ -1,0 +1,992 @@
+{
+ "subject": "Information and Communication Technology",
+ "slug": "information-and-communication-technology",
+ "level": "Secondary Education, Ordinary Level",
+ "provenance": {
+  "source_file": null,
+  "isbn": "978-9982-54-005-6",
+  "verified_against_source": "no: source PDF not supplied for this pass"
+ },
+ "forms": [
+  {
+   "form": 1,
+   "topics": [
+    {
+     "code": "1.1",
+     "title": "Introduction to ICT",
+     "subtopics": [
+      {
+       "code": "1.1.1",
+       "title": "History of Computer",
+       "competences": [
+        {
+         "code": "1.1.1.1",
+         "title": "Demonstrate understanding of evolution of Computers",
+         "learning_activities": [
+          "Demonstrating knowledge of the earliest computational tools and their functionality.",
+          "Analysing the development of computers and the impact of microprocessors"
+         ],
+         "expected_standards": [
+          "Understanding of evolution of Computers Correctly Demonstrated"
+         ],
+         "id": "information-and-communication-technology:1.1.1.1"
+        }
+       ],
+       "id": "information-and-communication-technology:1.1.1"
+      },
+      {
+       "code": "1.1.2",
+       "title": "Basic Concepts of ICT",
+       "competences": [
+        {
+         "code": "1.1.2.1",
+         "title": "Identify various ICT tools and their purposes",
+         "learning_activities": [
+          "Defining ICT",
+          "Distinguishing different types of ICT Tools (hardware and software tools).",
+          "Explaining the essential hardware and software components of a computer system.",
+          "Match ICT tools to their respective functions in a worksheet.",
+          "Creating a chart categorizing ICT tools into hardware and software."
+         ],
+         "expected_standards": [
+          "ICT tools and their purposes identified appropriately."
+         ],
+         "id": "information-and-communication-technology:1.1.2.1"
+        },
+        {
+         "code": "1.1.2.2",
+         "title": "Apply ICT concepts to everyday activities",
+         "learning_activities": [
+          "Demonstrate the use of basic tools (e.g., email).",
+          "Visit an ICT store or website to explore modern tools.",
+          "Role-play scenarios using different ICT tools.",
+          "Discussing real-life examples of ICT use in group activities.",
+          "Creating a poster showing ICT applications.",
+          "Watching videos demonstrating ICT in various industries.",
+          "Conducting a class survey on ICT tools used at home, school, business...",
+          "Writing a short essay about the impact of ICT on education."
+         ],
+         "expected_standards": [
+          "ICT concepts to everyday activities applied correctly."
+         ],
+         "id": "information-and-communication-technology:1.1.2.2"
+        }
+       ],
+       "id": "information-and-communication-technology:1.1.2"
+      }
+     ],
+     "id": "information-and-communication-technology:1.1"
+    },
+    {
+     "code": "1.2",
+     "title": "Components of computer systems",
+     "subtopics": [
+      {
+       "code": "1.2.1",
+       "title": "Hardware",
+       "competences": [
+        {
+         "code": "1.2.1.1",
+         "title": "Identify different computer hardware",
+         "learning_activities": [
+          "Identifying hardware components of a computer (Input and Output devices)",
+          "Assembling a computer or virtual simulations of its components.",
+          "Labelling hardware component, (CPU, RAM, ROM, and input/output devices…)"
+         ],
+         "expected_standards": [
+          "Different computer hardware identified correctly."
+         ],
+         "id": "information-and-communication-technology:1.2.1.1"
+        },
+        {
+         "code": "1.2.1.2",
+         "title": "Demonstrate understanding of computer hardware functions",
+         "learning_activities": [
+          "Discussing the purpose and function of each component.",
+          "Scavenger hunting where learners search for hardware components (or images) placed around the room.",
+          "Cleaning computer hardware (using industrial blower)",
+          "Using visual aids to identify and label hardware components.",
+          "Performing a hands-on activity where learners open a computer and identify internal components.",
+          "Role playing on different components of computer hardware such as CPU, RAM…",
+          "Completing a quiz on identifying different hardware components",
+          "Exploring device specifications"
+         ],
+         "expected_standards": [
+          "Understanding of computer hardware functions demonstrated correctly"
+         ],
+         "id": "information-and-communication-technology:1.2.1.2"
+        }
+       ],
+       "id": "information-and-communication-technology:1.2.1"
+      },
+      {
+       "code": "1.2.2",
+       "title": "Software",
+       "competences": [
+        {
+         "code": "1.2.2.1",
+         "title": "Classify different types of computer software",
+         "learning_activities": [
+          "Defining computer software",
+          "Discussing different types of computer software (System, application, utility)."
+         ],
+         "expected_standards": [
+          "Different types of computer software classified accordingly"
+         ],
+         "id": "information-and-communication-technology:1.2.2.1"
+        },
+        {
+         "code": "1.2.2.2",
+         "title": "Use different types of application software",
+         "learning_activities": [
+          "Creating a word document and format it.",
+          "Entering data into a spreadsheet and apply basic formatting.",
+          "Creating a table to track daily activities in a spreadsheet.",
+          "Using pre-defined functions (sum, average)",
+          "Exploring templates available in presentation software for specific tasks.",
+          "Creating publications",
+          "Sharing different documents formats using emails or cloud platforms.",
+          "Exploring various OS specifications (windows, mobile OS…)"
+         ],
+         "expected_standards": [
+          "Different types of application software used appropriately"
+         ],
+         "id": "information-and-communication-technology:1.2.2.2"
+        }
+       ],
+       "id": "information-and-communication-technology:1.2.2"
+      }
+     ],
+     "id": "information-and-communication-technology:1.2"
+    },
+    {
+     "code": "1.3",
+     "title": "File management",
+     "subtopics": [
+      {
+       "code": "1.3.1",
+       "title": "Basics of File Management",
+       "competences": [
+        {
+         "code": "1.3.1.1",
+         "title": "Use different file naming conventions",
+         "learning_activities": [
+          "Creating Folders and Subfolders: Creating a main folder and organize files into subfolders based on topics, subjects, or file types. (Create a folder named \"Schoolwork\" with subfolders like \"Math,\" \"Science,\" and \"ICT.\")",
+          "Naming Files and Folders: Practicing using descriptive and consistent names for files and folders. (Name a document \"ICT_Class_Notes_2025\" instead of \"Document1.\")"
+         ],
+         "expected_standards": [
+          "File naming conventions used appropriately."
+         ],
+         "id": "information-and-communication-technology:1.3.1.1"
+        },
+        {
+         "code": "1.3.1.2",
+         "title": "Demonstrate safe file handling practices",
+         "learning_activities": [
+          "Copying, Moving, and Deleting Files: (Demonstrate how to copy files to a different location, move files into different locations both internally and externally, and delete unnecessary files while avoiding accidental deletion of important ones)",
+          "File Sorting and Searching: sorting files by name, date, or size. (Using different search options to locate files, folders…)"
+         ],
+         "expected_standards": [
+          "Safe file handling practices demonstrated correctly."
+         ],
+         "id": "information-and-communication-technology:1.3.1.2"
+        },
+        {
+         "code": "1.3.1.3",
+         "title": "Organize and manage files and folders",
+         "learning_activities": [
+          "Backing up: back up their files using different storage devices (flash disk…) or cloud storage services (Google Drive…).",
+          "Discussing the importance of saving files regularly to prevent data loss.",
+          "file restoration: restoring deleted files from the recycle bin"
+         ],
+         "expected_standards": [
+          "Files and folders organized and managed accordingly"
+         ],
+         "id": "information-and-communication-technology:1.3.1.3"
+        }
+       ],
+       "id": "information-and-communication-technology:1.3.1"
+      }
+     ],
+     "id": "information-and-communication-technology:1.3"
+    },
+    {
+     "code": "1.4",
+     "title": "Basics of internet and online tools",
+     "subtopics": [
+      {
+       "code": "1.4.1",
+       "title": "Introduction to the Internet and online tools",
+       "competences": [
+        {
+         "code": "1.4.1.1",
+         "title": "Demonstrate understanding of how internet works",
+         "learning_activities": [
+          "Defining the Internet",
+          "Discussing the uses of the internet in daily lives",
+          "Identifying and using networking devices (modem, router, Wi -Fi …)"
+         ],
+         "expected_standards": [
+          "Understanding how internet works demonstrated accordingly"
+         ],
+         "id": "information-and-communication-technology:1.4.1.1"
+        },
+        {
+         "code": "1.4.1.2",
+         "title": "Use online tools to search and navigate the internet",
+         "learning_activities": [
+          "Defining web browser and search engine",
+          "Using a web browser to access educational websites",
+          "Navigating websites for academic purposes.",
+          "Using online learning tools (Google Classroom, Zoom …)"
+         ],
+         "expected_standards": [
+          "Online tools to search and navigate the internet used correctly"
+         ],
+         "id": "information-and-communication-technology:1.4.1.2"
+        },
+        {
+         "code": "1.4.1.3",
+         "title": "Apply basic online safety practices",
+         "learning_activities": [
+          "Discussing the importance of using strong passwords and browsing safely.",
+          "Demonstrating basic online safety practices"
+         ],
+         "expected_standards": [
+          "online safety practices correctly applied"
+         ],
+         "id": "information-and-communication-technology:1.4.1.3"
+        }
+       ],
+       "id": "information-and-communication-technology:1.4.1"
+      }
+     ],
+     "id": "information-and-communication-technology:1.4"
+    },
+    {
+     "code": "1.5",
+     "title": "Digital literacy",
+     "subtopics": [
+      {
+       "code": "1.5.1",
+       "title": "Introduction to Digital Literacy",
+       "competences": [
+        {
+         "code": "1.5.1.1",
+         "title": "Use different types of digital devices",
+         "learning_activities": [
+          "Defining Digital literacy",
+          "Interacting with various digital devices like computers, tablets, and smartphones",
+          "Discussing digital devices‘ uses in daily life.",
+          "Building familiarity with digital devices and their role in communication and productivity: (scavenger hunt searching for specific, age-appropriate information online, such as facts about their favourite animals or school subjects.)",
+          "Creating a digital portfolio showcasing their learning tools.",
+          "Discussing on how digital skills are used in careers, education, and daily activities. Learners can brainstorm examples like using computers for work, apps for entertainment, or digital platforms for learning.",
+          "Creating virtual spaces for communication, such as google meet, zoom etc",
+          "Simulating email exchange where learners practice sending, replying to, emails. via scenarios like writing to a teacher or sharing ideas with a friend"
+         ],
+         "expected_standards": [
+          "Different types of digital devices used appropriately"
+         ],
+         "id": "information-and-communication-technology:1.5.1.1"
+        },
+        {
+         "code": "1.5.1.2",
+         "title": "Practice ethical use of technology",
+         "learning_activities": [
+          "Discussing the importance of online safety and responsible behaviour.",
+          "Designing posters on safe online practices, such as protecting passwords, identifying scams, and avoiding inappropriate content.",
+          "Exploring responsible and ethical use of technology."
+         ],
+         "expected_standards": [
+          "Ethical use of technology practiced"
+         ],
+         "id": "information-and-communication-technology:1.5.1.2"
+        }
+       ],
+       "id": "information-and-communication-technology:1.5.1"
+      }
+     ],
+     "id": "information-and-communication-technology:1.5"
+    },
+    {
+     "code": "1.6",
+     "title": "ICT in business",
+     "subtopics": [
+      {
+       "code": "1.6.1",
+       "title": "Introduction to ICT in Business",
+       "competences": [
+        {
+         "code": "1.6.1.1",
+         "title": "Appreciate ICT tools in Business",
+         "learning_activities": [
+          "Identifying different ICT tools in businesses and entrepreneurship",
+          "Discussing the role of ICT in managing business finances",
+          "Watching videos on digital finance applications",
+          "Interviewing local entrepreneurs on ICT use in business",
+          "Presenting findings on ICT’s impact on financial management",
+          "Discussing how ICT can be used to safeguard Businesses",
+          "Role playing on how ICT can positively impact business operations"
+         ],
+         "expected_standards": [
+          "ICT tools in business appreciated"
+         ],
+         "id": "information-and-communication-technology:1.6.1.1"
+        }
+       ],
+       "id": "information-and-communication-technology:1.6.1"
+      }
+     ],
+     "id": "information-and-communication-technology:1.6"
+    }
+   ]
+  },
+  {
+   "form": 2,
+   "topics": [
+    {
+     "code": "2.1",
+     "title": "File management",
+     "subtopics": [
+      {
+       "code": "2.1.1",
+       "title": "File Compression and Encryption",
+       "competences": [
+        {
+         "code": "2.1.1.1",
+         "title": "Compress files and folders",
+         "learning_activities": [
+          "Defining file compression",
+          "Identifying file compression tools (WinRAR, 7-zip, power ISO…)",
+          "Demonstrating file Compression and extraction",
+          "Practicing transferring files via email or cloud storage."
+         ],
+         "expected_standards": [
+          "Files and folders compressed efficiently"
+         ],
+         "id": "information-and-communication-technology:2.1.1.1"
+        },
+        {
+         "code": "2.1.1.2",
+         "title": "Encrypt files and folders",
+         "learning_activities": [
+          "Defining file encryption",
+          "Identifying file Encryption tools (BitLocker, 7-zip, power ISO…)",
+          "Discussing and demonstrate file encryption methods.",
+          "Transferring encrypted files via email or cloud storage."
+         ],
+         "expected_standards": [
+          "Files and folders encrypted efficiently"
+         ],
+         "id": "information-and-communication-technology:2.1.1.2"
+        }
+       ],
+       "id": "information-and-communication-technology:2.1.1"
+      }
+     ],
+     "id": "information-and-communication-technology:2.1"
+    },
+    {
+     "code": "2.2",
+     "title": "Productivity tools",
+     "subtopics": [
+      {
+       "code": "2.2.1",
+       "title": "Word Processing",
+       "competences": [
+        {
+         "code": "2.2.1.1",
+         "title": "Create and customize word documents",
+         "learning_activities": [
+          "Creating a document with customized margins, columns, and page orientation.",
+          "Add headers, footers, and page numbers to the document.",
+          "Using tables to organize data effectively in the document.",
+          "Inserting multimedia files (images, word Art, tables, charts…)",
+          "Creating hyperlinks",
+          "Mail-merging",
+          "Importing and exporting data and styles"
+         ],
+         "expected_standards": [
+          "Word document created and customized correctly"
+         ],
+         "id": "information-and-communication-technology:2.2.1.1"
+        }
+       ],
+       "id": "information-and-communication-technology:2.2.1"
+      },
+      {
+       "code": "2.2.2",
+       "title": "Spreadsheets",
+       "competences": [
+        {
+         "code": "2.2.2.1",
+         "title": "Manage data using spreadsheets",
+         "learning_activities": [
+          "Using the MIN, MAX, COUNT, COUNTA, SUM-IF functions.",
+          "Creating a budget using spreadsheet.",
+          "Inserting data and Practicing sorting.",
+          "Add borders, colours, and bold text to format the spreadsheet for clarity.",
+          "Hiding and Un-Hiding rows/ columns"
+         ],
+         "expected_standards": [
+          "Data managed using spreadsheets"
+         ],
+         "id": "information-and-communication-technology:2.2.2.1"
+        }
+       ],
+       "id": "information-and-communication-technology:2.2.2"
+      },
+      {
+       "code": "2.2.3",
+       "title": "Presentations",
+       "competences": [
+        {
+         "code": "2.2.3.1",
+         "title": "Create presentations",
+         "learning_activities": [
+          "Creating a presentation",
+          "Organizing and Editing slides",
+          "Using different animations and transitions.",
+          "Inserting multi-media elements (pictures, animations, videos, charts…)"
+         ],
+         "expected_standards": [
+          "Presentations created appropriately."
+         ],
+         "id": "information-and-communication-technology:2.2.3.1"
+        }
+       ],
+       "id": "information-and-communication-technology:2.2.3"
+      },
+      {
+       "code": "2.2.4",
+       "title": "Publishing",
+       "competences": [
+        {
+         "code": "2.2.4.1",
+         "title": "Design publications",
+         "learning_activities": [
+          "Designing various publications (flier, poster, calendars, business cards, magazines …).",
+          "Inserting images and captions onto the publication.",
+          "Using different shape tools to enhance the designs (lines, text box …)"
+         ],
+         "expected_standards": [
+          "Publications designed correctly"
+         ],
+         "id": "information-and-communication-technology:2.2.4.1"
+        }
+       ],
+       "id": "information-and-communication-technology:2.2.4"
+      }
+     ],
+     "id": "information-and-communication-technology:2.2"
+    },
+    {
+     "code": "2.3",
+     "title": "Digital literacy",
+     "subtopics": [
+      {
+       "code": "2.3.1",
+       "title": "Email and Instant Messaging",
+       "competences": [
+        {
+         "code": "2.3.1.1",
+         "title": "Create and manage email accounts",
+         "learning_activities": [
+          "Identifying different types of mailing services (Gmail, Yahoo, Outlook …).",
+          "Discussing components of an email address (username, domain name, …).",
+          "Creating an email account and Practicing sending emails (Gmail, Yahoo, Outlook …).",
+          "Exploring interface of an email (inbox, draft, compose, sent, outbox …).",
+          "Sending an email with attachments (files, images).",
+          "Practicing using instant messaging apps for academic communication (WhatsApp, messenger, telegram …).",
+          "Organizing emails into folders for easy retrieval.",
+          "Discussing email etiquette and respond to emails (opening emails / attachments from unknown sources, uppercasing, inappropriate language …)."
+         ],
+         "expected_standards": [
+          "Email accounts appropriately created and managed correctly."
+         ],
+         "id": "information-and-communication-technology:2.3.1.1"
+        }
+       ],
+       "id": "information-and-communication-technology:2.3.1"
+      }
+     ],
+     "id": "information-and-communication-technology:2.3"
+    },
+    {
+     "code": "2.4",
+     "title": "ICT in business",
+     "subtopics": [
+      {
+       "code": "2.4.1",
+       "title": "Electronic Business Tools",
+       "competences": [
+        {
+         "code": "2.4.1.1",
+         "title": "Use electronic business tools",
+         "learning_activities": [
+          "Exploring trends in finance (barter system, cash system, online bank transfer, paperless transactions …).",
+          "Exploring digital business tools and applications (mobile money services, online banking transactions, online checking of ECZ results, Excel, Google Sheets …).",
+          "Simulating online transactions (online banking, mobile money transactions ...).",
+          "Demonstrating how to budget using financial tools"
+         ],
+         "expected_standards": [
+          "Electronic business tools used appropriately."
+         ],
+         "id": "information-and-communication-technology:2.4.1.1"
+        }
+       ],
+       "id": "information-and-communication-technology:2.4.1"
+      }
+     ],
+     "id": "information-and-communication-technology:2.4"
+    }
+   ]
+  },
+  {
+   "form": 3,
+   "topics": [
+    {
+     "code": "3.1",
+     "title": "Website design",
+     "subtopics": [
+      {
+       "code": "3.1.1",
+       "title": "Website Design Using Templates",
+       "competences": [
+        {
+         "code": "3.1.1.1",
+         "title": "Design web pages using templates",
+         "learning_activities": [
+          "Defining website designing.",
+          "Identifying web designing tools (canva, wordpress, publisher, google sites …).",
+          "Organizing content using templates",
+          "Customizing the template suitably (images, videos, audio).",
+          "Publishing the website"
+         ],
+         "expected_standards": [
+          "Web pages designed using templates accordingly."
+         ],
+         "id": "information-and-communication-technology:3.1.1.1"
+        }
+       ],
+       "id": "information-and-communication-technology:3.1.1"
+      }
+     ],
+     "id": "information-and-communication-technology:3.1"
+    },
+    {
+     "code": "3.2",
+     "title": "Cloud computing",
+     "subtopics": [
+      {
+       "code": "3.2.1",
+       "title": "Introduction to Cloud Computing",
+       "competences": [
+        {
+         "code": "3.2.1.1",
+         "title": "Use cloud computing",
+         "learning_activities": [
+          "Defining cloud computing",
+          "Identifying various types of cloud computing services (Google Drive, OneDrive Dropbox, iCloud …).",
+          "Upload and organize files on a cloud platform (Google Drive, OneDrive, Dropbox, iCloud …).",
+          "Exploring collaborative features of online Docs.",
+          "Sharing a file with a peer and practice collaborative editing.",
+          "Investigating the advantages and disadvantages of cloud storage over physical storage devices.",
+          "Using cloud storage for storing and sharing photos, documents, and videos."
+         ],
+         "expected_standards": [
+          "Learners can effectively use cloud platforms for storage and collaboration."
+         ],
+         "id": "information-and-communication-technology:3.2.1.1"
+        }
+       ],
+       "id": "information-and-communication-technology:3.2.1"
+      }
+     ],
+     "id": "information-and-communication-technology:3.2"
+    },
+    {
+     "code": "3.3",
+     "title": "Productivity tools",
+     "subtopics": [
+      {
+       "code": "3.3.1",
+       "title": "Intermediate Spreadsheets",
+       "competences": [
+        {
+         "code": "3.3.1.1",
+         "title": "Use functions for data analysis",
+         "learning_activities": [
+          "Using VLOOKUP, INDEX, and MATCH, CONCATENATE . to retrieve data from a separate sheet.",
+          "Creating pivot tables to analyse large datasets.",
+          "Presenting data in various formats (charts, scatter plots and bubble charts)",
+          "Using conditional formatting to highlight data based on complex conditions.",
+          "Perform trend analysis using different data visualization techniques.",
+          "Linking and locking sheets.",
+          "Transposing of cells"
+         ],
+         "expected_standards": [
+          "Functions for data analysis used correctly."
+         ],
+         "id": "information-and-communication-technology:3.3.1.1"
+        }
+       ],
+       "id": "information-and-communication-technology:3.3.1"
+      }
+     ],
+     "id": "information-and-communication-technology:3.3"
+    },
+    {
+     "code": "3.4",
+     "title": "Cybersecurity",
+     "subtopics": [
+      {
+       "code": "3.4.1",
+       "title": "Introduction to cybersecurity",
+       "competences": [
+        {
+         "code": "3.4.1.1",
+         "title": "Demonstrate understanding of cybersecurity",
+         "learning_activities": [
+          "Defining cybersecurity",
+          "Discussing types of cybersecurity threats (phishing, pharming, identity theft, spamming…)"
+         ],
+         "expected_standards": [
+          "Understanding of cybersecurity demonstrated accordingly"
+         ],
+         "id": "information-and-communication-technology:3.4.1.1"
+        },
+        {
+         "code": "3.4.1.2",
+         "title": "Apply best cybersecurity practices",
+         "learning_activities": [
+          "Exploring various approaches of preventing cyber threats",
+          "Using antivirus software to scan a computer for malware.",
+          "Creating strong passwords using password managers.",
+          "Practicing identifying phishing emails and suspicious links."
+         ],
+         "expected_standards": [
+          "Best cybersecurity practices applied accordingly"
+         ],
+         "id": "information-and-communication-technology:3.4.1.2"
+        }
+       ],
+       "id": "information-and-communication-technology:3.4.1"
+      }
+     ],
+     "id": "information-and-communication-technology:3.4"
+    }
+   ]
+  },
+  {
+   "form": 4,
+   "topics": [
+    {
+     "code": "4.1",
+     "title": "Computer networking",
+     "subtopics": [
+      {
+       "code": "4.1.1",
+       "title": "Introduction to Computer Networks",
+       "competences": [
+        {
+         "code": "4.1.1.1",
+         "title": "Demonstrate understanding of computer networks",
+         "learning_activities": [
+          "Discussing computer networks",
+          "Investigating different types of networks (WAN, LAN, PAN…)",
+          "Exploring different types of connections (wired, wireless, optic…)",
+          "Connecting different networking devices (hot- spotting, Bluetooth/USB tethering, screen casting…)"
+         ],
+         "expected_standards": [
+          "Learners demonstrate understanding of key network protocols."
+         ],
+         "id": "information-and-communication-technology:4.1.1.1"
+        }
+       ],
+       "id": "information-and-communication-technology:4.1.1"
+      }
+     ],
+     "id": "information-and-communication-technology:4.1"
+    },
+    {
+     "code": "4.2",
+     "title": "Cloud computing",
+     "subtopics": [
+      {
+       "code": "4.2.1",
+       "title": "Cloud Computing Services",
+       "competences": [
+        {
+         "code": "4.2.1.1",
+         "title": "Analyse cloud-based systems",
+         "learning_activities": [
+          "Comparing cloud services (e.g., Google Drive vs. OneDrive).",
+          "Creating a personal account on a cloud platform and upload files.",
+          "Discussing benefits and challenges of cloud – based system."
+         ],
+         "expected_standards": [
+          "Cloud-based systems analysed accordingly."
+         ],
+         "id": "information-and-communication-technology:4.2.1.1"
+        }
+       ],
+       "id": "information-and-communication-technology:4.2.1"
+      }
+     ],
+     "id": "information-and-communication-technology:4.2"
+    },
+    {
+     "code": "4.3",
+     "title": "Cybersecurity",
+     "subtopics": [
+      {
+       "code": "4.3.1",
+       "title": "Malware Analysis",
+       "competences": [
+        {
+         "code": "4.3.1.1",
+         "title": "Implement strategies to mitigate malware attacks",
+         "learning_activities": [
+          "Discussing Malware",
+          "Analysing various types of malwares (spyware, worms, virus, trojan …)",
+          "Watching videos about famous malware cases and discuss them.",
+          "Writing an assay on the importance of cybersecurity in daily life.",
+          "Creating computer lab policy for preventing malware attacks."
+         ],
+         "expected_standards": [
+          "Strategies to mitigate malware attacks implemented correctly"
+         ],
+         "id": "information-and-communication-technology:4.3.1.1"
+        }
+       ],
+       "id": "information-and-communication-technology:4.3.1"
+      }
+     ],
+     "id": "information-and-communication-technology:4.3"
+    },
+    {
+     "code": "4.4",
+     "title": "Digital citizenship",
+     "subtopics": [
+      {
+       "code": "4.4.1",
+       "title": "Digital Ethics",
+       "competences": [
+        {
+         "code": "4.4.1.1",
+         "title": "Demonstrate ethical behavior in a digital environment",
+         "learning_activities": [
+          "Discussing digital citizenship.",
+          "Exploring features of Digital Identity (Ip address, location …)",
+          "Demonstrating online communication responsibly",
+          "Distinguishing between fact, opinion, and bias in digital content",
+          "Role playing how to balance screen time with offline activities to maintain physical and mental wellbeing.",
+          "Demonstrating a culture of inclusion, (respect and fairness …) in online communities",
+          "Writing an assay on the importance of digital ethics in daily life."
+         ],
+         "expected_standards": [
+          "Ethical behaviour in digital environment demonstrated appropriately"
+         ],
+         "id": "information-and-communication-technology:4.4.1.1"
+        }
+       ],
+       "id": "information-and-communication-technology:4.4.1"
+      }
+     ],
+     "id": "information-and-communication-technology:4.4"
+    }
+   ]
+  }
+ ],
+ "introduction": [
+  {
+   "title": "SECONDARY ORDINARY LEVEL EDUCATION",
+   "content": [
+    "Developed by the Curriculum Development Centre"
+   ]
+  },
+  {
+   "title": "LUSAKA",
+   "content": [
+    "Ministry of Education"
+   ]
+  },
+  {
+   "title": "FORM 1 – 4",
+   "content": [
+    "9 789982 540056 Printed by Zambia Educational Publishing House - -"
+   ]
+  },
+  {
+   "title": "LUSAKA",
+   "content": [
+    "Republic of Zambia"
+   ]
+  },
+  {
+   "title": "FORM 1-4",
+   "content": [
+    "- - Developed by The Curriculum Development Centre © Curriculum Development Centre 2024.",
+    "All rights reserved. No parts of this publication may be reproduced, stored in a retrieval system or transmitted by electronic, mechanical, photocopying, recording or other means, without the prior permission of the Curriculum Development Centre"
+   ]
+  },
+  {
+   "title": "ISBN: 978-9982-54-005-6",
+   "content": [
+    "First Published 2024 by Zambia Educational Publishing House Light Industrial Area Chishango Road P. O. Box 32708 Lusaka, Zambia Printed by:",
+    "Zambia Educational Publishing House (ZEPH)"
+   ]
+  },
+  {
+   "title": "VISION",
+   "content": [
+    "Quality, life long education for all which is accessible, inclusive and relevant to individual, national and global needs value systems."
+   ]
+  },
+  {
+   "title": "PREFACE",
+   "content": [
+    "It is with great pride and a deep sense of commitment to the future of our nation that I introduce the Information and Communication Technology (ICT) curriculum for our secondary schools. As the Minister of Education, I am acutely aware of the transformative power of technology in today's world. The integration of ICT into our education system is not merely a step forward; it is a leap towards preparing our learners for a future where digital literacy is paramount.",
+    "This ICT curriculum has been developed with the objective of equipping every learner with essential skills and knowledge in information and communication technologies. In an era where technology permeates every aspect of our lives, it is crucial that our learners are not only consumers of technology but also informed and proficient users. The curriculum is designed to foster critical thinking, creativity, and problem-solving skills, ensuring that our learners are well-prepared to meet the challenges and opportunities of the digital age.",
+    "The compulsory nature of this subject underscores our commitment to ensuring that no learner is left behind in the technological revolution. Every learner, regardless of background or future aspirations, will benefit from a strong foundation in ICT. This curriculum covers a broad range of topics including digital literacy, internet safety, programming, and the ethical use of technology. It is structured to be engaging, relevant, and aligned with the latest advancements in the field.",
+    "Our dedicated educators have been provided with comprehensive training and resources to deliver this curriculum effectively. The teaching methods employed are dynamic and interactive, encouraging learners to actively participate and engage with the material. We believe that through this approach, learners will not only gain theoretical knowledge but also practical skills that are applicable in real-world scenarios.",
+    "I am confident that this ICT curriculum will play a pivotal role in shaping the future of our learners and our nation. I encourage learners to embrace this subject with enthusiasm and dedication, and I urge parents and guardians to support their children's journey in the vital field of ICT.",
+    "Yours sincerely, Joel Kamoko (Mr.) Permanent Secretary – Educational Services"
+   ]
+  },
+  {
+   "title": "ACKNOWLEDGEMENT",
+   "content": [
+    "The development and implementation of the Information and Communication Technology (ICT) curriculum for secondary schools is a testament to the collaborative efforts of many dedicated individuals and organizations. As the Director for Curriculum Development, I am honored to acknowledge and express my deepest gratitude to everyone who has contributed to this significant initiative.",
+    "First and foremost, I extend my heartfelt thanks to the Minister of Education for their visionary leadership and unwavering support. Their commitment to advancing our education system and ensuring that our learners are prepared for the digital future has been the driving force behind this project.",
+    "I would like to express my sincere appreciation to the members of the Curriculum Development Committee. Their expertise, dedication, and hard work have been instrumental in crafting a curriculum that is both comprehensive and forward-thinking. Their ability to blend theoretical knowledge with practical application has ensured that this curriculum will be both engaging and effective for our learners.",
+    "Special thanks are due to our team of educators and ICT specialists who have provided invaluable insights and feedback throughout the development process.",
+    "Their practical experience and innovative ideas have greatly enriched the curriculum, ensuring that it meets the needs of our diverse learner population.",
+    "I am also grateful to our partner institutions and organizations for their collaboration and support. Their contributions have been essential in providing the resources and technology needed to deliver this curriculum effectively in our schools.",
+    "Furthermore, I would like to acknowledge the valuable feedback and support from pilot schools and their communities. Their input has been crucial in refining the curriculum and ensuring its relevance and effectiveness.",
+    "Finally, I extend my gratitude to the learners, parents, and guardians for their enthusiasm and support. It is your commitment to education and your trust in our system that inspires us to continually strive for excellence.",
+    "This ICT curriculum represents a significant step forward in preparing our learners for the future. Together, we are building a foundation of digital literacy and technological proficiency that will empower our learners to succeed in an increasingly digital world.",
+    "Thank you all for your invaluable contributions and support.",
+    "Sincerely, Charles Ndakala (Dr.) Director – Directorate of Curriculum Development"
+   ]
+  },
+  {
+   "title": "INTRODUCTION",
+   "content": [
+    "The Information and Communication Technology (ICT) curriculum for secondary schools has been developed to provide learners with essential digital literacy skills and knowledge. Recognizing the integral role of technology in modern society, this compulsory subject aims to equip all learners with the ability to use ICT effectively and responsibly. The curriculum is designed to foster critical thinking, creativity, and problem-solving skills, preparing learners to navigate and thrive in a technology-driven world. Topics on entrepreneurship and financial education ensures that learners develop financial and entrepreneurial skills while applying ICT.",
+    "Structure of the Syllabus The syllabus is structured to cover a wide range of ICT topics, ensuring a comprehensive understanding of the field. Key modules include:",
+    "Digital Literacy Skills: Basics of computer operation, internet use, and software applications.",
+    "• Programming: Introduction to coding languages and developing problem-solving skills through programming.",
+    "• Data Management: Understanding data collection, storage, and analysis.",
+    "• Cybersecurity: Basics of protecting information and systems from digital threats.",
+    "• Networks and Communication: Principles of computer networks, internet, and communication technologies.",
+    "• Ethical and Societal Implications: Examining the impact of technology on society and discussing ethical issues.",
+    "Teaching Methodology",
+    "• The teaching methodology for the ICT curriculum focuses on active learning and practical application. Key approaches include:",
+    "• Interactive Lessons: Engaging learners through discussions, demonstrations, and multimedia resources.",
+    "• Hands-on Projects: Providing opportunities for learners to apply concepts through practical projects and exercises.",
+    "• Collaborative Learning: Encouraging group work and peer-to-peer learning to enhance teamwork and communication skills.",
+    "• Blended Learning: Integrating online resources and tools to complement traditional classroom instruction.",
+    "• Problem-Based Learning: Using real-world problems to develop critical thinking and problem-solving skills.",
+    "Time Allocation The ICT curriculum is designed to be flexible yet comprehensive, with recommended time allocations as follows:",
+    "• Weekly Classes: 3 hours 20 minutes has been allocated to this subject (5 periods in week 40minutes each)",
+    "• Practical Sessions: Additional laboratory or computer lab sessions to reinforce hands-on learning.",
+    "• Project Work: Dedicated time for learners to work on individual and group projects throughout the term.",
+    "Assessment Assessment shall be done by the Examinations Council of Zambia (ECZ). The ECZ may develop assessment syllabi based on this syllabus. Assessment in the ICT curriculum is designed to evaluate both theoretical understanding and practical skills. Assessment methods include:",
+    "Project Assessments:",
+    "• Evaluate learners based on the completion and quality of their programming projects.",
+    "• Consider creativity, functionality, and adherence to best practices.",
+    "• Assessment of individual and group projects based on creativity, functionality, and presentation.",
+    "Problem-Solving Exercises:",
+    "• Assess learners' ability to apply computational thinking and problem-solving skills to new challenges.",
+    "• Include open-ended questions that require critical thinking.",
+    "• Regular quizzes, assignments, and class participation.",
+    "Class Participation and Collaboration:",
+    "• Assess engagement in class discussions, collaboration on coding exercises, and willingness to share knowledge with peers.",
+    "Portfolio Assessment:",
+    "• Have learners maintain a portfolio showcasing their coding projects, solutions, and reflections on their learning journey.",
+    "Final Project Presentation:",
+    "• Culminate the course with a final project presentation where learners demonstrate their skills, explain their project choices, and answer questions.",
+    "Written Examinations:",
+    "• Assess theoretical knowledge through written examinations covering topics such as Productivity software, basic networking concepts, and operating systems, basics of cybersecurity, algorithms, data structures, and ICT concepts.",
+    "• Hands-on tests and exams to evaluate problem-solving skills.",
+    "• Final Examination: A comprehensive written final examination covering all modules of the syllabus.",
+    "Alternative to Practical Examinations For schools that may not have adequate computers for all learners, alternative assessment methods shall be employed to ensure that practical skills are still evaluated effectively. These alternatives include:",
+    "Simulation Software:",
+    "Utilize simulation software that mimics real-world computing environments, allowing learners to practice coding, data management, and other ICT skills on fewer computers or even on personal devices outside of school.",
+    "Paper-Based Practical Tasks:",
+    "Design paper-based practical tasks where learners outline step-by-step processes for solving problems using ICT tools. These tasks can include writing code snippets, designing network diagrams, or planning data management strategies.",
+    "Project-Based Assessments:",
+    "Assign project-based assessments where learners work on theoretical projects that require them to plan and design ICT solutions. These projects can be assessed based on their understanding of concepts, problem-solving approaches, and creativity.",
+    "Oral Examinations:",
+    "Conduct oral examinations where learners explain how they would perform certain practical tasks. This can include describing coding logic, explaining how to secure a network, or detailing steps for data analysis.",
+    "Peer Reviews and Group Work:",
+    "Encourage peer reviews and group work to leverage collaborative learning. Learners can present their work to classmates, who then provide feedback based on set criteria. This method promotes understanding through teaching and discussion.",
+    "Use of ICT Labs in Shifts:",
+    "If a limited number of computers are available, organize learners into shifts to ensure each learner gets adequate hands-on time. This can be supplemented with guided instruction during non-computer times.",
+    "Portfolio Assessments:",
+    "Have learners compile a portfolio of their work throughout the course. This portfolio can include written assignments, project plans, and reflections on their learning process. It provides a comprehensive view of their understanding and progress.",
+    "By implementing these alternatives, schools can ensure that all learners are assessed fairly and comprehensively, even in environments with limited resources. These methods aim to maintain the integrity and effectiveness of the ICT curriculum while providing equitable opportunities for all learners.",
+    "Rationale Learning Information and Communication Technology (ICT) at secondary school provides learners with a range of valuable skills and knowledge that are essential in today's digital world. The following are some of the key rationales why learners should learn ICT at this level:",
+    "Digital Literacy: ICT education equips learners with the fundamental skills necessary to navigate and thrive in an increasingly digital society. This includes understanding how to use computers, the internet, and various software applications effectively and responsibly.",
+    "Preparation for the Workforce: In virtually every field, digital skills are becoming indispensable. Whether learners pursue careers in technology, business, healthcare, or the arts, proficiency in ICT is often a prerequisite. Learning ICT in secondary school provides a solid foundation for future employment opportunities.",
+    "Enhanced Learning Experience: ICT can be integrated across various subjects to enhance teaching and learning experiences. From conducting research online to creating multimedia presentations, ICT offers learners new ways to engage with and understand academic content.",
+    "Critical Thinking and Problem-Solving: ICT education encourages learners to think critically and solve problems creatively. When faced with technical challenges or tasked with developing digital solutions, learners learn to analyze problems, identify relevant information, and devise effective strategies to address them.",
+    "Communication and Collaboration: ICT fosters communication and collaboration skills, which are essential for success both in school and beyond. Through online platforms, learners can collaborate with peers on projects, communicate with teachers outside of class, and engage with experts and resources from around the world.",
+    "Preparation for Further Education: Many tertiary education institutions incorporate ICT into their programs, and proficiency in these skills can be advantageous for learners pursuing higher education. Whether learners are conducting research, participating in online courses, or collaborating with peers, ICT proficiency can facilitate their academic success.",
+    "Empowerment and Participation in Society: In today's interconnected world, digital literacy is essential for civic engagement and participation. ICT education empowers learners to become active and informed citizens who can critically evaluate information, engage in online discourse, and leverage technology to advocate for causes they believe in.",
+    "Adaptability and Lifelong Learning: Technology is constantly evolving, and the skills learners learn in ICT classes equip them with the adaptability and resilience needed to thrive in a rapidly changing world. By fostering a mindset of lifelong learning and adaptation, ICT education prepares learners to succeed in whatever future endeavours they pursue.",
+    "In summary, learning ICT at secondary school is essential for equipping learners with the skills, knowledge, and mindset needed to thrive in a digital world, both academically and professionally.",
+    "The following is the outline of ICT syllabuses at secondary school level."
+   ]
+  },
+  {
+   "title": "SUMMARY OF KEY COMPETENCES",
+   "content": [
+    "By the end of the 4-year secondary course the learners are expected to have acquired the following key competences in ICT:",
+    "Competencies Descriptors Analytical Ability to break down complex ICT problems into smaller components, interpret data, and make informed decisions based on evidence.",
+    "Communication Use ICT tools and platforms to effectively share information, ideas, and solutions through various digital mediums, ensuring clarity and coherence.",
+    "Collaboration Work effectively in teams using digital collaboration tools, contributing to shared goals while respecting diverse perspectives.",
+    "Creativity and Innovation Develop innovative solutions to real-world problems by leveraging ICT tools, and creatively apply technology to design new products or services.",
+    "Critical Thinking Evaluate information critically from multiple sources, analyse technological solutions, and assess their impact on society and personal life.",
+    "Digital Literacy Demonstrate proficiency in using digital devices, software, and the internet responsibly, securely, and ethically for academic and professional purposes.",
+    "Entrepreneurship Use ICT to identify business opportunities, create digital business models, and manage online platforms for entrepreneurial ventures.",
+    "Environment Sustainability Utilize ICT tools to promote sustainable practices, reduce electronic waste, and advocate for environmentally responsible technology usage.",
+    "Financial Education Apply ICT in managing personal and business finances, including budgeting, digital banking, and understanding financial tools and risks in online transactions.",
+    "Problem Solving Identify challenges in ICT systems or applications and develop practical, efficient, and innovative solutions using technology.",
+    "Citizenship Demonstrate responsible use of technology as a digital citizen, adhering to ethical standards, online etiquette, and respecting cultural diversity.",
+    "Emotional Intelligence Use ICT to manage emotions and relationships effectively, including tools for self -awareness, empathy, and constructive communication in digital environments.",
+    "These descriptors ensure that learners not only gain technical knowledge but also develop skills critical for personal, societal, and professional growth in an ICT-driven world."
+   ]
+  }
+ ],
+ "appendices": [
+  {
+   "title": "APPENDICES",
+   "content": [
+    "Major Theme Form 1 (Competences) Form 2 (Competences) Form 3 (Competences) Form 4 (Competences) Introduction of • Demonstrate ICT understanding of evolution of Computers",
+    "• Identify various ICT tools and their purposes.",
+    "• Apply ICT concepts to everyday activities Components of • Identify different Computer Systems computer hardware",
+    "• Demonstrate understanding of computer hardware functions",
+    "• Classify different types of computer software",
+    "• Use different types of application software File management • Use different file naming • Compress files and conventions. folders",
+    "• Demonstrate safe file • Encrypt files and handling practices folders",
+    "• Organize and manage files and folders.",
+    "Basics of Internet • Demonstrate and Online Tools understanding of how internet works",
+    "• Use online tools to search and navigate the internet Major Theme Form 1 (Competences) Form 2 (Competences) Form 3 (Competences) Form 4 (Competences)",
+    "• Apply basic online safety practices Digital Literacy • Create and manage email • Create and manage accounts email accounts",
+    "• Practice ethical use of technology ICT in business • Appreciate ICT tools in • Use electronic business Business tools Productivity Tools • Create and customize • Use functions for word documents data analysis",
+    "• Manage data using spreadsheets",
+    "• Create presentations",
+    "• Design publications Website Design • Design web pages using templates Cloud Computing • Use cloud computing • Analyse cloud-based systems Cybersecurity • Demonstrate • Implement strategies to understanding of mitigate malware attacks cybersecurity",
+    "• Apply best cybersecurity practices Computer • Demonstrate Networking understanding of computer networks Digital Citizenship • Demonstrate ethical behavior in a digital environment Hardware Recommendations Laptop, Smartphone, • Minimum: 4 cores (Core i3 and above), 1.6 Gigahertz (GHz) or faster, 64-bit.",
+    "Printer, scanner, Tablets , • Recommended: (8 cores or more), 2 GHz or higher, 64-bit.",
+    "Headphones and Microphones (Processor) RAM and Speed • Recommended: 8 GB and above.",
+    "• Recommended: 2GB or higher for Smart phones",
+    "• Speed 1.6HGhz or Higher Hard disk space/ SSD • Minimum: 120 GB and above.",
+    "• Minimum 16 GB for Smart phones"
+   ]
+  }
+ ]
+}

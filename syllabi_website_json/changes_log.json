@@ -1,0 +1,5355 @@
+{
+ "code_changes": [
+  {
+   "subject": "Biology",
+   "item": "Demonstrate understanding of the role of auxins in phototropism and geotropism",
+   "original_code": "2.5.1",
+   "new_code": "2.5.1.1",
+   "reason": "duplicate code"
+  },
+  {
+   "subject": "Biology",
+   "item": "Carry out confirmatory tests for the presence of chemicals of life in food samples",
+   "original_code": "3.1.1.2",
+   "new_code": "3.1.2.1",
+   "reason": "duplicate code"
+  },
+  {
+   "subject": "Civic Education",
+   "item": "Examine electoral systems",
+   "original_code": "2.3.1.1",
+   "new_code": "2.2.3.1",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Civic Education",
+   "item": "Prepare a financial Plan",
+   "original_code": "2.12.2.2",
+   "new_code": "2.12.3.1",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Civic Education",
+   "item": "Consolidate components of a business plan",
+   "original_code": "2.12.2.3",
+   "new_code": "2.12.4.1",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Civic Education",
+   "item": "Mobilise startup capital",
+   "original_code": "2.12.2.4",
+   "new_code": "2.12.5.1",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Civic Education",
+   "item": "Identify institutions involved in fighting substance abuse in Zambia",
+   "original_code": "3.2.1.2",
+   "new_code": "3.2.2.1",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Civic Education",
+   "item": "Apply ways of protecting oneself and others",
+   "original_code": "3.4.2",
+   "new_code": "3.4.1.1",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Civic Education",
+   "item": "Promote good morals in society",
+   "original_code": "3.4.4",
+   "new_code": "3.4.3.1",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Civic Education",
+   "item": "Examine institutions that address Child Abuse",
+   "original_code": "3.4.6",
+   "new_code": "3.4.5.1",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Civic Education",
+   "item": "Analyse types of Culture",
+   "original_code": "3.5.3",
+   "new_code": "3.5.2.1",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Civic Education",
+   "item": "Participate in Zambia’s Societal Core values",
+   "original_code": "3.5.5",
+   "new_code": "3.5.4.1",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Civic Education",
+   "item": "Identify institutions that preserve cultural heritage",
+   "original_code": "3.5.8",
+   "new_code": "3.5.7.1",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Civic Education",
+   "item": "Use different media to express oneself",
+   "original_code": "3.6.3",
+   "new_code": "3.6.2.1",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Civic Education",
+   "item": "Communicate responsibly online",
+   "original_code": "3.6.4",
+   "new_code": "3.6.2.2",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Civic Education",
+   "item": "Manage financial records",
+   "original_code": "3.8.2",
+   "new_code": "3.8.1.2",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "English Language",
+   "item": "Write an argumentative composition",
+   "original_code": "1.3.6.1.1",
+   "new_code": "1.3.5.1.2",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Mathematics I",
+   "item": "Apply Isometric Transformations to problem solving",
+   "original_code": "4.5.1",
+   "new_code": "4.5.2.1",
+   "reason": "duplicate code"
+  },
+  {
+   "subject": "Physical Education",
+   "item": "Perform skill related a c t i v i t i e s",
+   "original_code": "2.3.1.1",
+   "new_code": "2.2.2.3",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Physics",
+   "item": "Apply electric cell technology to solve problems",
+   "original_code": "3.2.1.1",
+   "new_code": "3.3.2.1",
+   "reason": "duplicate code"
+  },
+  {
+   "subject": "Physics",
+   "item": "Renewable Energy Systems",
+   "original_code": "4.2.1",
+   "new_code": "4.2.2",
+   "reason": "duplicate code"
+  },
+  {
+   "subject": "Physics",
+   "item": "Explore renewable energy systems",
+   "original_code": "4.2.1.1",
+   "new_code": "4.2.2.1",
+   "reason": "duplicate code"
+  },
+  {
+   "subject": "Chemistry",
+   "item": "Chemical Symbols and Nuclide Notation",
+   "original_code": "1.5.1",
+   "new_code": "1.4.4",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Chemistry",
+   "item": "Electronic Configuration",
+   "original_code": "1.5.2",
+   "new_code": "1.4.5",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Chemistry",
+   "item": "Isotopic Nature of Elements",
+   "original_code": "1.5.3",
+   "new_code": "1.4.6",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Chemistry",
+   "item": "Alkyl Alkanoates (Esters)",
+   "original_code": "4.3.3",
+   "new_code": "4.3.5",
+   "reason": "duplicate code"
+  },
+  {
+   "subject": "Chemistry",
+   "item": "Interpret chemical symbols and nuclide notation",
+   "original_code": "1.5.1.1",
+   "new_code": "1.4.4.1",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Chemistry",
+   "item": "Apply electronic configuration of atoms",
+   "original_code": "1.5.2.1",
+   "new_code": "1.4.5.1",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Chemistry",
+   "item": "Determine relative atomic mass of an element from relative isotopic masses",
+   "original_code": "1.5.3.1",
+   "new_code": "1.4.6.1",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Chemistry",
+   "item": "Manage radioisotopes",
+   "original_code": "1.5.3.2",
+   "new_code": "1.4.6.2",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Chemistry",
+   "item": "Demonstrate understanding of Esters",
+   "original_code": "4.3.3.1",
+   "new_code": "4.3.5.1",
+   "reason": "did not match its parent code"
+  },
+  {
+   "subject": "Chemistry",
+   "item": "Prepare Esters (Alkyl Alkanoates) for different uses",
+   "original_code": "4.3.3.2",
+   "new_code": "4.3.5.2",
+   "reason": "did not match its parent code"
+  }
+ ],
+ "text_corrections": [
+  {
+   "from": "A dapt",
+   "to": "Adapt",
+   "count": 1
+  },
+  {
+   "from": "A nalyse",
+   "to": "Analyse",
+   "count": 1
+  },
+  {
+   "from": "A nalysing",
+   "to": "Analysing",
+   "count": 1
+  },
+  {
+   "from": "A pply",
+   "to": "Apply",
+   "count": 3
+  },
+  {
+   "from": "A pproximation",
+   "to": "Approximation",
+   "count": 1
+  },
+  {
+   "from": "Affiorestation",
+   "to": "Afforestation",
+   "count": 1
+  },
+  {
+   "from": "Alignin g",
+   "to": "Aligning",
+   "count": 1
+  },
+  {
+   "from": "Analys e",
+   "to": "Analyse",
+   "count": 1
+  },
+  {
+   "from": "Analys ing",
+   "to": "Analysing",
+   "count": 1
+  },
+  {
+   "from": "Aply",
+   "to": "Apply",
+   "count": 2
+  },
+  {
+   "from": "Archea",
+   "to": "Archaea",
+   "count": 1
+  },
+  {
+   "from": "Be liefs",
+   "to": "Beliefs",
+   "count": 1
+  },
+  {
+   "from": "C entral",
+   "to": "Central",
+   "count": 1
+  },
+  {
+   "from": "C ommunicate",
+   "to": "Communicate",
+   "count": 1
+  },
+  {
+   "from": "C ourtship",
+   "to": "Courtship",
+   "count": 1
+  },
+  {
+   "from": "C reating",
+   "to": "Creating",
+   "count": 1
+  },
+  {
+   "from": "Ca reer",
+   "to": "Career",
+   "count": 1
+  },
+  {
+   "from": "Calcula ting",
+   "to": "Calculating",
+   "count": 1
+  },
+  {
+   "from": "Christianit y",
+   "to": "Christianity",
+   "count": 1
+  },
+  {
+   "from": "Christianty",
+   "to": "Christianity",
+   "count": 1
+  },
+  {
+   "from": "Comp aring",
+   "to": "Comparing",
+   "count": 1
+  },
+  {
+   "from": "Configurat ions",
+   "to": "Configurations",
+   "count": 1
+  },
+  {
+   "from": "Confiict",
+   "to": "Conflict",
+   "count": 5
+  },
+  {
+   "from": "Creati ng",
+   "to": "Creating",
+   "count": 1
+  },
+  {
+   "from": "Critica l",
+   "to": "Critical",
+   "count": 1
+  },
+  {
+   "from": "D iscussing",
+   "to": "Discussing",
+   "count": 1
+  },
+  {
+   "from": "Databa ses",
+   "to": "Databases",
+   "count": 1
+  },
+  {
+   "from": "De monstrate",
+   "to": "Demonstrate",
+   "count": 1
+  },
+  {
+   "from": "Dem onstrate",
+   "to": "Demonstrate",
+   "count": 1
+  },
+  {
+   "from": "Demo nstrate",
+   "to": "Demonstrate",
+   "count": 1
+  },
+  {
+   "from": "Demonstrat e",
+   "to": "Demonstrate",
+   "count": 1
+  },
+  {
+   "from": "Demostrate",
+   "to": "Demonstrate",
+   "count": 1
+  },
+  {
+   "from": "Deploym ent",
+   "to": "Deployment",
+   "count": 1
+  },
+  {
+   "from": "Describin g",
+   "to": "Describing",
+   "count": 1
+  },
+  {
+   "from": "Determi ning",
+   "to": "Determining",
+   "count": 1
+  },
+  {
+   "from": "Di scussing",
+   "to": "Discussing",
+   "count": 1
+  },
+  {
+   "from": "Differenciate",
+   "to": "Differentiate",
+   "count": 1
+  },
+  {
+   "from": "Discu ssing",
+   "to": "Discussing",
+   "count": 1
+  },
+  {
+   "from": "Disti nguishing",
+   "to": "Distinguishing",
+   "count": 1
+  },
+  {
+   "from": "Drawin g",
+   "to": "Drawing",
+   "count": 1
+  },
+  {
+   "from": "DynmoDB",
+   "to": "DynamoDB",
+   "count": 1
+  },
+  {
+   "from": "E xamining",
+   "to": "Examining",
+   "count": 1
+  },
+  {
+   "from": "E xplaining",
+   "to": "Explaining",
+   "count": 1
+  },
+  {
+   "from": "E xploring",
+   "to": "Exploring",
+   "count": 1
+  },
+  {
+   "from": "Ed ucation",
+   "to": "Education",
+   "count": 1
+  },
+  {
+   "from": "Electromagneti c",
+   "to": "Electromagnetic",
+   "count": 1
+  },
+  {
+   "from": "Emphantic",
+   "to": "Emphatic",
+   "count": 1
+  },
+  {
+   "from": "Enterprenuership",
+   "to": "Entrepreneurship",
+   "count": 1
+  },
+  {
+   "from": "Entrepren eur",
+   "to": "Entrepreneur",
+   "count": 1
+  },
+  {
+   "from": "Entrepreneuria l",
+   "to": "Entrepreneurial",
+   "count": 1
+  },
+  {
+   "from": "Ex plaining",
+   "to": "Explaining",
+   "count": 2
+  },
+  {
+   "from": "Explori ng",
+   "to": "Exploring",
+   "count": 1
+  },
+  {
+   "from": "Findi ng",
+   "to": "Finding",
+   "count": 1
+  },
+  {
+   "from": "Frameworkfor",
+   "to": "Framework for",
+   "count": 1
+  },
+  {
+   "from": "Fun damentals",
+   "to": "Fundamentals",
+   "count": 1
+  },
+  {
+   "from": "Fundament als",
+   "to": "Fundamentals",
+   "count": 2
+  },
+  {
+   "from": "Fundamenta ls",
+   "to": "Fundamentals",
+   "count": 1
+  },
+  {
+   "from": "G enerate",
+   "to": "Generate",
+   "count": 1
+  },
+  {
+   "from": "G rowing",
+   "to": "Growing",
+   "count": 1
+  },
+  {
+   "from": "Governmen t",
+   "to": "Government",
+   "count": 2
+  },
+  {
+   "from": "Greec e",
+   "to": "Greece",
+   "count": 1
+  },
+  {
+   "from": "H uman",
+   "to": "Human",
+   "count": 1
+  },
+  {
+   "from": "Hi storical",
+   "to": "Historical",
+   "count": 1
+  },
+  {
+   "from": "Hind u",
+   "to": "Hindu",
+   "count": 1
+  },
+  {
+   "from": "I ntelligence",
+   "to": "Intelligence",
+   "count": 1
+  },
+  {
+   "from": "Im portance",
+   "to": "Importance",
+   "count": 1
+  },
+  {
+   "from": "Implementa tion",
+   "to": "Implementation",
+   "count": 1
+  },
+  {
+   "from": "In ternational",
+   "to": "International",
+   "count": 1
+  },
+  {
+   "from": "Internatio nal",
+   "to": "International",
+   "count": 1
+  },
+  {
+   "from": "Interpr eting",
+   "to": "Interpreting",
+   "count": 1
+  },
+  {
+   "from": "Investigat ing",
+   "to": "Investigating",
+   "count": 1
+  },
+  {
+   "from": "Jusify",
+   "to": "Justify",
+   "count": 1
+  },
+  {
+   "from": "Knowle dge",
+   "to": "Knowledge",
+   "count": 1
+  },
+  {
+   "from": "L ogic",
+   "to": "Logic",
+   "count": 1
+  },
+  {
+   "from": "LITERTAURE",
+   "to": "LITERATURE",
+   "count": 6
+  },
+  {
+   "from": "M aintenance",
+   "to": "Maintenance",
+   "count": 1
+  },
+  {
+   "from": "M ayors",
+   "to": "Mayors",
+   "count": 1
+  },
+  {
+   "from": "Maintenan ce",
+   "to": "Maintenance",
+   "count": 1
+  },
+  {
+   "from": "Managem ent",
+   "to": "Management",
+   "count": 1
+  },
+  {
+   "from": "Managemen t",
+   "to": "Management",
+   "count": 1
+  },
+  {
+   "from": "Me thods",
+   "to": "Methods",
+   "count": 1
+  },
+  {
+   "from": "Netwo rks",
+   "to": "Networks",
+   "count": 1
+  },
+  {
+   "from": "Nutrien ts",
+   "to": "Nutrients",
+   "count": 1
+  },
+  {
+   "from": "O perating",
+   "to": "Operating",
+   "count": 1
+  },
+  {
+   "from": "P ersonal",
+   "to": "Personal",
+   "count": 1
+  },
+  {
+   "from": "P ractice",
+   "to": "Practice",
+   "count": 1
+  },
+  {
+   "from": "P ractise",
+   "to": "Practise",
+   "count": 1
+  },
+  {
+   "from": "Physiolog y",
+   "to": "Physiology",
+   "count": 1
+  },
+  {
+   "from": "Pretince",
+   "to": "Pretence",
+   "count": 1
+  },
+  {
+   "from": "Programmi ng",
+   "to": "Programming",
+   "count": 1
+  },
+  {
+   "from": "Projec t",
+   "to": "Project",
+   "count": 1
+  },
+  {
+   "from": "Refiecting",
+   "to": "Reflecting",
+   "count": 3
+  },
+  {
+   "from": "Refiection",
+   "to": "Reflection",
+   "count": 3
+  },
+  {
+   "from": "Soc ial",
+   "to": "Social",
+   "count": 1
+  },
+  {
+   "from": "Specifi c",
+   "to": "Specific",
+   "count": 1
+  },
+  {
+   "from": "Sumarising",
+   "to": "Summarising",
+   "count": 2
+  },
+  {
+   "from": "Sys tems",
+   "to": "Systems",
+   "count": 1
+  },
+  {
+   "from": "T alent",
+   "to": "Talent",
+   "count": 1
+  },
+  {
+   "from": "T eachings",
+   "to": "Teachings",
+   "count": 1
+  },
+  {
+   "from": "T eamwork",
+   "to": "Teamwork",
+   "count": 1
+  },
+  {
+   "from": "Te achings",
+   "to": "Teachings",
+   "count": 1
+  },
+  {
+   "from": "Techno logies",
+   "to": "Technologies",
+   "count": 1
+  },
+  {
+   "from": "Technolog ies",
+   "to": "Technologies",
+   "count": 1
+  },
+  {
+   "from": "Traditiona l",
+   "to": "Traditional",
+   "count": 1
+  },
+  {
+   "from": "Unde rstanding",
+   "to": "Understanding",
+   "count": 1
+  },
+  {
+   "from": "Venier",
+   "to": "Vernier",
+   "count": 1
+  },
+  {
+   "from": "Zamb ia",
+   "to": "Zambia",
+   "count": 2
+  },
+  {
+   "from": "Zambi a",
+   "to": "Zambia",
+   "count": 2
+  },
+  {
+   "from": "a ccordingly",
+   "to": "accordingly",
+   "count": 2
+  },
+  {
+   "from": "a mbitions",
+   "to": "ambitions",
+   "count": 1
+  },
+  {
+   "from": "a ppropriately",
+   "to": "appropriately",
+   "count": 2
+  },
+  {
+   "from": "abs olute",
+   "to": "absolute",
+   "count": 1
+  },
+  {
+   "from": "accepte d",
+   "to": "accepted",
+   "count": 1
+  },
+  {
+   "from": "acco rdingly",
+   "to": "accordingly",
+   "count": 2
+  },
+  {
+   "from": "accord ingly",
+   "to": "accordingly",
+   "count": 1
+  },
+  {
+   "from": "accordingl y",
+   "to": "accordingly",
+   "count": 9
+  },
+  {
+   "from": "activ ity",
+   "to": "activity",
+   "count": 1
+  },
+  {
+   "from": "activiti es",
+   "to": "activities",
+   "count": 1
+  },
+  {
+   "from": "addres s",
+   "to": "address",
+   "count": 1
+  },
+  {
+   "from": "affiorestation",
+   "to": "afforestation",
+   "count": 1
+  },
+  {
+   "from": "alge braic",
+   "to": "algebraic",
+   "count": 1
+  },
+  {
+   "from": "aligne d",
+   "to": "aligned",
+   "count": 1
+  },
+  {
+   "from": "allowlearners",
+   "to": "allow learners",
+   "count": 1
+  },
+  {
+   "from": "ana lysis",
+   "to": "analysis",
+   "count": 1
+  },
+  {
+   "from": "analyse d",
+   "to": "analysed",
+   "count": 2
+  },
+  {
+   "from": "appli ed",
+   "to": "applied",
+   "count": 1
+  },
+  {
+   "from": "applicat ion",
+   "to": "application",
+   "count": 1
+  },
+  {
+   "from": "applicati ons",
+   "to": "applications",
+   "count": 1
+  },
+  {
+   "from": "applie d",
+   "to": "applied",
+   "count": 1
+  },
+  {
+   "from": "c ommunity",
+   "to": "community",
+   "count": 1
+  },
+  {
+   "from": "c onventions",
+   "to": "conventions",
+   "count": 1
+  },
+  {
+   "from": "c reativity",
+   "to": "creativity",
+   "count": 1
+  },
+  {
+   "from": "choic e",
+   "to": "choice",
+   "count": 2
+  },
+  {
+   "from": "circumstance s",
+   "to": "circumstances",
+   "count": 2
+  },
+  {
+   "from": "citizensh ip",
+   "to": "citizenship",
+   "count": 1
+  },
+  {
+   "from": "co mbined",
+   "to": "combined",
+   "count": 1
+  },
+  {
+   "from": "co mpetitive",
+   "to": "competitive",
+   "count": 1
+  },
+  {
+   "from": "com munication",
+   "to": "communication",
+   "count": 1
+  },
+  {
+   "from": "compering",
+   "to": "comparing",
+   "count": 2
+  },
+  {
+   "from": "computi ng",
+   "to": "computing",
+   "count": 2
+  },
+  {
+   "from": "con ference",
+   "to": "conference",
+   "count": 1
+  },
+  {
+   "from": "confiict",
+   "to": "conflict",
+   "count": 8
+  },
+  {
+   "from": "confiicting",
+   "to": "conflicting",
+   "count": 2
+  },
+  {
+   "from": "confiicts",
+   "to": "conflicts",
+   "count": 5
+  },
+  {
+   "from": "confli ct",
+   "to": "conflict",
+   "count": 1
+  },
+  {
+   "from": "correctl y",
+   "to": "correctly",
+   "count": 8
+  },
+  {
+   "from": "cyberse curity",
+   "to": "cybersecurity",
+   "count": 1
+  },
+  {
+   "from": "cybersec urity",
+   "to": "cybersecurity",
+   "count": 1
+  },
+  {
+   "from": "cybersecu rity",
+   "to": "cybersecurity",
+   "count": 2
+  },
+  {
+   "from": "d evices",
+   "to": "devices",
+   "count": 1
+  },
+  {
+   "from": "d iet",
+   "to": "diet",
+   "count": 1
+  },
+  {
+   "from": "databas es",
+   "to": "databases",
+   "count": 1
+  },
+  {
+   "from": "demon strated",
+   "to": "demonstrated",
+   "count": 1
+  },
+  {
+   "from": "demonstrat e",
+   "to": "demonstrate",
+   "count": 1
+  },
+  {
+   "from": "demostrated",
+   "to": "demonstrated",
+   "count": 1
+  },
+  {
+   "from": "desig n",
+   "to": "design",
+   "count": 1
+  },
+  {
+   "from": "dev elop",
+   "to": "develop",
+   "count": 1
+  },
+  {
+   "from": "developm ent",
+   "to": "development",
+   "count": 1
+  },
+  {
+   "from": "developme nt",
+   "to": "development",
+   "count": 1
+  },
+  {
+   "from": "developmen t",
+   "to": "development",
+   "count": 1
+  },
+  {
+   "from": "diff erent",
+   "to": "different",
+   "count": 1
+  },
+  {
+   "from": "differeciated",
+   "to": "differentiated",
+   "count": 1
+  },
+  {
+   "from": "diffierence",
+   "to": "difference",
+   "count": 4
+  },
+  {
+   "from": "diffierences",
+   "to": "differences",
+   "count": 1
+  },
+  {
+   "from": "diffierent",
+   "to": "different",
+   "count": 5
+  },
+  {
+   "from": "diffierently",
+   "to": "differently",
+   "count": 1
+  },
+  {
+   "from": "dimensio ns",
+   "to": "dimensions",
+   "count": 1
+  },
+  {
+   "from": "dressin g",
+   "to": "dressing",
+   "count": 1
+  },
+  {
+   "from": "e steem",
+   "to": "esteem",
+   "count": 1
+  },
+  {
+   "from": "ecuminism",
+   "to": "ecumenism",
+   "count": 1
+  },
+  {
+   "from": "effiects",
+   "to": "effects",
+   "count": 1
+  },
+  {
+   "from": "ele vation",
+   "to": "elevation",
+   "count": 1
+  },
+  {
+   "from": "empat hy",
+   "to": "empathy",
+   "count": 1
+  },
+  {
+   "from": "employmen t",
+   "to": "employment",
+   "count": 1
+  },
+  {
+   "from": "entrepreneu rship",
+   "to": "entrepreneurship",
+   "count": 1
+  },
+  {
+   "from": "entrepreurship",
+   "to": "entrepreneurship",
+   "count": 1
+  },
+  {
+   "from": "environ ment",
+   "to": "environment",
+   "count": 1
+  },
+  {
+   "from": "evenin g",
+   "to": "evening",
+   "count": 1
+  },
+  {
+   "from": "expe nses",
+   "to": "expenses",
+   "count": 1
+  },
+  {
+   "from": "expl oration",
+   "to": "exploration",
+   "count": 1
+  },
+  {
+   "from": "expone ntial",
+   "to": "exponential",
+   "count": 1
+  },
+  {
+   "from": "fiag",
+   "to": "flag",
+   "count": 1
+  },
+  {
+   "from": "fiash",
+   "to": "flash",
+   "count": 1
+  },
+  {
+   "from": "fiexible",
+   "to": "flexible",
+   "count": 7
+  },
+  {
+   "from": "fiier",
+   "to": "flier",
+   "count": 1
+  },
+  {
+   "from": "fioor",
+   "to": "floor",
+   "count": 1
+  },
+  {
+   "from": "fiow",
+   "to": "flow",
+   "count": 4
+  },
+  {
+   "from": "fiowing",
+   "to": "flowing",
+   "count": 1
+  },
+  {
+   "from": "fiuency",
+   "to": "fluency",
+   "count": 1
+  },
+  {
+   "from": "fo rmations",
+   "to": "formations",
+   "count": 1
+  },
+  {
+   "from": "forwar d",
+   "to": "forward",
+   "count": 1
+  },
+  {
+   "from": "fou r",
+   "to": "four",
+   "count": 1
+  },
+  {
+   "from": "frien dship",
+   "to": "friendship",
+   "count": 1
+  },
+  {
+   "from": "functio ns",
+   "to": "functions",
+   "count": 1
+  },
+  {
+   "from": "fundamenta ls",
+   "to": "fundamentals",
+   "count": 1
+  },
+  {
+   "from": "g oals",
+   "to": "goals",
+   "count": 1
+  },
+  {
+   "from": "go vernance",
+   "to": "governance",
+   "count": 2
+  },
+  {
+   "from": "gov ernance",
+   "to": "governance",
+   "count": 1
+  },
+  {
+   "from": "governan ce",
+   "to": "governance",
+   "count": 1
+  },
+  {
+   "from": "governmen t",
+   "to": "government",
+   "count": 2
+  },
+  {
+   "from": "h ealthy",
+   "to": "healthy",
+   "count": 1
+  },
+  {
+   "from": "happine ss",
+   "to": "happiness",
+   "count": 1
+  },
+  {
+   "from": "i mportance",
+   "to": "importance",
+   "count": 1
+  },
+  {
+   "from": "i nformation",
+   "to": "information",
+   "count": 1
+  },
+  {
+   "from": "i nternet",
+   "to": "internet",
+   "count": 1
+  },
+  {
+   "from": "impor tance",
+   "to": "importance",
+   "count": 1
+  },
+  {
+   "from": "inactio n",
+   "to": "inaction",
+   "count": 1
+  },
+  {
+   "from": "inequaliti es",
+   "to": "inequalities",
+   "count": 1
+  },
+  {
+   "from": "infiation",
+   "to": "inflation",
+   "count": 1
+  },
+  {
+   "from": "infiection",
+   "to": "inflection",
+   "count": 1
+  },
+  {
+   "from": "infiicting",
+   "to": "inflicting",
+   "count": 1
+  },
+  {
+   "from": "infiuence",
+   "to": "influence",
+   "count": 10
+  },
+  {
+   "from": "infiuencing",
+   "to": "influencing",
+   "count": 1
+  },
+  {
+   "from": "informatio n",
+   "to": "information",
+   "count": 1
+  },
+  {
+   "from": "injurie s",
+   "to": "injuries",
+   "count": 2
+  },
+  {
+   "from": "inte gers",
+   "to": "integers",
+   "count": 1
+  },
+  {
+   "from": "integ ers",
+   "to": "integers",
+   "count": 1
+  },
+  {
+   "from": "intellig ence",
+   "to": "intelligence",
+   "count": 1
+  },
+  {
+   "from": "intelligen ce",
+   "to": "intelligence",
+   "count": 1
+  },
+  {
+   "from": "justic e",
+   "to": "justice",
+   "count": 2
+  },
+  {
+   "from": "leaners",
+   "to": "learners",
+   "count": 1
+  },
+  {
+   "from": "literac y",
+   "to": "literacy",
+   "count": 1
+  },
+  {
+   "from": "m anagement",
+   "to": "management",
+   "count": 1
+  },
+  {
+   "from": "m anaging",
+   "to": "managing",
+   "count": 1
+  },
+  {
+   "from": "manageme nt",
+   "to": "management",
+   "count": 2
+  },
+  {
+   "from": "matric es",
+   "to": "matrices",
+   "count": 1
+  },
+  {
+   "from": "n etworking",
+   "to": "networking",
+   "count": 1
+  },
+  {
+   "from": "networ king",
+   "to": "networking",
+   "count": 1
+  },
+  {
+   "from": "networki ng",
+   "to": "networking",
+   "count": 2
+  },
+  {
+   "from": "obje cts",
+   "to": "objects",
+   "count": 1
+  },
+  {
+   "from": "offienders",
+   "to": "offenders",
+   "count": 1
+  },
+  {
+   "from": "offiice",
+   "to": "office",
+   "count": 1
+  },
+  {
+   "from": "offiine",
+   "to": "offline",
+   "count": 1
+  },
+  {
+   "from": "oganisations",
+   "to": "organisations",
+   "count": 1
+  },
+  {
+   "from": "opportunit ies",
+   "to": "opportunities",
+   "count": 1
+  },
+  {
+   "from": "opportuniti es",
+   "to": "opportunities",
+   "count": 1
+  },
+  {
+   "from": "p roject",
+   "to": "project",
+   "count": 1
+  },
+  {
+   "from": "perfomed",
+   "to": "performed",
+   "count": 1
+  },
+  {
+   "from": "planni ng",
+   "to": "planning",
+   "count": 1
+  },
+  {
+   "from": "po sition",
+   "to": "position",
+   "count": 2
+  },
+  {
+   "from": "practica l",
+   "to": "practical",
+   "count": 1
+  },
+  {
+   "from": "praye r",
+   "to": "prayer",
+   "count": 1
+  },
+  {
+   "from": "present ation",
+   "to": "presentation",
+   "count": 1
+  },
+  {
+   "from": "principl es",
+   "to": "principles",
+   "count": 1
+  },
+  {
+   "from": "pro blem",
+   "to": "problem",
+   "count": 1
+  },
+  {
+   "from": "proble ms",
+   "to": "problems",
+   "count": 1
+  },
+  {
+   "from": "processin g",
+   "to": "processing",
+   "count": 1
+  },
+  {
+   "from": "produ ction",
+   "to": "production",
+   "count": 1
+  },
+  {
+   "from": "product ivity",
+   "to": "productivity",
+   "count": 1
+  },
+  {
+   "from": "productiv ity",
+   "to": "productivity",
+   "count": 1
+  },
+  {
+   "from": "progra mming",
+   "to": "programming",
+   "count": 1
+  },
+  {
+   "from": "programmin g",
+   "to": "programming",
+   "count": 1
+  },
+  {
+   "from": "prop erties",
+   "to": "properties",
+   "count": 1
+  },
+  {
+   "from": "properl y",
+   "to": "properly",
+   "count": 2
+  },
+  {
+   "from": "provrbs",
+   "to": "proverbs",
+   "count": 1
+  },
+  {
+   "from": "pyram id",
+   "to": "pyramid",
+   "count": 1
+  },
+  {
+   "from": "r eal",
+   "to": "real",
+   "count": 1
+  },
+  {
+   "from": "realiasation",
+   "to": "realisation",
+   "count": 1
+  },
+  {
+   "from": "reco nciliation",
+   "to": "reconciliation",
+   "count": 1
+  },
+  {
+   "from": "recommenda tion",
+   "to": "recommendation",
+   "count": 1
+  },
+  {
+   "from": "recreati onal",
+   "to": "recreational",
+   "count": 1
+  },
+  {
+   "from": "refiect",
+   "to": "reflect",
+   "count": 2
+  },
+  {
+   "from": "refiecting",
+   "to": "reflecting",
+   "count": 2
+  },
+  {
+   "from": "refiection",
+   "to": "reflection",
+   "count": 1
+  },
+  {
+   "from": "refiections",
+   "to": "reflections",
+   "count": 4
+  },
+  {
+   "from": "religiou s",
+   "to": "religious",
+   "count": 1
+  },
+  {
+   "from": "representatio n",
+   "to": "representation",
+   "count": 1
+  },
+  {
+   "from": "responsibilit y",
+   "to": "responsibility",
+   "count": 1
+  },
+  {
+   "from": "rotatio nal",
+   "to": "rotational",
+   "count": 1
+  },
+  {
+   "from": "s ocial",
+   "to": "social",
+   "count": 1
+  },
+  {
+   "from": "situatio ns",
+   "to": "situations",
+   "count": 1
+  },
+  {
+   "from": "skele ton",
+   "to": "skeleton",
+   "count": 1
+  },
+  {
+   "from": "ski lls",
+   "to": "skills",
+   "count": 1
+  },
+  {
+   "from": "skil ls",
+   "to": "skills",
+   "count": 1
+  },
+  {
+   "from": "so ciety",
+   "to": "society",
+   "count": 1
+  },
+  {
+   "from": "socie ty",
+   "to": "society",
+   "count": 1
+  },
+  {
+   "from": "stiffi",
+   "to": "stiff",
+   "count": 1
+  },
+  {
+   "from": "suffiering",
+   "to": "suffering",
+   "count": 1
+  },
+  {
+   "from": "swimmi ng",
+   "to": "swimming",
+   "count": 1
+  },
+  {
+   "from": "syste ms",
+   "to": "systems",
+   "count": 2
+  },
+  {
+   "from": "talen ts",
+   "to": "talents",
+   "count": 1
+  },
+  {
+   "from": "techiques",
+   "to": "techniques",
+   "count": 1
+  },
+  {
+   "from": "templets",
+   "to": "templates",
+   "count": 3
+  },
+  {
+   "from": "ten dency",
+   "to": "tendency",
+   "count": 1
+  },
+  {
+   "from": "togethe r",
+   "to": "together",
+   "count": 1
+  },
+  {
+   "from": "transformati ons",
+   "to": "transformations",
+   "count": 1
+  },
+  {
+   "from": "underst anding",
+   "to": "understanding",
+   "count": 1
+  },
+  {
+   "from": "understandin g",
+   "to": "understanding",
+   "count": 1
+  },
+  {
+   "from": "v olume",
+   "to": "volume",
+   "count": 1
+  },
+  {
+   "from": "valu es",
+   "to": "values",
+   "count": 1
+  },
+  {
+   "from": "vecto r",
+   "to": "vector",
+   "count": 1
+  },
+  {
+   "from": "wea kness",
+   "to": "weakness",
+   "count": 1
+  },
+  {
+   "from": "wealt hy",
+   "to": "wealthy",
+   "count": 1
+  },
+  {
+   "from": "whataspp",
+   "to": "WhatsApp",
+   "count": 1
+  },
+  {
+   "from": "zamb ia",
+   "to": "zambia",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.4.2.1",
+   "field": "learning_activities",
+   "from": "Analysing the relative charges and appropriate relative masses of protons, neutrons and electrons (charges: +1, 0, -1 Masses: 1, 1, )",
+   "to": "Analysing the relative charges and appropriate relative masses of protons, neutrons and electrons (charges: +1, 0, −1; masses: 1, 1, 1/1840)",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 18"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.4.3.1",
+   "field": "learning_activities",
+   "from": "Formulating expressions relating to numbers of sub atomic particles A = Z + N (changing the subject of formula)",
+   "to": "Formulating expressions relating to numbers of sub-atomic particles: A = Z + N (changing the subject of formula)",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 18"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.5.1.1",
+   "field": "learning_activities",
+   "from": "Interpreting and constructing the nuclide notation of atoms, , where X is atomic symbol, A is mass number and Z is atomic number",
+   "to": "Interpreting and constructing the nuclide notation of atoms, ᴬ_Z X, where X is the atomic symbol, A is the mass number and Z is the atomic number",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 19"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.5.2.1",
+   "field": "learning_activities",
+   "from": "Demonstrating the build-up of electrons in shells for the first 20 elements using the formula taking into consideration the duplet and octet rules by drawing structures of atoms",
+   "to": "Demonstrating the build-up of electrons in shells for the first 20 elements using the formula 2n², taking into consideration the duplet and octet rules, by drawing structures of atoms",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 19"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.1.2.1",
+   "field": "learning_activities",
+   "from": "Relating the charges of radicles to their valencies [(carbonate (CO 2-), sulphate 3 (SO 2-), ammonium (NH +), nitrate (NO -), 4 4 3 phosphate (PO 3-)] 4",
+   "to": "Relating the charges of radicals to their valencies [carbonate (CO₃²⁻), sulphate (SO₄²⁻), ammonium (NH₄⁺), nitrate (NO₃⁻), phosphate (PO₄³⁻)]",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 22"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.1.5.2",
+   "field": "learning_activities",
+   "from": "Justifying formation of single, double and triple covalent bonds between atoms (hydrogen(H ), oxygen(O ) and 2 2 nitrogen(N ) molecules respectively) 2",
+   "to": "Justifying formation of single, double and triple covalent bonds between atoms (hydrogen (H₂), oxygen (O₂) and nitrogen (N₂) molecules respectively)",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 23"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.5.7.1",
+   "field": "learning_activities",
+   "from": "Analysing and identifying cations and anions in their aqueous solutions: (a) Cations being aluminum (Al3+), ammonium (NH4+), calcium (Ca2+), copper (II) (Cu2+) iron (II) (Fe2+), iron (III) (Fe3+) and zinc (Zn2+) using aqueous sodium hydroxide and aqueous ammonia (b) Anions being carbonate (CO -), 3 chloride (Cl-), iodide (I-), nitrate (NO -), 3 sulphate (SO 2-) 4",
+   "to": "Analysing and identifying cations and anions in their aqueous solutions: (a) cations: aluminium (Al³⁺), ammonium (NH₄⁺), calcium (Ca²⁺), copper(II) (Cu²⁺), iron(II) (Fe²⁺), iron(III) (Fe³⁺) and zinc (Zn²⁺), using aqueous sodium hydroxide and aqueous ammonia; (b) anions: carbonate (CO₃²⁻), chloride (Cl⁻), iodide (I⁻), nitrate (NO₃⁻), sulphate (SO₄²⁻)",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 29"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.5.7.1",
+   "field": "learning_activities",
+   "from": "Carrying out chemical test to identify gases such as ammonia (NH ), carbon 3 dioxide (CO ), chlorine (Cl ), 2 2 hydrogen(H ), oxygen(O ), sulphur dioxide 2 2 (SO ), water vapour (H O) 2 2",
+   "to": "Carrying out chemical tests to identify gases such as ammonia (NH₃), carbon dioxide (CO₂), chlorine (Cl₂), hydrogen (H₂), oxygen (O₂), sulphur dioxide (SO₂) and water vapour (H₂O)",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 29"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.1.3.1",
+   "field": "learning_activities",
+   "from": "Describing the mole [amount of substance that contains 6.0 x 1023 (Avogadro’s constant) particles (atoms, ions, molecules, electrons, protons, neutrons)]",
+   "to": "Describing the mole [amount of substance that contains 6.0 × 10²³ (Avogadro’s constant) particles (atoms, ions, molecules, electrons, protons, neutrons)]",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 31"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.1.3.1",
+   "field": "learning_activities",
+   "from": "Determining the number of moles using: (a) Number of particles in relation to Avogadro's constant (b) Physical masses (m) and molar mass (MM) (c) Physical volume (V) and molar volume ( ) of any gas at r.t.p. /s.t.p (Apply and , where at and at",
+   "to": "Determining the number of moles using: (a) number of particles in relation to Avogadro’s constant; (b) physical mass (m) and molar mass (MM), n = m/MM; (c) volume (V) and molar volume (Vm) of any gas, n = V/Vm, where Vm = 24 dm³ at r.t.p. and 22.4 dm³ at s.t.p.",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 31"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.1.4.1",
+   "field": "learning_activities",
+   "from": "Determining the molecular formula from empirical formula using MF = (EF) n",
+   "to": "Determining the molecular formula from empirical formula using MF = (EF)ₙ",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 32"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.1.5.1",
+   "field": "learning_activities",
+   "from": "Describing the concentration of a solution in terms of: (a) mass concentration as the mass of a solute per unit volume of a solution (g/dm3) (b) mole concentration (molarity, M) as the number of moles per unit volume of solute per unit volume of solution (mol/dm3)",
+   "to": "Describing the concentration of a solution in terms of: (a) mass concentration, the mass of a solute per unit volume of solution (g/dm³); (b) mole concentration (molarity, M), the number of moles of solute per unit volume of solution (mol/dm³)",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 32"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.1.5.1",
+   "field": "learning_activities",
+   "from": "Determining concentration given the amount of solute and volume of a solution and vice versa , M =",
+   "to": "Determining concentration given the amount of solute and volume of a solution and vice versa: M = n/V; mass concentration = mass/volume",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 32"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.1.6.1",
+   "field": "learning_activities",
+   "from": "Preparing standards solutions starting with: soluble solids Concentrated solutions ,",
+   "to": "Preparing standard solutions starting with soluble solids and concentrated solutions, using M₁V₁ = M₂V₂",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 33"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.1.7.1",
+   "field": "learning_activities",
+   "from": "Carrying out calculations involving stoichiometric reacting quantities (moles, masses, volumes of gases and volumetric analysis (titration)",
+   "to": "Carrying out calculations involving stoichiometric reacting quantities (moles, masses, volumes of gases and volumetric analysis (titration))",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 33"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.1.7.2",
+   "field": "learning_activities",
+   "from": "Determining the number of moles (n) in hydrates (X.nH O) by:- 2 (a) Gravimetric analysis (solids) (b) Volumetric analysis (liquids)",
+   "to": "Determining the number of moles (n) in hydrates (X·nH₂O) by: (a) gravimetric analysis (solids); (b) volumetric analysis (liquids)",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 33"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.1.7.3",
+   "field": "learning_activities",
+   "from": "Determiningg percentagge yyield:",
+   "to": "Determining percentage yield: % yield = (actual yield ÷ theoretical yield) × 100",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 33"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.1.7.4",
+   "field": "learning_activities",
+   "from": "Determining percentage yield and purityy:",
+   "to": "Determining percentage yield and purity: % purity = (amount of component ÷ amount of mixture) × 100",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 33"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.1.8.2",
+   "field": "learning_activities",
+   "from": "Describing atom economy (the measure of efficiency of chemical reactions or processes),",
+   "to": "Describing atom economy (the measure of efficiency of chemical reactions or processes): atom economy = (molecular mass of desired products ÷ sum of molecular masses of all reactants) × 100",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 34"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.4.3.1",
+   "field": "learning_activities",
+   "from": "Applying the electrochemical series in the preferential discharge of ions in the electrolysis of the following: (a) Dilute sulphuric acid (H SO ) 2 4 (b) Concentrated hydrochloric acid (HCl) (c) Copper (II) sulphate (CuSO ) 4 (d) Concentrated sodium chloride/ b rine (NaCl)",
+   "to": "Applying the electrochemical series in the preferential discharge of ions in the electrolysis of: (a) dilute sulphuric acid (H₂SO₄); (b) concentrated hydrochloric acid (HCl); (c) copper(II) sulphate (CuSO₄); (d) concentrated sodium chloride/brine (NaCl)",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 37"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.4.5.1",
+   "field": "learning_activities",
+   "from": "Exploring the application of electrolysis such as extraction of metals (aluminium), electroplating, purification of metals (copper), anodizing, chemical manufacturing (H SO , NaOH, Cl , H ) 2 4 2 2",
+   "to": "Exploring the application of electrolysis such as extraction of metals (aluminium), electroplating, purification of metals (copper), anodizing, chemical manufacturing (H₂SO₄, NaOH, Cl₂, H₂)",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 39"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.5.1",
+   "field": "learning_activities",
+   "from": "Investigating the physical and chemical properties of chlorine (colour, odour, density, solubility, poisonous, reactions with iron, non- metals (H , S, O , P) sulphur 2 2 dioxide, iron (II) salts and halides)",
+   "to": "Investigating the physical and chemical properties of chlorine (colour, odour, density, solubility, poisonous, reactions with iron, non-metals (H₂, S, O₂, P), sulphur dioxide, iron(II) salts and halides)",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 50"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.8.1",
+   "field": "learning_activities",
+   "from": "Investigating silicones as macromolecules that exist as oils, waxes or plastics and their structures represented as:",
+   "to": "Investigating silicones as macromolecules that exist as oils, waxes or plastics, with a repeating –Si–O– chain structure",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 55"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.8.1",
+   "field": "learning_activities",
+   "from": "Comparing and contrasting the fire resistance of silicone plastics to carbon-based macromolecules, the nature of silicones with reference to nature of combustion products, silicones produced silicon dioxide/sand (SiO ) 2 while organic based macromolecules produce carbon dioxide (CO ). 2",
+   "to": "Comparing and contrasting the fire resistance of silicone plastics to carbon-based macromolecules, and the nature of silicones with reference to combustion products: silicones produce silicon dioxide/sand (SiO₂), while organic macromolecules produce carbon dioxide (CO₂)",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 55"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.3.2.1",
+   "field": "learning_activities",
+   "from": "Naming the structures of aliphatic alkanes up to ten (10) carbon atoms. (Involve concepts of tetravalency and catenation of carbon, use of general formula C H , name by IUPAC n 2n + 2 system)",
+   "to": "Naming the structures of aliphatic alkanes up to ten (10) carbon atoms (involve concepts of tetravalency and catenation of carbon, use of general formula CₙH₂ₙ₊₂, name by IUPAC system)",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 57"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.3.2.1",
+   "field": "learning_activities",
+   "from": "Illustrating and naming the structures of aliphatic alkenes and alkynes up to ten carbon atoms (Involve concept of catenation (chain), use general formula C H and C H , n 2n n 2n -2 named by IUPAC system, name ending ‘-ene’ and ‘-yne’)",
+   "to": "Illustrating and naming the structures of aliphatic alkenes and alkynes up to ten carbon atoms (involve concept of catenation (chain), use general formulae CₙH₂ₙ and CₙH₂ₙ₋₂, named by IUPAC system, names ending ‘-ene’ and ‘-yne’)",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 57"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.3.3.1",
+   "field": "learning_activities",
+   "from": "Illustrating and naming structures of carboxylic acids up to five (5) carbon atoms (involve concept of catenation (chain); use general formula C H COOH) n 2n + 1",
+   "to": "Illustrating and naming structures of carboxylic acids up to five (5) carbon atoms (involve concept of catenation (chain); use general formula CₙH₂ₙ₊₁COOH)",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 60"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.3.3.1",
+   "field": "learning_activities",
+   "from": "Illustrating structures of esters up to five (5)carbon atoms (involve concept of catenation (chain), organic compound with ester link and end with ‘-oate’, general formula; Where m = 0, 1, 2, 3.. and n = 1, 2, 3.)",
+   "to": "Illustrating structures of esters up to five (5) carbon atoms (compounds with an ester link whose names end in ‘-oate’; general formula CₘH₂ₘ₊₁COOCₙH₂ₙ₊₁, where m = 0, 1, 2, 3… and n = 1, 2, 3…)",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 61"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.3.3.1",
+   "field": "learning_activities",
+   "from": "Naming structures of esters up to five (5) carbon atoms (involve concept of catenation (chain), organic compound with ester link and end with ‘-oate’, general formula; W here m = 0, 1, 2, 3.. and n = 1, 2, 3.)",
+   "to": "Naming structures of esters up to five (5) carbon atoms (compounds with an ester link whose names end in ‘-oate’; general formula CₘH₂ₘ₊₁COOCₙH₂ₙ₊₁, where m = 0, 1, 2, 3… and n = 1, 2, 3…)",
+   "count": 1,
+   "kind": "rebuilt formula or split text, compare with page 61"
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.1",
+   "field": "topic title",
+   "from": "STOICHIOMET RY",
+   "to": "STOICHIOMETRY",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.2",
+   "field": "topic title",
+   "from": "THERMO CHEMISTRY",
+   "to": "THERMOCHEMISTRY",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.2.2",
+   "field": "subtopic title",
+   "from": "m atter",
+   "to": "matter",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.3.4",
+   "field": "subtopic title",
+   "from": "change s",
+   "to": "changes",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.3.6",
+   "field": "subtopic title",
+   "from": "an d",
+   "to": "and",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.5.1",
+   "field": "subtopic title",
+   "from": "Compositi on",
+   "to": "Composition",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.5.7",
+   "field": "subtopic title",
+   "from": "A nalysis",
+   "to": "Analysis",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.2.1",
+   "field": "subtopic title",
+   "from": "Thermochemi cal",
+   "to": "Thermochemical",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.4.1",
+   "field": "subtopic title",
+   "from": "Electrochemi stry",
+   "to": "Electrochemistry",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.4.2",
+   "field": "subtopic title",
+   "from": "Non - ?Conductors",
+   "to": "Non-Conductors",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.1.2.1",
+   "field": "learning_activities",
+   "from": "(?<=\\w)\\.\\.+(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.1.3.2",
+   "field": "learning_activities",
+   "from": " \\.\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.1.3.2",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.2.3.1",
+   "field": "competence title",
+   "from": "matte r",
+   "to": "matter",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.3.1.1",
+   "field": "competence title",
+   "from": "D emonstrate",
+   "to": "Demonstrate",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.3.1.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.3.1.1",
+   "field": "learning_activities",
+   "from": "elements\\(metallic",
+   "to": "elements (metallic",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.3.1.1",
+   "field": "expected_standards",
+   "from": "U nderstanding",
+   "to": "Understanding",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.3.2.1",
+   "field": "competence title",
+   "from": "D emonstrate",
+   "to": "Demonstrate",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.3.2.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.3.3.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.3.4.1",
+   "field": "expected_standards",
+   "from": "P hysical",
+   "to": "Physical",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.3.5.1",
+   "field": "learning_activities",
+   "from": "oxygen \\.\\)",
+   "to": "oxygen…)",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.4.1.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.4.1.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.4.3.1",
+   "field": "expected_standards",
+   "from": "manip ulated",
+   "to": "manipulated",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.5.1.1",
+   "field": "competence title",
+   "from": "nuclidenotation",
+   "to": "nuclide notation",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.5.1.1",
+   "field": "learning_activities",
+   "from": "(?<=\\w)\\.\\.+(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.5.2.1",
+   "field": "learning_activities",
+   "from": "non- ",
+   "to": "non-",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.5.2.1",
+   "field": "learning_activities",
+   "from": "Applyin g",
+   "to": "Applying",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.5.3.1",
+   "field": "learning_activities",
+   "from": "o f",
+   "to": "of",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "1.5.3.1",
+   "field": "learning_activities",
+   "from": "re lative",
+   "to": "relative",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.1.1.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.1.3.2",
+   "field": "expected_standards",
+   "from": "demonstrate d",
+   "to": "demonstrated",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.1.4.1",
+   "field": "competence title",
+   "from": "ionicbonding",
+   "to": "ionic bonding",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.1.4.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.1.4.1",
+   "field": "expected_standards",
+   "from": "ionicbonding",
+   "to": "ionic bonding",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.1.4.1",
+   "field": "expected_standards",
+   "from": "corre ctly",
+   "to": "correctly",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.1.5.1",
+   "field": "competence title",
+   "from": "covalentbonding",
+   "to": "covalent bonding",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.1.5.1",
+   "field": "expected_standards",
+   "from": "covalent demonstrated correctly bonding",
+   "to": "covalent bonding demonstrated correctly",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.1.6.1",
+   "field": "expected_standards",
+   "from": "metallicbonding",
+   "to": "metallic bonding",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.1.6.1",
+   "field": "expected_standards",
+   "from": "Conceptual and understanding",
+   "to": "Conceptual understanding",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.1.6.2",
+   "field": "learning_activities",
+   "from": "Justifyingthe",
+   "to": "Justifying the",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.1.6.2",
+   "field": "expected_standards",
+   "from": "uses of m etallic",
+   "to": "uses of metallic",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.1.7.1",
+   "field": "competence title",
+   "from": "Classifycompounds",
+   "to": "Classify compounds",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.1.7.1",
+   "field": "learning_activities",
+   "from": "Illustratingstructures",
+   "to": "Illustrating structures",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.1.7.1",
+   "field": "learning_activities",
+   "from": "giantstructures",
+   "to": "giant structures",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.2.1.1",
+   "field": "learning_activities",
+   "from": "displacem ent",
+   "to": "displacement",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.2.2.1",
+   "field": "learning_activities",
+   "from": "De scribing",
+   "to": "Describing",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.2.2.1",
+   "field": "learning_activities",
+   "from": "chemi cal",
+   "to": "chemical",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.2.2.1",
+   "field": "learning_activities",
+   "from": "chem ical",
+   "to": "chemical",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.4.1.1",
+   "field": "learning_activities",
+   "from": "Oxygen//hydrogen",
+   "to": "Oxygen/hydrogen",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.4.1.1",
+   "field": "expected_standards",
+   "from": "correct ly",
+   "to": "correctly",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.5.2.1",
+   "field": "learning_activities",
+   "from": "hydrogen\\(s\\)",
+   "to": "hydrogens",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.5.6.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.5.6.1",
+   "field": "learning_activities",
+   "from": "h ygroscopic",
+   "to": "hygroscopic",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.5.7.1",
+   "field": "competence title",
+   "from": "presen t",
+   "to": "present",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "2.5.7.2",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.1.1.1",
+   "field": "expected_standards",
+   "from": "massand",
+   "to": "mass and",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.1.1.1",
+   "field": "expected_standards",
+   "from": "molecu lar",
+   "to": "molecular",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.1.7.1",
+   "field": "expected_standards",
+   "from": "reating",
+   "to": "reacting",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.1.8.2",
+   "field": "learning_activities",
+   "from": "bi-product",
+   "to": "by-product",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.2.1.1",
+   "field": "learning_activities",
+   "from": "u ncatalyzed",
+   "to": "uncatalysed",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.2.2.1",
+   "field": "learning_activities",
+   "from": "sources energy",
+   "to": "sources of energy",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.2.3.2",
+   "field": "learning_activities",
+   "from": "(?<=\\w)\\.\\.+(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.3.3.2",
+   "field": "learning_activities",
+   "from": "Chartelier",
+   "to": "Chatelier",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.4.2.1",
+   "field": "competence title",
+   "from": "non- ",
+   "to": "non-",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.4.2.1",
+   "field": "learning_activities",
+   "from": "non- ",
+   "to": "non-",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.4.2.1",
+   "field": "learning_activities",
+   "from": "non- ",
+   "to": "non-",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.4.2.1",
+   "field": "learning_activities",
+   "from": "non- ",
+   "to": "non-",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.4.2.1",
+   "field": "learning_activities",
+   "from": "non- ",
+   "to": "non-",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.4.2.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.4.2.1",
+   "field": "expected_standards",
+   "from": "non- ",
+   "to": "non-",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.4.3.1",
+   "field": "learning_activities",
+   "from": "non- ",
+   "to": "non-",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.5.1.1",
+   "field": "learning_activities",
+   "from": "P hysical",
+   "to": "Physical",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.5.1.1",
+   "field": "learning_activities",
+   "from": "chem ical",
+   "to": "chemical",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.5.1.1",
+   "field": "learning_activities",
+   "from": "m elting",
+   "to": "melting",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.5.1.1",
+   "field": "learning_activities",
+   "from": "d ensity",
+   "to": "density",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.5.1.1",
+   "field": "learning_activities",
+   "from": "a tomic",
+   "to": "atomic",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.5.1.2",
+   "field": "learning_activities",
+   "from": "non- ",
+   "to": "non-",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "3.5.2.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.1.1.1",
+   "field": "competence title",
+   "from": "Demonstrat",
+   "to": "Demonstrate",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.1.1.1",
+   "field": "learning_activities",
+   "from": "theirs uses",
+   "to": "their uses",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.1.1.2",
+   "field": "learning_activities",
+   "from": "occurrence mineral",
+   "to": "occurrence of mineral",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.1.1.2",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.1.3.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.1.3.2",
+   "field": "learning_activities",
+   "from": "alzehermia",
+   "to": "Alzheimer’s",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.1.3.2",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.1.4.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.1.4.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.1.4.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.1.5.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.1.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.1.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.1.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.2.1",
+   "field": "learning_activities",
+   "from": "‘pop;",
+   "to": "‘pop’",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.2.3",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.3.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.3.3",
+   "field": "learning_activities",
+   "from": "(?<=\\w)\\.\\.+(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.3.3",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.3.4",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.4.1",
+   "field": "learning_activities",
+   "from": "agen t",
+   "to": "agent",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.4.1",
+   "field": "learning_activities",
+   "from": "com plexing",
+   "to": "complexing",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.4.3",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.4.3",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.5.1",
+   "field": "learning_activities",
+   "from": "turn dump blue",
+   "to": "turn damp blue",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.5.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.5.1",
+   "field": "learning_activities",
+   "from": "house hold",
+   "to": "household",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.5.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.6.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.6.1",
+   "field": "learning_activities",
+   "from": "blea ching",
+   "to": "bleaching",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.6.1",
+   "field": "learning_activities",
+   "from": "mak ing",
+   "to": "making",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.6.1",
+   "field": "learning_activities",
+   "from": "sulp huric",
+   "to": "sulphuric",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.6.1",
+   "field": "learning_activities",
+   "from": "sulphur diode",
+   "to": "sulphur dioxide",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.6.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.7.3",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.7.3",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.8.1",
+   "field": "competence title",
+   "from": "product s",
+   "to": "products",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.2.8.1",
+   "field": "learning_activities",
+   "from": "(?<=\\w)\\.\\.+(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.3.2.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.3.2.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.3.2.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.3.3.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.3.3.2",
+   "field": "competence title",
+   "from": "preparation ofalcohols",
+   "to": "preparation of alcohols",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.3.3.2",
+   "field": "learning_activities",
+   "from": "carbonatoms",
+   "to": "carbon atoms",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.3.3.2",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.3.3.1",
+   "field": "expected_standards",
+   "from": "estersdemonstrated",
+   "to": "esters demonstrated",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.3.4.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.3.4.1",
+   "field": "learning_activities",
+   "from": "th e",
+   "to": "the",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.3.4.2",
+   "field": "expected_standards",
+   "from": "soapsand",
+   "to": "soaps and",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.3.4.2",
+   "field": "expected_standards",
+   "from": "Pl astics",
+   "to": "Plastics",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.4.1.1",
+   "field": "learning_activities",
+   "from": "Researchingonthe",
+   "to": "Researching on the",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.4.1.1",
+   "field": "expected_standards",
+   "from": "Ther ole",
+   "to": "The role",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.4.2.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.4.2.1",
+   "field": "learning_activities",
+   "from": "pollutioncontrol",
+   "to": "pollution control",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.4.3.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.4.4.2",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.4.4.2",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.4.4.2",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "Chemistry",
+   "code": "4.4.5.1",
+   "field": "learning_activities",
+   "from": "(?<=[a-z])\\.(?=\\))",
+   "to": "…",
+   "count": 1
+  },
+  {
+   "subject": "English Language",
+   "code": "1.1.2.1",
+   "field": "subtopic title",
+   "from": "Polite Requests LISTENING",
+   "to": "Polite Requests",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "1.1.4.1",
+   "field": "subtopic title",
+   "from": "Extending and Responding to Invitations LISTENING",
+   "to": "Extending and Responding to Invitations",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "1.1.5.1",
+   "field": "subtopic title",
+   "from": "Expressing Apologies and Compliments LISTENING",
+   "to": "Expressing Apologies and Compliments",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "1.1.6.1",
+   "field": "subtopic title",
+   "from": "Language Use in Different Social Settings LISTENING",
+   "to": "Language Use in Different Social Settings",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "1.1.8.1",
+   "field": "subtopic title",
+   "from": "Making and Accepting an Offer LISTENING",
+   "to": "Making and Accepting an Offer",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "1.1.10.1",
+   "field": "subtopic title",
+   "from": "Short Plays LISTENING",
+   "to": "Short Plays",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "1.1.12.1",
+   "field": "subtopic title",
+   "from": "Reciting Poems LISTENING",
+   "to": "Reciting Poems",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "1.1.14.1",
+   "field": "subtopic title",
+   "from": "Proverbs LISTENING",
+   "to": "Proverbs",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "1.1.14.2",
+   "field": "subtopic title",
+   "from": "Riddles LISTENING",
+   "to": "Riddles",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "1.1.14.3",
+   "field": "subtopic title",
+   "from": "Idiomatic Expressions READING",
+   "to": "Idiomatic Expressions",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "1.2.1.2",
+   "field": "subtopic title",
+   "from": "Reading Comprehension READING",
+   "to": "Reading Comprehension",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "1.4.15.1.1",
+   "field": "learning_activities",
+   "from": "t he",
+   "to": "the",
+   "count": 1
+  },
+  {
+   "subject": "English Language",
+   "code": "1.4.15.1.1",
+   "field": "learning_activities",
+   "from": "t he",
+   "to": "the",
+   "count": 1
+  },
+  {
+   "subject": "English Language",
+   "code": "1.5.6.1",
+   "field": "subtopic title",
+   "from": "Tabulation Skills LISTENING",
+   "to": "Tabulation Skills",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "2.1.2.1",
+   "field": "subtopic title",
+   "from": "Giving and Getting Directions LISTENING",
+   "to": "Giving and Getting Directions",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "2.1.4.1",
+   "field": "subtopic title",
+   "from": "Expressing Sympathy LISTENING",
+   "to": "Expressing Sympathy",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "2.1.5.1",
+   "field": "subtopic title",
+   "from": "Complimenting Others LISTENING",
+   "to": "Complimenting Others",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "2.1.6.1",
+   "field": "subtopic title",
+   "from": "Greeting Different Categories of People LISTENING",
+   "to": "Greeting Different Categories of People",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "2.1.8.1",
+   "field": "subtopic title",
+   "from": "Inviting People LISTENING",
+   "to": "Inviting People",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "2.1.9.3",
+   "field": "subtopic title",
+   "from": "Making Requests LISTENING",
+   "to": "Making Requests",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "2.1.11.1",
+   "field": "subtopic title",
+   "from": "Figures of speech READING",
+   "to": "Figures of speech",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "2.2.1.2",
+   "field": "subtopic title",
+   "from": "Reading Passages Efficiently and Doing Follow-up Activities READING",
+   "to": "Reading Passages Efficiently and Doing Follow-up Activities",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "2.3.5.1",
+   "field": "subtopic title",
+   "from": "Auto- biography",
+   "to": "Auto-biography",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "2.4.10.1.1",
+   "field": "learning_activities",
+   "from": "t he",
+   "to": "the",
+   "count": 1
+  },
+  {
+   "subject": "English Language",
+   "code": "3.1.7.1",
+   "field": "subtopic title",
+   "from": "Figures of Speech READING",
+   "to": "Figures of Speech",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "3.2.1.2",
+   "field": "subtopic title",
+   "from": "Efficient Reading READING",
+   "to": "Efficient Reading",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "3.2.1.3",
+   "field": "subtopic title",
+   "from": "Intensive Reading READING",
+   "to": "Intensive Reading",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "3.3.6.1.1",
+   "field": "learning_activities",
+   "from": "importa meeting",
+   "to": "important meeting",
+   "count": 1
+  },
+  {
+   "subject": "English Language",
+   "code": "3.3.10",
+   "field": "topic title",
+   "from": "Argumenta tive",
+   "to": "Argumentative",
+   "count": 1
+  },
+  {
+   "subject": "English Language",
+   "code": "3.3.10",
+   "field": "topic title",
+   "from": "Argumenta tive",
+   "to": "Argumentative",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "4.1.5.1",
+   "field": "subtopic title",
+   "from": "Using Stress and Rhythm READING",
+   "to": "Using Stress and Rhythm",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "4.2.1.2",
+   "field": "subtopic title",
+   "from": "Intensive Reading READING",
+   "to": "Intensive Reading",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "English Language",
+   "code": "4.2.1.4",
+   "field": "subtopic title",
+   "from": "Extensive Reading READING",
+   "to": "Extensive Reading",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Commerce",
+   "code": "2.5.1",
+   "field": "subtopic title",
+   "from": "Electronic Commerce (E- Commerce)",
+   "to": "Electronic Commerce (E-Commerce)",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Commerce",
+   "code": "2.6",
+   "field": "topic title",
+   "from": "2consumer",
+   "to": "Consumer",
+   "count": 1
+  },
+  {
+   "subject": "Commerce",
+   "code": "2.6",
+   "field": "topic title",
+   "from": "2consumer protection",
+   "to": "Consumer protection",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Religious Education",
+   "code": "1.4.3.2",
+   "field": "competence title",
+   "from": "entrepreneurs hip",
+   "to": "entrepreneurship",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "1.4.3.2",
+   "field": "competence title",
+   "from": "Devel op",
+   "to": "Develop",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "1.4.3.2",
+   "field": "competence title",
+   "from": "Devel op talent to promote entrepreneurs hip",
+   "to": "Develop talent to promote entrepreneurship",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Religious Education",
+   "code": "1.4.1.1",
+   "field": "learning_activities",
+   "from": "unchose n",
+   "to": "unchosen",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "1.4.1.1",
+   "field": "learning_activities",
+   "from": "choice s",
+   "to": "choices",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "1.4.1.2",
+   "field": "learning_activities",
+   "from": "Ac t",
+   "to": "Act",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "1.4.2.1",
+   "field": "learning_activities",
+   "from": "choice s",
+   "to": "choices",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "1.4.2.1",
+   "field": "learning_activities",
+   "from": "teaching s",
+   "to": "teachings",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "1.4.2.1",
+   "field": "learning_activities",
+   "from": "religion s",
+   "to": "religions",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "1.4.2.1",
+   "field": "expected_standards",
+   "from": "o n",
+   "to": "on",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "1.4.3.2",
+   "field": "learning_activities",
+   "from": "sport s",
+   "to": "sports",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "2.1",
+   "field": "topic title",
+   "from": "forgivenes",
+   "to": "forgiveness",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "2.1",
+   "field": "topic title",
+   "from": "Division, sin and forgivenes",
+   "to": "Division, sin and forgiveness",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Religious Education",
+   "code": "2.3.2.1",
+   "field": "expected_standards",
+   "from": "c ompetences",
+   "to": "competences",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "2.4.3",
+   "field": "subtopic title",
+   "from": "Religious teachings on Ambitions and$",
+   "to": "Religious teachings on Ambitions and Hope",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "2.4.3",
+   "field": "subtopic title",
+   "from": "Religious teachings on Ambitions and",
+   "to": "Religious teachings on Ambitions and Hope",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Religious Education",
+   "code": "2.4.1.2",
+   "field": "expected_standards",
+   "from": "an d",
+   "to": "and",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "2.4.2.1",
+   "field": "learning_activities",
+   "from": "o f",
+   "to": "of",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "2.5.1.2",
+   "field": "competence title",
+   "from": "promo tes",
+   "to": "promotes",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "2.5.1.2",
+   "field": "competence title",
+   "from": "Demonstrate how good governance promo tes social justice",
+   "to": "Demonstrate how good governance promotes social justice",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Religious Education",
+   "code": "2.5.1.2",
+   "field": "learning_activities",
+   "from": "goo d",
+   "to": "good",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "2.5.2.1",
+   "field": "learning_activities",
+   "from": "teaching s",
+   "to": "teachings",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "2.6.1.1",
+   "field": "learning_activities",
+   "from": "wor k",
+   "to": "work",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "2.6.1.1",
+   "field": "learning_activities",
+   "from": "wor k",
+   "to": "work",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "2.6.1.1",
+   "field": "expected_standards",
+   "from": "according ly",
+   "to": "accordingly",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "2.6.1.1",
+   "field": "expected_standards",
+   "from": "recognise d",
+   "to": "recognised",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "2.6.3.1",
+   "field": "learning_activities",
+   "from": "wor k",
+   "to": "work",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "3.3",
+   "field": "topic title",
+   "from": "lo ve",
+   "to": "love",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "3.3",
+   "field": "topic title",
+   "from": "Friendship and lo ve",
+   "to": "Friendship and love",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Religious Education",
+   "code": "3.3.2.1",
+   "field": "learning_activities",
+   "from": "fillial",
+   "to": "filial",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "4.5.1.1",
+   "field": "learning_activities",
+   "from": "Principle s",
+   "to": "Principles",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "4.5.1.1",
+   "field": "learning_activities",
+   "from": "Principle s",
+   "to": "Principles",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "4.5.1.1",
+   "field": "learning_activities",
+   "from": "Principle s",
+   "to": "Principles",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "4.5.1.1",
+   "field": "learning_activities",
+   "from": "Principle s",
+   "to": "Principles",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "4.5.1.1",
+   "field": "learning_activities",
+   "from": "Principle s",
+   "to": "Principles",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "4.6.1.1",
+   "field": "learning_activities",
+   "from": "type s",
+   "to": "types",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "4.6.1.2",
+   "field": "expected_standards",
+   "from": "according ly",
+   "to": "accordingly",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "4.6.2.1",
+   "field": "learning_activities",
+   "from": "religion s",
+   "to": "religions",
+   "count": 1
+  },
+  {
+   "subject": "Religious Education",
+   "code": "4.6.2.1",
+   "field": "expected_standards",
+   "from": "according ly",
+   "to": "accordingly",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "1.3",
+   "field": "topic title",
+   "from": "approximations and estimation",
+   "to": "Approximations and estimation",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "1.4.1.1",
+   "field": "learning_activities",
+   "from": "c o mplement",
+   "to": "complement",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "1.6.1.1",
+   "field": "learning_activities",
+   "from": "t he",
+   "to": "the",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "1.6.1.1",
+   "field": "learning_activities",
+   "from": "Transpos ing",
+   "to": "Transposing",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "1.8",
+   "field": "topic title",
+   "from": "trigonometry",
+   "to": "Trigonometry",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "1.9.1.1",
+   "field": "learning_activities",
+   "from": "colo ur",
+   "to": "colour",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "1.9.1.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "2.1",
+   "field": "topic title",
+   "from": "coordinate geometry",
+   "to": "Coordinate geometry",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "2.1.1.1",
+   "field": "learning_activities",
+   "from": "the y",
+   "to": "they",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "2.1.1.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "2.2.1.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "2.2.2.1",
+   "field": "learning_activities",
+   "from": "gi ven",
+   "to": "given",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "2.2.2.1",
+   "field": "learning_activities",
+   "from": "th e",
+   "to": "the",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "2.2.2.1",
+   "field": "learning_activities",
+   "from": "give n",
+   "to": "given",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "2.3.1.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "2.6",
+   "field": "topic title",
+   "from": "Tra vel",
+   "to": "Travel",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "2.6",
+   "field": "topic title",
+   "from": "Tra vel graphs",
+   "to": "Travel graphs",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "2.6.1.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "2.7.1.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "2.7.2.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "3.2.2.1",
+   "field": "learning_activities",
+   "from": "to tal",
+   "to": "total",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "3.2.2.1",
+   "field": "learning_activities",
+   "from": "t h e",
+   "to": "the",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "3.2.2.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "3.3.2.1",
+   "field": "learning_activities",
+   "from": "refiectional",
+   "to": "reflectional",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "3.3.2.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "3.4",
+   "field": "topic title",
+   "from": "construction",
+   "to": "Construction",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "3.5.1.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "3.6.2.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "3.7.1.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "3.8.1.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "3.9.1.1",
+   "field": "learning_activities",
+   "from": "va r iation",
+   "to": "variation",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "3.10.1.1",
+   "field": "expected_standards",
+   "from": "l ife",
+   "to": "life",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "3.10.1.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "4.1.2.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "4.2.2.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "4.3.1.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "4.4.1.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "4.5.1.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics I",
+   "code": "4.5.2.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 2
+  },
+  {
+   "subject": "Mathematics II",
+   "code": "1.13",
+   "field": "topic title",
+   "from": "mensuration",
+   "to": "Mensuration",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Mathematics II",
+   "code": "2.3",
+   "field": "topic title",
+   "from": "equations and inequalities",
+   "to": "Equations and inequalities",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Mathematics II",
+   "code": "2.7",
+   "field": "topic title",
+   "from": "mensuration",
+   "to": "Mensuration",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Mathematics II",
+   "code": "2.9",
+   "field": "topic title",
+   "from": "probability",
+   "to": "Probability",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Mathematics II",
+   "code": "3.4",
+   "field": "topic title",
+   "from": "coordinate geometry",
+   "to": "Coordinate geometry",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Mathematics II",
+   "code": "3.5.1.1",
+   "field": "expected_standards",
+   "from": "conte xt",
+   "to": "context",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics II",
+   "code": "3.6",
+   "field": "topic title",
+   "from": "exponential and logarithmic functions",
+   "to": "Exponential and logarithmic functions",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Mathematics II",
+   "code": "3.7",
+   "field": "topic title",
+   "from": "geometrical construction and loci",
+   "to": "Geometrical construction and loci",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Mathematics II",
+   "code": "3.8",
+   "field": "topic title",
+   "from": "Tra vel",
+   "to": "Travel",
+   "count": 1
+  },
+  {
+   "subject": "Mathematics II",
+   "code": "3.8",
+   "field": "topic title",
+   "from": "Tra vel graphs",
+   "to": "Travel graphs",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Mathematics II",
+   "code": "4.3",
+   "field": "topic title",
+   "from": "trigonometry",
+   "to": "Trigonometry",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Mathematics II",
+   "code": "4.5",
+   "field": "topic title",
+   "from": "geometrical transformations",
+   "to": "Geometrical transformations",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Mathematics II",
+   "code": "4.6.1.1",
+   "field": "learning_activities",
+   "from": "fir st",
+   "to": "first",
+   "count": 1
+  },
+  {
+   "subject": "Biology",
+   "code": "4.1",
+   "field": "topic title",
+   "from": "Concepts and Method in",
+   "to": "Concepts and Methods in",
+   "count": 1
+  },
+  {
+   "subject": "Biology",
+   "code": "4.1",
+   "field": "topic title",
+   "from": "Concepts and Method in Biology",
+   "to": "Concepts and Methods in Biology",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "1.1",
+   "field": "topic title",
+   "from": "fundamentals of computing",
+   "to": "Fundamentals of computing",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "1.1.4",
+   "field": "subtopic title",
+   "from": "trouble shooting",
+   "to": "troubleshooting",
+   "count": 1
+  },
+  {
+   "subject": "Computer Science",
+   "code": "1.1.4",
+   "field": "subtopic title",
+   "from": "Basic trouble shooting",
+   "to": "Basic troubleshooting",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "1.2",
+   "field": "topic title",
+   "from": "productivity tools: word processing",
+   "to": "Productivity tools: word processing",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "1.5",
+   "field": "topic title",
+   "from": "cybersecurity",
+   "to": "Cybersecurity",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "1.10.1",
+   "field": "subtopic title",
+   "from": "fundamentals of Artificial Intelligence (AI)",
+   "to": "Fundamentals of Artificial Intelligence (AI)",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "1.11",
+   "field": "topic title",
+   "from": "Internet of things (iot)",
+   "to": "Internet of things (IoT)",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "1.11.1",
+   "field": "subtopic title",
+   "from": "Internet Things",
+   "to": "Internet of Things",
+   "count": 1
+  },
+  {
+   "subject": "Computer Science",
+   "code": "1.11.1",
+   "field": "subtopic title",
+   "from": "Basic Components of Internet Things (IoT)",
+   "to": "Basic Components of Internet of Things (IoT)",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "2.1",
+   "field": "topic title",
+   "from": "too ls",
+   "to": "tools",
+   "count": 1
+  },
+  {
+   "subject": "Computer Science",
+   "code": "2.1",
+   "field": "topic title",
+   "from": "Productivity too ls",
+   "to": "Productivity tools",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "2.3.1",
+   "field": "subtopic title",
+   "from": "programing",
+   "to": "programming",
+   "count": 1
+  },
+  {
+   "subject": "Computer Science",
+   "code": "2.3.1",
+   "field": "subtopic title",
+   "from": "Block based programing",
+   "to": "Block based programming",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "2.3.1.1",
+   "field": "learning_activities",
+   "from": "programing",
+   "to": "programming",
+   "count": 1
+  },
+  {
+   "subject": "Computer Science",
+   "code": "2.9",
+   "field": "topic title",
+   "from": "Artificial intelligence ( ai)",
+   "to": "Artificial intelligence (ai)",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "2.10",
+   "field": "topic title",
+   "from": "thin gs",
+   "to": "things",
+   "count": 1
+  },
+  {
+   "subject": "Computer Science",
+   "code": "2.10",
+   "field": "topic title",
+   "from": "Internet of thin gs",
+   "to": "Internet of things",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "2.11.1",
+   "field": "subtopic title",
+   "from": "fundamentals of Robotics",
+   "to": "Fundamentals of Robotics",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "3.1",
+   "field": "topic title",
+   "from": "productivity tools: presentation",
+   "to": "Productivity tools: presentation",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "3.3",
+   "field": "topic title",
+   "from": "networking",
+   "to": "Networking",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "3.4",
+   "field": "topic title",
+   "from": "cybersecurity",
+   "to": "Cybersecurity",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "3.5",
+   "field": "topic title",
+   "from": "programming",
+   "to": "Programming",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "3.6",
+   "field": "topic title",
+   "from": "Web develop ment",
+   "to": "Web development",
+   "count": 1
+  },
+  {
+   "subject": "Computer Science",
+   "code": "3.6",
+   "field": "topic title",
+   "from": "Web develop ment",
+   "to": "Web development",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "3.7",
+   "field": "topic title",
+   "from": "database",
+   "to": "Database",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "3.8",
+   "field": "topic title",
+   "from": "artificial intelligence",
+   "to": "Artificial intelligence",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "3.9",
+   "field": "topic title",
+   "from": "internet of things (iot)",
+   "to": "Internet of things (IoT)",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "3.10",
+   "field": "topic title",
+   "from": "mobile application",
+   "to": "Mobile application",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "3.11",
+   "field": "topic title",
+   "from": "cloud computing",
+   "to": "Cloud computing",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "3.12",
+   "field": "topic title",
+   "from": "robotics",
+   "to": "Robotics",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Computer Science",
+   "code": "4.4.1.1",
+   "field": "learning_activities",
+   "from": "programing",
+   "to": "programming",
+   "count": 1
+  },
+  {
+   "subject": "Physics",
+   "code": "3.1",
+   "field": "topic title",
+   "from": "Light form 3",
+   "to": "Light",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physics",
+   "code": "3.5",
+   "field": "topic title",
+   "from": "Lectromagnetism",
+   "to": "Electromagnetism",
+   "count": 1
+  },
+  {
+   "subject": "Physics",
+   "code": "3.5",
+   "field": "topic title",
+   "from": "Lectromagnetism",
+   "to": "Electromagnetism",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physics",
+   "code": "3.5.1",
+   "field": "subtopic title",
+   "from": "Magnetic effect of Electric- Current",
+   "to": "Magnetic effect of Electric Current",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physics",
+   "code": "4.1",
+   "field": "topic title",
+   "from": "Basic electronics form 4",
+   "to": "Basic electronics",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Information and Communication Technology",
+   "code": "1.1",
+   "field": "topic title",
+   "from": "introduction to ICT",
+   "to": "Introduction to ICT",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Information and Communication Technology",
+   "code": "1.1.1.1",
+   "field": "learning_activities",
+   "from": "t he",
+   "to": "the",
+   "count": 1
+  },
+  {
+   "subject": "Information and Communication Technology",
+   "code": "1.2",
+   "field": "topic title",
+   "from": "components of computer systems",
+   "to": "Components of computer systems",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Information and Communication Technology",
+   "code": "1.2.1.2",
+   "field": "learning_activities",
+   "from": "w here",
+   "to": "where",
+   "count": 1
+  },
+  {
+   "subject": "Information and Communication Technology",
+   "code": "1.2.1.2",
+   "field": "learning_activities",
+   "from": "speciations",
+   "to": "specifications",
+   "count": 1
+  },
+  {
+   "subject": "Information and Communication Technology",
+   "code": "1.2.2.2",
+   "field": "learning_activities",
+   "from": "peciations",
+   "to": "pecifications",
+   "count": 1
+  },
+  {
+   "subject": "Information and Communication Technology",
+   "code": "1.2.2.2",
+   "field": "learning_activities",
+   "from": "s pecifications",
+   "to": "specifications",
+   "count": 1
+  },
+  {
+   "subject": "Information and Communication Technology",
+   "code": "1.3.1.2",
+   "field": "learning_activities",
+   "from": "t o",
+   "to": "to",
+   "count": 1
+  },
+  {
+   "subject": "Information and Communication Technology",
+   "code": "1.4.1.1",
+   "field": "expected_standards",
+   "from": "h ow",
+   "to": "how",
+   "count": 1
+  },
+  {
+   "subject": "Information and Communication Technology",
+   "code": "2.2",
+   "field": "topic title",
+   "from": "productivity tools",
+   "to": "Productivity tools",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Information and Communication Technology",
+   "code": "3.3",
+   "field": "topic title",
+   "from": "productivity tools",
+   "to": "Productivity tools",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Information and Communication Technology",
+   "code": "3.3.1.1",
+   "field": "expected_standards",
+   "from": "u sed",
+   "to": "used",
+   "count": 1
+  },
+  {
+   "subject": "Information and Communication Technology",
+   "code": "3.4",
+   "field": "topic title",
+   "from": "cybersecurity",
+   "to": "Cybersecurity",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Information and Communication Technology",
+   "code": "4.1",
+   "field": "topic title",
+   "from": "computer networking",
+   "to": "Computer networking",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Information and Communication Technology",
+   "code": "4.3",
+   "field": "topic title",
+   "from": "cybersecurity",
+   "to": "Cybersecurity",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Information and Communication Technology",
+   "code": "4.4",
+   "field": "topic title",
+   "from": "digital citizenship",
+   "to": "Digital citizenship",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "1.1",
+   "field": "topic title",
+   "from": "history of physical education and sport",
+   "to": "History of physical education and sport",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "1.2",
+   "field": "topic title",
+   "from": "physical education and health",
+   "to": "Physical education and health",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "1.3",
+   "field": "topic title",
+   "from": "sports facilities and equipment",
+   "to": "Sports facilities and equipment",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "1.4",
+   "field": "topic title",
+   "from": "movements and perceptual motor learning",
+   "to": "Movements and perceptual motor learning",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "1.5",
+   "field": "topic title",
+   "from": "fitness activities",
+   "to": "Fitness activities",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "1.5.1.1",
+   "field": "learning_activities",
+   "from": "str etching",
+   "to": "stretching",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "1.6",
+   "field": "topic title",
+   "from": "gymnastics",
+   "to": "Gymnastics",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "1.7",
+   "field": "topic title",
+   "from": "recreational games and activities",
+   "to": "Recreational games and activities",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "1.9",
+   "field": "topic title",
+   "from": "develop ment",
+   "to": "development",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "1.9",
+   "field": "topic title",
+   "from": "sports skills develop ment",
+   "to": "Sports skills development",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "1.9.3.1",
+   "field": "learning_activities",
+   "from": "impassant",
+   "to": "en passant",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "1.10",
+   "field": "topic title",
+   "from": "anatomy and physiology",
+   "to": "Anatomy and physiology",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "1.11",
+   "field": "topic title",
+   "from": "sports biomechanics",
+   "to": "Sports biomechanics",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "1.12",
+   "field": "topic title",
+   "from": "entrepreneurship",
+   "to": "Entrepreneurship",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "1.12.1",
+   "field": "subtopic title",
+   "from": "Entrepreneur ship",
+   "to": "Entrepreneurship",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "1.12.1",
+   "field": "subtopic title",
+   "from": "Sports Entrepreneur ship",
+   "to": "Sports Entrepreneurship",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.1",
+   "field": "topic title",
+   "from": "history of physical education and sport",
+   "to": "History of physical education and sport",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.1.1.1",
+   "field": "expected_standards",
+   "from": "o f",
+   "to": "of",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.1.2.1",
+   "field": "expected_standards",
+   "from": "Game s",
+   "to": "Games",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.2",
+   "field": "topic title",
+   "from": "physical education and health",
+   "to": "Physical education and health",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.2.1.1",
+   "field": "expected_standards",
+   "from": "sport s",
+   "to": "sports",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.2.1.2",
+   "field": "expected_standards",
+   "from": "cause s",
+   "to": "causes",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.2.1.2",
+   "field": "expected_standards",
+   "from": "sport s",
+   "to": "sports",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.2.1.2",
+   "field": "expected_standards",
+   "from": "o f",
+   "to": "of",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.2.2.2",
+   "field": "expected_standards",
+   "from": "game s",
+   "to": "games",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.3",
+   "field": "topic title",
+   "from": "fitness activities",
+   "to": "Fitness activities",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.4",
+   "field": "topic title",
+   "from": "gymnastics",
+   "to": "Gymnastics",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.5",
+   "field": "topic title",
+   "from": "recreational games and activities",
+   "to": "Recreational games and activities",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.6",
+   "field": "topic title",
+   "from": "organisation and management of games and sports events",
+   "to": "Organisation and management of games and sports events",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.6.3",
+   "field": "subtopic title",
+   "from": "bod ies",
+   "to": "bodies",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.6.3",
+   "field": "subtopic title",
+   "from": "International Sports bod ies",
+   "to": "International Sports bodies",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.7.1.1",
+   "field": "expected_standards",
+   "from": "according ly",
+   "to": "accordingly",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.8",
+   "field": "topic title",
+   "from": "sports skills development",
+   "to": "Sports skills development",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.9",
+   "field": "topic title",
+   "from": "anatomy and physiology",
+   "to": "Anatomy and physiology",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.10",
+   "field": "topic title",
+   "from": "sports biomechanics",
+   "to": "Sports biomechanics",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.10.1.1",
+   "field": "learning_activities",
+   "from": "moment s",
+   "to": "moments",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.10.1.1",
+   "field": "expected_standards",
+   "from": "sport s",
+   "to": "sports",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.11",
+   "field": "topic title",
+   "from": "entrepreneurship in sports",
+   "to": "Entrepreneurship in sports",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "2.11.1.1",
+   "field": "learning_activities",
+   "from": "operation s",
+   "to": "operations",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.1",
+   "field": "topic title",
+   "from": "physical education and health",
+   "to": "Physical education and health",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.1.1.1",
+   "field": "learning_activities",
+   "from": "o n",
+   "to": "on",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.2",
+   "field": "topic title",
+   "from": "fitness activities",
+   "to": "Fitness activities",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.3",
+   "field": "topic title",
+   "from": "gymnastics",
+   "to": "Gymnastics",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.3.1.1",
+   "field": "learning_activities",
+   "from": "Han d",
+   "to": "Hand",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.3.1.1",
+   "field": "learning_activities",
+   "from": "div e",
+   "to": "dive",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.3.1.1",
+   "field": "expected_standards",
+   "from": "demonstrate d",
+   "to": "demonstrated",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.4",
+   "field": "topic title",
+   "from": "combative activities",
+   "to": "Combative activities",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.5",
+   "field": "topic title",
+   "from": "organisation and management of games and sports events",
+   "to": "Organisation and management of games and sports events",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.5.2.1",
+   "field": "expected_standards",
+   "from": "game s",
+   "to": "games",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.5.4.1",
+   "field": "expected_standards",
+   "from": "s port",
+   "to": "sport",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.5.4.1",
+   "field": "expected_standards",
+   "from": "i n",
+   "to": "in",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.6.1.1",
+   "field": "expected_standards",
+   "from": "Type s",
+   "to": "Types",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.7",
+   "field": "topic title",
+   "from": "sports skills development",
+   "to": "Sports skills development",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.8",
+   "field": "topic title",
+   "from": "anatomy and physiology",
+   "to": "Anatomy and physiology",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.9",
+   "field": "topic title",
+   "from": "sports biomechanics",
+   "to": "Sports biomechanics",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.10",
+   "field": "topic title",
+   "from": "orienteering",
+   "to": "Orienteering",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.11",
+   "field": "topic title",
+   "from": "entrepreneur ship",
+   "to": "entrepreneurship",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "3.11",
+   "field": "topic title",
+   "from": "entrepreneur ship in sports",
+   "to": "Entrepreneurship in sports",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "4.1",
+   "field": "topic title",
+   "from": "facilities and equipment",
+   "to": "Facilities and equipment",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "4.2",
+   "field": "topic title",
+   "from": "fitness activities",
+   "to": "Fitness activities",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "4.2.1.1",
+   "field": "expected_standards",
+   "from": "use d",
+   "to": "used",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "4.3",
+   "field": "topic title",
+   "from": "organisation and management of games and sports events",
+   "to": "Organisation and management of games and sports events",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "4.4",
+   "field": "topic title",
+   "from": "sports skills development",
+   "to": "Sports skills development",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "4.5",
+   "field": "topic title",
+   "from": "anatomy and physiology",
+   "to": "Anatomy and physiology",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "4.6",
+   "field": "topic title",
+   "from": "sports biomechanics",
+   "to": "Sports biomechanics",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "4.6.1.1",
+   "field": "learning_activities",
+   "from": "a nd",
+   "to": "and",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "4.6.1.1",
+   "field": "learning_activities",
+   "from": "l aws",
+   "to": "laws",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "4.7",
+   "field": "topic title",
+   "from": "orienteering",
+   "to": "Orienteering",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "4.7.1.1",
+   "field": "competence title",
+   "from": "te rrains",
+   "to": "terrains",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "4.7.1.1",
+   "field": "competence title",
+   "from": "Adapt to different environmental te rrains",
+   "to": "Adapt to different environmental terrains",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Physical Education",
+   "code": "4.7.1.1",
+   "field": "learning_activities",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "4.7.1.1",
+   "field": "expected_standards",
+   "from": " ?(LEARNING ACTIVITIE ?S|EXPECTE ?D STANDAR ?DS?)",
+   "to": "",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "4.7.2.1",
+   "field": "learning_activities",
+   "from": "procedure s",
+   "to": "procedures",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "4.8",
+   "field": "topic title",
+   "from": "entrepreneur ship",
+   "to": "entrepreneurship",
+   "count": 1
+  },
+  {
+   "subject": "Physical Education",
+   "code": "4.8",
+   "field": "topic title",
+   "from": "entrepreneur ship in sports",
+   "to": "Entrepreneurship in sports",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Civic Education",
+   "code": "1.1",
+   "field": "topic title",
+   "from": "introduction to civic education",
+   "to": "Introduction to civic education",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Civic Education",
+   "code": "1.9",
+   "field": "topic title",
+   "from": "introduction to entrepreneurship",
+   "to": "Introduction to entrepreneurship",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Civic Education",
+   "code": "2.3.1",
+   "field": "subtopic title",
+   "from": "The concept Economic",
+   "to": "The concept of Economic",
+   "count": 1
+  },
+  {
+   "subject": "Civic Education",
+   "code": "2.3.1",
+   "field": "subtopic title",
+   "from": "The concept Economic and Social Development",
+   "to": "The concept of Economic and Social Development",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Civic Education",
+   "code": "2.8",
+   "field": "topic title",
+   "from": "international organisations",
+   "to": "International organisations",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Civic Education",
+   "code": "2.12.1.1",
+   "field": "learning_activities",
+   "from": "pla n",
+   "to": "plan",
+   "count": 1
+  },
+  {
+   "subject": "Civic Education",
+   "code": "3.8",
+   "field": "topic title",
+   "from": "entrepreneurship",
+   "to": "Entrepreneurship",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Civic Education",
+   "code": "4.2",
+   "field": "topic title",
+   "from": "international human rights",
+   "to": "International human rights",
+   "count": 1,
+   "kind": "title cleanup"
+  },
+  {
+   "subject": "Civic Education",
+   "code": "4.9",
+   "field": "topic title",
+   "from": "entrepreneurs hip",
+   "to": "entrepreneurship",
+   "count": 1
+  },
+  {
+   "subject": "Civic Education",
+   "code": "4.9",
+   "field": "topic title",
+   "from": "entrepreneurs hip",
+   "to": "Entrepreneurship",
+   "count": 1,
+   "kind": "title cleanup"
+  }
+ ],
+ "other": [
+  "Physics: decay law changed from e^(λt) to e^(−λt)",
+  "Mathematics II: 'a ≠ o' changed to 'a ≠ 0'",
+  "Added Chemistry from the syllabus PDF",
+  "Added id, aliases and provenance fields; English LISTENING/READING suffixes moved to strand"
+ ]
+}

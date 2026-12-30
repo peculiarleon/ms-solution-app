@@ -1,0 +1,199 @@
+{
+ "subjects": [
+  {
+   "subject": "Biology",
+   "slug": "biology",
+   "file": "subjects/biology.json",
+   "forms": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "topics": 24,
+   "subtopics": 68,
+   "competences": 84
+  },
+  {
+   "subject": "Chemistry",
+   "slug": "chemistry",
+   "file": "subjects/chemistry.json",
+   "forms": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "topics": 18,
+   "subtopics": 84,
+   "competences": 122
+  },
+  {
+   "subject": "Civic Education",
+   "slug": "civic-education",
+   "file": "subjects/civic-education.json",
+   "forms": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "topics": 39,
+   "subtopics": 83,
+   "competences": 96
+  },
+  {
+   "subject": "Commerce",
+   "slug": "commerce",
+   "file": "subjects/commerce.json",
+   "forms": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "topics": 19,
+   "subtopics": 53,
+   "competences": 64
+  },
+  {
+   "subject": "Computer Science",
+   "slug": "computer-science",
+   "file": "subjects/computer-science.json",
+   "forms": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "topics": 42,
+   "subtopics": 47,
+   "competences": 47
+  },
+  {
+   "subject": "English Language",
+   "slug": "english-language",
+   "file": "subjects/english-language.json",
+   "forms": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "topics": 135,
+   "subtopics": 218,
+   "competences": 220
+  },
+  {
+   "subject": "Information and Communication Technology",
+   "slug": "information-and-communication-technology",
+   "file": "subjects/information-and-communication-technology.json",
+   "forms": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "topics": 18,
+   "subtopics": 23,
+   "competences": 33
+  },
+  {
+   "subject": "Literature in English",
+   "slug": "literature-in-english",
+   "file": "subjects/literature-in-english.json",
+   "forms": [
+    1,
+    2,
+    "3-4"
+   ],
+   "topics": 8,
+   "subtopics": 24,
+   "competences": 70
+  },
+  {
+   "subject": "Mathematics I",
+   "slug": "mathematics-i",
+   "file": "subjects/mathematics-i.json",
+   "forms": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "topics": 32,
+   "subtopics": 45,
+   "competences": 45
+  },
+  {
+   "subject": "Mathematics II",
+   "slug": "mathematics-ii",
+   "file": "subjects/mathematics-ii.json",
+   "forms": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "topics": 37,
+   "subtopics": 41,
+   "competences": 41
+  },
+  {
+   "subject": "Physical Education",
+   "slug": "physical-education",
+   "file": "subjects/physical-education.json",
+   "forms": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "topics": 42,
+   "subtopics": 83,
+   "competences": 88
+  },
+  {
+   "subject": "Physics",
+   "slug": "physics",
+   "file": "subjects/physics.json",
+   "forms": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "topics": 19,
+   "subtopics": 55,
+   "competences": 59
+  },
+  {
+   "subject": "Principles of Accounts",
+   "slug": "principles-of-accounts",
+   "file": "subjects/principles-of-accounts.json",
+   "forms": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "topics": 20,
+   "subtopics": 45,
+   "competences": 52
+  },
+  {
+   "subject": "Religious Education",
+   "slug": "religious-education",
+   "file": "subjects/religious-education.json",
+   "forms": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "topics": 24,
+   "subtopics": 60,
+   "competences": 88
+  }
+ ]
+}
